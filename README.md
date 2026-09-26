@@ -84,7 +84,7 @@ Detalle en [`10_Plan_de_Produccion.md`](docs/diseno/10_Plan_de_Produccion.md) y 
 |---|---|---|
 | [Git](https://git-scm.com/) | 2.40+ | En Windows, Git for Windows incluye Git Bash |
 | [Git LFS](https://git-lfs.com/) | 3.x | `git lfs install` una vez por equipo |
-| [Unity Hub](https://unity.com/download) | última | |
+| [Unity Hub](https://unity.com/download) |  6000.6.2f1 | |
 | Unity Editor | **exactamente la de** `TupacAmaru1780/ProjectSettings/ProjectVersion.txt` | Unity 6 LTS · módulo *Windows Build Support* |
 | IDE | Visual Studio 2022 / Rider / VS Code | Con soporte de Unity |
 | [Blender](https://www.blender.org/) | 4.x LTS | Solo quien modela; exporta FBX a `Assets/_Project/Art/Models/` |
