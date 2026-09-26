@@ -1,0 +1,27 @@
+<!--
+  Ejecuta con `dotnet test` las pruebas EditMode que solo dependen del Dominio
+  (carpeta Assets/Tests/EditMode/Domain). Son los MISMOS archivos que corre el
+  Test Runner de Unity: no hay pruebas duplicadas.
+  NUnit 3.x (no 4.x) para mantener compatibilidad con la API clásica que usa Unity.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Domain/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Domain/TupacAmaru.Domain.csproj" />
+  </ItemGroup>
+</Project>

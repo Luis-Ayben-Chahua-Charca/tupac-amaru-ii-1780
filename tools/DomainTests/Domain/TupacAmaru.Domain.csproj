@@ -1,0 +1,19 @@
+<!--
+  Compila la capa de DOMINIO fuera de Unity (C# puro).
+  netstandard2.1 = la misma superficie de API que Unity 6: si algo compila aquí, compila en Unity.
+  No se mueven archivos: se enlazan desde el proyecto Unity.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>TupacAmaru.Domain</RootNamespace>
+    <AssemblyName>TupacAmaru.Domain</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Domain/**/*.cs" />
+  </ItemGroup>
+</Project>
