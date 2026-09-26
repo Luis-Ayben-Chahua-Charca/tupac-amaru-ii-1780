@@ -1,0 +1,120 @@
+# =============================================================================
+#  Tupac Amaru II 1780 — .gitignore
+#  Repositorio: docs/ (documentación) + TupacAmaru1780/ (proyecto Unity 6 LTS)
+#  Basado en github/gitignore Unity.gitignore, anclado a la subcarpeta del proyecto.
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Unity: carpetas generadas (NUNCA se versionan; Unity las regenera)
+# ---------------------------------------------------------------------------
+/TupacAmaru1780/[Ll]ibrary/
+/TupacAmaru1780/[Tt]emp/
+/TupacAmaru1780/[Oo]bj/
+/TupacAmaru1780/[Bb]uild/
+/TupacAmaru1780/[Bb]uilds/
+/TupacAmaru1780/[Ll]ogs/
+/TupacAmaru1780/[Uu]ser[Ss]ettings/
+/TupacAmaru1780/[Mm]emoryCaptures/
+/TupacAmaru1780/[Rr]ecordings/
+
+# Plugins y datos de assets que se regeneran
+/TupacAmaru1780/[Aa]ssets/Plugins/Editor/JetBrains*
+/TupacAmaru1780/[Aa]ssets/AssetStoreTools*
+/TupacAmaru1780/[Aa]ssets/[Ss]treamingAssets/aa/*
+/TupacAmaru1780/[Aa]ssets/[Ss]treamingAssets/aa.meta
+
+# Proyectos y soluciones de IDE (Unity los regenera)
+/TupacAmaru1780/.vs/
+/TupacAmaru1780/.vscode/
+/TupacAmaru1780/.idea/
+/TupacAmaru1780/.consulo/
+/TupacAmaru1780/.gradle/
+/TupacAmaru1780/ExportedObj/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+# ...excepto los proyectos dotnet propios para probar el Dominio sin Unity
+!/tools/**/*.csproj
+/tools/**/bin/
+/tools/**/obj/
+/tools/**/TestResults/
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# .meta de archivos ignorados y crashes
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+crashlytics-buildid.txt
+
+# Builds y paquetes (los builds se publican en GitHub Releases, no en git)
+*.apk
+*.aab
+*.unitypackage
+*.app
+*.exe
+*_BurstDebugInformation_DoNotShip/
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+
+# Gradle / Android (por si acaso)
+.gradle/
+**/Android/Gradle/
+
+# Unity: caché de Addressables / estado local del editor
+/TupacAmaru1780/[Aa]ssets/AddressableAssetsData/*/*.bin*
+/TupacAmaru1780/ProjectSettings/Packages/com.unity.probuilder/
+/TupacAmaru1780/ProjectSettings/*.backup
+
+# Resultados del Test Runner ejecutado por línea de comandos
+/TupacAmaru1780/TestResults*.xml
+/TupacAmaru1780/[Cc]odeCoverage/
+
+# ---------------------------------------------------------------------------
+# Blender: respaldos automáticos (los .blend fuente sí se versionan, por LFS)
+# ---------------------------------------------------------------------------
+*.blend1
+*.blend2
+*.blend@
+
+# ---------------------------------------------------------------------------
+# Sistema operativo y editores
+# ---------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.swp
+*~
+
+# ---------------------------------------------------------------------------
+# Documentación: temporales de Office / exportaciones locales
+# ---------------------------------------------------------------------------
+~$*.docx
+~$*.pptx
+~$*.xlsx
+docs/**/*.tmp
+
+# ---------------------------------------------------------------------------
+# Secretos (nunca subir credenciales ni licencias de Unity)
+# ---------------------------------------------------------------------------
+.env
+*.ulf
+*.pem
+
+# Claude Code: ajustes personales (los compartidos van en .claude/settings.json)
+.claude/settings.local.json

@@ -1,0 +1,99 @@
+# =============================================================================
+#  Tupac Amaru II 1780 — .gitattributes
+#  - Normaliza finales de línea del texto.
+#  - Marca los archivos YAML de Unity para merge con UnityYAMLMerge.
+#  - Guarda binarios pesados en Git LFS (requiere `git lfs install`).
+# =============================================================================
+
+# Texto por defecto: normalizar a LF en el repositorio
+* text=auto
+
+# Código y documentación
+*.cs        text diff=csharp
+*.asmdef    text
+*.asmref    text
+*.json      text
+*.md        text
+*.txt       text
+*.csv       text
+*.xml       text
+*.yml       text
+*.yaml      text
+*.shader    text
+*.hlsl      text
+*.uss       text
+*.uxml      text
+
+# Archivos YAML de Unity (Asset Serialization = Force Text)
+# merge=unityyamlmerge usa la herramienta de Unity si está configurada (ver docs/guias/)
+*.unity         text merge=unityyamlmerge eol=lf linguist-generated
+*.prefab        text merge=unityyamlmerge eol=lf linguist-generated
+*.asset         text merge=unityyamlmerge eol=lf linguist-generated
+*.mat           text merge=unityyamlmerge eol=lf linguist-generated
+*.anim          text merge=unityyamlmerge eol=lf linguist-generated
+*.controller    text merge=unityyamlmerge eol=lf linguist-generated
+*.overrideController text merge=unityyamlmerge eol=lf linguist-generated
+*.physicMaterial     text merge=unityyamlmerge eol=lf linguist-generated
+*.physicsMaterial2D  text merge=unityyamlmerge eol=lf linguist-generated
+*.playable      text merge=unityyamlmerge eol=lf linguist-generated
+*.mask          text merge=unityyamlmerge eol=lf linguist-generated
+*.brush         text merge=unityyamlmerge eol=lf linguist-generated
+*.flare         text merge=unityyamlmerge eol=lf linguist-generated
+*.fontsettings  text merge=unityyamlmerge eol=lf linguist-generated
+*.guiskin       text merge=unityyamlmerge eol=lf linguist-generated
+*.spriteatlas   text merge=unityyamlmerge eol=lf linguist-generated
+*.spriteatlasv2 text merge=unityyamlmerge eol=lf linguist-generated
+*.terrainlayer  text merge=unityyamlmerge eol=lf linguist-generated
+*.meta          text merge=unityyamlmerge eol=lf linguist-generated
+*.lighting      text merge=unityyamlmerge eol=lf linguist-generated
+
+# ---------------------------------------------------------------------------
+# Git LFS — binarios
+# ---------------------------------------------------------------------------
+# Imágenes
+*.png   filter=lfs diff=lfs merge=lfs -text
+*.jpg   filter=lfs diff=lfs merge=lfs -text
+*.jpeg  filter=lfs diff=lfs merge=lfs -text
+*.gif   filter=lfs diff=lfs merge=lfs -text
+*.psd   filter=lfs diff=lfs merge=lfs -text
+*.psb   filter=lfs diff=lfs merge=lfs -text
+*.tga   filter=lfs diff=lfs merge=lfs -text
+*.tif   filter=lfs diff=lfs merge=lfs -text
+*.tiff  filter=lfs diff=lfs merge=lfs -text
+*.exr   filter=lfs diff=lfs merge=lfs -text
+*.ase   filter=lfs diff=lfs merge=lfs -text
+*.aseprite filter=lfs diff=lfs merge=lfs -text
+*.kra   filter=lfs diff=lfs merge=lfs -text
+*.xcf   filter=lfs diff=lfs merge=lfs -text
+# Audio
+*.wav   filter=lfs diff=lfs merge=lfs -text
+*.mp3   filter=lfs diff=lfs merge=lfs -text
+*.ogg   filter=lfs diff=lfs merge=lfs -text
+*.aif   filter=lfs diff=lfs merge=lfs -text
+*.aiff  filter=lfs diff=lfs merge=lfs -text
+*.flac  filter=lfs diff=lfs merge=lfs -text
+# Video
+*.mp4   filter=lfs diff=lfs merge=lfs -text
+*.mov   filter=lfs diff=lfs merge=lfs -text
+*.webm  filter=lfs diff=lfs merge=lfs -text
+# Fuentes
+*.ttf   filter=lfs diff=lfs merge=lfs -text
+*.otf   filter=lfs diff=lfs merge=lfs -text
+# Modelos 3D (por si se usan)
+*.fbx   filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.obj   filter=lfs diff=lfs merge=lfs -text
+# Documentos binarios del proyecto (PPT, PDF, Word)
+*.pptx  filter=lfs diff=lfs merge=lfs -text
+*.docx  filter=lfs diff=lfs merge=lfs -text
+*.xlsx  filter=lfs diff=lfs merge=lfs -text
+*.pdf   filter=lfs diff=lfs merge=lfs -text
+# Otros binarios
+*.zip   filter=lfs diff=lfs merge=lfs -text
+*.7z    filter=lfs diff=lfs merge=lfs -text
+*.dll   filter=lfs diff=lfs merge=lfs -text
+*.so    filter=lfs diff=lfs merge=lfs -text
+*.a     filter=lfs diff=lfs merge=lfs -text
+*.bytes filter=lfs diff=lfs merge=lfs -text
+*.cubemap filter=lfs diff=lfs merge=lfs -text
+*.unitypackage filter=lfs diff=lfs merge=lfs -text
