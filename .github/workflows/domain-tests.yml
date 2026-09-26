@@ -1,0 +1,23 @@
+name: domain-tests
+
+# Compila el Dominio como netstandard2.1 y ejecuta sus pruebas NUnit sin Unity.
+# No necesita licencia de Unity. Las pruebas que dependen de Unity se corren en el Test Runner.
+on:
+  pull_request:
+    branches: [develop, main]   # sin filtro de rutas: así puede ser un check obligatorio en todo PR (tarda ~1 min)
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false          # no hacen falta binarios para compilar el Dominio
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Pruebas del Dominio
+        run: dotnet test tools/DomainTests/Tests/TupacAmaru.Domain.Tests.csproj --logger "console;verbosity=normal"
