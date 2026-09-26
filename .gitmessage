@@ -1,0 +1,20 @@
+
+# <tipo>(<ámbito>): <descripción en imperativo, minúscula, sin punto>  (≤ 72)
+#
+# Tipos: feat fix docs test refactor perf style art audio data build ci chore revert
+# Ámbitos: grid pathfinding movement fog units turn actions interaction resources
+#          combat objectives events ai narrative ui hud core domain repo unity
+#          gdd ldd balance guion lore plan tdd qa indice sprint ...
+#
+# Cuerpo (opcional): qué cambia y por qué. Líneas ≤ 72 caracteres.
+#
+# Pie (opcional):
+#   Refs #12 | Closes #12
+#   BREAKING CHANGE: <qué se rompe y cómo migrar>
+#
+# Ejemplo:
+#   feat(fog): agrega estados Unexplored/Explored/Visible
+#
+#   La visibilidad se recalcula al terminar cada movimiento.
+#
+#   Closes #18
