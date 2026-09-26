@@ -1,0 +1,17 @@
+{
+    "name": "TupacAmaru.Core",
+    "rootNamespace": "TupacAmaru.Core",
+    "references": [
+        "TupacAmaru.Domain",
+        "TupacAmaru.Data"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
