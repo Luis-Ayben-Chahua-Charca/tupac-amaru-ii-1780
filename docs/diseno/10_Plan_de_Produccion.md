@@ -1,9 +1,11 @@
 # 10 — Plan de Producción (Roadmap)
-**Proyecto:** Tupac Amaru II 1780 · **Versión:** 1.2 · **Estado:** 🟢 replanificado el 25-09-2026 (Sprint 1 cerrado; paso a 3D low-poly)
+**Proyecto:** Tupac Amaru II 1780 · **Versión:** 2.1 · **Estado:** 🟢 replanificado el 30-09-2026 (plazo 30 nov; Sprint 1 cierra el 30-09 con la planificación completa)
 **Depende de:** `01_GDD`, `07_Biblia_de_Arte`, `09_Lista_de_Recursos`, `11_Arquitectura_Tecnica_TDD`, `12_Plan_de_Pruebas_y_QA`
 
-> **Supuestos [D]:** equipo de 2 personas (Amaru GameDevs); metodología Scrum; **entrega final el domingo 1 de noviembre de 2026** (🔶 `DA-08`: confirmar con el docente).
+> **Supuestos [D]:** equipo de 2 personas (Amaru GameDevs); metodología Scrum; **entrega final el lunes 30 de noviembre de 2026** (límite fijado por el equipo; el curso dura hasta diciembre — `DA-08`, P-03 §1).
 > **v1.1:** el Sprint 1 se extendió hasta el viernes 25 de setiembre; los Sprints 2–4 pasan a 12–13 días. Ver §4.
+> **v2.1 (30-09):** el plazo pasa al **30 nov**. El **Sprint 1 cierra hoy 30 set** (diseño v2 + P-03). Quedan **4 sprints de 14 días + un Sprint 5 de 19 días** con QA y entrega; los recursos de arte bajados a P1 vuelven a P0. Se suman explorador y ocultación, panel de órdenes y cámara (P-03).
+> **v2.0 (30-09, reemplazada por v2.1):** el Sprint 1 cerró el **sábado 26 set** (un día después de lo previsto) y el Sprint 2 empezó el **domingo 27 set**. Se integra el diseño v2 (P-01 + P-02): mapa de ~450 casillas, calendario de 60 turnos, logística y economía nuevas. Los Sprints 2–4 cambian de contenido (§3) y el alcance se ordena en 🟢 Núcleo / 🟡 Extensión / 🔵 Futuro.
 > **v1.2:** el juego pasa a **3D low-poly** (`DA-06` cerrada, `07_Biblia_de_Arte` v2.0). Se agrega una **pista de arte paralela** con hitos propios (§3b) y la gestión en **GitHub Projects** con un milestone por sprint (§1b).
 
 ---
@@ -37,15 +39,15 @@ Con solo 2 personas, todos rotan roles; asignar un **responsable principal** por
 
 | Elemento de GitHub | Uso en el proyecto |
 |---|---|
-| **Milestone por sprint** (repositorio) | `Sprint 1 — Fundamentos` (cerrado, 25 set) · `Sprint 2 — Núcleo jugable` (8 oct) · `Sprint 3 — Casillas, campaña y eventos` (20 oct) · `Sprint 4 — Contenido, pulido y pruebas` (1 nov). **Todo issue pertenece a un milestone.** La barra de progreso del milestone es el *burndown* simplificado del sprint |
+| **Milestone por sprint** (repositorio) | `Sprint 1 — Fundamentos y diseño` (cerrado, 30 set) · `Sprint 2 — Mapa y movimiento` (14 oct) · `Sprint 3 — Economía y logística` (28 oct) · `Sprint 4 — Combate, IA y reclutamiento` (11 nov) · `Sprint 5 — Campaña, finales y entrega` (30 nov). **Todo issue pertenece a un milestone.** La barra de progreso del milestone es el *burndown* simplificado del sprint |
 | **Issue** | Una historia, tarea, recurso de arte o bug. Título en formato Conventional Commits |
 | **Etiquetas** | `type:*` (feature, bug, docs, art, audio, data, chore) · `P0/P1/P2` · `area:*` · `track:codigo` / `track:arte` |
 | **Project (tablero)** `Tupac Amaru II 1780` | Vinculado al repositorio. Campos personalizados: **Pista** (Código · Arte 3D · Docs · QA), **Estimación** (S · M · L), **Horas est.** (número, para arte), **Hito** (M1…M5, A1…A3), **Sprint** (iteración, opcional para la vista *Roadmap*) |
-| **Vistas del Project** | ① *Board* del sprint actual (filtro `milestone:"Sprint 2 …"`), columnas `Backlog / Por hacer / En curso / En revisión / Hecho` · ② *Tabla* agrupada por **Pista** con suma de *Horas est.* · ③ *Roadmap* por **Sprint** para ver todo el calendario |
+| **Vistas del Project** | ① *Board* del sprint actual (filtro `milestone:"Sprint 2 — Mapa y movimiento"`), columnas `Backlog / Por hacer / En curso / En revisión / Hecho` · ② *Tabla* agrupada por **Pista** con suma de *Horas est.* · ③ *Roadmap* por **Sprint** para ver todo el calendario |
 | **Automatizaciones** | *Item added → Backlog* · *Item closed → Hecho* · *Pull request merged → Hecho* |
 | **Releases** | Un tag por hito de código (`v0.1.0`…`v1.0.0`) con el build de Windows adjunto |
 
-Configuración paso a paso y script: `docs/guias/01_Configuracion_Repositorio_y_Unity.md` §9 y `docs/guias/configurar_github.sh`.
+Configuración paso a paso y script: `docs/guias/01_Configuracion_Repositorio_y_Unity.md` §9 y `docs/guias/configurar_github.sh`. Replanificación de Issues existentes (sin borrar el Project): `docs/guias/actualizar_sprint.sh` (§4).
 
 ## 2. Hitos (milestones)
 
@@ -53,149 +55,155 @@ Configuración paso a paso y script: `docs/guias/01_Configuracion_Repositorio_y_
 
 | Hito | Descripción | Criterio de aceptación | Fecha objetivo | Versión |
 |---|---|---|---|---|
-| **M0 — Documentación** | Conjunto de documentos + repositorio | 13 documentos en `docs/`; repo con proyecto Unity que compila y pruebas EditMode en verde | **vie 25 set** ✅ | `v0.0.1` |
-| **M1 — Prototipo del núcleo** | Mapa hex 3D + movimiento + costos + niebla + turnos | Se puede mover una unidad por un mapa de prueba con costos y niebla, y terminar turno | **jue 8 oct** | `v0.1.0` |
-| **M2 — Casillas y economía** | Casillas-edificio, acciones con duración, recursos | Cosechar, reclutar y fabricar funcionan y consumen turnos | **mié 14 oct** | `v0.2.0` |
-| **M3 — Campaña jugable** | Objetivos, eventos forzados, IA básica | Un jugador puede completar los 3 actos (con placeholders donde falte arte) | **sáb 24 oct** | `v0.3.0` |
-| **M4 — Contenido y pulido** | Guion, fichas, arte y audio integrados, pantalla de cierre | Partida completa con texto final y arte v1; **congelamiento de funcionalidades y de arte** | **jue 29 oct** | `v0.9.0` |
-| **M5 — Pruebas y entrega** | QA, ajuste de balance, evaluación educativa | Criterios de salida de QA cumplidos; build final | **dom 1 nov** | `v1.0.0` |
+| **M0 — Documentación y diseño** | Documentos 00–12 (diseño v2 + P-03), repositorio, proyecto Unity | Diseño completo; proyecto que compila; pruebas EditMode en verde | **mié 30 set** ✅ | `v0.0.1` (+ `v0.0.2` opcional) |
+| **M1 — Prototipo del mapa** | Casilla por capas, editor de mapa, mapa del escenario en greybox, cámara, movimiento, panel de órdenes, visión por relieve, niebla, turno y calendario | Se mueven unidades por el mapa del escenario con costos, órdenes y niebla; se termina turno (T/60); prueba de recorrido medida | **mié 14 oct** | `v0.1.0` |
+| **M2 — Economía y logística** | Recursos, trabajo en bucle, producción, raciones y abandono, edificios, equipamiento, caballos, arriero | Equipar, trabajar en bucle, fabricar, abastecer y montar funcionan y respetan sus turnos | **mié 28 oct** | `v0.2.0` |
+| **M3 — Ejército y enemigo** | Combate, IA con visibilidad propia y refuerzos, reclutamiento, control territorial, ocultación, líderes, Animator | Se juegan las fases 1 y 2 contra la IA (con placeholders donde falte arte) | **mié 11 nov** | `v0.3.0` |
+| **M4 — Campaña y congelamiento** | Calendario y eventos, tomar el Cusco, finales, objetivos v2, guion, tutoriales, audio, menús | Partida completa de T0 a cualquiera de los 3 finales; **congelamiento de funcionalidades y de arte** | **dom 22 nov** | `v0.9.0` |
+| **M5 — Pruebas y entrega** | QA, simulaciones, playtests, balance, evaluación educativa | Criterios de salida de QA; build final | **lun 30 nov** | `v1.0.0` |
 
 ### 2.2 Hitos de arte (pista paralela)
 
 | Hito | Descripción | Criterio de aceptación | Fecha | Coincide con |
 |---|---|---|---|---|
-| **A1 — Pipeline validado** | Prueba vertical: un modelo recorre todo el flujo Blender → Unity | Comunero con `idle` y `walk` en el prefab de juego, con textura-paleta, luz y cámara definitivas; kit de terreno v0 (valle, puna, montaña, agua) | **jue 8 oct** | Review Sprint 2 (M1) |
-| **A2 — Elenco completo** | Todas las unidades jugables y enemigas | 8 unidades + caballo con `idle`, `walk`, `work`, `attack_melee`, `retreat`; chacra y pueblo | **mar 20 oct** | Review Sprint 3 |
-| **A3 — Mundo completo** | Congelamiento de arte | Casillas-edificio, Cusco, bosque, caminos y look de niebla; CIN-01 si entra | **jue 29 oct** | M4 |
+| **A1 — Pipeline validado** | Prueba vertical Blender → Unity | Comunero con `idle` y `walk` en su prefab, textura-paleta, luz y cámara; kit de terreno v0 (valle, puna, colina, montaña, agua, río, bosque) | **mié 14 oct** | M1 |
+| **A2 — Elenco completo** | Props, distintivos, líderes, edificios de economía (S3) + caballo, burro/mula, realistas, explorador (S4) + ilustraciones de final | Todas las unidades y animales con `idle`, `walk`, `work`, `attack_melee`, `retreat`, `ride`; edificios con modelo propio | **mié 11 nov** | M3 |
+| **A3 — Mundo completo** | Congelamiento de arte | Cusco, Sacsayhuamán, caminos, bordes de asentamiento, niebla, fauna, base de mando, iglesia | **dom 22 nov** | M4 |
 
 ## 3. Cronograma por sprint
 
 | Sprint | Inicio | Fin | Días | Código | Arte 3D |
 |---|---|---|---:|---|---|
-| **1 — Fundamentos** | lun 7 set | **vie 25 set** | 19 | Documentación, repositorio, proyecto Unity | Decisión de estilo 3D |
-| **2 — Núcleo jugable** | **sáb 26 set** | jue 8 oct | 13 | M1 | A1 |
-| **3 — Casillas, campaña y eventos** | vie 9 oct | mar 20 oct | 12 | M2 y M3 parcial | A2 |
-| **4 — Contenido, pulido y pruebas** | mié 21 oct | dom 1 nov | 12 | M3, M4, M5 | A3 + cinemáticas (P1/P2) |
+| **1 — Fundamentos y diseño** | lun 7 set | **mié 30 set** | 24 | Documentación v2, repositorio, proyecto Unity | Decisión de estilo 3D |
+| **2 — Mapa y movimiento** | **jue 1 oct** | mié 14 oct | 14 | M1 | A1 |
+| **3 — Economía y logística** | jue 15 oct | mié 28 oct | 14 | M2 | A2 (1.ª parte) |
+| **4 — Combate, IA y reclutamiento** | jue 29 oct | mié 11 nov | 14 | M3 | A2 |
+| **5 — Campaña, finales y entrega** | jue 12 nov | **lun 30 nov** | 19 | M4 (22 nov), M5 | A3 (22 nov) |
 
-### Sprint 1 — Fundamentos (7–25 set) · ✅ cerrado
-- ✅ Documentación de diseño (M0): 13 documentos.
-- ✅ Repositorio Git + estructura + `README`, `CONTRIBUTING`, `.gitignore`, `.gitattributes`.
-- ✅ Proyecto Unity 6 LTS (plantilla **Universal 3D**) dentro del repositorio, con asmdef por capas.
-- ✅ Decisión: 3D low-poly (`DA-06`).
-- 🟡 Rejilla hex: **solo la semilla** (`HexCoord` + pruebas). **Pasa al Sprint 2** (carry-over).
+### Sprint 1 — Fundamentos y diseño (7–30 set) · ✅ cerrado
+- ✅ Documentación de diseño v1 (M0), repositorio, proyecto Unity 6 LTS (Universal 3D) con asmdef por capas, decisión 3D low-poly (`DA-06`).
+- ✅ Diseño v2 completo: propuestas P-01, P-02 y P-03 integradas en 00–12 (DA-21 a DA-61).
+- 🟡 Rejilla hex: solo la semilla (`HexCoord` + pruebas) → *carry-over* al Sprint 2.
 
-### Sprint 2 — Núcleo jugable (26 set – 8 oct)
-- **Código:** *carry-over* rejilla hex completa (mapa de prueba 3D con prismas, terrenos, costos) · cámara RTS en perspectiva y selección por rayo · A* · niebla · unidades y selección · turnos y `ActionQueue` · recursos y HUD básico → **M1 / `v0.1.0`**.
-- **Arte:** prueba vertical → **A1**.
-- Backlog: `docs/sprints/sprint-02.md`.
+### Sprint 2 — Mapa y movimiento (1–14 oct)
+- **Código:** casilla por capas y `MapDefinition` · editor de mapa · rejilla 3D greybox con relieve y caminos · cámara (perspectiva fija, rotación 60°) · A* · mover con previsualización · **panel de órdenes y clic derecho** · visión por relieve y niebla · unidad compuesta · turno en 5 pasos y calendario · HUD · mapa del escenario y **prueba de recorrido** · wireframes → **M1 / `v0.1.0`**.
+- **Arte:** prueba vertical → **A1**. Backlog: `docs/sprints/sprint-02.md`.
 
-### Sprint 3 — Casillas, campaña y eventos (9–20 oct)
-- **Código:** casillas-edificio y acciones (`InteractionDefinition`) → **M2 el 14 oct** · `ObjectiveManager`, `EventScheduler` (T20 y hambre) · combate determinista e IA simple · `Animator` conectado a los estados de unidad (mover, trabajar, atacar, retirarse).
-- **Arte:** elenco completo y animaciones → **A2**.
+### Sprint 3 — Economía y logística (15–28 oct)
+- **Código:** recursos y Depósito · producción y trabajo en bucle · raciones, abandono, forrajeo · edificios · equipar y fabricar · paneles de UI · caballos · arriero y encargos · diseño de la IA → **M2 / `v0.2.0`**.
+- **Arte:** props, distintivos, líderes rebeldes, animaciones de trabajo y combate, edificios de economía. Backlog: `docs/sprints/sprint-03.md`.
 
-### Sprint 4 — Contenido, pulido y pruebas (21 oct – 1 nov)
-- **Código:** cerrar M3 (**24 oct**) · guion, fichas, audio · pantalla de cierre · Nota de los autores · **29 oct: congelamiento (M4)** · QA, simulaciones SIM-01…08, playtests, evaluación educativa → **M5 / `v1.0.0`**.
-- **Arte:** mundo completo → **A3 (29 oct)** · cinemáticas CIN-01 (P1), CIN-02/03 (P2) solo si A3 está cerrado.
+### Sprint 4 — Combate, IA y reclutamiento (29 oct – 11 nov)
+- **Código:** combate v2 · IA realista con visibilidad propia y refuerzos · reclutamiento · control territorial · **ocultación** (explorador y bosque) · líderes y auras · Animator → **M3 / `v0.3.0`**.
+- **Arte:** caballo, burro/mula, realistas, Pumacahua, Avilés, explorador, marcadores, ilustraciones de final → **A2**. Backlog: `docs/sprints/sprint-04.md`.
+
+### Sprint 5 — Campaña, finales y entrega (12–30 nov)
+- **Código:** calendario y eventos · tomar el Cusco y finales · objetivos v2 · guion y tutoriales · audio · menús · **22 nov: congelamiento (M4)** · simulaciones, playtests, balance, evaluación educativa → **M5 / `v1.0.0`**.
+- **Arte:** mundo completo → **A3 (22 nov)**; P2 (cinemáticas) solo si A3 cierra antes. Backlog: `docs/sprints/sprint-05.md`.
 
 ## 3b. Pista de arte 3D: capacidad y reparto
 
-**¿Hace falta programar tiempo para los modelos?** Sí. Aunque sean simples, el arte 3D P0 suma **~100 horas** (`09_Lista_de_Recursos` §9) y lo hacen las mismas dos personas que programan. Si no se planifica, compite en silencio con el código y el retraso aparece recién en el Sprint 4. Por eso:
+El arte se hace **en paralelo** al código, dentro del mismo milestone, con la etiqueta `track:arte` y horas por recurso. **La programación nunca espera al arte:** cada prefab funciona con un placeholder en su hijo `Visual`.
 
-1. El arte se hace **en paralelo** al código (no en sprints aparte), **dentro del mismo milestone** del sprint, con la etiqueta `track:arte`.
-2. Tiene **hitos propios** (A1–A3) alineados con las reviews, y horas estimadas por recurso.
-3. **La programación nunca espera al arte:** cada prefab funciona con un placeholder primitivo y el modelo se reemplaza después (`07_Biblia_de_Arte` §7).
-4. En cada review se comparan **horas estimadas vs. reales**; si A1 se desvía más de un 30 %, se recalcula A2/A3 y se aplica §7.
+| Sprint | Recursos (detalle en `09_Lista_de_Recursos` §9) | P0 | P1 | Ritmo aprox. |
+|---|---|---:|---:|---|
+| 2 (A1) | Pipeline, malla base + rig, comunero, `idle`/`walk`, kit de terreno v0 | 35 h | — | ~2,5 h/día |
+| 3 (A2, 1.ª parte) | Props, distintivos, líderes rebeldes, animaciones, edificios de economía | 43,5 h | — | ~3,1 h/día |
+| 4 (A2) | Caballo, burro/mula, realistas, Pumacahua, Avilés, explorador, marcadores, ilustraciones de final | 43,5 h | 5 h | ~3,5 h/día |
+| 5 (A3, hasta el 22 nov) | Cusco, caminos, bordes, niebla, fauna, base de mando, iglesia, Sacsayhuamán | 28 h | 6 h | ~3,1 h/día |
+| **Total** | | **150 h** | **11 h** | P2 (cinemáticas y otros): 32,5 h, solo si A3 cierra antes |
 
-| Sprint | Recursos de arte (IDs de `09_Lista_de_Recursos`) | Horas est. | Ritmo aprox. |
-|---|---|---:|---|
-| 2 (A1) | ART-P01, P02 · ART-U00 (malla base + rig) · ART-U01 comunero · ANI-H01 `idle`, ANI-H02 `walk` · ART-T01, T02, T04, T05 | ~30 h | ~2,5 h/día |
-| 3 (A2) | ART-U02…U08 · ART-U09…U12 (estandartes, anillos, armas, caballo) · ANI-H03…H05 · ANI-C01…C03 · ART-B02 chacra, B04 pueblo | ~44 h | ~3,5 h/día |
-| 4 (A3) | ART-B01, B03, B05, B07, B08 · ART-T03, T06, T07, T08, T09 · (P1) CIN-01, ART-T10, ART-B06, ANI-H06/H07 | ~26 h P0 + ~21 h P1 | ~3 h/día hasta el 29 oct |
+Contingencia: "Recorte 2" de `09_Lista_de_Recursos` §10.2 (−17,5 h) si A1 se desvía más de un 30 %.
 
-**Atajos permitidos para ganar tiempo:** auto-rig y animaciones base de Mixamo para humanos; una sola textura-paleta; variantes de una misma malla en lugar de modelos nuevos; cinemáticas con Timeline + Cinemachine usando los mismos modelos.
+**Atajos permitidos:** auto-rig y animaciones base de Mixamo; una sola textura-paleta; variantes de una misma malla; casa colonial genérica como respaldo; cinemáticas con Timeline + Cinemachine usando los mismos modelos.
+
+## 3c. Carga de código
+
+Con el plazo al 30 nov la carga es razonable: ~17 días-persona P0 en el S2 (capacidad ~23 con el arte), ~16 en el S3, ~12 en el S4 y ~12 en el S5 antes del congelamiento. El **agente de código** sigue tomando el Dominio (`AGENTS.md`). El margen se usa primero para 🟡 Extensión **solo si M3 se cumple el 11 nov**.
 
 ## 4. Replanificación (registro)
 
 | Fecha | Cambio | Motivo |
 |---|---|---|
 | 18-09-2026 | Se propone tomar la documentación (M0) como entregable principal del Sprint 1 | El Sprint 1 ya estaba en curso |
-| 25-09-2026 | Sprint 1 extendido del 20 al 25 set. Sprint 2 inicia el 26 set. Sprints 2–4 se acortan a 12–13 días para mantener la entrega del 1 nov. La rejilla hex pasa al Sprint 2 | Documentación completa y montaje del repositorio llevaron más tiempo del previsto |
-| **25-09-2026** | **Paso a 3D low-poly** (antes 2D plano). Plantilla Unity *Universal 3D*. Pista de arte paralela con hitos A1–A3. Gestión con GitHub Projects y un milestone por sprint | Decisión del equipo; hay disponibilidad para modelar y animar |
-
-**Alternativa (si el docente confirma una fecha posterior, `DA-08`):** mantener sprints de 14 días → S2 26 set–9 oct, S3 10–23 oct, S4 24 oct–6 nov. Solo cambian las fechas; el contenido de cada sprint no varía. Con 3D, esta alternativa es **recomendable** si está disponible.
-
-**Si el plazo real es más corto que el 1 de noviembre:** aplicar los recortes de §7 desde el Sprint 2.
+| 25-09-2026 | Sprint 1 extendido al 25 set; Sprints 2–4 de 12–13 días; la rejilla hex pasa al Sprint 2 | Documentación y repositorio llevaron más tiempo |
+| 25-09-2026 | Paso a 3D low-poly; pista de arte paralela A1–A3; GitHub Projects con un milestone por sprint | Decisión del equipo |
+| 26-09-2026 | Sprint 1 cierra el 26 set (se corrió un día) | — |
+| 30-09-2026 | Diseño v2 (P-01 + P-02) integrado; sprints renombrados (plan v2.0, entrega 1 nov) | Cierre del marco completo del juego |
+| **30-09-2026** | **Plan v2.1:** plazo **30 nov** (el curso dura hasta diciembre). El **Sprint 1 cierra el 30 set** con la planificación completa. 5 sprints: S2 1–14 oct, S3 15–28 oct, S4 29 oct–11 nov, S5 12–30 nov. Arte P1 ⬇ vuelve a P0. P-03 (explorador y ocultación, panel de órdenes, cámara). Issues editados con `actualizar_sprint.sh` (sin borrar el Project) | Más tiempo disponible; menos riesgo |
 
 ## 5. Diagrama de Gantt
 
 ```mermaid
 gantt
-    title Tupac Amaru II 1780 — Plan de producción v1.2 (código + arte 3D)
+    title Tupac Amaru II 1780 — Plan de producción v2.1 (código + arte 3D)
     dateFormat  YYYY-MM-DD
     axisFormat  %d/%m
     section Sprint 1
-    Documentación de diseño (M0)         :done, s1a, 2026-09-07, 2026-09-25
-    Repositorio y proyecto Unity         :done, s1b, 2026-09-21, 2026-09-25
-    Hito M0                              :milestone, 2026-09-25, 0d
+    Documentación y diseño v1 (M0)       :done, s1a, 2026-09-07, 2026-09-26
+    Diseño v2 y P-03                     :done, s1c, 2026-09-27, 2026-09-30
+    Hito M0                              :milestone, 2026-09-30, 0d
     section Código S2
-    Rejilla hex 3D (carry-over)          :s2a, 2026-09-26, 2026-09-30
-    Cámara RTS y selección               :s2f, 2026-09-28, 2026-10-01
-    Movimiento A* y niebla               :s2b, 2026-09-29, 2026-10-05
-    Turnos y ActionQueue                 :s2c, 2026-09-30, 2026-10-06
-    Recursos y HUD                       :s2d, 2026-10-03, 2026-10-08
-    Hito M1                              :milestone, 2026-10-08, 0d
+    Casilla por capas y MapDefinition    :s2a, 2026-10-01, 2026-10-04
+    Editor de mapa y rejilla 3D          :s2b, 2026-10-01, 2026-10-06
+    Cámara, A*, mover, panel de órdenes  :s2c, 2026-10-03, 2026-10-09
+    Visión, niebla, turno y calendario   :s2d, 2026-10-06, 2026-10-12
+    Mapa del escenario y recorrido       :s2e, 2026-10-08, 2026-10-13
+    Hito M1                              :milestone, 2026-10-14, 0d
     section Código S3
-    Casillas-edificio y acciones         :s3a, 2026-10-09, 2026-10-14
-    Hito M2                              :milestone, 2026-10-14, 0d
-    Objetivos y eventos forzados         :s3b, 2026-10-12, 2026-10-19
-    Combate, IA y Animator               :s3c, 2026-10-14, 2026-10-20
+    Recursos, producción, trabajo en bucle :s3a, 2026-10-15, 2026-10-20
+    Raciones, edificios, equipar          :s3b, 2026-10-17, 2026-10-23
+    Caballos, arriero, paneles de UI      :s3c, 2026-10-21, 2026-10-28
+    Hito M2                              :milestone, 2026-10-28, 0d
     section Código S4
-    Campaña completa (M3)                :s4a, 2026-10-21, 2026-10-24
-    Hito M3                              :milestone, 2026-10-24, 0d
-    Guion, fichas y cierre               :s4b, 2026-10-21, 2026-10-29
-    Congelamiento (M4)                   :milestone, 2026-10-29, 0d
-    QA y balance                         :s4d, 2026-10-24, 2026-11-01
-    Evaluación educativa                 :s4e, 2026-10-27, 2026-11-01
-    Entrega (M5)                         :milestone, 2026-11-01, 0d
+    Combate e IA con visibilidad         :s4a, 2026-10-29, 2026-11-05
+    Reclutamiento, ocultación, territorio :s4b, 2026-11-01, 2026-11-08
+    Líderes y Animator                   :s4c, 2026-11-04, 2026-11-11
+    Hito M3                              :milestone, 2026-11-11, 0d
+    section Código S5
+    Calendario, finales, objetivos       :s5a, 2026-11-12, 2026-11-18
+    Guion, tutoriales, audio, menús      :s5b, 2026-11-14, 2026-11-22
+    Congelamiento (M4)                   :milestone, 2026-11-22, 0d
+    Simulaciones, playtests y balance    :s5c, 2026-11-19, 2026-11-30
+    Evaluación educativa                 :s5d, 2026-11-23, 2026-11-30
+    Entrega (M5)                         :milestone, 2026-11-30, 0d
     section Arte 3D
-    Prueba vertical (paleta, rig, comunero) :a1, 2026-09-26, 2026-10-05
-    Kit de terreno v0                    :a2, 2026-10-02, 2026-10-08
-    Hito A1                              :milestone, 2026-10-08, 0d
-    Unidades, caballo y animaciones      :a3, 2026-10-09, 2026-10-20
-    Hito A2                              :milestone, 2026-10-20, 0d
-    Edificios, Cusco, caminos, niebla    :a4, 2026-10-16, 2026-10-29
-    Hito A3 (congelamiento de arte)      :milestone, 2026-10-29, 0d
-    Cinemática CIN-01 (P1)               :a5, 2026-10-26, 2026-10-30
+    Prueba vertical y kit de terreno     :a1, 2026-10-01, 2026-10-14
+    Hito A1                              :milestone, 2026-10-14, 0d
+    Props, líderes, edificios de economía :a2, 2026-10-15, 2026-10-28
+    Caballos, realistas, ilustraciones   :a3, 2026-10-29, 2026-11-11
+    Hito A2                              :milestone, 2026-11-11, 0d
+    Cusco, caminos, bordes, fauna        :a4, 2026-11-12, 2026-11-22
+    Hito A3 (congelamiento de arte)      :milestone, 2026-11-22, 0d
 ```
 
 ## 6. Dependencias críticas
 
 ```text
-Rejilla hex → Movimiento → Niebla → Objetivos de exploración
-Turnos → ActionQueue → Casillas-edificio → Economía
-Datos (ScriptableObjects) → Objetivos + Eventos + Balance
-Objetivos + Eventos + IA → Campaña completa → Cierre → QA
-Arte: textura-paleta + malla base + rig (A1) → todas las unidades → animaciones → Animator en juego (S3)
-Arte: kit de terreno v0 (A1) → mapa real de 36 hex (S3) → Cusco y caminos (A3)
-Placeholders (primitivos) → permiten avanzar el código sin esperar ningún modelo
+Casilla por capas → Editor de mapa → Mapa del escenario → Prueba de recorrido (congela tamaño y movimiento)
+Casilla por capas → A* → Mover · Panel de órdenes (GetAvailableActions) → todas las órdenes posteriores
+Visión por bando → Niebla → Ocultación → IA sin trampa · Objetivo "descubrir posiciones" (T20)
+Turno en 5 pasos → Producción / Trabajo en bucle → Economía → Raciones y abandono → Arriero
+Recursos + Depósito → Equipar y fabricar → Unidades armadas → Combate → IA y refuerzos → Líderes
+Calendario → Eventos T20/T40/T50 → Tomar el Cusco → Finales → QA
+Arte: paleta + malla base + rig (A1) → props y líderes (S3) → caballo y realistas (A2) → Cusco y bordes (A3)
+Placeholders (hijo Visual) → permiten avanzar el código sin esperar ningún modelo
 ```
 
-**Regla:** usar **placeholders** (cápsulas y prismas con color de paleta) hasta que el modelo esté ✅; no bloquear la programación por el arte.
-
 ## 7. Plan de recortes (si falta tiempo) — en este orden
-1. Cinemáticas CIN-02 y CIN-03 → pantallas de texto (`DA-20`).
-2. Vía "negociación" del Acto III → solo texto (`DA-03`).
-3. Cinemática CIN-01 → texto del prólogo sobre un plano fijo del mapa.
-4. Animaciones P1/P2 (`attack_ranged`, `hit`, `gallop`, `lookout`) → se reutiliza `attack_melee`/`walk`.
-5. Música adaptativa → pistas planas.
-6. Evento de excomunión → solo ficha.
-7. Retrato de Túpac Amaru II y diario de fichas.
-8. Props de ambientación y tambo → tiles sin decoración.
-9. Un solo nivel de dificultad.
+1. Todo lo 🟡 **Extensión** (Constructor, profesiones por experiencia, talentos, regeneración del bosque, emboscada, siluetas, guardado, colas encadenadas).
+2. Cinemáticas CIN-01…03 → pantallas con ilustración y texto (`DA-20`).
+3. Caballos: sin reata, captura ni cría (solo montar/desmontar).
+4. Encargo de pólvora → stock fijo (el Tambo queda visual).
+5. Micaela con 1 modo (*Maestra de suministros*); Pumacahua solo con *Lealtad a la corona*.
+6. Objetivos v2 solo de la fase 1 (tutorial); fases 2 y 3 guiadas por el calendario.
+7. Animaciones P1 (`attack_ranged`, `hit`) → se reutiliza `attack_melee`.
+8. Música adaptativa por fase → pistas planas; evento de excomunión → solo ficha.
+9. Edificios secundarios con la casa colonial genérica (Recorte 1 de `09`) y un solo nivel de dificultad.
 
-**No recortar:** niebla, casillas-edificio, objetivos 1–8, evento T20, evento de hambre, pantalla de cierre, Nota de los autores, y las 8 unidades con `idle`/`walk`/`retreat`.
+**No recortar:** niebla, visión por relieve y ocultación, raciones y abandono, trabajo en bucle, panel de órdenes, calendario con T20/T40/T50, las 2 vías de tomar el Cusco, los 3 finales con su ilustración y la pantalla "Lo que ocurrió", Nota de los autores, `retreat` (nunca muerte en pantalla).
 
-> Con sprints de 12–13 días, **revisar este plan en la review del Sprint 2 (8 oct)**: si M1 **o** A1 no están completos, aplicar los recortes 1–3 desde el Sprint 3.
+> Punto de control en cada review (14 oct, 28 oct, 11 nov): si el hito de código **o** el de arte no está completo, aplicar los recortes 1–3 desde el sprint siguiente.
 
 ## 8. Definición de Hecho (DoD) general
 **Código:** (1) cumple sus criterios de aceptación (`12_Plan_de_Pruebas_y_QA`); (2) tiene pruebas automáticas si es lógica; (3) no rompe pruebas existentes; (4) pasa revisión de otro miembro en un PR; (5) su documentación se actualizó si cambió el diseño; (6) datos en ScriptableObjects, no hardcodeados; (7) está fusionado en `develop` con un commit que sigue Conventional Commits.
@@ -205,9 +213,9 @@ Placeholders (primitivos) → permiten avanzar el código sin esperar ningún mo
 
 | # | Riesgo | Prob. | Impacto | Mitigación | Dueño |
 |---|---|---|---|---|---|
-| R1 | Alcance mayor al tiempo | **Muy alta** (sprints cortos + 3D) | Alto | Plan de recortes §7; P0/P1/P2; revisión el 8 oct | — |
-| R2 | Soft-lock por ausencia de límite de turnos | Media | Alto | Invariantes + simulaciones degeneradas | — |
-| R3 | Mucho contenido de guion | Media | Medio | Reutilizar fichas del dossier; 8 objetivos, 4 eventos | — |
+| R1 | Alcance mayor al tiempo | Media (plazo 30 nov) | Alto | Plan de recortes §7; P0/P1/P2; revisión en cada review | — |
+| R2 | Soft-lock o turnos vacíos hasta T60 | Baja (calendario + final anticipado) | Alto | Final anticipado (DA-41); invariantes; SIM-01…13 | — |
+| R3 | Mucho contenido de guion (calendario, 3 finales, tutoriales) | Media | Medio | Textos por clave; tutoriales cortos; ilustración antes que cinemática | — |
 | R4 | Balance sin probar | Alta | Medio | Datos configurables; playtests tempranos | — |
 | R5 | Errores históricos o de representación | Media | Alto | Verificación de [B]; revisión externa (`DA-14`) | — |
 | R6 | **Arte 3D consume más horas de lo estimado** | Alta | Alto | Prueba vertical A1 mide el ritmo real; paleta única; malla base compartida; Mixamo; placeholders; recortes 1–4 y 8 | — |
@@ -217,9 +225,12 @@ Placeholders (primitivos) → permiten avanzar el código sin esperar ningún mo
 | R10 | **Sobrecosto técnico del 3D** (cámara, selección por rayo, niebla visual, Animator) | Media | Medio | La lógica sigue en el dominio (sin cambios); solo cambia la presentación; tareas explícitas en el Sprint 2 | — |
 | R11 | Cinemáticas se comen el tiempo de QA | Media | Alto | Son P1/P2; solo tras cerrar A3; nunca después del 30 oct | — |
 | R12 | Código generado por agente que nadie entiende o que viola la arquitectura | Media | Medio | `AGENTS.md` con zonas verde/amarilla/roja; PR pequeños; CI `domain-tests`; el humano debe poder explicar cada PR que fusiona (es un proyecto de curso) | — |
+| R13 | **Alcance del diseño v2** (logística, caballos, líderes, ocultación, 60 turnos) | Media | Alto | Núcleo/Extensión/Futuro; recortes por sprint; agente de código en el Dominio | — |
+| R15 | IA que "hace trampa" o que no entiende la ocultación | Media | Medio | Visibilidad por bando e invariante I21 desde el S2; pruebas TC-HIDE | — |
+| R14 | Ritmo del mapa: marcha demasiado corta o larga (~4 turnos con los valores actuales) | Alta | Medio | Prueba de recorrido en el Sprint 2 antes de congelar tamaño y movimiento (`03_Balance` §6.1) | — |
 
 ## 9b. Entregables académicos
 Propuesta en PPT (hecha) · documento técnico de planeación (este conjunto, en el repositorio) · build jugable · reporte de pruebas · evaluación educativa exploratoria.
 
 ## 10. Decisiones abiertas
-`DA-03` · `DA-08` (fecha de entrega confirmada y roles; **las fechas de sprint ya están fijadas**) · `DA-13` (evaluación educativa) · `DA-15` (guardado) · `DA-20` (alcance de cinemáticas).
+`DA-08` (plazo 30 nov fijado; confirmar con el docente si hay entregas intermedias y asignar roles) · `DA-13` (evaluación educativa) · `DA-15` (guardado) · `DA-20` (cinemáticas) · `DA-56` (objetivos v2).

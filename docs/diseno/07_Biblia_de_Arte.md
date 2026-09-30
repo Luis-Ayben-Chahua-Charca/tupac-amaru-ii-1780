@@ -1,16 +1,19 @@
 # 07 — Biblia de Arte (Art Bible)
-**Proyecto:** Tupac Amaru II 1780 · **Versión:** 2.0 · **Estado:** 🟡 dirección 3D low-poly decidida (25-09-2026); pendiente validar con la prueba vertical del Sprint 2
+**Proyecto:** Tupac Amaru II 1780 · **Versión:** 2.2 · **Estado:** 🟡 dirección 3D low-poly decidida; elenco y mundo ampliados por el diseño v2.0 y P-03 (30-09-2026); pendiente validar con la prueba vertical A1 (mié 14 oct)
 **Depende de:** `01_GDD`, `05_Biblia_de_Lore`, `09_Lista_de_Recursos`, `10_Plan_de_Produccion` (pista de arte)
 
 > Todo lo visual es propuesta **[D]**. Las referencias históricas de vestimenta y objetos deben **verificarse con fuentes** antes de modelarse (`DA-10`); hasta entonces, usar formas neutras.
 > **v2.0:** se cierra `DA-06` a favor de **3D low-poly** (antes opción C). Referencia de nivel de detalle: estrategia de finales de los 90 (*StarCraft*, *Age of Empires II*): siluetas claras, pocas caras, colores planos, animaciones cortas y legibles.
+> **v2.1: integra P-01 y P-02** (diseño v2.0): código de color de control territorial (DA-54), unidad = comunero + equipamiento + montura + profesión (sin mallas por profesión), caballos como entidad, burro/mula, relieve y cobertura por capas (DA-48), fauna andina (DA-51), edificios nuevos, bordes de asentamiento, caminos procedurales, líderes, sin animaciones por terreno (DA-52) y 3 ilustraciones de final obligatorias.
+> Niveles de alcance: 🟢 **Núcleo** (entrega) · 🟡 **Extensión** (solo si M3 se cumple el 11 nov) · 🔵 **Futuro** (después del curso).
+> **(30-09-2026): integra P-03** — equipo de explorador (§6.3.1), estado oculto/revelado (§6.3.6), bosque que oculta (§6.1.3), cámara en perspectiva de ángulo fijo con rotación Q/E (§5.4), iconos del panel de órdenes (§6.4). Hitos de arte: **A1** mié 14 oct · **A2** mié 11 nov (1.ª parte el 28 oct) · **A3** dom 22 nov (congelamiento) · entrega lun 30 nov.
 
 ---
 
 ## 1. Dirección artística
 
 ### 1.1 Estilo general ✅ DA-06 cerrada
-**3D low-poly estilizado, cámara cenital en perspectiva (ángulo ~50–60°), sombreado plano o suave, colores planos desde una textura-paleta compartida, iluminación simple y cálida.**
+**3D low-poly estilizado, cámara en perspectiva de ángulo fijo (~55°, FOV bajo ~30–35°; §5.4), sombreado plano o suave, colores planos desde una textura-paleta compartida, iluminación simple y cálida.**
 
 | Opción | Estado | Motivo |
 |---|---|---|
@@ -25,14 +28,14 @@
 2. **Sobriedad:** paleta terrosa, sin efectos épicos ni pirotecnia.
 3. **Respeto:** ni exotización ni caricatura; ver §8.
 4. **Lugar reconocible:** altiplano y valle andino: puna, laguna, piedra, adobe, tejas, campanarios.
-5. **Economía de producción:** una malla base humana + un rig + variaciones de vestuario/props; una malla de caballo. Todo comparte **una sola textura-paleta**.
+5. **Economía de producción:** una malla base humana + un rig + **props de mano y distintivos**; una malla de caballo (cuyo rig reutilizan el burro/mula). Todo comparte **una sola textura-paleta**. **Ninguna profesión, equipamiento ni líder justifica una malla nueva completa** [D].
 
 ## 2. Referencias estéticas
 
 | Referencia | Qué se toma |
 |---|---|
 | StarCraft (1998) / Age of Empires II | Nivel de detalle, siluetas por tipo de unidad, animaciones cortas en bucle |
-| Civilization VI | Hex legible en 3D, iconos de recursos sobre el mapa |
+| Civilization VI | Hex legible en 3D, casilla por capas (terreno + colina + bosque + recurso), iconos de recursos sobre el mapa, bordes de territorio |
 | Into the Breach | Claridad de información y predicción |
 | Ultimate General: Gettysburg | Sobriedad histórica, vista táctica |
 | Paisaje andino cusqueño (fotografía propia o libre) | Colores y formas del terreno |
@@ -55,12 +58,30 @@ Se implementa como **textura-paleta** (`tex_palette_256.png`, 256×256, celdas d
 | Texto / contorno | Marrón tinta | `#3B2A20` |
 | Alerta | Ámbar | `#D9A520` |
 | Peligro | Carmín apagado | `#8E2F2F` |
-| Adobe / muros | Adobe | `#C9A27A` *(nuevo)* |
-| Teja | Teja | `#9C4A32` *(nuevo)* |
+| Adobe / muros | Adobe | `#C9A27A` |
+| Teja | Teja | `#9C4A32` |
 | Piel (3 tonos) | Piel 1–3 | a definir en la prueba vertical |
 
 **Regla anti-daltonismo:** no distinguir bandos solo por color. Usar **silueta + estandarte/forma del escudo + color + anillo de selección con forma distinta** (círculo rebelde, rombo realista).
 **Bandos sin "bueno/malo":** colores neutros y de saturación equivalente; los realistas no son "el rojo malvado".
+
+### 3.1 Control territorial: código de color y forma (DA-54 ✅) [D]
+El **borde de la zona de cada asentamiento** (las casillas marcadas como zona de ciudad o de pueblo en el editor) muestra quién lo controla. Respeta la paleta: rebeldes = terracota, realistas = índigo, sin "rojo malvado", y la regla anti-daltonismo (**color + forma**).
+
+| Estado | Color del borde | Forma / patrón (anti-daltonismo) |
+|---|---|---|
+| Cusco (objetivo) | Ocre dorado | Borde doble + icono de estrella; relleno interior índigo mientras sea realista |
+| Pueblo realista | Índigo `#2F4B7C` | Borde continuo + estandarte rombo |
+| Pueblo neutral | Gris | Borde punteado |
+| Pueblo neutral aliado (envía comuneros) | Terracota claro | Borde discontinuo (rayas) + icono de comunero |
+| Pueblo rebelde | Terracota `#A5533A` | Borde continuo + estandarte círculo |
+
+- Los colores son datos (`FactionDefinition.color`): se cambian sin código.
+- **Celdas nuevas de la paleta:** *gris de borde*, *terracota claro* y *ocre dorado* se fijan en `ART-P01` (A1). Condición: el ocre dorado debe distinguirse del **Ámbar de alerta** y del **Ocre** del suelo en escala de grises; si no se distingue, manda la forma (borde doble + estrella), nunca solo el color.
+- Se descartó la propuesta azul/rojo/verde del equipo: contradice esta paleta y rojo/verde es la combinación que más confunde el daltonismo (P-02 §18.1).
+
+### 3.2 Celdas de la paleta para distintivos de profesión [D]
+Los distintivos (§6.3.2) usan celdas **que no sean** terracota ni índigo, para no confundirse con el bando. Se fijan en `ART-P01` junto con las anteriores.
 
 ## 4. Tipografía [D]
 
@@ -80,24 +101,28 @@ Verificar licencias (`Créditos`). En Unity: TextMeshPro con *font assets* gener
 Blender (modelado, UV a paleta, rig, animación)
   → exportar FBX (Apply Transform, +Y Up, escala 1 = 1 m)
   → TupacAmaru1780/Assets/_Project/Art/Models/<categoria>/
-  → Unity: prefab con material compartido + Animator Controller
+  → Unity: se asigna como hijo "Visual" del prefab existente (material compartido + Animator Controller)
   → prueba en escena Sandbox con la cámara de juego
 ```
 
 - **Archivos fuente `.blend`** en `art-source/` en la raíz del repo (**fuera** de `Assets/`, por Git LFS). En `Assets/` solo entra el `.fbx` exportado.
-- **Opcional para humanos:** auto-rig y animaciones base de **Mixamo** (gratuito para uso en juegos; registrar en créditos). El caballo se rigea a mano.
+- **Opcional para humanos:** auto-rig y animaciones base de **Mixamo** (gratuito para uso en juegos; registrar en créditos). El caballo se rigea a mano; **el burro/mula reutiliza el rig del caballo** con otras proporciones [D].
 
 ### 5.2 Presupuestos
 
 | Elemento | Triángulos | Huesos | Notas |
 |---|---:|---:|---|
-| Unidad humana | 400–1 000 | ≤ 20 | Una malla base + variantes de vestuario/props |
-| Jinete (caballo + humano) | 1 200–2 000 | ≤ 35 | Caballo con rig propio; el humano va "montado" como hijo |
+| Unidad humana | 400–1 000 | ≤ 20 | Una malla base + variantes de vestuario; props de mano aparte |
+| Prop de mano (herramienta, arma, alforjas) | 20–150 | — | Se engancha a un *socket* de la mano (hueso `hand_R`) o de la espalda |
+| Jinete (caballo + humano) | 1 200–2 000 | ≤ 35 | Caballo con rig propio; el humano va "montado" como hijo (pose `ride`) |
+| Burro/mula con alforjas | 600–1 000 | rig del caballo | Una malla, dos texturas de paleta |
+| Fauna (oveja, vaca, llama/alpaca, vizcacha) | 50–250 c/u | — | Props estáticos en grupos de 2–4 por casilla |
 | Casilla-edificio | 300–1 500 | — | Legible dentro de un hex |
-| Ciudad del Cusco (hex) | ≤ 3 000 | — | Conjunto de casas + catedral simplificada; **no destructible** |
-| Tile de terreno (hex) | 50–400 | — | Prisma hexagonal con relieve suave |
+| Ciudad del Cusco (por casilla de la zona) | ≤ 2 000 | — | Kit de bloques + plaza con catedral simplificada; **no destructible** |
+| Tile de terreno (hex) | 50–400 | — | Prisma hexagonal; altura según relieve |
+| Pieza de camino (centro o rayo) | 10–60 | — | Superpuesta o decal (§6.1.4) |
 | Prop (árbol, roca, cerca) | 20–200 | — | Para vestir el mapa |
-| **Escena completa** | ≤ 150 000 | — | 36 hex + ~30 unidades → sobra margen |
+| **Escena completa** | ≤ 300 000 visibles | — | Mapa de **~450 casillas** (DA-53); la cámara ve ~80–120 a la vez. Terreno con *static batching* o *GPU instancing* |
 
 | Aspecto | Especificación |
 |---|---|
@@ -106,79 +131,247 @@ Blender (modelado, UV a paleta, rig, animación)
 | Escala | 1 unidad Unity = 1 m; humano ≈ 1,7 m; hex ≈ 2 m de ancho (*pointy-top*) |
 | Pivote | En los pies (unidades) o en el centro de la base (hex/edificios) |
 | Orientación | Mirando a +Z en Unity |
-| Nombres | `categoria_nombre_variante` en minúsculas: `unit_comunero_a.fbx`, `bld_chacra_01.fbx`, `terr_puna_01.fbx`, `anim_humano_walk.fbx` |
+| Nombres | `categoria_nombre_variante` en minúsculas: `unit_comunero_a.fbx`, `prop_taclla.fbx`, `anim_humano_walk.fbx`, `bld_deposito_01.fbx`, `terr_valle_01.fbx`, `relief_colina_01.fbx`, `road_real_rayo.fbx`, `fauna_llama.fbx`, `ill_final_01.png` |
 | Peso total de arte | < 150 MB en build |
 
 ### 5.3 Animaciones
 
-Se comparten entre todas las unidades humanas (mismo rig). Duración corta, en bucle cuando corresponde, a 24–30 fps.
+Se comparten entre todas las unidades humanas (mismo rig). Duración corta, en bucle cuando corresponde, a 24–30 fps. **El prop cambia, el clip no:** un único `work` sirve para taclla, hacha, martillo y pico; un único `attack_ranged` para huaraca y mosquete.
 
-| Clip | Humano | Caballo | Uso | Prio |
+| Clip | Humano | Caballo (y burro/mula) | Uso | Prio |
 |---|:-:|:-:|---|:-:|
 | `idle` | ✅ | ✅ | Reposo (2 variantes si hay tiempo) | P0 |
 | `walk` | ✅ | ✅ | Movimiento entre hex | P0 |
-| `work` | ✅ | — | Cosechar / fabricar / reclutar (acción en casilla-edificio) | P0 |
-| `attack_melee` | ✅ | — | Lanza, garrote | P0 |
-| `attack_ranged` | ✅ | — | Honda / mosquete (variante con prop) | P1 |
+| `work` | ✅ | — | Trabajo en bucle (TileWork) y fabricación: cosechar, talar, forjar, desmantelar | P0 |
+| `attack_melee` | ✅ | — | Lanza | P0 |
+| `ride` | ✅ | — | Pose sentada sobre el caballo (jinete, líderes montados) | P0 |
+| `retreat` | ✅ | ✅ | Unidad vencida: se da la vuelta, se aleja y se desvanece (**sin animación de muerte**) | P0 |
+| `attack_ranged` | ✅ | — | Huaraca / mosquete (variante con prop). Sin él: `attack_melee` | P1 |
 | `hit` | ✅ | ✅ | Recibir daño | P1 |
-| `retreat` | ✅ | ✅ | Unidad perdida: se retira y desaparece (**sin animación de muerte**) | P0 |
-| `gallop` | — | ✅ | Jinete / caballería | P2 |
-| `lookout` | ✅ | — | Vigía / explorador oteando | P2 |
+| `gallop` | — | ✅ | Carga del jinete | P2 |
+| `lookout` | ✅ | — | Oteando (exploración) | P2 |
+
+- **Montar / desmontar / equipar:** sin clip. Cambio instantáneo del hijo `Visual` (o del prop) con un breve fundido + sonido (`08_Identidad_Sonora`).
+- **Sin animaciones por terreno (DA-52)** ✅: ni para caminar ni para combatir. El terreno se comunica con **velocidad de desplazamiento**, **altura** del modelo sobre el relieve y **efectos** (salpicadura al cruzar el río, polvo en la puna, P1). En la ciudad se usan las mismas animaciones: la fortificación (+2/+3) es regla, no animación.
+- 🔵 Futuro: *IK de pies* para apoyar bien en pendientes y alguna variante de combate. Es pulido, no requisito.
+- **Fauna:** sin animaciones (props estáticos); 🔵 Futuro: balanceo simple por shader.
 
 ### 5.4 Iluminación y cámara
 - Luz direccional cálida (tarde andina) + luz ambiental azulada suave; sombras suaves de baja resolución.
-- Cámara de juego en perspectiva, ~55° de inclinación, zoom limitado; rotación en pasos de 60° (opcional, P1).
-- **Niebla de guerra en 3D:** hex no explorado = oscuro y desaturado con "nube" baja; explorado = desaturado; visible = color pleno (TDD §6.3).
+- **Cámara de juego (DA-60, P-03 §3):** *StarCraft* y *Age of Empires II* son 2D isométricos; aquí el mismo "look" se logra con **perspectiva de ángulo fijo**: inclinación **~55°** y **FOV bajo (~30–35°)**, casi isométrica pero con profundidad para **leer el relieve** (colinas y montañas importan en las reglas). Zoom por altura, limitado, con la inclinación suavizada (más cerca = un poco más baja). WASD, arrastre con botón central, bordes de pantalla opcional, límites del mapa. Con el mapa de ~450 casillas: zoom de "vista de región" que oculta props menores.
+- **Rotación en pasos de 60°** con **Q/E** (alineada al hexágono) 🟢 **P1**: sirve para ver detrás de las montañas.
+- 🟡 **Silueta de unidades tapadas por el relieve** (URP *Render Objects*): contorno plano del color de bando, sin detalle.
+- La ortográfica queda como alternativa (un solo ajuste de Cinemachine 3); se compara en la prueba vertical A1. Desventaja: el relieve se ve plano.
+- Validar siempre la legibilidad (siluetas a 60 px, §1.1) con **esta** cámara, en los extremos del zoom.
+- **Niebla de guerra en 3D:** hex no explorado = oscuro y desaturado con "nube" baja; explorado = desaturado; visible = color pleno (TDD §6.3). La visión la limita el **relieve** (la montaña bloquea, la cima ve por encima): la niebla solo muestra el resultado.
 
 ## 6. Elementos visuales
 
-### 6.1 Terrenos (kit de tiles hex)
-Valle · camino (malla superpuesta, 6 conexiones) · puna · bosque (tile + árboles) · montaña (relieve alto) · río/laguna (agua plana con borde) · ciudad (Cusco). Cada uno con **altura y silueta distintas**, reconocibles incluso en escala de grises.
+### 6.1 Terrenos (casilla por capas, DA-48)
+La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: terreno base → relieve → cobertura → recurso → camino → edificio/obra → borde de zona. Cada capa es un hijo visual independiente: cambiar una capa no rehace las demás.
+
+#### 6.1.1 Terreno base (color de la tapa del prisma)
+| Terreno base | Aspecto | Paleta |
+|---|---|---|
+| Valle (cultivable) | Tapa plana, verde, 2 variantes | Verde valle |
+| Pradera / pajonal | Tapa con matas de ichu bajas | Verde puna (claro) |
+| Puna | Tapa ondulada, pasto ralo, piedras sueltas | Verde puna + gris |
+| Río | Cauce de agua con orillas; piezas recta y curva, rotables | Azul laguna + ocre |
+| Laguna (agua) | Agua plana con borde; **intransitable** | Azul laguna |
+| Ciudad | Suelo de ciudad bajo el kit del Cusco o del pueblo | Ocre + adobe |
+
+#### 6.1.2 Relieve (altura del prisma) [D, ajustar en A1]
+| Relieve | Forma | Altura de la tapa | Lectura |
+|---|---|---:|---|
+| Plano | Prisma bajo | ~0,2 m | Normal |
+| Colina | Prisma alto con loma redondeada; laderas con franjas de roca | ~0,6 m | Se reconoce por la loma y la sombra |
+| Montaña | Prisma alto + **pico rocoso** (gris piedra) que sobresale | ~1,2 m (pico hasta ~2 m) | Silueta dominante; tapa el horizonte, como en la regla de visión |
+
+- La tapa conserva el color del terreno base (una colina de puna es verde puna); las laderas usan gris piedra. Las unidades y edificios se apoyan a la altura de la tapa.
+- En montaña **no se construye** (P-02 §17): no hace falta resolver edificios sobre el pico.
+- Legibilidad: plano, colina y montaña deben distinguirse **en escala de grises** desde la cámara de juego.
+
+#### 6.1.3 Cobertura: bosque
+- Grupo de 3–5 árboles low-poly (2 modelos) sobre cualquier terreno base y relieve (salvo montaña y agua). Especies a verificar **[B]** (p. ej., queñua, aliso); **sin eucaliptos**, que llegaron al Perú después de 1780 **[B, verificar fecha]**.
+- Al agotarse el stock de madera **el bosque sigue existiendo** (DA-47): no hay cambio visual obligatorio. 🟡 Extensión: 1–2 tocones como indicador.
+- **El bosque oculta (P-03 §2.3):** es abstracción de cobertura (bosquecillos, quebradas, matorrales) **[D]**. Legibilidad:
+  - Los árboles **no deben tapar** la unidad propia: se colocan hacia el borde del hex y dejan libre el centro; la unidad propia en bosque se ve normal (o semitransparente si además está *Oculta*, §6.3.6).
+  - Unidad enemiga en bosque **no vista**: no se dibuja nada (ni silueta, ni marcador): el jugador solo ve el bosque.
+  - Unidad enemiga en bosque **revelada** (adyacente o tras atacar): se dibuja normal + el mismo **destello de "revelado"** de §6.3.6; queda visible hasta el final del siguiente turno enemigo.
+  - El tooltip de la casilla de bosque recuerda que oculta a las unidades (`04_Guion` TT-02).
+
+#### 6.1.4 Caminos procedurales (DA-30)
+- Piezas: **centro + rayo × 2 niveles** → `road_sendero_centro`, `road_sendero_rayo`, `road_real_centro`, `road_real_rayo` (4 mallas en total).
+- Cada casilla con camino calcula su máscara de 6 bits y la vista coloca el centro + un rayo rotado 60°·k por conexión. El **sendero** es tierra estrecha (ocre); el **camino real** es más ancho con bordes de piedra.
+- Entre casillas de distinto relieve el rayo debe seguir la pendiente. Dos opciones, se decide en A1: malla superpuesta con los vértices del extremo ajustados a la altura del vecino, o **URP Decal Projector** proyectado sobre el terreno.
+
+#### 6.1.5 Recursos (fauna y cultivos) como props pequeños (DA-51)
+| Recurso | Prop | Nota |
+|---|---|---|
+| Maíz | Surcos con plantas (parte de la chacra) | — |
+| Ovejas | 3–4 ovejas | Introducidas en la Colonia, presentes en 1780 **[A]** |
+| Vacas | 2 vacas | Ídem **[A]** |
+| Llamas / alpacas | 2–3 animales; **una malla, dos texturas de paleta** | Identidad andina **[A: fauna; B: uso en 1780]** |
+| Vizcachas | 2 vizcachas junto a rocas | Caza; reemplazan a las liebres |
+
+Props estáticos, pequeños y agrupados; nunca tapan la unidad que está en la casilla. El icono del recurso (UI) acompaña al prop en la vista de región.
+
+#### 6.1.6 Bordes de asentamiento (zona de pueblo o de ciudad)
+- Línea sobre las **aristas exteriores** del conjunto de casillas de la zona, levemente hacia adentro y por encima del terreno (sigue la altura de cada casilla).
+- Patrón por textura de línea (continuo, doble, punteado, rayas) + color de §3.1; el **estandarte** (estrella, rombo, círculo o icono de comunero) va sobre el edificio más alto de la zona.
+- Cusco realista: además, relleno interior índigo semitransparente, que desaparece al tomar la ciudad.
+- Cambia de estado con un evento (`EventBus`), con una transición breve. En niebla: explorado = desaturado; no explorado = sin borde.
+
+#### 6.1.7 Efectos de terreno (P1)
+Salpicadura al cruzar el río y polvo al moverse por la puna: partículas mínimas, sin sonido obligatorio (DA-52).
 
 ### 6.2 Casillas-edificio
-Base de mando · chacra · taller/herrería · pueblo · curato/iglesia · tambo/posta. **Modelo + icono flotante** para no confundir en niebla. Las iglesias se modelan como patrimonio vivo (**sin fuego, sin daño**).
+Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesias se modelan como patrimonio vivo (**sin fuego, sin daño**).
 
-### 6.3 Unidades
+| Edificio | Forma clave | Nivel |
+|---|---|---|
+| Base de mando (Tungasuca) | Casa de adobe mayor + estandarte rebelde | 🟢 |
+| Chacra | Campo con surcos de maíz | 🟢 |
+| Corral | Cerco de piedra + ovejas/llamas (props de §6.1.5) | 🟢 |
+| **Depósito** (almacén + despensa) | Galpón con costales y cajas visibles | 🟢 |
+| **Herrería** | Fragua con chimenea y yunque; indicador de orden en curso | 🟢 |
+| **Herrería improvisada** | Fragua al aire libre bajo toldo (reusa piezas de la herrería) | 🟡 |
+| **Establo** | Techo de teja sobre corral con pesebre; caballos visibles si hay | 🟢 |
+| **Obraje** | Casa larga con telares visibles por el costado | 🟢 |
+| **Casa del corregidor** | Casa colonial con teja y portón; **estado visual por lotes** desmantelados (intacta → a medio desmantelar) | 🟢 |
+| **Tambo / posta** | Construcción de piedra junto al camino con corral pequeño | 🟢 inicial · 🟡 construir más |
+| **Iglesia / capilla** | Campanario; **solo visual** (lista de habilidades vacía) | 🟢 |
+| Pueblo | Casas de adobe + plaza; ocupa hasta **3 casillas** (DA-53) | 🟢 |
+| Cusco | Zona de **7–9 casillas**: bloques de casas (3 variantes), plaza de armas con catedral simplificada; **Sacsayhuamán** en colina con muros de piedra | 🟢 |
+| Marcador de posición realista | Destacamento descubierto | 🟢 |
+| Indicador de progreso | Contador de turnos restantes sobre la casilla (ProductionOrder, TileWork, obra) | 🟢 |
+
+**Placeholder intermedio [D]:** una **casa colonial genérica** (adobe + teja, 2 variantes) con el **icono** del edificio sirve para Obraje, Casa del corregidor, Tambo, Establo y Base de mando mientras no esté su modelo propio (ver `09` §10.2). Con el plazo del 30 nov todos tienen **modelo propio P0**; la casa genérica queda como respaldo.
+
+### 6.3 Unidades: comunero + equipamiento + montura + profesión
+`Unidad = Comunero + Equipamiento (1) + Montura/animal (0–1) + Profesión (0–1) + Talento (0–1, 🟡)`. **No hay mallas por tipo de unidad**; la unidad se lee por capas:
+
+| Capa | Qué se ve | Cómo |
+|---|---|---|
+| Malla base | Comunero (Humano A) · realista (Humano B) | Variantes de la **misma** malla y rig |
+| Equipamiento | **Prop en la mano**: taclla, lazo, martillo, pico, hacha, lanza, huaraca, mosquete, alforjas; o **equipo de explorador** (manta, soga, morral) | Socket `hand_R` (alforjas: al hombro o en el animal; equipo de explorador: sobre el cuerpo) |
+| Montura / animal | Caballo ensillado (jinete) · burro/mula con alforjas (arriero) | Humano en pose `ride` / animal al lado |
+| Profesión | **Distintivo**: color de faja o chullo + icono | Celda de paleta + icono sobre la unidad al seleccionar |
+| Bando | Estandarte, anillo (círculo / rombo), color | `ART-U09`, `ART-U10` |
+
+#### 6.3.1 Props de mano (equipamiento)
+| Prop | Silueta que debe leerse a 60 px | Nota |
+|---|---|---|
+| Taclla (chaquitaclla) | Palo largo con pisadera y punta | Herramienta agrícola andina **[A]** |
+| Lazo | Rollo de soga al hombro | — |
+| Martillo | Mango corto, cabeza grande | — |
+| Pico | Cabeza en T | — |
+| Hacha | Cabeza en cuña | Tala (DA-47) |
+| Lanza | Asta larga que sobresale de la silueta | — |
+| Huaraca (honda) | Honda colgando de la mano + bolsa de piedras | Arma rebelde por excelencia **[A]** |
+| Mosquete | Arma larga al hombro | Rebeldes y realistas |
+| Alforjas | Bolsas dobles | En el animal del arriero |
+| **Equipo de explorador** (P-03) | **Manta oscura** sobre los hombros + **soga** cruzada + **morral** a la cadera; sin arma en la mano | La manta oscura cambia la silueta y el valor del poncho: debe leerse distinto del **lazo** del Pastor y de las **alforjas** a distancia de juego (`ART-U27`) |
+
+#### 6.3.2 Distintivos de profesión [D]
+| Profesión | Faja/chullo (celda de paleta) | Icono |
+|---|---|---|
+| Agricultor | Verde valle | Mazorca |
+| Pastor | Crema | Cabeza de llama |
+| Artesano | Marrón tinta | Yunque |
+| Constructor 🟡 | Gris piedra | Pico |
+| Sin profesión | Faja neutra (adobe) | — |
+| *Formación militar* (solo realistas) | Sin distintivo: se lee por el uniforme (Humano B) | — |
+
+Color **+** icono, nunca solo color. La profesión **no** es el equipamiento: un agricultor con lanza lleva lanza en la mano y faja verde.
+
+#### 6.3.3 Caballos, monturas y animales de carga (DA-34)
+| Estado del caballo | Visual |
+|---|---|
+| En el Establo, **sin ensillar** | Caballo sin montura dentro del establo |
+| **Ensillado** (montura puesta, para siempre) | Caballo + prop de montura |
+| **Montado** | Jinete en pose `ride` sobre el caballo ensillado |
+| **Suelto** en una casilla | Caballo ensillado sin jinete + **marcador de caballo suelto** (icono de herradura con el color del dueño); en **ámbar** si no hay unidad propia a 1 casilla (riesgo de captura) |
+| En reata (arriero, hasta 2) | Icono "×1/×2" sobre el arriero; sin modelar los caballos atados |
+| Realista | Caballo con gualdrapa índigo; su IA no desmonta |
+
+- **Burro/mula:** **una malla, dos texturas de paleta** (burro gris, mula marrón), con alforjas; reutiliza el rig y los clips del caballo. Se asigna al azar al formar el arriero (estético).
+
+#### 6.3.4 Unidades por bando
 | Unidad | Silueta clave | Base | Notas |
 |---|---|---|---|
-| Comunero | Poncho, lanza u honda; **nombre del pueblo** visible al seleccionar | Humano A | Sin uniforme |
-| Jinete | Figura montada | Humano A + caballo | — |
-| Explorador | Figura ligera con capa y bastón | Humano A | — |
-| Milicia realista | Chaqueta, mosquete | Humano B | — |
-| Auxiliar indígena | Vestimenta andina con distintivo de **curacazgo** | Humano A | Nunca "enemigo genérico" |
-| Caballería realista | Montado, con distintivo realista | Humano B + caballo | — |
-| Tropa regular (Lima) | Uniforme regular | Humano B | — |
-| Vigía | Figura estática con catalejo o en puesto elevado | Humano B | — |
+| Comunero (con cualquier equipamiento) | Poncho, chullo; prop de mano; **nombre del pueblo** visible al seleccionar | Humano A | Sin uniforme |
+| Comunero neutral (en su pueblo) | Igual, sin estandarte, anillo gris | Humano A | Se vuelve visible al explorar |
+| Milicia realista | Chaqueta, mosquete o lanza | Humano B | — |
+| Auxiliar indígena | Vestimenta andina con distintivo de **curacazgo** (Chinchero, Paruro…) | Humano A | Nunca "enemigo genérico" |
+| Caballería realista | Humano B en pose `ride`, gualdrapa índigo | Humano B + caballo | — |
+| Tropa regular (Lima, con Avilés en T50) | Uniforme regular | Humano B | Placeholder: milicia con celda de uniforme distinta |
 
-"Humano A/B" = dos variantes de la **misma malla base** (proporciones y vestuario), no dos rigs.
+#### 6.3.5 Líderes (variantes de la malla base, sin retratos 3D "realistas")
+| Líder | Variante | Nota |
+|---|---|---|
+| Túpac Amaru II | Humano A + prenda distintiva + estandarte de líder | A pie / a caballo con el sistema de montura (sin modelo extra) |
+| Micaela Bastidas | Humano A (proporciones de mujer) + prenda distintiva | Icono de modo activo (logística / recolección / suministros) sobre ella |
+| Tomasa Tito Condemayta | Humano A (mujer) + prenda distintiva de cacica | Líder 🟢 (DA-50) |
+| Mateo Pumacahua | Humano A + **distintivo de curacazgo** (Chinchero) | Auxiliares indígenas con el mismo distintivo |
+| Gabriel de Avilés | Humano B + **uniforme** de oficial | Llega en T50 |
+
+- Todas las prendas se verifican con fuentes (`DA-10`); hasta entonces, formas neutras y el **estandarte de líder** como distintivo.
+- **Marcador de aura:** anillo tenue en el terreno con el alcance del aura (1 o 2 casillas), visible al seleccionar al líder.
+- Mujeres líderes con dignidad y agencia (§8).
+
+#### 6.3.6 Estado oculto y revelado (P-03 §2.2, `ART-U28`) [D]
+| Situación | Visual |
+|---|---|
+| Unidad **propia oculta** | Modelo **semitransparente** (~40–50 % de opacidad, *dither* o *fade* sobre el material compartido) + **icono de ojo cerrado** sobre la unidad; el anillo de selección se mantiene opaco |
+| Unidad **revelada** (adyacente, ataca o forrajea) | **Destello breve** (~0,5 s: pulso de contorno claro + icono de ojo abierto que se desvanece) y vuelve a opacidad plena + sonido (`09` AUD-S35) |
+| No puede ocultarse (sin víveres) | Botón **O** deshabilitado con la razón (§6.4); sin marcador extra (ya lleva el de *Sin víveres*, ART-U10) |
+| Unidad **enemiga oculta** | No se dibuja nada |
+
+- El icono de ojo se lee por **forma**, no solo por color (anti-daltonismo). El mismo destello sirve para la unidad del bosque revelada (§6.1.3).
 
 ### 6.4 UI
-Marco de papel/pergamino estilizado (2D), iconos de recursos, panel de objetivos, panel de selección, modal de ficha/carta, botón "Terminar turno". Anillos de selección y marcadores de ruta en 3D sobre el terreno.
+Marco de papel/pergamino estilizado (2D), iconos de los **5 recursos** (Comida, Madera, Metal, Pólvora, Textiles), iconos de objetos y profesiones, panel de objetivos, panel de selección con equipamiento y estado (ración, abandono), inventario del Depósito, calendario de fase/turno, modal de ficha/carta, botón "Terminar turno". Anillos de selección, marcadores de ruta, bordes de zona y marcadores de estado en 3D sobre el terreno. Los wireframes están pendientes (P-01 §13, tema 9).
+- **Panel de órdenes** (P-03 §4, `ART-UI22`, abajo a la derecha, estilo *StarCraft*): un botón cuadrado por acción de la unidad seleccionada: **1** Mover · **2** Atacar · **3** Fortificar · **4** Forrajear · **5** Trabajar · **6** Equipar · **7** Montar/Desmontar · **8** Ocultarse (explorador) o Repartir (arriero) · **9** habilidad de líder (casillas fijas: cada orden va siempre en el mismo lugar)
 
 ### 6.5 Retratos
 Micaela Bastidas (para briefings) como **ilustración 2D** estilizada. Túpac Amaru II solo si `DA-05` lo requiere. **Sin retratos "realistas" inventados**; consultar fuentes iconográficas.
 
-### 6.6 Cinemáticas (in-engine) 🔶 DA-20
-Se hacen **dentro de Unity** con **Timeline + Cinemachine**, reutilizando los modelos y animaciones del juego (no se renderiza video aparte).
+### 6.6 Ilustraciones de final (obligatorias) y cinemáticas (opcionales)
+`EndingDefinition` (P-02 §3.1) tiene **ilustración siempre** y **cinemática opcional**: si hay cinemática se reproduce antes (saltable con Esc); si no, se muestra la ilustración con el texto. **El MVP sale con 3 ilustraciones**; las cinemáticas se agregan después sin tocar código.
+
+| ID | Ilustración (P0, 🟢) | Contenido [D] | Rótulo |
+|---|---|---|---|
+| ILL-01 | Final 1 — Pumacahua y Avilés repelen el cerco | El campamento rebelde se levanta en las alturas; el Cusco intacto al fondo. También sirve al **final anticipado** (cambia solo el texto) | "Final histórico" |
+| ILL-02 | Final 2 — Rápido y decidido | Túpac Amaru en la Plaza de Armas antes de los refuerzos; ciudad intacta, sin violencia | "Final alternativo (contrafactual)" |
+| ILL-03 | Final 3 — La batalla del Cusco | La ciudad tomada tras la lucha: estandartes rebeldes, gente de pie, sin destrucción ni caídos | "Final alternativo (contrafactual)" |
+
+- **Técnica recomendada:** composición **in-engine** con los modelos del juego (escena montada + cámara + luz) y retoque 2D (encuadre, texto, textura de papel). Mismo estilo que el juego y menos horas que pintar desde cero.
+- 🔶 **DA-20 (cinemáticas):** con el Núcleo v2, **todas las cinemáticas pasan a P2** (P-01 §11.2): se hacen solo si A3 está cerrado. Se hacen **dentro de Unity** con **Timeline + Cinemachine**, reutilizando modelos y animaciones.
 
 | ID | Cinemática | Duración | Contenido | Prio |
 |---|---|---:|---|:-:|
-| CIN-01 | Prólogo | 45–60 s | Paisaje del Vilcanota, Tungasuca, reunión de comuneros; texto del prólogo P-01 (`04_Guion` §3) | P1 |
-| CIN-02 | Llegada a las alturas | 20–30 s | La cámara revela el Cusco desde el Picchu al ocupar el objetivo 7 | P2 |
-| CIN-03 | Cierre | 30–45 s | Plano sobrio del campamento que se levanta; transición a la pantalla de 2 columnas | P2 |
+| CIN-01 | Prólogo | 45–60 s | Paisaje del Vilcanota, Tungasuca, reunión de comuneros; texto del prólogo (`04_Guion` §3) | P2 |
+| CIN-02 | Llegada a las alturas | 20–30 s | La cámara revela el Cusco desde el Picchu cuando la primera unidad llega a él | P2 |
+| CIN-03 | Cierre | 30–45 s | Plano sobrio previo a la ilustración del final (campo `cinematic` de `EndingDefinition`) | P2 |
 
-**Límites de representación en cinemáticas:** ninguna muestra la ejecución, violencia explícita ni fuego sobre iglesias; el Cusco nunca se ve destruido. Sin música épica (`08_Identidad_Sonora` §1).
+**Límites de representación en ilustraciones y cinemáticas:** ninguna muestra la ejecución, violencia explícita ni fuego sobre iglesias; el Cusco nunca se ve destruido. Sin música épica (`08_Identidad_Sonora` §1).
 
 ## 7. Flujo de producción de arte
 
 ```text
 Referencia (verificada) → blockout en Blender (cubos) → prueba de silueta en Unity con la cámara de juego
 → modelado low-poly → UV a textura-paleta → rig/skin (si aplica) → animaciones
-→ exportar FBX → prefab + Animator en Unity → revisión de legibilidad (escala de grises + daltonismo)
+→ exportar FBX → hijo "Visual" del prefab + Animator en Unity → revisión de legibilidad (escala de grises + daltonismo)
 → revisión de representación → ✅ en 09_Lista_de_Recursos
 ```
 
-**Regla de placeholders:** la programación **nunca espera al arte**. Mientras un modelo no está listo, se usa un primitivo (cápsula/prisma) con el color de la paleta y el mismo *prefab*: cambiar el modelo es reemplazar el hijo visual del prefab.
+### 7.1 Regla de greybox (placeholders) — reforzada
+- **La programación nunca espera al arte.** Todo prefab tiene un hijo **`Visual`**; el placeholder vive ahí y el modelo final lo reemplaza **sin tocar código**. El código nunca referencia mallas ni nombres de archivos de arte, solo el prefab.
+- Placeholders estándar: casilla = **prisma hexagonal** con la celda de paleta del terreno base y la **altura del relieve** (§6.1.2); bosque = 3 cilindros verdes; unidad = **cápsula** con color de bando + un cubo como prop; edificio = **cubo** con su icono flotante; fauna = icono del recurso.
+- **El tamaño del mapa y el movimiento se congelan antes de meter assets** (DA-53): la prueba de recorrido Tungasuca → Cusco se hace en greybox.
+- Convenciones de pivote, escala y orientación (§5.2) son las que permiten cambiar el `Visual` sin reajustar el prefab.
+- Placeholder intermedio de edificios únicos: casa colonial genérica + icono (§6.2).
 
 ## 8. Representación (obligatorio)
 
@@ -187,20 +380,22 @@ Referencia (verificada) → blockout en Blender (cubos) → prueba de silueta en
 - Mostrar a las mujeres líderes (Micaela, Tomasa) con dignidad y agencia.
 - Tratar los pueblos y templos como **lugares que existen hoy**.
 - Presentar el Cusco como ciudad heredable, no destruible.
+- Identificar a los auxiliares indígenas por su **curacazgo**.
 
 **No se debe:**
-- Mostrar la ejecución del 18 de mayo, cabezas en picas ni sufrimiento explícito (tampoco en cinemáticas).
-- Mostrar fuego sobre iglesias ni un botón que "queme" un edificio.
-- Animaciones de muerte: una unidad perdida **se retira** (`retreat`), no cae.
+- Mostrar la ejecución del 18 de mayo, cabezas en picas ni sufrimiento explícito (tampoco en cinemáticas ni en las ilustraciones de final).
+- Mostrar fuego sobre iglesias ni un botón que "queme" un edificio. Desmantelar la casa del corregidor es sacar lotes del almacén del reparto: sin fuego.
+- Animaciones de muerte: una unidad vencida **se retira** (`retreat`), no cae.
 - Usar plumas, ropajes o símbolos "genéricos indígenas" ni patrones inventados.
 - Colorear a los indígenas realistas como "enemigo genérico".
 - Usar quechua decorativo mal escrito en carteles.
+- Usar metal de campanas ni mostrar iglesias como fuente de materiales.
 
 ## 9. Accesibilidad visual
-Contraste AA en textos; iconos + forma; anillos de selección con forma por bando; tamaño de fuente ajustable; modo alto contraste opcional (si hay tiempo).
+Contraste AA en textos; iconos + forma; anillos de selección con forma por bando; **bordes de zona con patrón además de color** (§3.1); distintivos de profesión con icono (§6.3.2); tamaño de fuente ajustable; modo alto contraste opcional (si hay tiempo).
 
 ## 10. Licencias y origen
 Todo asset propio, libre (CC0/CC-BY con atribución) o con licencia verificada (incluye animaciones de Mixamo si se usan). Registrar en `09_Lista_de_Recursos.md` columna *Origen/Licencia*.
 
 ## 11. Decisiones abiertas
-~~`DA-06` (estilo)~~ ✅ 3D low-poly · `DA-07` (texto en quechua) · `DA-10` (referencias históricas de vestimenta) · `DA-20` (alcance de cinemáticas).
+~~`DA-06` (estilo)~~ ✅ 3D low-poly · ✅ DA-52 (sin animaciones por terreno) · ✅ DA-54 (código de color territorial, §3.1) · `DA-07` (texto en quechua) · `DA-10` (referencias históricas de vestimenta, prendas de líderes, especies de árboles) · `DA-20` (alcance de cinemáticas: recomendado todas P2).
