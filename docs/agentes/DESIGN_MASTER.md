@@ -36,19 +36,19 @@ Trabajarás sobre todo a partir de **imágenes**: capturas del editor de Unity (
 |---|---|
 | Juego | Estrategia por turnos educativa sobre la marcha rebelde al Cusco (dic 1780 – ene 1781) |
 | Público | Escolares de secundaria · partida de 30+ min |
-| Mapa | ~36 hexágonos *pointy-top* de ~2 m, plano XZ, 1 unidad = 1 m |
+| Mapa | ~450 hexágonos (≈ 30 × 15) *pointy-top* de ~2 m, plano XZ, 1 unidad = 1 m; casilla por capas: terreno, relieve (plano/colina/montaña con altura), cobertura (bosque), recurso, camino, edificio; bordes de asentamiento por control (`07_Arte` §3.1) |
 | Estilo | **3D low-poly**, nivel de detalle tipo *StarCraft* (1998) / *Age of Empires II*: siluetas claras, colores planos, animaciones cortas |
 | Cámara | Perspectiva, ~55° de inclinación, zoom limitado, rotación 60° opcional |
 | Equipo | 2 personas; una modela ~2,5–3,5 h/día en paralelo al código |
-| Entrega | **Domingo 1 nov 2026** · congelamiento de arte **jue 29 oct** |
+| Entrega | **Lunes 30 nov 2026** · congelamiento de arte **dom 22 nov** |
 
 ## 3. Calendario de arte (hitos A1–A3)
 
 | Hito | Fecha | Hecho cuando |
 |---|---|---|
-| **A1 — Pipeline validado** | jue 8 oct | Comunero con `idle` y `walk` dentro de su prefab de juego, con textura-paleta, luz y cámara definitivas; kit de terreno v0 (valle, puna, montaña, agua) |
-| **A2 — Elenco completo** | mar 20 oct | 8 unidades + caballo con `idle`, `walk`, `work`, `attack_melee`, `retreat`; chacra y pueblo |
-| **A3 — Mundo completo** | jue 29 oct | Casillas-edificio, Cusco, bosque, caminos, look de niebla; CIN-01 si entra |
+| **A1 — Pipeline validado** | mié 14 oct | Comunero con `idle` y `walk` dentro de su prefab de juego, con textura-paleta, luz y cámara definitivas; kit de terreno v0 (valle, puna, colina, montaña, agua, río, bosque) |
+| **A2 — Elenco completo** | mié 11 nov | Props, distintivos, líderes, caballo, burro/mula, realistas, explorador y marcador de oculto; `idle`, `walk`, `work`, `attack_melee`, `retreat`, `ride`; edificios de economía (S3); ilustraciones de final |
+| **A3 — Mundo completo** | dom 22 nov | Cusco, Sacsayhuamán, caminos, bordes de asentamiento, niebla, fauna, base de mando, iglesia; cinemáticas solo si sobra |
 
 **Tareas del Sprint 2 (A1, ~30 h):** ART-P01 textura-paleta y material (4 h) · ART-P02 luz y cámara (3 h) · ART-U00 malla base humana A/B + rig (10 h) · ART-U01 comunero (2 h) · ANI-H01/H02 idle y walk (3,5 h) · ART-T01/T02/T04/T05 kit de terreno v0 (7 h) · A-00 placeholders primitivos.
 Si una tarea se desvía más de un 30 % de sus horas, avisa: el plan se recalibra en la review.

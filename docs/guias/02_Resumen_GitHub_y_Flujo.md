@@ -36,13 +36,13 @@
 | **Commit** | Una "foto" de cambios con mensaje | Conventional Commits: `feat(grid): …` — **siempre los haces tú** |
 | **Pull Request (PR)** | Propuesta para fusionar una rama en otra, con revisión | `feature/…` → `develop`; al final del sprint `develop` → `main` |
 | **Issue** | Una tarea, historia o bug | Título en formato Conventional Commits, con ID (US-01, ART-U00…) |
-| **Milestone** | Un grupo de Issues con fecha límite y barra de progreso | **Uno por sprint**: Sprint 1 (cerrado), 2, 3, 4 |
+| **Milestone** | Un grupo de Issues con fecha límite y barra de progreso | **Uno por sprint**: 1 *Fundamentos y diseño* (cerrado 30 set), 2 *Mapa y movimiento* (14 oct), 3 *Economía y logística* (28 oct), 4 *Combate, IA y reclutamiento* (11 nov), 5 *Campaña, finales y entrega* (30 nov) |
 | **Etiqueta (label)** | Una marca de color para filtrar | `type:*`, `P0/P1/P2`, `area:*`, `track:codigo` / `track:arte` |
 | **Project** | Tablero tipo Trello/Jira sobre los Issues | Tablero "Tupac Amaru II 1780" |
 | **Campo (field)** | Una columna de datos extra que solo existe en el Project | Pista, Estimación, Horas est., Hito, Sprint |
 | **Vista (view)** | Una forma guardada de mirar el Project | Board del sprint · Tabla por pista · Roadmap |
 | **Iteración** | Tipo de campo con rangos de fechas | Campo "Sprint" para la vista Roadmap |
-| **Tag / Release** | Etiqueta fija a un commit + página de descarga | `v0.0.1` hoy; `v0.1.0` el 8 oct con el build |
+| **Tag / Release** | Etiqueta fija a un commit + página de descarga | `v0.0.1` (Sprint 1); `v0.1.0` el 14 oct con el build |
 
 ## 3. Los dos "workflows" (la parte confusa)
 
@@ -88,11 +88,25 @@ CIERRE (último día)
 | Qué | Cantidad |
 |---|---|
 | Etiquetas | 17 |
-| Milestones | 4 (Sprint 1 cerrado; 2 → 8 oct; 3 → 20 oct; 4 → 1 nov) |
+| Milestones | 4 al inicio; el 30 set `actualizar_sprint.sh` los renombra y crea el Sprint 5 (plan v2.1) |
 | Issues del Sprint 2 | 23 (16 de código/docs + 7 de arte) |
 | Project | 1, enlazado al repo, con 4 campos y los 23 issues |
 
 Lo que **no** crea y haces a mano (Guía 01 §9.3): el campo *Sprint* (iteración), las 3 vistas y los workflows del Project.
+
+## 5b. Qué hace `actualizar_sprint.sh` (replanificación del 30 set)
+
+El diseño v2 cambió el backlog. En vez de borrar y recrear, el script **edita** lo que existe y **agrega** lo nuevo; el Project y su historial se conservan.
+
+| Qué | Cómo |
+|---|---|
+| Milestones | Cambia nombre, fecha y descripción (Sprint 1 → 30 set; Sprints 2–4 con nombres y fechas nuevas) y **crea el Sprint 5** |
+| Issues existentes | Los encuentra por su ID al inicio del cuerpo (`US-01 ·`, `ART-P01 ·`…) y cambia título, cuerpo, etiquetas y milestone. US-09 y US-10 pasan al Sprint 3; D-03 queda en el Sprint 1 |
+| Issues nuevos | Crea los de los Sprints 2 a 5 que no existen (si ya existe uno con ese ID, no lo duplica) |
+| Project | Agrega los Issues nuevos y rellena **Pista, Estimación, Horas est. e Hito** de todos |
+| Modo simulación | `DRY_RUN=1 bash docs/guias/actualizar_sprint.sh` muestra lo que haría sin cambiar nada |
+
+**Regla general para el futuro:** los Issues nunca se borran; lo que ya no aplica se **cierra como "not planned"** con un comentario, y lo que cambia de sprint se **mueve de milestone** con la etiqueta `carry-over`.
 
 ## 6. Quién hace qué (personas e instancias de IA)
 
@@ -105,7 +119,7 @@ Lo que **no** crea y haces a mano (Guía 01 §9.3): el campo *Sprint* (iteració
 
 **Cómo se pasan información entre ellos:** a través de los **documentos del repositorio** (fuente única de verdad), no de la memoria de cada chat. Si el planificador cambia una regla, se actualiza `docs/diseno/…`, tú lo commiteas, y el agente y el Design Master lo leen de ahí.
 
-## 7. Estado del montaje (26-09-2026)
+## 7. Estado del montaje (26-09-2026; replanificación 30-09)
 
 | Paso (Guía 01) | Estado |
 |---|---|
@@ -116,3 +130,4 @@ Lo que **no** crea y haces a mano (Guía 01 §9.3): el campo *Sprint* (iteració
 | 9.3 Campo Sprint, vistas, workflows del Project | ⬜ |
 | 9b Agente | ⬜ opcional |
 | 10 Compañero clona y abre | ⬜ |
+| Replanificación v2 | ⬜ PR `docs/diseno-v2` → `develop` y luego `actualizar_sprint.sh` |

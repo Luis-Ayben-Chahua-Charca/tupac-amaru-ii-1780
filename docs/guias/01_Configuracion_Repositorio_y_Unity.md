@@ -286,7 +286,7 @@ git status   # limpio
 git remote add origin https://github.com/<usuario>/tupac-amaru-ii-1780.git
 git push -u origin main
 
-# Tag del hito M0 (cierre del Sprint 1, hoy 25 set)
+# Tag del hito M0 (Sprint 1)
 git tag -a v0.0.1 -m "Sprint 1 — M0: documentación, repositorio y proyecto Unity"
 git push origin v0.0.1
 
@@ -321,7 +321,7 @@ El script crea:
 
 | Qué | Detalle |
 |---|---|
-| **Milestones (uno por sprint)** | `Sprint 1 — Fundamentos` (cerrado, 25 set) · `Sprint 2 — Núcleo jugable` (8 oct) · `Sprint 3 — Casillas, campaña y eventos` (20 oct) · `Sprint 4 — Contenido, pulido y pruebas` (1 nov) |
+| **Milestones (uno por sprint)** | `Sprint 1 — Fundamentos y diseño` (cerrado, 30 set) · `Sprint 2 — Mapa y movimiento` (14 oct) · `Sprint 3 — Economía y logística` (28 oct) · `Sprint 4 — Combate, IA y reclutamiento` (11 nov) · `Sprint 5 — Campaña, finales y entrega` (30 nov) *(plan v2.1; `actualizar_sprint.sh` los renombra y crea el 5)* |
 | **Etiquetas** | `type:*` · `P0–P2` · `area:*` · `track:codigo` / `track:arte` · `carry-over` |
 | **Issues del Sprint 2** | 16 de código/docs + 7 de la pista de arte (hito A1), todos en el milestone *Sprint 2* |
 | **Project** `Tupac Amaru II 1780` | Vinculado al repo, con los campos **Pista**, **Estimación**, **Horas est.** e **Hito**, y los 23 issues agregados |
@@ -332,9 +332,9 @@ Sin GitHub CLI: crear todo a mano desde *Issues → Milestones / Labels / New is
 
 En *Projects → Tupac Amaru II 1780*:
 
-1. **Campo Sprint (Iteration)** — *Settings → New field → Iteration* → nombre `Sprint`. Crear 3 iteraciones y ajustar sus fechas: `Sprint 2` 26 set–8 oct · `Sprint 3` 9–20 oct · `Sprint 4` 21 oct–1 nov. (Sirve para la vista Roadmap; el milestone sigue siendo el oficial.)
+1. **Campo Sprint (Iteration)** — *Settings → New field → Iteration* → nombre `Sprint`. Crear 4 iteraciones y ajustar sus fechas: `Sprint 2` 1–14 oct · `Sprint 3` 15–28 oct · `Sprint 4` 29 oct–11 nov · `Sprint 5` 12–30 nov. (Sirve para la vista Roadmap; el milestone sigue siendo el oficial.)
 2. **Vistas:**
-   - *Board — Sprint actual*: layout Board, agrupar por *Status*, filtro `milestone:"Sprint 2 — Núcleo jugable"`. Columnas `Backlog · Por hacer · En curso · En revisión · Hecho` (editar las opciones del campo *Status*).
+   - *Board — Sprint actual*: layout Board, agrupar por *Status*, filtro `milestone:"Sprint 2 — Mapa y movimiento"`. Columnas `Backlog · Por hacer · En curso · En revisión · Hecho` (editar las opciones del campo *Status*).
    - *Tabla — Pistas*: layout Table, agrupar por **Pista**, mostrar *Horas est.* con suma (*Field sum*).
    - *Roadmap*: layout Roadmap por el campo **Sprint**, marcadores de milestones activados.
 3. **Workflows:** activar *Item added to project → Backlog*, *Item closed → Hecho*, *Pull request merged → Hecho*, y *Auto-add to project* (filtro `is:issue,pr`) para que todo issue nuevo del repo entre solo.
@@ -385,7 +385,7 @@ git config commit.template .gitmessage
 
 Unity Hub → **Add → Add project from disk** → `C:\dev\tupac-amaru-ii-1780\TupacAmaru1780`. Si pide instalar un editor, instalar **esa versión exacta** (no aceptar *Upgrade*). Ejecutar las pruebas EditMode para confirmar.
 
-## 11. Primer día del Sprint 2 (sábado 26 set): cómo se ve el flujo
+## 11. Primer día del Sprint 2 (jueves 1 oct): cómo se ve el flujo
 
 ```bash
 git switch develop && git pull
@@ -400,7 +400,7 @@ git push -u origin feature/1-hex-map
 
 En GitHub: *Compare & pull request* → base `develop` → título `feat(grid): mapa de prueba con terrenos y costos de movimiento (#1)` → completar la plantilla → `Closes #1` → pedir revisión → **Squash and merge**.
 
-Al final del sprint (8 oct): PR `develop → main` titulado `chore(release): v0.1.0`, actualizar `CHANGELOG.md`, tag `v0.1.0` y Release con el build (ver `CONTRIBUTING.md` §10).
+Al final del sprint (14 oct): PR `develop → main` titulado `chore(release): v0.1.0`, actualizar `CHANGELOG.md`, tag `v0.1.0` y Release con el build (ver `CONTRIBUTING.md` §10).
 
 ## 12. Problemas frecuentes
 

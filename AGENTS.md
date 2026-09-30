@@ -7,7 +7,7 @@
 
 ## 1. El proyecto en 30 segundos
 
-**Tupac Amaru II 1780 — *El camino al Cusco*.** Juego serio de estrategia por turnos en Unity 6 LTS (URP 3D, low-poly) y C#. Proyecto final de curso universitario (UNSA), equipo de 2 personas, **entrega el 1 de noviembre de 2026**. Mapa hexagonal de ~36 casillas, 3 actos, 8 objetivos y eventos forzados. No hay límite de turnos. Público: escolares de secundaria.
+**Tupac Amaru II 1780 — *El camino al Cusco*.** Juego serio de estrategia por turnos en Unity 6 LTS (URP 3D, low-poly) y C#. Proyecto final de curso universitario (UNSA), equipo de 2 personas, **entrega el 30 de noviembre de 2026** (5 sprints; ver `docs/diseno/10_Plan_de_Produccion.md`). Mapa hexagonal de **~450 casillas** por capas (corredor Tinta–Cusco, a escala libre), **calendario de 60 turnos en 3 fases** con eventos, logística (raciones, abandono, trabajo en bucle, arrieros, caballos), líderes con auras y **3 finales**. Diseño v2: `docs/diseno/` 01–12 (historia de las decisiones en `docs/diseno/propuestas/`). Público: escolares de secundaria.
 
 Tu papel: **acelerar la implementación de la lógica del juego y sus pruebas**, sin romper nada que los humanos no puedan revisar. Los humanos se quedan con el editor de Unity, el arte 3D, la integración en escenas, **todo el control de versiones y todo lo que ocurre en GitHub**.
 
@@ -95,10 +95,12 @@ dotnet test tools/DomainTests/Tests/TupacAmaru.Domain.Tests.csproj
 2. **Dependencias:** `Domain ← Data ← Core ← Presentation`. Nunca al revés. La capa Aplicación se llama `TupacAmaru.Core` (evita choque con `UnityEngine.Application`).
 3. **Namespaces = carpeta:** `TupacAmaru.Domain.Grid`, `TupacAmaru.Domain.Turns`, `TupacAmaru.Core.Events`…
 4. **Guiado por datos:** ningún número de balance en el código. El Dominio recibe los valores por parámetros o por estructuras de configuración; en las pruebas, cada valor lleva un comentario con su origen (`// 03_Balance §5.1`).
-5. **Determinismo:** sin azar en combate. Si algo necesita aleatoriedad, usa un `System.Random` con semilla inyectada.
+5. **Determinismo:** sin azar en combate. Si algo necesita aleatoriedad, usa `IRandomSource` (`SplitMix64Random` con semilla en `GameState`), **no** `System.Random`. Cantidades fraccionarias (raciones, costos) en punto fijo `Fixed4` (cuartos), no `float` (`11_TDD` §4.3).
 6. **Estado mutable solo en el Dominio**; la Presentación escucha eventos y nunca modifica `GameState`.
-7. **Invariantes I1–I10 (TDD §9):** si tu cambio toca un área con invariante, agrega o actualiza una prueba que la verifique.
-8. **Rendimiento:** sin asignaciones por frame en rutas calientes (A*, niebla): reutiliza colecciones.
+7. **Invariantes I1–I22 (TDD §9):** si tu cambio toca un área con invariante, agrega o actualiza una prueba que la verifique.
+8. **Visibilidad por bando:** la IA realista solo lee las unidades de su conjunto visible (niebla + ocultación, invariante I21); nunca consulta `GameState` completo para decidir.
+9. **Una sola validación de órdenes:** panel de órdenes, clic derecho e IA usan `GetAvailableActions` / `CommandValidator` (`11_TDD` §6.22).
+10. **Rendimiento:** sin asignaciones por frame en rutas calientes (A*, niebla): reutiliza colecciones.
 
 ## 7. Estilo de código
 
