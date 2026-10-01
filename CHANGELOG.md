@@ -5,13 +5,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
-### Por hacer — Sprint 2: Mapa y movimiento (1 – 14 oct 2026)
+### Por hacer — Sprint 2: Mapa y movimiento (2 – 14 oct 2026)
 - Casilla por capas, editor de mapa, mapa del escenario en greybox y prueba de recorrido, cámara, A*, panel de órdenes y clic derecho, visión por relieve y niebla, turno en 5 pasos y calendario (M1 → `v0.1.0`).
 - Arte: prueba vertical (textura-paleta, malla base con rig, comunero animado, kit de terreno v0) (A1).
 
-### Cambiado — cierre del Sprint 1 (30 set 2026)
+### Cambiado — cierre del Sprint 1 (1 oct 2026)
 - **Diseño v2**: propuestas P-01, P-02 y P-03 integradas en `docs/diseno/00`–`12` (mapa de ~450 casillas por capas, calendario de 60 turnos en 3 fases, logística y economía, unidad = comunero + equipamiento + profesión, caballos, arriero, líderes, combate v2, control territorial, 2 vías para tomar el Cusco y 3 finales; explorador y ocultación, panel de órdenes, cámara).
-- Plan de producción v2.1: **entrega el 30 nov**; el Sprint 1 cierra el 30 set; 5 sprints (S2 1–14 oct, S3 15–28 oct, S4 29 oct–11 nov, S5 12–30 nov).
+- Plan de producción v2.1: **entrega el 30 nov**; el Sprint 1 cierra el 1 oct; 5 sprints (S2 2–14 oct, S3 15–28 oct, S4 29 oct–11 nov, S5 12–30 nov).
 - `AGENTS.md`: resumen v2, RNG propio con semilla y punto fijo (`Fixed4`), visibilidad por bando, validación única de órdenes, invariantes I1–I22.
 
 ### Agregado

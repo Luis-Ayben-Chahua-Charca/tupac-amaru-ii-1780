@@ -360,7 +360,7 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 
 | Sprint | Casos |
 |---|---|
-| **S2 — Mapa y movimiento** (1 – 14 oct) | TC-MAP-01 … TC-MAP-14 · TC-MOV-01 … TC-MOV-10 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-CAM-01 … TC-CAM-06 |
+| **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-14 · TC-MOV-01 … TC-MOV-10 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-CAM-01 … TC-CAM-06 |
 | **S3 — Economía y logística** (15 – 28 oct) | TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-11 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
 | **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-COMB-01 … TC-COMB-16 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-12 · TC-REC-05 · TC-AI-10 · TC-3D-02, TC-3D-03 |
 | **S5 — Campaña, finales y entrega** (12 – 30 nov) | TC-TURN-09 … TC-TURN-14 · TC-END-01 … TC-END-11 · TC-CTRL-03 · TC-OBJ-01 … TC-OBJ-04 · TC-PROD-06 🟡 · TC-3D-06, TC-3D-07 · TC-INV-04 · SIM-01 … SIM-13 |

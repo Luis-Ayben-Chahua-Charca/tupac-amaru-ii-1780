@@ -321,7 +321,7 @@ El script crea:
 
 | Qué | Detalle |
 |---|---|
-| **Milestones (uno por sprint)** | `Sprint 1 — Fundamentos y diseño` (cerrado, 30 set) · `Sprint 2 — Mapa y movimiento` (14 oct) · `Sprint 3 — Economía y logística` (28 oct) · `Sprint 4 — Combate, IA y reclutamiento` (11 nov) · `Sprint 5 — Campaña, finales y entrega` (30 nov) *(plan v2.1; `actualizar_sprint.sh` los renombra y crea el 5)* |
+| **Milestones (uno por sprint)** | `Sprint 1 — Fundamentos y diseño` (cerrado, 1 oct) · `Sprint 2 — Mapa y movimiento` (14 oct) · `Sprint 3 — Economía y logística` (28 oct) · `Sprint 4 — Combate, IA y reclutamiento` (11 nov) · `Sprint 5 — Campaña, finales y entrega` (30 nov) *(plan v2.1; `actualizar_sprint.sh` los renombra y crea el 5)* |
 | **Etiquetas** | `type:*` · `P0–P2` · `area:*` · `track:codigo` / `track:arte` · `carry-over` |
 | **Issues del Sprint 2** | 16 de código/docs + 7 de la pista de arte (hito A1), todos en el milestone *Sprint 2* |
 | **Project** `Tupac Amaru II 1780` | Vinculado al repo, con los campos **Pista**, **Estimación**, **Horas est.** e **Hito**, y los 23 issues agregados |
@@ -332,7 +332,7 @@ Sin GitHub CLI: crear todo a mano desde *Issues → Milestones / Labels / New is
 
 En *Projects → Tupac Amaru II 1780*:
 
-1. **Campo Sprint (Iteration)** — *Settings → New field → Iteration* → nombre `Sprint`. Crear 4 iteraciones y ajustar sus fechas: `Sprint 2` 1–14 oct · `Sprint 3` 15–28 oct · `Sprint 4` 29 oct–11 nov · `Sprint 5` 12–30 nov. (Sirve para la vista Roadmap; el milestone sigue siendo el oficial.)
+1. **Campo Sprint (Iteration)** — *Settings → New field → Iteration* → nombre `Sprint`. Crear 4 iteraciones y ajustar sus fechas: `Sprint 2` 2–14 oct · `Sprint 3` 15–28 oct · `Sprint 4` 29 oct–11 nov · `Sprint 5` 12–30 nov. (Sirve para la vista Roadmap; el milestone sigue siendo el oficial.)
 2. **Vistas:**
    - *Board — Sprint actual*: layout Board, agrupar por *Status*, filtro `milestone:"Sprint 2 — Mapa y movimiento"`. Columnas `Backlog · Por hacer · En curso · En revisión · Hecho` (editar las opciones del campo *Status*).
    - *Tabla — Pistas*: layout Table, agrupar por **Pista**, mostrar *Horas est.* con suma (*Field sum*).
@@ -385,7 +385,7 @@ git config commit.template .gitmessage
 
 Unity Hub → **Add → Add project from disk** → `C:\dev\tupac-amaru-ii-1780\TupacAmaru1780`. Si pide instalar un editor, instalar **esa versión exacta** (no aceptar *Upgrade*). Ejecutar las pruebas EditMode para confirmar.
 
-## 11. Primer día del Sprint 2 (jueves 1 oct): cómo se ve el flujo
+## 11. Primer día del Sprint 2 (viernes 2 oct): cómo se ve el flujo
 
 ```bash
 git switch develop && git pull

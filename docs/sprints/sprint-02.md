@@ -2,13 +2,13 @@
 
 | | |
 |---|---|
-| **Fechas** | **jue 1 – mié 14 oct 2026** (14 días) · plan v2.1 (plazo 30 nov) |
+| **Fechas** | **vie 2 – mié 14 oct 2026** (13 días) · plan v2.1 (plazo 30 nov) |
 | **Objetivo del sprint** | *Las unidades se mueven por el mapa del escenario en greybox (~450 casillas por capas) con el panel de órdenes o el clic derecho, con costos de terreno, relieve y caminos, visión por relieve y niebla, y el jugador termina turnos en un calendario de 60.* **Arte:** *el pipeline Blender → Unity queda validado con un comunero animado y el kit de terreno v0.* |
 | **Hitos** | M1 — Prototipo del mapa · `v0.1.0` · **A1 — Pipeline de arte validado** |
-| **Planning** | jue 1 oct · **Review + retro** mié 14 oct |
+| **Planning** | vie 2 oct · **Review + retro** mié 14 oct |
 | **Milestone de GitHub** | `Sprint 2 — Mapa y movimiento` (vence 14 oct) |
 
-> Estimación: **S** ≤ ½ día · **M** ≈ 1 día · **L** 2–3 días. Capacidad: 14 días × 2 personas ≈ 28 días-persona, menos ~5 de arte ≈ **23 días-persona de código**.
+> Estimación: **S** ≤ ½ día · **M** ≈ 1 día · **L** 2–3 días. Capacidad: 13 días × 2 personas ≈ 26 días-persona, menos ~5 de arte ≈ **21 días-persona de código**.
 > Prioridad: **P0** entra sí o sí en M1 · **P1** si hay tiempo · **P2** solo si sobra.
 > Pruebas: IDs de `12_Plan_de_Pruebas_y_QA.md` §4 (tabla por sprint en §4.24). Números: `03_Balance`. Arquitectura: `11_TDD`.
 
@@ -42,7 +42,7 @@
 | T-02 | `chore(github): tablero, etiquetas y milestones` | Proceso | S | P0 | Hecho con `configurar_github.sh`; cerrar si ya está | — |
 | T-03 | `ci: pruebas EditMode automáticas en cada PR` | Proceso | M | P2 | ✅ Parcial: `domain-tests.yml` ya corre `dotnet test`. Pendiente opcional: GameCI | `chore/<n>-ci-tests` |
 
-**Total P0 de código:** ≈ **20 días-persona** frente a ~23 disponibles: hay un pequeño margen. El agente de código acelera el Dominio (tabla de abajo).
+**Total P0 de código:** ≈ **20 días-persona** frente a ~21 disponibles: hay un pequeño margen. El agente de código acelera el Dominio (tabla de abajo).
 
 ## Pista de arte 3D (hito A1, mié 14 oct)
 
@@ -74,7 +74,7 @@ Ver `AGENTS.md` y `docs/agentes/PROMPTS.md`. Una sesión del agente = un Issue. 
 
 ```text
 Código
-1 – 4 oct:    US-01 (Tile + MapDefinition) ─┬─► US-03 (A*) ──► US-05 (mover) ──► US-30 (panel de órdenes)
+2 – 4 oct:    US-01 (Tile + MapDefinition) ─┬─► US-03 (A*) ──► US-05 (mover) ──► US-30 (panel de órdenes)
               US-07 (EventBus)   D-02 (wireframes)
               US-02 (rejilla) + T-01 (cámara) ◄──┘   US-12 (editor) ──► D-04 (pintar el mapa)
 5 – 10 oct:   US-04 (unidades)   US-06 (visión + niebla)   US-08 (turno + calendario)   US-11 (HUD)
@@ -82,7 +82,7 @@ Código
 14 oct:       Build v0.1.0, review y retro
 
 Arte (en paralelo)
-1 – 6 oct:    ART-P01 paleta + ART-U00 malla base (Mixamo si hace falta)
+2 – 6 oct:    ART-P01 paleta + ART-U00 malla base (Mixamo si hace falta)
 7 – 10 oct:   rig + ANI-H01/H02 + ART-U01 comunero → prefab (prueba vertical)
 10 – 14 oct:  ART-P02 luz/cámara + kit de terreno v0
 ```

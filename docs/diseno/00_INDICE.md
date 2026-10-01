@@ -54,7 +54,7 @@
 |---|---|---|---|:-:|
 | **DA-05** | Rol del jugador: ¿encarna a Túpac Amaru II o es "el mando" rebelde? | El jugador es el mando rebelde; Túpac Amaru II es su unidad líder y Micaela la voz de la retaguardia | 01, 04, 06 | Media |
 | **DA-07** | Voces y quechua | Sin doblaje; quechua solo con hablante/DDC | 04, 05, 07, 08 | Baja |
-| **DA-08** | Fecha de entrega y roles | **Límite fijado por el equipo: lun 30 nov** (el curso dura hasta diciembre). Sprints: S1 cerró el **30 set**; S2 1–14 oct; S3 15–28 oct; S4 29 oct–11 nov; S5 12–30 nov. Pendiente: confirmar con el docente si hay entregas intermedias y asignar roles | 10 | Media |
+| **DA-08** | Fecha de entrega y roles | **Límite fijado por el equipo: lun 30 nov** (el curso dura hasta diciembre). Sprints: S1 cerró el **1 oct**; S2 2–14 oct; S3 15–28 oct; S4 29 oct–11 nov; S5 12–30 nov. Pendiente: confirmar con el docente si hay entregas intermedias y asignar roles | 10 | Media |
 | **DA-09** | ¿Sangarará como prólogo en texto? | Sí, solo texto | 04 | Baja |
 | **DA-10** | **Verificar [B]** (lista ampliada en `05_Lore`: armas de Tinta, tambo de Quiquijana, obraje de Pomacanchi, intimación al cabildo, trincheras, Avilés, orden de las localidades…) | Verificar en Walker/O'Phelan/BDPI; si no, formulaciones sin nombre | 04, 05, 06, 07, 08 | **Alta** |
 | **DA-13** | Evaluación educativa | Cuestionario pre/post de 5–8 ítems | 05, 10, 12 | Media |

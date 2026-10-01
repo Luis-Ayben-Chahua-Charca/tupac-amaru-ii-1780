@@ -80,7 +80,7 @@ Raíz: `Assets/_Project/Scripts/Domain/` · namespace `TupacAmaru.Domain.<Módul
 | `Objectives` | `ObjectiveState`, `ObjectiveSystem` | Objetivos v2 por fase 🔶 `DA-56` (§6.17) | S5 |
 | `State` | `GameState`, `GameStateHasher`, `InvariantChecker`, `DomainEvent` | Estado completo, hash para pruebas de determinismo, invariantes (§4.4, §9) | S2 |
 
-**Sprints (P-03 §1, `10_Plan`):** S2 1–14 oct (rejilla, editor de mapa, movimiento, visión/niebla, turno + calendario, panel de órdenes/clic derecho, cámara) · S3 15–28 oct (recursos, producción/trabajo en bucle, raciones, edificios, objetos, paneles de UI, caballos, arriero) · S4 29 oct–11 nov (combate, IA + visibilidad realista, reclutamiento, territorio, Animator, ocultación, líderes) · S5 12–30 nov (eventos del calendario, finales, objetivos, narrativa, audio, menús, QA, entrega). Hitos: **M1** 14 oct · **M2** 28 oct · **M3** 11 nov · **M4** 22 nov (congelamiento) · **M5** 30 nov.
+**Sprints (P-03 §1, `10_Plan`):** S2 2–14 oct (rejilla, editor de mapa, movimiento, visión/niebla, turno + calendario, panel de órdenes/clic derecho, cámara) · S3 15–28 oct (recursos, producción/trabajo en bucle, raciones, edificios, objetos, paneles de UI, caballos, arriero) · S4 29 oct–11 nov (combate, IA + visibilidad realista, reclutamiento, territorio, Animator, ocultación, líderes) · S5 12–30 nov (eventos del calendario, finales, objetivos, narrativa, audio, menús, QA, entrega). Hitos: **M1** 14 oct · **M2** 28 oct · **M3** 11 nov · **M4** 22 nov (congelamiento) · **M5** 30 nov.
 
 ### 3.3 Capa Core (`TupacAmaru.Core.*`)
 | Clase | Namespace | Papel |

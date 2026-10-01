@@ -244,7 +244,7 @@ IDs alineados con `08_Identidad_Sonora` §4 (AUD-Sxx = S-xx).
 Cada fila es un Issue de GitHub con la etiqueta `track:arte`, el campo *Horas est.* y el milestone del hito A1–A3 (`10_Plan` §1b). Título: `art(<ámbito>): <nombre>`.
 **(30-09-2026): integra P-03.** Plan rehecho para la entrega del **lun 30 nov**: 4 sprints (S2–S5), A2 partido en dos sprints y los antiguos **P1 ⬇** de vuelta a P0 con su modelo propio.
 
-### 9.1 Sprint 2 → A1 (jue 1 – **mié 14 oct**) · ~2,5 h/día
+### 9.1 Sprint 2 → A1 (vie 2 – **mié 14 oct**) · ~2,5 h/día
 Pipeline validado, malla base + rig, comunero con `idle`/`walk`, kit de terreno v0.
 
 | ID | Título propuesto del issue | Horas | Prio |

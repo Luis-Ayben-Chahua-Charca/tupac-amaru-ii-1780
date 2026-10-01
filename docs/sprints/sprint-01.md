@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Fechas** | lun 7 set – **mié 30 set 2026** (24 días; extendido desde el 20 set) |
+| **Fechas** | lun 7 set – **jue 1 oct 2026** (25 días; extendido desde el 20 set) |
 | **Objetivo** | Documentación de diseño completa (v1 y diseño v2), repositorio y proyecto Unity listos para implementar por sprints |
 | **Hito** | M0 — Documentación · `v0.0.1` |
-| **Estado** | ✅ Cerrado el **30-09-2026**, con la planificación prácticamente completa (diseño v2 + P-03) |
+| **Estado** | ✅ Cerrado el **01-10-2026**, con la planificación prácticamente completa (diseño v2 + P-03) |
 
 ## Resultado (review)
 
@@ -24,8 +24,8 @@
 
 ## Replanificación decidida en la review
 - 26 set: el Sprint 1 debía cerrar, pero se extendió para cerrar el diseño completo (P-01, P-02).
-- **30 set: el Sprint 1 cierra** con el diseño v2 y P-03 integrados. El equipo fija el **límite del proyecto el lun 30 nov** (el curso dura hasta diciembre).
-- Plan v2.1: **S2 1–14 oct · S3 15–28 oct · S4 29 oct–11 nov · S5 12–30 nov** (`10_Plan_de_Produccion` §3–§4).
+- 30 set: diseño v2 y P-03 integrados. **1 oct: el Sprint 1 cierra** (la actualización de GitHub se completó ese día). El equipo fija el **límite del proyecto el lun 30 nov** (el curso dura hasta diciembre).
+- Plan v2.1: **S2 2–14 oct · S3 15–28 oct · S4 29 oct–11 nov · S5 12–30 nov** (`10_Plan_de_Produccion` §3–§4).
 - La rejilla hex se trata como *carry-over* prioritario (P0) del Sprint 2.
 
 ## Retrospectiva

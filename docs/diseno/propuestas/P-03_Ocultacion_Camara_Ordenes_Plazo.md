@@ -9,13 +9,13 @@
 
 ## 1. Nuevo plazo (DA-08)
 - El curso dura hasta diciembre; el equipo fija como **límite el lunes 30 de noviembre de 2026**.
-- El **Sprint 1 cierra hoy, miércoles 30 set**, con la planificación prácticamente completa (diseño v2 + esta propuesta).
+- El **Sprint 1 cierra el jueves 1 oct** (se corrió un día), con la planificación prácticamente completa (diseño v2 + esta propuesta).
 - Quedan 61 días → **4 sprints de 14 días** y un **Sprint 5 de 19 días** que incluye QA y entrega.
 
 | Sprint | Fechas | Hitos de código | Hitos de arte |
 |---|---|---|---|
-| 1 — Fundamentos y diseño | lun 7 – **mié 30 set** ✅ | M0 `v0.0.1` (+ `v0.0.2` opcional con el diseño v2) | — |
-| 2 — Mapa y movimiento | jue 1 – mié 14 oct | **M1** 14 oct `v0.1.0` | **A1** 14 oct (pipeline) |
+| 1 — Fundamentos y diseño | lun 7 set – **jue 1 oct** ✅ | M0 `v0.0.1` (+ `v0.0.2` opcional con el diseño v2) | — |
+| 2 — Mapa y movimiento | vie 2 – mié 14 oct | **M1** 14 oct `v0.1.0` | **A1** 14 oct (pipeline) |
 | 3 — Economía y logística | jue 15 – mié 28 oct | **M2** 28 oct `v0.2.0` | A2 (1.ª parte: props, líderes rebeldes, edificios de economía) |
 | 4 — Combate, IA y reclutamiento | jue 29 oct – mié 11 nov | **M3** 11 nov `v0.3.0` | **A2** 11 nov (elenco completo: caballos, realistas) |
 | 5 — Campaña, finales y entrega | jue 12 – lun 30 nov | **M4** dom 22 nov `v0.9.0` (congelamiento) · **M5** 30 nov `v1.0.0` | **A3** 22 nov (mundo; congelamiento de arte) |

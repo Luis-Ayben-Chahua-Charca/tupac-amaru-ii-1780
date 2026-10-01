@@ -2,7 +2,7 @@
 # =============================================================================
 #  Replanificación del 30-09-2026 (diseño v2 + P-03, plan v2.1, entrega 30 nov)
 #  SIN borrar nada:
-#   1. Milestones: Sprint 1 cerrado el 30 set; nombres y fechas nuevas de los
+#   1. Milestones: Sprint 1 cerrado el 1 oct; nombres y fechas nuevas de los
 #      Sprints 2–4 y creación del Sprint 5
 #   2. Issues existentes: se buscan por su ID al inicio del cuerpo ("US-01 · …")
 #      y se editan (título, cuerpo, etiquetas de prioridad, milestone)
@@ -68,8 +68,8 @@ ms_upsert() { # n | vence (UTC) | descripción | estado
   fi
 }
 echo "Milestones..."
-ms_upsert 1 "2026-09-30T23:00:00Z" "M0 · v0.0.1 · 7 – 30 set · documentación y diseño v2 (P-01, P-02, P-03), repositorio, proyecto Unity" "open"   # se cierra al final (tras editar D-03)
-ms_upsert 2 "2026-10-14T23:00:00Z" "M1 · v0.1.0 · A1 · 1 – 14 oct · casilla por capas, editor y mapa del escenario, cámara, movimiento, panel de órdenes, visión, turno y calendario" "open"
+ms_upsert 1 "2026-10-01T23:00:00Z" "M0 · v0.0.1 · 7 set – 1 oct · documentación y diseño v2 (P-01, P-02, P-03), repositorio, proyecto Unity" "open"   # se cierra al final (tras editar D-03)
+ms_upsert 2 "2026-10-14T23:00:00Z" "M1 · v0.1.0 · A1 · 2 – 14 oct · casilla por capas, editor y mapa del escenario, cámara, movimiento, panel de órdenes, visión, turno y calendario" "open"
 ms_upsert 3 "2026-10-28T23:00:00Z" "M2 · v0.2.0 · 15 – 28 oct · recursos, trabajo en bucle, producción, raciones, edificios, equipar, caballos, arriero" "open"
 ms_upsert 4 "2026-11-11T23:00:00Z" "M3 · v0.3.0 · A2 · 29 oct – 11 nov · combate, IA con visibilidad propia, ocultación, reclutamiento, líderes" "open"
 ms_upsert 5 "2026-11-30T23:00:00Z" "M4 + A3 (22 nov, congelamiento) · M5 v1.0.0 (30 nov) · 12 – 30 nov · calendario, finales, objetivos, guion, audio, menús, QA, entrega" "open"
@@ -164,7 +164,7 @@ A1="type:art,P1,area:content,track:arte"
 echo "Sprint 1..."
 upsert "D-03"  1 "docs(diseno): integrar P-01, P-02 y P-03 en los documentos 00–12" "type:docs,P0" "Docs" "S" "" "" "PR docs/diseno-v2 → develop"
 
-# ================================================================ Sprint 2 — Mapa y movimiento (1–14 oct)
+# ================================================================ Sprint 2 — Mapa y movimiento (2–14 oct)
 echo "Sprint 2..."
 upsert "US-01" 2 "feat(grid): casilla por capas y MapDefinition configurable" "$C,carry-over" "Código" "L" "" "M1" "Pruebas: TC-MAP-01…10, TC-MAP-12"
 upsert "US-12" 2 "feat(editor): editor de mapa con pincel por capas" "$U" "Código" "L" "" "M1" "Pruebas: TC-MAP-11, TC-MAP-13"
@@ -315,7 +315,7 @@ Listo: $EDITED Issues editados, $CREATED creados $([[ $DRY_RUN == 1 ]] && echo "
 No se tocó T-02 (cerrarlo a mano si ya está hecho). No se borró nada.
 
 A mano en GitHub → Projects → "$PROJECT_TITLE" (5 min):
-  1. Campo "Sprint" (Iteration), si lo creaste: 4 iteraciones 1–14 oct · 15–28 oct · 29 oct–11 nov · 12–30 nov.
+  1. Campo "Sprint" (Iteration), si lo creaste: 4 iteraciones 2–14 oct · 15–28 oct · 29 oct–11 nov · 12–30 nov.
   2. Vista Board: cambiar el filtro a  milestone:"${MS[2]}"
   3. Revisar en la vista Tabla que Pista / Estimación / Horas est. / Hito quedaron rellenos.
 MSG

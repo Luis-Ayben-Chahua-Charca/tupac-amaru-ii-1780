@@ -13,7 +13,7 @@
 | **Motor** | Unity 6 LTS (Universal 3D, URP) · C# |
 | **Arte** | 3D low-poly (Blender) con animaciones básicas |
 | **Plataforma** | PC (Windows) |
-| **Estado** | 🟢 Sprint 2 — *Mapa y movimiento* (1 – 14 oct 2026) · diseño completo (v2 + P-03) el 30 set · entrega **30 nov** |
+| **Estado** | 🟢 Sprint 2 — *Mapa y movimiento* (2 – 14 oct 2026) · diseño completo (v2 + P-03) · Sprint 1 cerrado el 1 oct · entrega **30 nov** |
 
 ---
 
@@ -71,8 +71,8 @@ Empiecen por el **[índice y registro de decisiones](docs/diseno/00_INDICE.md)**
 
 | Sprint | Fechas (2026) | Objetivo | Hito |
 |---|---|---|---|
-| 1 — Fundamentos y diseño | 7 – 30 set ✅ | Documentación y diseño v2, repositorio, proyecto Unity | M0 · `v0.0.1` |
-| **2 — Mapa y movimiento** | **1 – 14 oct** | Casilla por capas, editor de mapa, mapa del escenario, cámara, A*, panel de órdenes, visión y niebla, turno y calendario · *Arte:* prueba vertical | M1 · `v0.1.0` · A1 |
+| 1 — Fundamentos y diseño | 7 set – 1 oct ✅ | Documentación y diseño v2, repositorio, proyecto Unity | M0 · `v0.0.1` |
+| **2 — Mapa y movimiento** | **2 – 14 oct** | Casilla por capas, editor de mapa, mapa del escenario, cámara, A*, panel de órdenes, visión y niebla, turno y calendario · *Arte:* prueba vertical | M1 · `v0.1.0` · A1 |
 | 3 — Economía y logística | 15 – 28 oct | Recursos, trabajo en bucle, producción, raciones, edificios, equipar, caballos, arriero · *Arte:* props, líderes, edificios | M2 · `v0.2.0` |
 | 4 — Combate, IA y reclutamiento | 29 oct – 11 nov | Combate, IA con visibilidad propia, ocultación, reclutamiento, líderes · *Arte:* caballos, realistas, ilustraciones | M3 · `v0.3.0` · A2 |
 | 5 — Campaña, finales y entrega | 12 – 30 nov | Calendario y eventos, tomar el Cusco, finales, objetivos, guion, audio, QA · *Arte:* Cusco y mundo | M4 + A3 (22 nov) · **Entrega 30 nov** · `v1.0.0` |

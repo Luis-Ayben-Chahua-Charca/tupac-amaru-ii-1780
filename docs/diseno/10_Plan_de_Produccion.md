@@ -4,7 +4,7 @@
 
 > **Supuestos [D]:** equipo de 2 personas (Amaru GameDevs); metodología Scrum; **entrega final el lunes 30 de noviembre de 2026** (límite fijado por el equipo; el curso dura hasta diciembre — `DA-08`, P-03 §1).
 > **v1.1:** el Sprint 1 se extendió hasta el viernes 25 de setiembre; los Sprints 2–4 pasan a 12–13 días. Ver §4.
-> **v2.1 (30-09):** el plazo pasa al **30 nov**. El **Sprint 1 cierra hoy 30 set** (diseño v2 + P-03). Quedan **4 sprints de 14 días + un Sprint 5 de 19 días** con QA y entrega; los recursos de arte bajados a P1 vuelven a P0. Se suman explorador y ocultación, panel de órdenes y cámara (P-03).
+> **v2.1 (30-09):** el plazo pasa al **30 nov**. El **Sprint 1 cierra el 1 oct** (diseño v2 + P-03). Quedan **4 sprints de 14 días + un Sprint 5 de 19 días** con QA y entrega; los recursos de arte bajados a P1 vuelven a P0. Se suman explorador y ocultación, panel de órdenes y cámara (P-03).
 > **v2.0 (30-09, reemplazada por v2.1):** el Sprint 1 cerró el **sábado 26 set** (un día después de lo previsto) y el Sprint 2 empezó el **domingo 27 set**. Se integra el diseño v2 (P-01 + P-02): mapa de ~450 casillas, calendario de 60 turnos, logística y economía nuevas. Los Sprints 2–4 cambian de contenido (§3) y el alcance se ordena en 🟢 Núcleo / 🟡 Extensión / 🔵 Futuro.
 > **v1.2:** el juego pasa a **3D low-poly** (`DA-06` cerrada, `07_Biblia_de_Arte` v2.0). Se agrega una **pista de arte paralela** con hitos propios (§3b) y la gestión en **GitHub Projects** con un milestone por sprint (§1b).
 
@@ -39,7 +39,7 @@ Con solo 2 personas, todos rotan roles; asignar un **responsable principal** por
 
 | Elemento de GitHub | Uso en el proyecto |
 |---|---|
-| **Milestone por sprint** (repositorio) | `Sprint 1 — Fundamentos y diseño` (cerrado, 30 set) · `Sprint 2 — Mapa y movimiento` (14 oct) · `Sprint 3 — Economía y logística` (28 oct) · `Sprint 4 — Combate, IA y reclutamiento` (11 nov) · `Sprint 5 — Campaña, finales y entrega` (30 nov). **Todo issue pertenece a un milestone.** La barra de progreso del milestone es el *burndown* simplificado del sprint |
+| **Milestone por sprint** (repositorio) | `Sprint 1 — Fundamentos y diseño` (cerrado, 1 oct) · `Sprint 2 — Mapa y movimiento` (14 oct) · `Sprint 3 — Economía y logística` (28 oct) · `Sprint 4 — Combate, IA y reclutamiento` (11 nov) · `Sprint 5 — Campaña, finales y entrega` (30 nov). **Todo issue pertenece a un milestone.** La barra de progreso del milestone es el *burndown* simplificado del sprint |
 | **Issue** | Una historia, tarea, recurso de arte o bug. Título en formato Conventional Commits |
 | **Etiquetas** | `type:*` (feature, bug, docs, art, audio, data, chore) · `P0/P1/P2` · `area:*` · `track:codigo` / `track:arte` |
 | **Project (tablero)** `Tupac Amaru II 1780` | Vinculado al repositorio. Campos personalizados: **Pista** (Código · Arte 3D · Docs · QA), **Estimación** (S · M · L), **Horas est.** (número, para arte), **Hito** (M1…M5, A1…A3), **Sprint** (iteración, opcional para la vista *Roadmap*) |
@@ -55,7 +55,7 @@ Configuración paso a paso y script: `docs/guias/01_Configuracion_Repositorio_y_
 
 | Hito | Descripción | Criterio de aceptación | Fecha objetivo | Versión |
 |---|---|---|---|---|
-| **M0 — Documentación y diseño** | Documentos 00–12 (diseño v2 + P-03), repositorio, proyecto Unity | Diseño completo; proyecto que compila; pruebas EditMode en verde | **mié 30 set** ✅ | `v0.0.1` (+ `v0.0.2` opcional) |
+| **M0 — Documentación y diseño** | Documentos 00–12 (diseño v2 + P-03), repositorio, proyecto Unity | Diseño completo; proyecto que compila; pruebas EditMode en verde | **jue 1 oct** ✅ | `v0.0.1` (+ `v0.0.2` opcional) |
 | **M1 — Prototipo del mapa** | Casilla por capas, editor de mapa, mapa del escenario en greybox, cámara, movimiento, panel de órdenes, visión por relieve, niebla, turno y calendario | Se mueven unidades por el mapa del escenario con costos, órdenes y niebla; se termina turno (T/60); prueba de recorrido medida | **mié 14 oct** | `v0.1.0` |
 | **M2 — Economía y logística** | Recursos, trabajo en bucle, producción, raciones y abandono, edificios, equipamiento, caballos, arriero | Equipar, trabajar en bucle, fabricar, abastecer y montar funcionan y respetan sus turnos | **mié 28 oct** | `v0.2.0` |
 | **M3 — Ejército y enemigo** | Combate, IA con visibilidad propia y refuerzos, reclutamiento, control territorial, ocultación, líderes, Animator | Se juegan las fases 1 y 2 contra la IA (con placeholders donde falte arte) | **mié 11 nov** | `v0.3.0` |
@@ -74,18 +74,18 @@ Configuración paso a paso y script: `docs/guias/01_Configuracion_Repositorio_y_
 
 | Sprint | Inicio | Fin | Días | Código | Arte 3D |
 |---|---|---|---:|---|---|
-| **1 — Fundamentos y diseño** | lun 7 set | **mié 30 set** | 24 | Documentación v2, repositorio, proyecto Unity | Decisión de estilo 3D |
-| **2 — Mapa y movimiento** | **jue 1 oct** | mié 14 oct | 14 | M1 | A1 |
+| **1 — Fundamentos y diseño** | lun 7 set | **jue 1 oct** | 25 | Documentación v2, repositorio, proyecto Unity | Decisión de estilo 3D |
+| **2 — Mapa y movimiento** | **vie 2 oct** | mié 14 oct | 13 | M1 | A1 |
 | **3 — Economía y logística** | jue 15 oct | mié 28 oct | 14 | M2 | A2 (1.ª parte) |
 | **4 — Combate, IA y reclutamiento** | jue 29 oct | mié 11 nov | 14 | M3 | A2 |
 | **5 — Campaña, finales y entrega** | jue 12 nov | **lun 30 nov** | 19 | M4 (22 nov), M5 | A3 (22 nov) |
 
-### Sprint 1 — Fundamentos y diseño (7–30 set) · ✅ cerrado
+### Sprint 1 — Fundamentos y diseño (7 set – 1 oct) · ✅ cerrado
 - ✅ Documentación de diseño v1 (M0), repositorio, proyecto Unity 6 LTS (Universal 3D) con asmdef por capas, decisión 3D low-poly (`DA-06`).
 - ✅ Diseño v2 completo: propuestas P-01, P-02 y P-03 integradas en 00–12 (DA-21 a DA-61).
 - 🟡 Rejilla hex: solo la semilla (`HexCoord` + pruebas) → *carry-over* al Sprint 2.
 
-### Sprint 2 — Mapa y movimiento (1–14 oct)
+### Sprint 2 — Mapa y movimiento (2–14 oct)
 - **Código:** casilla por capas y `MapDefinition` · editor de mapa · rejilla 3D greybox con relieve y caminos · cámara (perspectiva fija, rotación 60°) · A* · mover con previsualización · **panel de órdenes y clic derecho** · visión por relieve y niebla · unidad compuesta · turno en 5 pasos y calendario · HUD · mapa del escenario y **prueba de recorrido** · wireframes → **M1 / `v0.1.0`**.
 - **Arte:** prueba vertical → **A1**. Backlog: `docs/sprints/sprint-02.md`.
 
@@ -131,6 +131,7 @@ Con el plazo al 30 nov la carga es razonable: ~17 días-persona P0 en el S2 (cap
 | 26-09-2026 | Sprint 1 cierra el 26 set (se corrió un día) | — |
 | 30-09-2026 | Diseño v2 (P-01 + P-02) integrado; sprints renombrados (plan v2.0, entrega 1 nov) | Cierre del marco completo del juego |
 | **30-09-2026** | **Plan v2.1:** plazo **30 nov** (el curso dura hasta diciembre). El **Sprint 1 cierra el 30 set** con la planificación completa. 5 sprints: S2 1–14 oct, S3 15–28 oct, S4 29 oct–11 nov, S5 12–30 nov. Arte P1 ⬇ vuelve a P0. P-03 (explorador y ocultación, panel de órdenes, cámara). Issues editados con `actualizar_sprint.sh` (sin borrar el Project) | Más tiempo disponible; menos riesgo |
+| **01-10-2026** | El Sprint 1 cierra el **jue 1 oct** (la actualización de GitHub se completó ese día); el Sprint 2 va del **vie 2 al mié 14 oct** (13 días). El resto del plan no cambia | Se corrió un día |
 
 ## 5. Diagrama de Gantt
 
@@ -142,10 +143,10 @@ gantt
     section Sprint 1
     Documentación y diseño v1 (M0)       :done, s1a, 2026-09-07, 2026-09-26
     Diseño v2 y P-03                     :done, s1c, 2026-09-27, 2026-09-30
-    Hito M0                              :milestone, 2026-09-30, 0d
+    Hito M0                              :milestone, 2026-10-01, 0d
     section Código S2
-    Casilla por capas y MapDefinition    :s2a, 2026-10-01, 2026-10-04
-    Editor de mapa y rejilla 3D          :s2b, 2026-10-01, 2026-10-06
+    Casilla por capas y MapDefinition    :s2a, 2026-10-02, 2026-10-04
+    Editor de mapa y rejilla 3D          :s2b, 2026-10-02, 2026-10-06
     Cámara, A*, mover, panel de órdenes  :s2c, 2026-10-03, 2026-10-09
     Visión, niebla, turno y calendario   :s2d, 2026-10-06, 2026-10-12
     Mapa del escenario y recorrido       :s2e, 2026-10-08, 2026-10-13
@@ -168,7 +169,7 @@ gantt
     Evaluación educativa                 :s5d, 2026-11-23, 2026-11-30
     Entrega (M5)                         :milestone, 2026-11-30, 0d
     section Arte 3D
-    Prueba vertical y kit de terreno     :a1, 2026-10-01, 2026-10-14
+    Prueba vertical y kit de terreno     :a1, 2026-10-02, 2026-10-14
     Hito A1                              :milestone, 2026-10-14, 0d
     Props, líderes, edificios de economía :a2, 2026-10-15, 2026-10-28
     Caballos, realistas, ilustraciones   :a3, 2026-10-29, 2026-11-11
