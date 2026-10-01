@@ -111,7 +111,7 @@ BREAKING CHANGE: hay que reasignar la duración en los 10 assets de Data/Interac
 |---|---|
 | `cambios` | `feat(grid): agrega vecinos de HexCoord` |
 | `Fix bug` | `fix(fog): recalcula visibilidad al terminar el movimiento` |
-| `feat: Agregué el HUD.` | `feat(hud): muestra comida, reclutas y suministros` |
+| `feat: Agregué el HUD.` | `feat(hud): muestra el turno, la fase y los recursos` |
 | `update docs` | `docs(plan): replanifica sprints 2-4 tras cerrar el sprint 1` |
 | `wip` | (no se sube; usar `git stash` o un commit local que se reescribe antes del PR) |
 

@@ -110,10 +110,10 @@ Después, lista como máximo 5 problemas ordenados por gravedad, con una sugeren
 ## 4. Cierre de sprint
 
 ```text
-Hoy cierra el Sprint <2> (<8 oct 2026>). Ya estoy en la rama docs/cierre-sprint-0<2>.
+Hoy cierra el Sprint <2> (<14 oct 2026>). Ya estoy en la rama docs/cierre-sprint-0<2>.
 Prepara la documentación de cierre editando archivos; no toques código, no hagas commits ni nada en GitHub.
 
-1. Con `gh issue list --milestone "<Sprint 2 — Núcleo jugable>" --state all`, arma la tabla de Review
+1. Con `gh issue list --milestone "Sprint 2 — Mapa y movimiento" --state all`, arma la tabla de Review
    de docs/sprints/sprint-0<2>.md (historia | estado | nota). Lo que quedó abierto se marca como
    carry-over.
 2. Deja la tabla de Retrospectiva con los encabezados y 3 preguntas guía; NO la llenes (la llenan
@@ -130,14 +130,14 @@ y texto del PR.
 
 ```text
 Lee docs/sprints/sprint-0<3>.md (backlog ya aprobado por el equipo). No crees nada en GitHub.
-Con gh issue list --milestone "<Sprint 3 — Casillas, campaña y eventos>" (solo lectura) revisa
+Con gh issue list --milestone "Sprint 3 — Economía y logística" (solo lectura) revisa
 cuáles ya existen para no duplicar.
 
 Genera el archivo docs/sprints/issues-sprint-0<3>.sh con un comando `gh issue create` por cada fila
 pendiente de las tablas de código y de arte:
 - --title = columna "Título" (formato Conventional Commits),
 - --label = type:*, prioridad, area:*, track:codigo o track:arte (y carry-over si aplica),
-- --milestone "<Sprint 3 — Casillas, campaña y eventos>",
+- --milestone "Sprint 3 — Economía y logística",
 - --body = ID, estimación u horas, pruebas TC-* y "Detalle en docs/sprints/sprint-0<3>.md".
 Sin firmas ni menciones a herramientas en títulos ni cuerpos.
 Muéstrame la lista resumida al final; yo reviso el script y lo ejecuto.

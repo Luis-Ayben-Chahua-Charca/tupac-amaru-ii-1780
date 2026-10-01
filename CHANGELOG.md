@@ -3,13 +3,22 @@
 Todos los cambios notables del proyecto se registran aquí.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado según [SemVer](https://semver.org/lang/es/) y el plan de hitos (`docs/diseno/10_Plan_de_Produccion.md` §2).
 
-## [Sin publicar] — Sprint 2 (26 set – 8 oct 2026)
+## [Sin publicar]
 
-### Por hacer
-- Rejilla hexagonal 3D, cámara RTS, movimiento con A*, niebla de guerra, turnos, `ActionQueue`, recursos y HUD básico (M1 → `v0.1.0`).
+### Por hacer — Sprint 2: Mapa y movimiento (2 – 14 oct 2026)
+- Casilla por capas, editor de mapa, mapa del escenario en greybox y prueba de recorrido, cámara, A*, panel de órdenes y clic derecho, visión por relieve y niebla, turno en 5 pasos y calendario (M1 → `v0.1.0`).
 - Arte: prueba vertical (textura-paleta, malla base con rig, comunero animado, kit de terreno v0) (A1).
 
-## [0.0.1] — 2026-09-25 — Sprint 1: Fundamentos (M0)
+### Cambiado — cierre del Sprint 1 (1 oct 2026)
+- **Diseño v2**: propuestas P-01, P-02 y P-03 integradas en `docs/diseno/00`–`12` (mapa de ~450 casillas por capas, calendario de 60 turnos en 3 fases, logística y economía, unidad = comunero + equipamiento + profesión, caballos, arriero, líderes, combate v2, control territorial, 2 vías para tomar el Cusco y 3 finales; explorador y ocultación, panel de órdenes, cámara).
+- Plan de producción v2.1: **entrega el 30 nov**; el Sprint 1 cierra el 1 oct; 5 sprints (S2 2–14 oct, S3 15–28 oct, S4 29 oct–11 nov, S5 12–30 nov).
+- `AGENTS.md`: resumen v2, RNG propio con semilla y punto fijo (`Fixed4`), visibilidad por bando, validación única de órdenes, invariantes I1–I22.
+
+### Agregado
+- `docs/guias/actualizar_sprint.sh`: edita milestones e Issues existentes, crea el Sprint 5 y los Issues nuevos, y rellena los campos del Project (con modo simulación).
+- `docs/sprints/sprint-03.md`, `sprint-04.md` y `sprint-05.md`; `docs/diseno/propuestas/` (P-01, P-02, P-03).
+
+## [0.0.1] — 2026-09-26 — Sprint 1: Fundamentos (M0)
 
 ### Agregado
 - Conjunto de documentación de diseño v1.1 (`docs/diseno/00` a `12`).
@@ -20,5 +29,5 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - `AGENTS.md`, `CLAUDE.md` y `docs/agentes/PROMPTS.md` para trabajar con agentes de código.
 
 ### Cambiado
-- Plan de producción v1.2: Sprint 1 extendido al 25 set; Sprints 2–4 de 12–13 días; entrega el 1 nov; pista de arte 3D con hitos A1–A3; GitHub Projects con un milestone por sprint.
+- Plan de producción v1.2: Sprint 1 extendido; Sprints 2–4 de 12–13 días; entrega prevista entonces el 1 nov (luego 30 nov, plan v2.1); pista de arte 3D con hitos A1–A3; GitHub Projects con un milestone por sprint.
 - Dirección de arte: de 2D plano a **3D low-poly** (Biblia de Arte v2.0, Lista de Recursos v2.0).

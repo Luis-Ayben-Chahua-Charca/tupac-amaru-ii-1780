@@ -8,12 +8,12 @@
 | | |
 |---|---|
 | **Género** | Estrategia por turnos · gestión de recursos · campaña por objetivos |
-| **Duración** | 30+ minutos · 1 mapa hexagonal · 3 actos · 8 objetivos |
+| **Duración** | 40–60 minutos · 1 mapa hexagonal de ~450 casillas · calendario de 60 turnos en 3 fases · 3 finales |
 | **Público** | Escolares de secundaria |
 | **Motor** | Unity 6 LTS (Universal 3D, URP) · C# |
 | **Arte** | 3D low-poly (Blender) con animaciones básicas |
 | **Plataforma** | PC (Windows) |
-| **Estado** | 🟢 Sprint 2 — *Núcleo jugable* (26 set – 8 oct 2026) |
+| **Estado** | 🟢 Sprint 2 — *Mapa y movimiento* (2 – 14 oct 2026) · diseño completo (v2 + P-03) · Sprint 1 cerrado el 1 oct · entrega **30 nov** |
 
 ---
 
@@ -71,10 +71,11 @@ Empiecen por el **[índice y registro de decisiones](docs/diseno/00_INDICE.md)**
 
 | Sprint | Fechas (2026) | Objetivo | Hito |
 |---|---|---|---|
-| 1 — Fundamentos | 7 – 25 set ✅ | Documentación, repositorio, proyecto Unity | M0 · `v0.0.1` |
-| **2 — Núcleo jugable** | **26 set – 8 oct** | Rejilla 3D, cámara, A*, niebla, turnos, recursos, HUD · *Arte:* prueba vertical | M1 · `v0.1.0` · A1 |
-| 3 — Casillas, campaña y eventos | 9 – 20 oct | Casillas-edificio, objetivos, eventos, combate, IA · *Arte:* unidades y animaciones | M2 (14 oct) · `v0.2.0` · A2 |
-| 4 — Contenido, pulido y pruebas | 21 oct – 1 nov | Campaña completa, audio, QA, playtests · *Arte:* edificios, Cusco, cinemáticas | M3 (24 oct) · M4 + A3 (29 oct) · **Entrega 1 nov** · `v1.0.0` |
+| 1 — Fundamentos y diseño | 7 set – 1 oct ✅ | Documentación y diseño v2, repositorio, proyecto Unity | M0 · `v0.0.1` |
+| **2 — Mapa y movimiento** | **2 – 14 oct** | Casilla por capas, editor de mapa, mapa del escenario, cámara, A*, panel de órdenes, visión y niebla, turno y calendario · *Arte:* prueba vertical | M1 · `v0.1.0` · A1 |
+| 3 — Economía y logística | 15 – 28 oct | Recursos, trabajo en bucle, producción, raciones, edificios, equipar, caballos, arriero · *Arte:* props, líderes, edificios | M2 · `v0.2.0` |
+| 4 — Combate, IA y reclutamiento | 29 oct – 11 nov | Combate, IA con visibilidad propia, ocultación, reclutamiento, líderes · *Arte:* caballos, realistas, ilustraciones | M3 · `v0.3.0` · A2 |
+| 5 — Campaña, finales y entrega | 12 – 30 nov | Calendario y eventos, tomar el Cusco, finales, objetivos, guion, audio, QA · *Arte:* Cusco y mundo | M4 + A3 (22 nov) · **Entrega 30 nov** · `v1.0.0` |
 
 Detalle en [`10_Plan_de_Produccion.md`](docs/diseno/10_Plan_de_Produccion.md) y backlog del sprint actual en [`docs/sprints/sprint-02.md`](docs/sprints/sprint-02.md). El seguimiento diario se hace en **GitHub Projects** (tablero *Tupac Amaru II 1780*), con un **milestone por sprint** y dos pistas: código y arte 3D.
 
@@ -84,7 +85,7 @@ Detalle en [`10_Plan_de_Produccion.md`](docs/diseno/10_Plan_de_Produccion.md) y 
 |---|---|---|
 | [Git](https://git-scm.com/) | 2.40+ | En Windows, Git for Windows incluye Git Bash |
 | [Git LFS](https://git-lfs.com/) | 3.x | `git lfs install` una vez por equipo |
-| [Unity Hub](https://unity.com/download) |  6000.6.2f1 | |
+| [Unity Hub](https://unity.com/download) | última | |
 | Unity Editor | **exactamente la de** `TupacAmaru1780/ProjectSettings/ProjectVersion.txt` | Unity 6 LTS · módulo *Windows Build Support* |
 | IDE | Visual Studio 2022 / Rider / VS Code | Con soporte de Unity |
 | [Blender](https://www.blender.org/) | 4.x LTS | Solo quien modela; exporta FBX a `Assets/_Project/Art/Models/` |

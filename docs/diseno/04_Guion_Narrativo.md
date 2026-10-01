@@ -1,10 +1,13 @@
 # 04 — Guion Narrativo
-**Proyecto:** Tupac Amaru II 1780 · **Versión:** 1.0 (borrador) · **Estado:** 🟡 en revisión
-**Depende de:** `01_GDD`, `02_LDD`, `05_Biblia_de_Lore`, `06_Fichas_de_Personajes`
+**Proyecto:** Tupac Amaru II 1780 · **Versión:** 2.0 (borrador) · **Estado:** 🟡 en revisión · **Fecha:** 30-09-2026
+**v2.0:** integra P-01 y P-02 (calendario de 60 turnos en 3 fases, hitos T0/T20/T40/T50/T60, 3 finales, textos de tutorial de las mecánicas nuevas).
+**(30-09-2026): integra P-03** — textos de explorador, Ocultarse, bosque que oculta y panel de órdenes (§6: TUT-11…TUT-14, N-04, TT-01, TT-02).
+**Depende de:** `01_GDD`, `02_LDD`, `03_Balance` (valores de efectos), `05_Biblia_de_Lore`, `06_Fichas_de_Personajes`
 
 > **Regla de honestidad textual:** todos los diálogos, briefings y cartas de este documento son **adaptaciones de los autores [D]**. **No son citas textuales** de personas históricas, salvo donde se indique expresamente y se haya verificado la fuente. En pantalla, las cartas llevan la marca *"Texto adaptado por los autores"*.
-> **Vocabulario prohibido:** ver `05_Biblia_de_Lore.md` §Vocabulario. No usar quechua decorativo sin revisión de un hablante (`DA-07`).
+> **Vocabulario prohibido:** ver `05_Biblia_de_Lore.md` §9. No usar quechua decorativo sin revisión de un hablante (`DA-07`). Las unidades y los líderes **se retiran**; nunca "mueren".
 > **Tono:** sobrio, sin música épica, sin puntaje. Público de secundaria.
+> **Números:** efectos según `03_Balance`; en pantalla se leen del asset (`{n}`).
 
 ---
 
@@ -18,17 +21,27 @@ Acotación: <indicación visual/sonora>
 Ficha: <ficha histórica asociada, si hay>
 ```
 
-Longitud máxima: briefings ≤ 60 palabras; fichas ≤ 80 palabras.
+Longitud máxima: briefings ≤ 60 palabras; fichas ≤ 80 palabras; tutoriales (`TUT-xx`), notificaciones (`N-xx`) y tooltips (`TT-xx`) ≤ 30 palabras. `{pueblo}`, `{líder}`, `{n}` son variables.
 
 ---
 
-## 1. Flujo de pantallas narrativas
+## 1. Flujo de pantallas y calendario
 
-`Menú → NOTA DE LOS AUTORES → Prólogo → Briefing Acto I → [partida con briefings por objetivo, cartas, fichas] → Briefing Acto II → … → Briefing Acto III → Cierre → Créditos`
+`Menú → Nota de los autores → Prólogo → E-00 Intimación (T0) → Fase 1 → E-01 Cartas (T20) → Fase 2 → E-03 (T40) → Fase 3 (E-05 en T50) → Final (F-01 / F-01b / F-02 / F-03) → Pantalla "Lo que ocurrió" → X-05 → Créditos`
+
+Calendario (`turnosPorFase` L = 20, configurable; hitos en fracciones de fase: con L = 15 caen en T15, T30, T37/38, T45) **[D]**: **T0** E-00 · **T16/T18** avisos E-01a/b · **T20** E-01c · **T40** E-03 · **T50** E-05 · **T60** F-01. Fecha en pantalla **solo por fase** (`DA-01`):
+
+| Fase | Turnos | Rótulo | Qué se juega |
+|---|---|---|---|
+| 1 — Reunir | T0–T19 | "Diciembre de 1780" | Explorar, equipar, cosechar, arrieros, reclutar |
+| 2 — Subir el valle | T20–T39 | "Fines de 1780" | Detectar posiciones, elegir ruta, llegar a las alturas |
+| 3 — El cerco | T40–T60 | "Enero de 1781" | Tomar el Cusco (2 vías) o sostener el cerco |
+
+Los rótulos siguen la ventana del escenario (`05_Lore` §1.3); no se muestran días.
 
 ## 2. Nota de los autores (obligatoria, antes de jugar)
 
-> Este juego es una **abstracción** de un episodio histórico. Los hechos —personajes, fechas, lugares y acontecimientos— provienen de fuentes académicas. Los **números, costos, plazos, unidades y reglas** son decisiones de los autores para convertir la historia en un sistema jugable. El mapa es un **esquema**, no un mapa histórico. Las cifras de combatientes son discutidas por los historiadores y aquí se simplifican. Tungasuca, Sangarará, Pomacanchi y Acomayo son pueblos que existen hoy.
+> Este juego es una **abstracción** de un episodio histórico. Los hechos —personajes, fechas, lugares y acontecimientos— provienen de fuentes académicas. Los **números, costos, plazos, unidades y reglas** son decisiones de los autores para convertir la historia en un sistema jugable. La campaña dura 60 turnos en tres fases y las fechas en pantalla son aproximadas. El mapa está **a escala libre**: es un esquema, no un mapa histórico. Las cifras de combatientes son discutidas por los historiadores y aquí se simplifican. Los finales que no coinciden con lo ocurrido se rotulan **"contrafactual"**. Tungasuca, Sangarará, Pomacanchi y Acomayo son pueblos que existen hoy.
 
 ## 3. Prólogo
 
@@ -40,31 +53,88 @@ Texto:
 Acotación: mapa esquemático con Tungasuca resaltada.
 Nota `DA-09`: si se decide incluir Sangarará como prólogo, esta es su única mención (texto, sin jugar la batalla ni mostrar el incendio del templo).
 
-## 4. Briefings por objetivo (voz principal: Micaela Bastidas)
+## 4. Hitos del calendario y eventos
 
-### Acto I — Reunir
+### E-00 — Intimación al Cusco (T0)
 
-**[B-01] Objetivo 1 — Explora los alrededores de Tungasuca**
-Disparo: inicio de partida.
-Voz: Micaela Bastidas *(adaptación)*.
-Texto: *"El ejército vuelve del sur. Antes de mover a nadie, hay que saber qué hay a nuestro alrededor. Envía a tu explorador."*
-Acotación: la niebla cubre el mapa; el explorador parpadea.
+**[E-00]** Disparo: T0, tras el prólogo.
+Locación: Tungasuca, base de mando. Voz: narrador; la carta aparece como documento con la marca *"Texto adaptado por los autores. No es una cita."*
+Texto (narrador): *"Túpac Amaru envía a un comunero al Cusco con una carta para el cabildo: pide la rendición de la ciudad."*
+Carta (adaptación **[D]**; base histórica **[B]**, verificar fecha y contenido — `05_Lore` §11):
+> *"Al cabildo de la ciudad del Cusco: por medio de este mensajero les pido que entreguen la ciudad. Espero su respuesta."*
 
-**[B-02] Objetivo 2 — Asegura la comida de la tropa**
-Disparo: objetivo 1 completado.
-Texto: *"Quien no come, regresa a su chacra. Trabaja las chacras y guarda reserva antes de pensar en marchar."*
+Texto (narrador, después): *"No hay respuesta."*
+Acotación: ilustración opcional (mensajero en el camino real); sin música.
+Regla: si no se verifica antes de la entrega, se muestra solo la línea del narrador, sin carta y con la marca *"Situación del juego"*; si se verifica, la carta se ajusta para no contradecir la fuente.
+
+**[B-00]** Disparo: tras E-00. Voz: Micaela Bastidas *(adaptación)*.
+Texto: *"Llegó la hora de tomar el Cusco. Prepárense y consigan información: qué pueblos nos acompañan, dónde están los realistas y cuánta comida tenemos."*
+
+### E-01 — Las cartas de Micaela (T20)
+
+Condición de preparación: la define `03_Balance` §3 (propuesta: ≥ 3 posiciones realistas descubiertas; ligada a los objetivos v2, 🔶 `DA-56`).
+
+**Aviso previo [E-01a]** (T16, solo si no hay preparación): mensajero. Texto: *"Llegan rumores de las chacras: hay quienes hablan de volver."*
+**Aviso previo [E-01b]** (T18, ídem): mensajero. Texto: *"Ya son varios los que hablan de volver a sus pueblos. En Tungasuca esperan noticias tuyas."*
+
+**Evento [E-01c]** (T20, llega siempre)
+Locación: Base de mando. Voz: Micaela Bastidas *(texto adaptado por los autores; inspirado en la carta del 6-XII-1780 **[A]**, no es cita)*.
+
+- **[E-01c-P] Variante "preparado"** (condición cumplida). Efecto: ninguno.
+> *"Me dicen que ya sabes dónde se mueven los realistas. Bien. Pero no te demores: la tropa no tiene mantenimiento para mucho tiempo y los pueblos esperan. Sigue hacia el Cusco."*
+
+- **[E-01c-N] Variante "no preparado"** (condición sin cumplir).
+> *"Han pasado los días y no sabemos dónde están los realistas. La tropa no tiene mantenimiento y comienza a volver a sus pueblos. Esa es la verdad, y no puedo callarla."*
+
+  Efecto (valores en `03_Balance` §3): **+2 de abandono** a todas las unidades desplegadas; −1 cupo en 2 pueblos. Línea de efecto: *"Las unidades fuera de la ciudad suman abandono. {pueblo} y {pueblo} enviarán menos gente."*
+
+Ficha: **Ficha 1** (en ambas variantes).
+Nota de fecha (visible en la ficha): *"En el juego estas noticias llegan en el turno 20; en la historia, Micaela escribió antes de este escenario."*
+
+### E-02 — Una unidad se retira a su pueblo (por abandono)
+Reemplaza al evento genérico "comida < 45 %" (el abandono ahora es por unidad).
+**[E-02a]** Aviso (abandono en {n} − 1): *"La unidad de {pueblo} habla de volver a su chacra."*
+**[E-02b]** Retiro: *"La unidad de {pueblo} se retira a su pueblo. {pueblo} tendrá un comunero menos para enviar."* La primera vez: Ficha 1.
+
+### E-03 — Más tropas se van y llegan rumores (T40)
+Disparo: T40, si el Cusco no fue tomado.
+Texto: *"Muchos llevan semanas lejos de sus chacras. Las unidades de {pueblo} y {pueblo} regresan a sus pueblos."*
+Texto (mensajero): *"Dicen que llegan tropas desde Lima. No se sabe cuántas ni cuándo."*
+Efecto (`03_Balance` §3): se retiran las 2 unidades con más abandono; aparece el aviso de refuerzos en el HUD.
+
+### E-04 — La excomunión (evento del pueblo)
+Disparo: primer pueblo con iglesia visitado. Carta de evento del pueblo; la iglesia es **solo visual** (no se usa, no se daña).
+Texto: *"El obispo del Cusco ha excomulgado a Túpac Amaru. En este pueblo la noticia ya se conoce."* Ficha 3.
+
+### E-05 — Llegan los refuerzos de Lima (T50)
+Disparo: T50, si el Cusco no fue tomado.
+Texto: *"Tropas regulares llegadas de Lima han entrado en el Cusco. Las manda {el coronel Gabriel de Avilés | el comandante de los refuerzos}."*
+Regla: el nombre solo se muestra si se verifica (**[B]**, `DA-10`); si no, la segunda opción.
+Efecto: aparecen Avilés y su tropa en la zona de ciudad (*Comandante del ejército realista*, `03_Balance` §5 y §10.4). Ficha 6.
+
+## 5. Briefings por fase (voz principal: Micaela Bastidas)
+
+> 🔶 `DA-56`: los objetivos v2 por fase están en propuesta en `02_LDD`. Las claves B-01…B-08 se conservan; sus disparos ("objetivo N completado") se reasignan cuando se cierre.
+
+### Fase 1 — Reunir (T0–T19)
+
+**[B-01] Explora los alrededores de Tungasuca**
+Disparo: tras B-00.
+Texto: *"El ejército vuelve del sur. Antes de mover a nadie, hay que saber qué hay a nuestro alrededor. Envía a alguien a mirar el valle."*
+Acotación: la niebla cubre el mapa.
+
+**[B-02] Asegura la comida de la tropa**
+Texto: *"Quien no come, regresa a su chacra. Pon comuneros con taclla en las chacras y guarda reserva antes de pensar en marchar."*
 Acotación: resalta casillas de chacra.
 
-**[B-03] Objetivo 3 — Recluta una fuerza inicial**
-Disparo: objetivo 2 completado.
-Texto: *"Los pueblos tienen gente, pero no infinita. Cada comunero que se pierde es una familia de un pueblo que ya no envía a más."*
-Acotación: se muestran los cupos de los pueblos. *(Introduce la regla de pérdida permanente.)*
+**[B-03] Reúne gente de los pueblos**
+Texto: *"Los pueblos tienen gente, pero no infinita. Visítalos: quien llega a su lado puede sumarlos. Cada comunero que se pierde es una familia de un pueblo que ya no envía a más."*
+Acotación: se muestran los cupos de los pueblos. *(Introduce la pérdida permanente.)*
 
-**[B-04] Objetivo 4 — Visita Pomacanchi y Acomayo**
-Disparo: objetivo 3 completado.
+**[B-04] Visita Pomacanchi y Acomayo**
 Texto: *"Nuestros capitanes en Pomacanchi y en Acomayo tienen noticias. Ve a escucharlas."*
 
-**[C-04a] Capitán en Pomacanchi** *(personaje: capitán local; nombre histórico **[B]**: Tomás Guaca — confirmar en Walker antes de usar el nombre)*
+**[C-04a] Capitán en Pomacanchi** *(nombre histórico **[B]**: Tomás Guaca — confirmar en Walker antes de usarlo)*
 Disparo: entrar en Pomacanchi.
 Texto: *"La gente se está yendo por falta de alimento. Si no hay comida, no hay ejército."*
 
@@ -74,61 +144,61 @@ Texto: *"Faltan armas. Los que tienen fusiles son pocos; los demás pelean con h
 
 🔶 `DA-10`: si no se verifica en la edición del IEP de Walker, **usar "un capitán" sin nombre**.
 
-### Acto II — Subir el valle
+### Fase 2 — Subir el valle (T20–T39)
 
-**[B-05] Objetivo 5 — Localiza las posiciones realistas**
-Disparo: objetivo 4 completado.
+**[B-05] Localiza las posiciones realistas**
 Texto: *"El Cusco sabe que vamos. Sus vigías y su caballería se mueven por el valle. Encuéntralos antes de que nos encuentren."*
-Acotación: contador 0/3 visible.
+Acotación: contador de posiciones visible (la misma cuenta decide la variante de E-01c).
 
-**[B-06] Objetivo 6 — Elige tu ruta**
-Disparo: objetivo 5 en curso o completado, al llegar a Quiquijana.
+**[B-06] Elige tu ruta**
+Disparo: al llegar a Quiquijana.
 Texto: *"El camino real es rápido, pero se ve desde lejos. La puna es lenta, pero esconde. Elige."*
 
-**[B-07] Objetivo 7 — Alcanza las alturas sobre el Cusco**
-Disparo: objetivo 6 completado.
+**[B-07] Alcanza las alturas sobre el Cusco**
 Texto: *"Desde el Picchu se domina la ciudad. Si llegas ahí con fuerza, el Cusco tendrá que decidir."*
 
-### Acto III — El cerco
+### Fase 3 — El cerco (T40–T60)
 
-**[B-08] Objetivo 8 — Resuelve el cerco**
-Disparo: ocupar Picchu.
-Texto: *"Tienes tres caminos: asaltar, cortar el abasto o parlamentar. Cada uno tiene un precio, y el tiempo ya no juega a tu favor."*
-Acotación: aparece el contador de refuerzos si ya se disparó el evento.
+**[B-08] Toma el Cusco**
+Disparo: ocupar Picchu o entrar en la zona de ciudad.
+Texto: *"Hay dos maneras de tomar la ciudad: llegar a la plaza cuando casi no queden realistas, o no dejar ninguno en ella. El tiempo ya no juega a tu favor."*
+Acotación: contador de turnos restantes. *(Sin vía de negociación: `DA-03` cerrada.)*
 
-## 5. Eventos forzados
+## 6. Tutoriales y notificaciones
 
-### E-01 — Las cartas de Micaela (turno 20 si objetivo 5 sin cumplir)
+Una sola vez por partida, desactivables. Voz: narrador. **[D]**
 
-**Aviso previo [E-01a]** (T16): mensajero. Texto: *"Llegan rumores de las chacras: hay quienes hablan de volver."*
-**Aviso previo [E-01b]** (T18): mensajero. Texto: *"Ya son varios los que hablan de volver a sus pueblos. En Tungasuca esperan noticias tuyas."*
+| Clave | Disparo | Texto |
+|---|---|---|
+| TUT-01 Equipar | Unidad a ≤ 1 casilla del Depósito | *"Cada comunero lleva una sola herramienta o arma. En el Depósito elige cuál: taclla, lazo, lanza, huaraca… Lo que lleva decide qué puede hacer."* |
+| TUT-02 Trabajo en bucle | Unidad con herramienta junto a chacra, corral, bosque u obraje | *"Asígnala a la casilla y trabajará sola, ciclo tras ciclo, hasta que la cambies. Si la mueves, pierde lo avanzado del ciclo."* |
+| TUT-03 Arriero | Primeras alforjas y animal de carga disponibles | *"Un comunero con alforjas y una mula o un burro es arriero: lleva raciones a las unidades lejanas y se las reparte."* |
+| TUT-03b Tambo | Arriero en un tambo | *"Desde el tambo, un arriero puede ir por pólvora; vuelve en unos turnos. También lleva caballos en reata al Establo."* |
+| TUT-04 Reclutar | Primeros comuneros neutrales visibles | *"Hay comuneros en este pueblo. Lleva una unidad a su lado para que se sumen; marcharán solos a Tinta."* |
+| TUT-05 Convocar | Tomasa Tito Condemayta en un pueblo neutral | *"Tomasa Tito Condemayta puede convocar al pueblo: se suman comuneros y el pueblo queda aliado, enviando gente a Tinta cada cierto tiempo."* |
+| TUT-06 Montar / desmontar | Unidad en el Establo o junto a un caballo ensillado | *"Montar da más movimiento. Al desmontar, el caballo queda en la casilla: otra unidad puede usarlo, o los realistas capturarlo si nadie lo cuida. Túpac Amaru cambia de habilidad."* |
+| TUT-07 Raciones | Primera unidad fuera de la zona de ciudad | *"Fuera de la ciudad, cada unidad come de lo que carga. Sin raciones avanza una sola casilla por turno. Vuelve al Depósito o busca a un arriero."* |
+| TUT-08 Abandono | Primer forrajeo o primer turno sin víveres | *"Forrajear da algo de comida, pero sube el abandono. Si llega al límite, la unidad regresa a su pueblo. Solo las raciones del mando lo reinician."* |
+| TUT-09 Micaela | Primera selección de Micaela | *"Micaela Bastidas apoya a quienes están cerca con un modo a la vez: producción, recolección o suministros. Cambiar de modo usa su turno."* |
+| TUT-10 Tomar la plaza | Túpac Amaru en la zona de ciudad del Cusco | *"Con Túpac Amaru en la Plaza de Armas y menos de dos unidades realistas en la ciudad, puedes tomarla. También cae si no queda ninguna."* |
+| TUT-11 Explorador | Primer equipo de explorador en el Depósito | *"Con manta oscura, soga y morral, un comunero es explorador: ve más lejos y se mueve más, pero no lleva arma. Puede ocultarse."* |
+| TUT-12 Ocultarse | Primera selección de un explorador con víveres | *"Pulsa O para ocultarte: el enemigo no te verá mientras tengas víveres. Te descubren si un enemigo llega a tu lado, si atacas o si forrajeas."* |
+| TUT-13 Bosque | Primera unidad propia en una casilla de bosque | *"El bosque esconde a quien está dentro, sea de un bando o del otro, salvo que alguien llegue a su lado o dispare desde él. Los realistas también lo usan."* |
+| TUT-14 Panel de órdenes | Primera selección de una unidad | *"Abajo a la derecha están las órdenes de la unidad, cada una con su tecla. Clic derecho: acción por defecto (mover, atacar, montar…). Esc cancela."* |
+| N-01 Cusco tomado | Vía A / vía B (`01_GDD`) | A: *"Túpac Amaru está en la Plaza de Armas. La ciudad queda en manos del ejército rebelde."* · B: *"No quedan fuerzas realistas en la ciudad."* |
+| N-02 Líder se retira | Líder a 0 PV | *"{líder} se retira a Tinta. Volverá en {n} turnos."* |
+| N-03 Movilización | Pumacahua usa la habilidad | *"Mateo Pumacahua, cacique de Chinchero, llama a sus auxiliares a la ciudad."* |
+| N-04 Revelado | Una unidad propia oculta es descubierta | *"La unidad de {pueblo} ha sido descubierta."* |
+| TT-01 Ocultarse (deshabilitado) | Tooltip del botón **O** sin víveres | *"Sin víveres no puede ocultarse. Vuelve al Depósito o busca a un arriero."* |
+| TT-02 Bosque | Tooltip de una casilla de bosque | *"Bosque: +{n} defensa y madera. Oculta a las unidades que están dentro."* |
 
-**Evento [E-01c]** (T20)
-Locación: Base de mando. Voz: Micaela Bastidas *(texto adaptado por los autores; inspirado en la carta del 6-XII-1780 **[A]**, no es cita)*.
-Texto:
-> *"Han pasado los días y no sabemos dónde están los realistas. La tropa no tiene mantenimiento y comienza a volver a sus pueblos. Esa es la verdad, y no puedo callarla. Por si sirve: uno de nuestros mensajeros vio un puesto realista."*
+**Eliminados en v2.0:** reclutar con comida, vía de negociación, "se revela 1 posición" (E-01c), "−3 comuneros" (E-02), avisos T27/T29 y evento T32, X-04 (→ F-01b).
 
-Efecto: −3 comuneros; −1 cupo en 2 pueblos; se revela 1 posición.
-Ficha: **Ficha 1**.
-Nota de fecha (visible en la ficha): *"En el juego estas noticias llegan cuando el jugador tarda; en la historia, Micaela escribió antes de este escenario."*
-
-### E-02 — Los soldados se van a sus pueblos (por condición)
-**Aviso:** comida < 45 %. Texto: *"La reserva baja. Los hombres murmuran."*
-**Evento:** pantalla de texto: *"Sin alimento suficiente, parte de la tropa regresa a sus chacras."* Ficha 1.
-
-### E-03 — Los refuerzos de Lima (T32 o por detección)
-**Aviso T27:** *"Un mensajero dice que llegan tropas desde Lima. No se sabe cuántas."*
-**Aviso T29:** *"Las tropas de Lima están cerca del Cusco."*
-**Evento:** *"Tropas regulares han entrado en el Cusco."* Ficha 6.
-
-### E-04 — La excomunión (primer pueblo con iglesia)
-Texto: *"El obispo del Cusco ha excomulgado a Túpac Amaru. En este pueblo la noticia ya se conoce."* Ficha 3.
-
-## 6. Fichas históricas (texto base)
+## 7. Fichas históricas (texto base)
 
 Cada ficha muestra: título, texto (< 80 palabras), "Qué enseña" y "Fuente" con su nivel. **Reutilizadas del dossier histórico; revisar antes de publicar.**
 
-**FICHA 1 — "Los soldados se van a sus pueblos"** · Disparo: comida < 30 % o 3 turnos sin avanzar (o evento E-01).
+**FICHA 1 — "Los soldados se van a sus pueblos"** · Disparo: primera unidad que se retira por abandono (E-02b) o E-01c.
 > Micaela Bastidas escribe a Túpac Amaru el 6 de diciembre de 1780 y le reprocha la demora: los soldados carecen de mantenimiento y se vuelven a sus pueblos. No manda un ejército profesional. Manda comuneros que dejaron sus chacras y que, si no comen, regresan a ellas. Alimentar a la tropa no es un detalle logístico: es la condición para que la tropa exista.
 
 Enseña: un ejército campesino tiene un límite de tiempo que no depende del enemigo. Fuente: carta de Micaela Bastidas, 6-XII-1780, en Loayza (1945); Walker (2024). **[A]**
@@ -138,12 +208,12 @@ Enseña: un ejército campesino tiene un límite de tiempo que no depende del en
 
 Fuente: Vega (2017), pp. 23–25. **[A]**
 
-**FICHA 3 — "La excomunión"** · Disparo: primer pueblo con iglesia.
+**FICHA 3 — "La excomunión"** · Disparo: E-04.
 > Después de Sangarará, el obispo del Cusco Juan Manuel Moscoso y Peralta excomulgó a Túpac Amaru. El golpe fue grave: sus proclamas invocaban la fe católica y sus seguidores eran creyentes. Las autoridades difundieron además que los rebeldes quemaban iglesias. La guerra también se libró desde el púlpito.
 
 Fuente: Vega (2017), p. 16; Walker (2015). **[A]**
 
-**FICHA 4 — "Indios en los dos bandos"** · Disparo: primer contacto con auxiliares realistas.
+**FICHA 4 — "Indios en los dos bandos"** · Disparo: primer contacto con auxiliares realistas o primera Movilización (N-03), lo que ocurra antes.
 > Muchas comunidades y curacas combatieron del lado del rey. Mateo Pumacahua, cacique de Chinchero, fue uno de los jefes realistas más eficaces. No fue simple traición: para un comunero, el campo de batalla era también su campo de cultivo, y elegir bando era una decisión política y de supervivencia. En buena parte, esta fue una guerra entre indígenas.
 
 Fuente: Vega (2017), pp. 17 y 34. **[A]**
@@ -153,16 +223,33 @@ Fuente: Vega (2017), pp. 17 y 34. **[A]**
 
 Fuente: Vega (2017), pp. 26–28. **[A]**
 
-**FICHA 6 — "Los refuerzos de Lima"** · Disparo: evento E-03.
+**FICHA 6 — "Los refuerzos de Lima"** · Disparo: E-05.
 > Mientras el ejército rebelde crecía, el virrey Jáuregui y el visitador Areche movilizaban tropas desde Lima. Al Cusco llegaron unos mil trescientos hombres de tropa regular, que se sumaron a cerca de tres mil defensores y a miles de auxiliares indígenas. La demora rebelde le dio tiempo al Estado colonial. En esta guerra, el tiempo jugaba para la ciudad.
 
 Fuente: Campbell (1976), recogido en Vega (2017). **[A]**
 
 **Ficha de reserva — "El cura de Urcos"** (**[B]**): solo si se verifica en Walker. Enlaza con la mecánica de detección.
 
-## 7. Cierre
+## 8. Finales y cierre
 
-**[X-01] Columna "Lo que ocurrió"** (todas las variantes):
+Secuencia: **pantalla del final** (ilustración o cinemática opcional + rótulo + texto) → **pantalla de 2 columnas**: izquierda *"Tu campaña"* (turnos, unidades que se retiraron, turnos sin víveres, pueblos aliados, unidades finales), derecha *"Lo que ocurrió"* (X-01 + X-02) → X-05 → Créditos. Ningún final muestra muertes ni daño a la ciudad.
+
+**[F-01] Final histórico** · Disparo: T60 sin tomar el Cusco. Rótulo: **"Final histórico"**.
+> El calendario se agotó y el Cusco sigue en manos realistas. La ciudad, con sus defensores, sus auxiliares indígenas y las tropas llegadas de Lima, resistió. El cerco se levanta y el ejército rebelde se retira. Viviste lo que vivió el ejército rebelde. Mira qué decisiones pesaron más.
+
+**[F-01b] Final histórico — "El ejército se disolvió antes de llegar"** · Disparo: final anticipado (ejército bajo el mínimo de `03_Balance` §3, `DA-41`). Rótulo: **"Final histórico"**.
+> Tu ejército se disolvió antes de llegar. Sin comida y lejos de sus chacras, los comuneros regresaron a sus pueblos. Es, en cierto modo, lo que la historia le pidió a Túpac Amaru que evitara: comer, informarse, llegar a tiempo. Mira qué decisión pesó más.
+
+**[F-02] Final alternativo (contrafactual) — "Rápido y decidido"** · Disparo: Cusco tomado antes de T40. Rótulo: **"Final alternativo (contrafactual)"**.
+> Lo lograste: actuaste rápido, como pedía Micaela Bastidas, y la defensa de la ciudad cedió antes de que llegaran los refuerzos de Lima. Las fuerzas realistas se retiran y el Cusco, intacto, queda en manos del ejército rebelde. + X-03.
+
+**[F-03] Final alternativo (contrafactual) — "La batalla del Cusco"** · Disparo: Cusco tomado entre T40 y T60 (`DA-39`). Rótulo: **"Final alternativo (contrafactual)"**.
+> Lo lograste: tras una lucha larga, tu logística y tu estrategia sostuvieron al ejército aun con los refuerzos de Lima en camino o ya en la ciudad. Las fuerzas realistas se retiran y el Cusco, intacto, queda en manos del ejército rebelde. + X-03.
+
+**[X-03] Línea común de los finales contrafactuales**
+> **Esto no ocurrió.** Mira a la derecha lo que sí pasó, y vuelve atrás a tus turnos de hambre y al momento en que decidiste esperar. Los historiadores llevan doscientos años discutiendo por qué él esperó.
+
+**[X-01] Columna "Lo que ocurrió"** (todos los finales):
 > José Gabriel Condorcanqui llegó a las alturas del Cusco a comienzos de enero de 1781, con un ejército mucho mayor que el de la ciudad. No asaltó. El 1 de enero habían entrado los refuerzos llegados de Lima; el 2, su vanguardia fue destruida en Saylla. El 10 u 11 de enero levantó el cerco y se retiró. Nunca volvió a estar tan cerca.
 
 *(Fechas del 1 y 2 de enero: **[B]**, verificar.)*
@@ -170,32 +257,27 @@ Fuente: Campbell (1976), recogido en Vega (2017). **[A]**
 **[X-02] Párrafo sobrio de consecuencias** (sin imágenes ni detalle del suplicio):
 > El 5 y 6 de abril de 1781 fue derrotado en Combapata y Checacupe. El 6 de abril fue entregado a las autoridades en Langui. El 18 de mayo fue ejecutado en la Plaza de Armas del Cusco junto a Micaela Bastidas, Tomasa Tito Condemayta y otros. **La rebelión no terminó ahí:** Diego Cristóbal Túpac Amaru la llevó al Collao y tomó Puno en mayo de 1781; en el altiplano aymara, Túpac Katari cercó La Paz. Los últimos jefes fueron ejecutados en 1783.
 
-**[X-03] Variante — Victoria del jugador**
-> **Si ganaste, ganaste algo que no ocurrió.** Vuelve atrás y mira tus turnos de hambre, tus desertores y el momento en que decidiste esperar. Los historiadores llevan doscientos años discutiendo por qué él esperó.
-
-**[X-04] Variante — Derrota del jugador**
-> Tu ejército se deshizo antes de llegar. Es, en cierto modo, lo que la historia le pidió a Túpac Amaru que evitara: comer, informarse, llegar a tiempo. Mira qué decisión pesó más.
-
 **[X-05] Cierre institucional** (obligatorio):
 > Tungasuca, Sangarará, Pomacanchi y Acomayo existen hoy y tienen población quechua. Consulta la Base de Datos de Pueblos Indígenas u Originarios del Ministerio de Cultura.
 
 🔶 `DA-10`: verificar la ficha concreta de la BDPI antes de citarla.
 
-## 8. Créditos (plantilla)
-Equipo (Amaru GameDevs: Calcina Flores, Chahua Charca) · UNSA · Asesoría histórica (por definir) · Fuentes principales (ver `05_Biblia_de_Lore.md` §Fuentes) · Agradecimientos institucionales (por definir, `DA-14`).
+## 9. Créditos (plantilla)
+Equipo (Amaru GameDevs: Calcina Flores, Chahua Charca) · UNSA · Asesoría histórica (por definir) · Fuentes principales (ver `05_Biblia_de_Lore.md` §10) · Agradecimientos institucionales (por definir, `DA-14`).
 
-## 9. Estado del guion
+## 10. Estado del guion
 
 | Bloque | Estado |
 |---|---|
-| Nota de los autores | ✅ borrador |
-| Prólogo | ✅ borrador |
-| Briefings objetivos 1–8 | ✅ borrador |
-| Eventos E-01 a E-04 | ✅ borrador |
+| Nota de los autores, prólogo | ✅ borrador (v2.0) |
+| Hitos E-00…E-05 | ✅ borrador (E-00: carta pendiente de verificación [B]) |
+| Briefings B-00…B-08 | 🟡 borrador; disparos pendientes de `DA-56` |
+| Tutoriales y notificaciones | ✅ borrador (v2.0) |
 | Fichas 1–6 | ✅ base (del dossier) |
-| Cierre y variantes | ✅ borrador |
+| Finales F-01/F-01b/F-02/F-03 y cierre | ✅ borrador (v2.0) |
 | Revisión histórica externa | ⬜ pendiente |
 | Revisión de quechua | ⬜ pendiente / no aplica en MVP |
 
-## 10. Decisiones abiertas
-`DA-05` (¿el jugador es Túpac Amaru?) · `DA-07` (voces/quechua) · `DA-09` (prólogo Sangarará) · `DA-10` (verificar [B]) · `DA-14` (contacto institucional).
+## 11. Decisiones abiertas
+`DA-05` (¿el jugador es Túpac Amaru?) · `DA-07` (voces/quechua) · `DA-09` (prólogo Sangarará) · `DA-10` (verificar [B], incluida la intimación de E-00) · `DA-14` (contacto institucional) · `DA-56` (objetivos v2: disparos de briefings y condición de preparación de E-01).
+Cerradas por v2.0 y reflejadas aquí: `DA-01`, `DA-03`, `DA-04`, `DA-12`, `DA-39`, `DA-41`, `DA-44`.

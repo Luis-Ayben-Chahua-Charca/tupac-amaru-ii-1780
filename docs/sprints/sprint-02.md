@@ -1,105 +1,114 @@
-# Sprint 2 — Núcleo jugable
+# Sprint 2 — Mapa y movimiento
 
 | | |
 |---|---|
-| **Fechas** | **sáb 26 set – jue 8 oct 2026** (13 días) |
-| **Objetivo del sprint** | *Una unidad se mueve por un mapa hexagonal 3D de prueba respetando costos de terreno y niebla de guerra, y el jugador puede terminar turnos viendo sus recursos.* **Arte:** *el pipeline Blender → Unity queda validado con un comunero animado.* |
-| **Hitos** | M1 — Prototipo del núcleo · `v0.1.0` · **A1 — Pipeline de arte validado** |
-| **Planning** | sáb 26 set · **Review + retro** jue 8 oct |
-| **Milestone de GitHub** | `Sprint 2 — Núcleo jugable` (vence 8 oct) |
+| **Fechas** | **vie 2 – mié 14 oct 2026** (13 días) · plan v2.1 (plazo 30 nov) |
+| **Objetivo del sprint** | *Las unidades se mueven por el mapa del escenario en greybox (~450 casillas por capas) con el panel de órdenes o el clic derecho, con costos de terreno, relieve y caminos, visión por relieve y niebla, y el jugador termina turnos en un calendario de 60.* **Arte:** *el pipeline Blender → Unity queda validado con un comunero animado y el kit de terreno v0.* |
+| **Hitos** | M1 — Prototipo del mapa · `v0.1.0` · **A1 — Pipeline de arte validado** |
+| **Planning** | vie 2 oct · **Review + retro** mié 14 oct |
+| **Milestone de GitHub** | `Sprint 2 — Mapa y movimiento` (vence 14 oct) |
 
-> Estimación: **S** ≤ ½ día · **M** ≈ 1 día · **L** 2–3 días. Capacidad aproximada del equipo: ~16 días-persona.
+> Estimación: **S** ≤ ½ día · **M** ≈ 1 día · **L** 2–3 días. Capacidad: 13 días × 2 personas ≈ 26 días-persona, menos ~5 de arte ≈ **21 días-persona de código**.
 > Prioridad: **P0** entra sí o sí en M1 · **P1** si hay tiempo · **P2** solo si sobra.
-> Las pruebas citan IDs de `12_Plan_de_Pruebas_y_QA.md`; las invariantes, `11_TDD` §9.
+> Pruebas: IDs de `12_Plan_de_Pruebas_y_QA.md` §4 (tabla por sprint en §4.24). Números: `03_Balance`. Arquitectura: `11_TDD`.
+
+## Qué cambió respecto del plan anterior
+
+- El diseño v2 (P-01 + P-02 + P-03) reemplaza al mapa de 36 casillas, los tipos de unidad fijos y los recursos antiguos. Los Issues **se editan, no se borran** (`docs/guias/actualizar_sprint.sh`).
+- **US-09** (`ActionQueue`) y **US-10** (recursos) pasan al **Sprint 3** con su nuevo alcance.
+- Entran **US-12** (editor de mapa), **US-30** (panel de órdenes y clic derecho) y **D-04** (mapa del escenario y prueba de recorrido). **D-03** (integrar el diseño) queda en el Sprint 1.
+- **US-11** (HUD) y **D-02** (wireframes) son P0: con el plazo al 30 nov hay capacidad.
 
 ## Backlog del sprint
 
 | ID | Título (= título del Issue) | Tipo | Est. | Prio | Criterios / pruebas | Rama sugerida |
 |---|---|---|:-:|:-:|---|---|
-| US-01 | `feat(grid): mapa de prueba con terrenos y costos de movimiento` *(carry-over)* | Dominio | M | P0 | `Tile` (terreno, camino, intransitable, ciudad); `MapDefinition` de prueba ~15 hex; costo = terreno × (camino ? 0,5 : 1), mín. 0,5 → **TC-MOV-02, TC-MOV-05**; laguna intransitable | `feature/<n>-hex-map` |
-| US-02 | `feat(grid): dibuja la rejilla hexagonal 3D con placeholders` | Presentación | M | P0 | Un prisma hex por casilla en el plano XZ (*pointy-top*, ~2 m); `HexLayout` convierte `HexCoord ↔ mundo`; color de terreno desde la paleta | `feature/<n>-grid-view` |
-| US-03 | `feat(pathfinding): A* sobre hexágonos con costo variable` | Dominio | L | P0 | Heurística = distancia hex; evita intransitables → **TC-MOV-01, TC-MOV-03, TC-MOV-04**; listas reutilizadas (sin GC) | `feature/<n>-astar` |
-| US-04 | `feat(units): unidades del jugador y selección` | Dominio + Datos | M | P0 | `UnitDefinition` (SO) de Comunero, Explorador, Jinete con valores de `03_Balance` §3.1; selección con clic; `Tab` = siguiente unidad sin orden | `feature/<n>-units` |
-| US-05 | `feat(movement): mover unidad con previsualización de ruta y costo` | Presentación | M | P0 | Clic derecho muestra ruta + costo antes de confirmar; no supera el presupuesto; ruta previsualizada = ejecutada (`12_QA` §3) | `feature/<n>-move-preview` |
-| US-06 | `feat(fog): niebla de guerra con tres estados` | Dominio + Vista | L | P0 | `VisibilityMap` Unexplored/Explored/Visible; visión por unidad → **TC-FOG-01, TC-FOG-02, TC-FOG-03**; `CountRevealed()` listo para el objetivo 1 | `feature/<n>-fog` |
-| US-07 | `feat(core): EventBus para comunicar sistemas` | Aplicación | S | P0 | Publicar/suscribir tipado; log en modo desarrollo (TDD §13) | `feature/<n>-event-bus` |
-| US-08 | `feat(turn): máquina de estados del turno y botón Terminar turno` | Aplicación | M | P0 | Fases del TDD §6.1 (las no implementadas quedan vacías); publica `OnTurnStarted/Ended`; botón y `Espacio`; restaura movimiento | `feature/<n>-turn-manager` |
-| US-09 | `feat(actions): ActionQueue con acciones de duración` | Dominio | M | P0 | Unidad `Busy`; resultado exactamente al turno N → **TC-ACT-02, TC-ACT-04**; invariantes **I6, I7** | `feature/<n>-action-queue` |
-| US-10 | `feat(resources): reserva de recursos y consumo de comida` | Dominio | S | P0 | Comida, reclutas, suministros; tope 60; consumo 0,5/unidad/turno → **TC-RES-01, TC-RES-04**; invariante **I2** | `feature/<n>-resources` |
-| US-11 | `feat(hud): HUD básico con recursos, turno y objetivo placeholder` | UI | M | P0 | Layout del GDD §12.2 (uGUI); se actualiza por eventos, no en `Update()` | `feature/<n>-hud` |
-| T-01 | `feat(camera): cámara RTS en perspectiva y selección por rayo` | Presentación | M | **P0** | Cámara ~55° con WASD, arrastre y zoom (GDD §11), límites del mapa; clic → rayo al plano y=0 → `HexCoord` (sin colliders por hex) | `feature/<n>-camera` |
-| T-02 | `chore(github): tablero, etiquetas y milestones` | Proceso | S | P0 | GitHub Projects + labels + milestones S2–S4 (guía §9) | — |
-| T-03 | `ci: pruebas EditMode automáticas en cada PR` | Proceso | M | P2 | ✅ Parcial: `.github/workflows/domain-tests.yml` ya corre las pruebas del Dominio con `dotnet test` (sin licencia). Pendiente opcional: GameCI para las pruebas que necesitan Unity | `chore/<n>-ci-tests` |
-| D-01 | `docs(plan): confirmar fecha de entrega y roles (DA-08)` | Docs | S | P0 | Fecha confirmada con el docente; tabla de roles de `10_Plan` §1 completa | `docs/da-08-roles` |
-| D-02 | `docs(ui): wireframe del HUD y del menú de casilla` | Docs | M | P1 | Documento faltante de prioridad alta (`00_INDICE` §4) | `docs/wireframes-hud` |
-| A-00 | `art(repo): placeholders primitivos para unidades y edificios` | Arte | S | P0 | Cápsulas/prismas con color de paleta dentro de los prefabs definitivos (`07_Arte` §7) | `feature/<n>-placeholders` |
+| US-01 | `feat(grid): casilla por capas y MapDefinition configurable` *(carry-over)* | Dominio + Datos | L | P0 | `Tile` con terreno, relieve, cobertura, recurso, camino (máscara de 6 bits), edificio, obra, zona, `defenseBonus`; `MapDefinition` ancho × alto; validación de colocación (`allowedTerrains`/`allowedReliefs`) → **TC-MAP-01…10, TC-MAP-12** | `feature/<n>-tile-layers` |
+| US-12 | `feat(editor): editor de mapa con pincel por capas` | Editor (Presentación) | L | P0 | Ventana de editor: paleta de terrenos, relieve, cobertura, recurso, camino, zonas, Plaza de Armas, pueblos y cupos, posiciones iniciales; imagen de referencia de fondo; `Undo`; `MapValidator` → **TC-MAP-11, TC-MAP-13** | `feature/<n>-map-editor` |
+| US-02 | `feat(grid): rejilla hexagonal 3D en greybox con relieve y caminos` | Presentación | M | P0 | Prisma por casilla (*pointy-top*), altura por relieve, color por terreno; caminos centro + rayo; hijo `Visual` → **TC-3D-08, TC-3D-09, TC-3D-10** | `feature/<n>-grid-view` |
+| T-01 | `feat(camera): cámara RTS en perspectiva y selección por rayo` | Presentación | M | P0 | Perspectiva fija ~55°, FOV 30–35°, WASD, arrastre y zoom, **Q/E rotación 60°** (P1), límites; picking por rayo contra la altura de la casilla (`11_TDD` §6.20) → **TC-3D-01, TC-CAM-01…06** | `feature/<n>-camera` |
+| US-03 | `feat(pathfinding): A* con costos de terreno, relieve y caminos` | Dominio | L | P0 | Costo = terreno + relieve, camino real −50 % / sendero −25 %, mínimo 0,5; laguna intransitable; colecciones reutilizadas → **TC-MOV-01…08, TC-MOV-10** | `feature/<n>-astar` |
+| US-04 | `feat(units): unidad compuesta (comunero + equipamiento + montura + profesión) y selección` | Dominio + Datos | M | P0 | `UnitDefinition`, `EquipmentDefinition`, `ProfessionDefinition` (SO); estadísticas = base + equipamiento + montura + profesión (`03_Balance` §4); selección con clic y `Tab` → **TC-UNIT-01, TC-UNIT-02, TC-UNIT-04** | `feature/<n>-units` |
+| US-05 | `feat(movement): mover unidad con previsualización de ruta y costo` | Presentación | M | P0 | Ruta + costo antes de confirmar; no supera el presupuesto; ruta previsualizada = ejecutada → **TC-MOV-09** | `feature/<n>-move-preview` |
+| US-30 | `feat(ui): panel de órdenes y clic derecho contextual` | Dominio + UI | M | P0 | `GetAvailableActions(unidad)` con razón si está deshabilitada; botones con atajos **1–9** en casillas fijas; clic derecho = acción por defecto (`01_GDD` §18.7) → **TC-CMD-01…09** | `feature/<n>-command-panel` |
+| US-06 | `feat(vision): visión por relieve y niebla de guerra` | Dominio + Vista | L | P0 | `HexLine`; la montaña bloquea salvo que el observador esté en montaña; colina +1, montaña +2; `VisibilityMap` de 3 estados; `CountRevealed`; posiciones realistas `discovered` → **TC-VIS-01…06, TC-FOG-01…06, TC-3D-04, TC-3D-11** | `feature/<n>-vision-fog` |
+| US-07 | `feat(core): EventBus para comunicar sistemas` | Aplicación | S | P0 | Publicar/suscribir tipado; log en modo desarrollo → **TC-TURN-08** | `feature/<n>-event-bus` |
+| US-08 | `feat(turn): turno en 5 pasos y calendario de 60 turnos` | Dominio + Aplicación | M | P0 | `TurnPipeline` con pasos 1a–1h, 2, 3, 4, 5 en orden fijo (los no implementados, vacíos); `Calendar` con `turnsPerPhase` e hitos en fracciones de fase; botón y `Espacio` → **TC-TURN-01…07** | `feature/<n>-turn-pipeline` |
+| US-11 | `feat(hud): HUD con turno T/60, fase y unidad seleccionada` | UI | M | P0 | Turno y fase, unidad seleccionada (estadísticas), recursos como placeholder; se actualiza por eventos, no en `Update()` | `feature/<n>-hud` |
+| D-04 | `data(map): mapa del escenario en greybox y prueba de recorrido` | Datos | M | P0 | Pintar el mapa de `02_LDD` sobre la imagen de referencia; **medir turnos Tungasuca → Cusco** con movimiento 2 y 3 y decidir las perillas (`02_LDD` §6.3, `03_Balance` §6.1) → **TC-MAP-14, TC-3D-05** | `feature/<n>-scenario-map` |
+| A-00 | `art(repo): placeholders primitivos para unidades y edificios` | Arte | S | P0 | Cápsulas/prismas con color de paleta dentro de los prefabs (`07_Arte`, regla del hijo `Visual`) | `feature/<n>-placeholders` |
+| D-02 | `docs(ui): wireframes del HUD, panel de órdenes y paneles de unidad, casilla, Depósito y producción` | Docs | M | P0 | Pantallas y flujos (incluye menú principal y pausa) antes de US-11, US-30 y US-22 | `docs/wireframes-ui` |
+| D-01 | `docs(plan): confirmar fecha de entrega y roles (DA-08)` | Docs | S | P0 | Límite 30 nov fijado; confirmar con el docente si hay entregas intermedias; roles de `10_Plan` §1 | `docs/da-08-roles` |
+| T-02 | `chore(github): tablero, etiquetas y milestones` | Proceso | S | P0 | Hecho con `configurar_github.sh`; cerrar si ya está | — |
+| T-03 | `ci: pruebas EditMode automáticas en cada PR` | Proceso | M | P2 | ✅ Parcial: `domain-tests.yml` ya corre `dotnet test`. Pendiente opcional: GameCI | `chore/<n>-ci-tests` |
 
-**Total P0 de código:** 11 historias + T-01, T-02, A-00, D-01 ≈ 15 días-persona.
+**Total P0 de código:** ≈ **20 días-persona** frente a ~21 disponibles: hay un pequeño margen. El agente de código acelera el Dominio (tabla de abajo).
 
-## Pista de arte 3D (hito A1, jue 8 oct)
+## Pista de arte 3D (hito A1, mié 14 oct)
 
-Mismo milestone *Sprint 2*, etiqueta `track:arte`, campo *Pista = Arte 3D* y *Horas est.* en el Project. IDs de `09_Lista_de_Recursos`.
+Mismo milestone *Sprint 2*, etiqueta `track:arte`, campo *Pista = Arte 3D* y *Horas est.* en el Project. IDs de `09_Lista_de_Recursos` §9.
 
 | ID | Título (= título del Issue) | Horas est. | Prio | Hecho cuando |
 |---|---|---:|:-:|---|
-| ART-P01 | `art(pipeline): textura-paleta y material compartido` | 4 | P0 | `tex_palette_256.png` + material URP; color de bando por MaterialPropertyBlock |
+| ART-P01 | `art(pipeline): textura-paleta y material compartido` | 4 | P0 | `tex_palette_256.png` + material URP; incluye los colores de control territorial (DA-54) |
 | ART-P02 | `art(pipeline): iluminación y ángulo de cámara de juego` | 3 | P0 | Luz direccional + ambiente; ángulo validado con T-01 |
-| ART-U00 | `art(model): malla base humana A/B con rig` | 10 | P0 | ≤ 1 000 tris, ≤ 20 huesos (o Mixamo); exporta a FBX sin errores |
-| ART-U01 | `art(model): comunero` | 2 | P0 | Poncho + lanza/honda; se reconoce desde la cámara de juego |
+| ART-U00 | `art(model): malla base humana A/B con rig` | 10 | P0 | ≤ 1 000 tris, ≤ 20 huesos (o auto-rig de Mixamo: ~6 h); FBX sin errores |
+| ART-U01 | `art(model): comunero` | 2 | P0 | Poncho; mano preparada para el prop de equipamiento |
 | ANI-H01/H02 | `art(anim): idle y walk humanos` | 3,5 | P0 | Bucles limpios; Animator en el prefab del comunero |
-| ART-T01/T02/T04/T05 | `art(terrain): kit de terreno v0 (valle, puna, montaña, agua)` | 7 | P0 | Reemplazan a los prismas de US-02 sin tocar código |
-| **Total** | | **~30 h** | | ≈ 2,5 h/día de una persona |
+| ART-T01/T02/T04/T05 (+T03, T11, T12) | `art(terrain): kit de terreno v0 (valle, puna, colina, montaña, agua, río, bosque)` | 12,5 | P0 | Reemplazan a los prismas de US-02 sin tocar código; relieve con su altura |
+| **Total** | | **~35 h** (~31 h con Mixamo) | | ≈ 2,5 h/día de una persona hasta el 14 oct |
 
-**Registro de horas:** al cerrar cada issue de arte, anotar las horas reales en un comentario. En la review del 8 oct se comparan con las estimadas para recalibrar A2 y A3 (`10_Plan` §3b).
+**Registro de horas:** al cerrar cada issue de arte, anotar las horas reales en un comentario. En la review del 14 oct se comparan con las estimadas para recalibrar A2 y A3 (`10_Plan` §3b).
 
-## Trabajo con agente de código (opcional)
+## Trabajo con agente de código (recomendado en este sprint)
 
 Ver `AGENTS.md` y `docs/agentes/PROMPTS.md`. Una sesión del agente = un Issue. El agente solo edita archivos; **las ramas, los commits, los PR y todo lo de GitHub los hace el equipo**.
 
 | Apto para agente | Issues | Qué hace el humano después |
 |---|---|---|
-| 🟢 Casi completo | US-01, US-03, US-07, US-09, US-10, parte de dominio de US-06 (`VisibilityMap`) | Revisar el PR; abrir Unity para generar `.meta`; correr el Test Runner |
-| 🟡 Solo el script | US-04 (definiciones SO), US-08 (TurnManager en Core), `HexLayout` de US-02 | Crear los `.asset`, conectar en escena/prefab |
-| 🔴 Humano | US-02 (escena), US-05, US-11, T-01 (sensación de cámara), toda la pista de arte, D-01, D-02 | — |
+| 🟢 Casi completo | US-01 (dominio), US-03, US-06 (dominio: `HexLine`, `VisibilityMap` por bando), US-07, US-08 (dominio: `TurnPipeline`, `Calendar`), US-30 (dominio: `GetAvailableActions`, `DefaultActionResolver`) | Revisar el PR; abrir Unity para generar `.meta`; Test Runner |
+| 🟡 Solo el script | US-04 (definiciones SO), US-12 (`EditorWindow` y `MapValidator`), `HexLayout` de US-02 | Crear los `.asset`, conectar en escena/prefab, probar el editor |
+| 🔴 Humano | US-02 (escena), US-05, US-11, vista del panel de US-30, T-01 (sensación de cámara), D-04 (pintar el mapa), D-02, toda la pista de arte, D-01 | — |
 
 ## Orden sugerido (dependencias)
 
 ```text
 Código
-Día 1–3:  US-01 (dominio mapa) ─┬─► US-03 (A*) ──► US-05 (mover con preview)
-          US-07 (EventBus)      │
-          US-02 (rejilla 3D) + T-01 (cámara y selección) ┘   US-04 (unidades) ─┘
-Día 4–8:  US-06 (niebla)   US-08 (turnos) ──► US-09 (ActionQueue) ──► US-10 (recursos)
-Día 9–12: US-11 (HUD)  A-00  D-02
-Día 13:   Integración, build v0.1.0, review y retro
+2 – 4 oct:    US-01 (Tile + MapDefinition) ─┬─► US-03 (A*) ──► US-05 (mover) ──► US-30 (panel de órdenes)
+              US-07 (EventBus)   D-02 (wireframes)
+              US-02 (rejilla) + T-01 (cámara) ◄──┘   US-12 (editor) ──► D-04 (pintar el mapa)
+5 – 10 oct:   US-04 (unidades)   US-06 (visión + niebla)   US-08 (turno + calendario)   US-11 (HUD)
+11 – 13 oct:  D-04 prueba de recorrido y decisión de perillas · A-00 · integración
+14 oct:       Build v0.1.0, review y retro
 
 Arte (en paralelo)
-Día 1–3:  ART-P01 paleta + ART-U00 malla base (blockout → modelo)
-Día 4–7:  rig + ANI-H01/H02 + ART-U01 comunero → prefab en Unity (prueba vertical)
-Día 8–12: ART-P02 luz/cámara + kit de terreno v0
-Día 13:   Revisión de A1 desde la cámara de juego
+2 – 6 oct:    ART-P01 paleta + ART-U00 malla base (Mixamo si hace falta)
+7 – 10 oct:   rig + ANI-H01/H02 + ART-U01 comunero → prefab (prueba vertical)
+10 – 14 oct:  ART-P02 luz/cámara + kit de terreno v0
 ```
 
-**Reparto sugerido (a confirmar en la planning):** quien modela toma la **pista de arte** (~2,5 h/día) y la línea *dominio* (US-01, 03, 06, 09, 10), que es la más fácil de intercalar porque no toca escenas; la otra persona toma la línea *Unity/presentación* (US-02, T-01, 04, 05, 08, 11). Cada una revisa los PR de la otra.
+**Reparto sugerido:** quien modela toma la pista de arte y la línea *dominio* (US-01, 03, 06, 08, dominio de US-30, con el agente); la otra persona toma *Unity/presentación* (US-12, 02, T-01, 04, 05, 11, vista de US-30, D-02, D-04). Cada una revisa los PR de la otra.
 
-## Definición de "M1 cumplido" (demo del 8 oct)
-1. Abrir la escena principal: se ve el mapa de prueba en 3D con niebla, desde la cámara RTS.
-2. Seleccionar el explorador, ver ruta y costo, moverlo: la niebla se levanta.
-3. Terminar turno: el contador sube, la comida baja 0,5 por unidad y el movimiento se restaura.
-4. Test Runner → EditMode: todas en verde (incluidas las TC citadas arriba).
-5. Build de Windows adjunto al Release `v0.1.0`.
-6. **A1:** el comunero es el modelo animado (idle/walk) y al menos 4 terrenos usan el kit v0.
+## Definición de "M1 cumplido" (demo del 14 oct)
+1. Se abre la escena principal: el mapa del escenario en greybox, con relieve, caminos y niebla, desde la cámara RTS.
+2. Seleccionar una unidad, moverla con el botón **Mover** (1) o con clic derecho, viendo ruta y costo: la niebla se levanta y la montaña tapa lo que hay detrás. Los botones deshabilitados explican por qué.
+3. Terminar turno: el contador avanza (T/60), el movimiento se restaura y los hitos del calendario se registran en el log.
+4. El editor de mapa pinta cada capa y el `MapValidator` no marca errores.
+5. **Prueba de recorrido** Tungasuca → Cusco medida y perillas decididas (`03_Balance` §6.1).
+6. Test Runner → EditMode en verde (TC citados arriba) y `dotnet test` en verde en CI.
+7. Build de Windows adjunto al Release `v0.1.0`.
+8. **A1:** el comunero animado (idle/walk) y el kit de terreno v0 reemplazan a los placeholders.
 
-## Review (completar el 8 oct)
+## Review (completar el 14 oct)
 
 | Historia | Estado | Nota |
 |---|---|---|
 | | | |
 
-## Retrospectiva (completar el 8 oct)
+## Retrospectiva (completar el 14 oct)
 
 | ¿Qué funcionó? | ¿Qué no funcionó? | Acción (dueño) |
 |---|---|---|
 | | | |
 
-> **Punto de control del plan de recortes:** si M1 **o** A1 no están completos el 8 oct, aplicar los recortes 1–3 de `10_Plan` §7 desde el Sprint 3.
+> **Punto de control:** si M1 **o** A1 no están completos el 14 oct, aplicar desde el Sprint 3 los recortes de `10_Plan` §7 (primero los de Extensión y cinemáticas, luego la lista "si M2 se atrasa").
