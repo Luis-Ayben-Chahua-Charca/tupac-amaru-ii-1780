@@ -60,7 +60,9 @@ Se implementa como **textura-paleta** (`tex_palette_256.png`, 256×256, celdas d
 | Peligro | Carmín apagado | `#8E2F2F` |
 | Adobe / muros | Adobe | `#C9A27A` |
 | Teja | Teja | `#9C4A32` |
-| Piel (3 tonos) | Piel 1–3 | a definir en la prueba vertical |
+| Piel clara (Piel 1) | Piel 1 | `#F0C7A1` |
+| Piel mestiza (Piel 2) | Piel 2 | `#B9825B` |
+| Piel oscura (Piel 3) | Piel 3 | `#704735` |
 
 **Regla anti-daltonismo:** no distinguir bandos solo por color. Usar **silueta + estandarte/forma del escudo + color + anillo de selección con forma distinta** (círculo rebelde, rombo realista).
 **Bandos sin "bueno/malo":** colores neutros y de saturación equivalente; los realistas no son "el rojo malvado".
@@ -77,11 +79,22 @@ El **borde de la zona de cada asentamiento** (las casillas marcadas como zona de
 | Pueblo rebelde | Terracota `#A5533A` | Borde continuo + estandarte círculo |
 
 - Los colores son datos (`FactionDefinition.color`): se cambian sin código.
-- **Celdas nuevas de la paleta:** *gris de borde*, *terracota claro* y *ocre dorado* se fijan en `ART-P01` (A1). Condición: el ocre dorado debe distinguirse del **Ámbar de alerta** y del **Ocre** del suelo en escala de grises; si no se distingue, manda la forma (borde doble + estrella), nunca solo el color.
+- **Celdas nuevas de la paleta (fijadas en `ART-P01`, §3.3):** *gris de borde* `#6F6D69`, *terracota claro* `#C98A74` y *ocre dorado* `#E3C46B`. Condición: el ocre dorado debe distinguirse del **Ámbar de alerta** y del **Ocre** del suelo en escala de grises; si no se distingue, manda la forma (borde doble + estrella), nunca solo el color.
 - Se descartó la propuesta azul/rojo/verde del equipo: contradice esta paleta y rojo/verde es la combinación que más confunde el daltonismo (P-02 §18.1).
 
 ### 3.2 Celdas de la paleta para distintivos de profesión [D]
-Los distintivos (§6.3.2) usan celdas **que no sean** terracota ni índigo, para no confundirse con el bando. Se fijan en `ART-P01` junto con las anteriores.
+Los distintivos (§6.3.2) usan celdas **que no sean** terracota ni índigo, para no confundirse con el bando. Reutilizan celdas que ya existen (Verde valle, Crema, Marrón tinta, Gris piedra y Adobe); `ART-P01` no añadió celdas para ellos.
+
+### 3.3 Disposición de `tex_palette_256.png` (fijada en `ART-P01`) [D]
+Cuadrícula de **8 × 8 celdas de 32 px** (se usan 19 de 64; el resto queda libre y en blanco). Fila 0 = arriba. Para las UV, apuntar siempre al **centro** de la celda: `u = (col·32 + 16) / 256`, `v = 1 − (fila·32 + 16) / 256`.
+
+| Fila \ Col | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| **0** | Ocre | Terracota | Verde valle | Verde puna | Azul laguna | Gris piedra | Índigo | Crema |
+| **1** | Marrón tinta | Ámbar | Carmín apagado | Adobe | Teja | Gris de borde | Terracota claro | Ocre dorado |
+| **2** | Piel 1 | Piel 2 | Piel 3 | libre | libre | libre | libre | libre |
+
+Archivos: textura y material en `Assets/_Project/Art/Materials/` (`tex_palette_256.png`, `mat_palette.mat`: URP/Lit, *Filter Mode* Point, sin mipmaps, *Smoothness* 0); fuente editable en `art-source/palette/palette_256.xcf`. Si se agrega o mueve una celda, se actualiza esta tabla.
 
 ## 4. Tipografía [D]
 

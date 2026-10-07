@@ -19,7 +19,7 @@
 
 | ID | Recurso | Descripción | Prio | Nivel | Horas est. | Sprint | Estado | Resp. | Origen/Licencia |
 |---|---|---|---|---|---:|---|---|---|---|
-| ART-P01 | Textura-paleta + material compartido | `tex_palette_256.png`, material URP, color de bando por MaterialPropertyBlock; **celdas nuevas**: bordes de zona (gris, terracota claro, ocre dorado, DA-54) y fajas de profesión (`07` §3.1–3.2) | P0 | 🟢 | 4 | S2 | ⬜ | — | Propio |
+| ART-P01 | Textura-paleta + material compartido | `tex_palette_256.png`, material URP, color de bando por MaterialPropertyBlock; **celdas nuevas**: bordes de zona (gris, terracota claro, ocre dorado, DA-54) y fajas de profesión (`07` §3.1–3.2) | P0 | 🟢 | 4 | S2 | ✅ | — | Propio |
 | ART-P02 | Iluminación y cámara de juego | Luz direccional, ambiente, sombras suaves; ángulo de cámara validado sobre el relieve | P0 | 🟢 | 3 | S2 | ⬜ | — | Propio |
 
 ## 1. Arte 3D — Terrenos y mapa (casilla por capas, DA-48)
