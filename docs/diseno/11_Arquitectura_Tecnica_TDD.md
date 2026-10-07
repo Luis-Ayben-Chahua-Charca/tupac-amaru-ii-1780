@@ -57,7 +57,7 @@ Raíz: `Assets/_Project/Scripts/Domain/` · namespace `TupacAmaru.Domain.<Módul
 |---|---|---|:-:|
 | `Common` | `Fixed4`, `UnitId`, `SettlementId`, `HorseId`, `BuildingId`, `Faction`, `ValidationResult`, `IRandomSource`, `SplitMix64Random` | Tipos base, identificadores, punto fijo, RNG con semilla | S2 |
 | `Config` | `BalanceConfig`, `TerrainRules`, `ReliefRules`, `CoverRules`, `RoadRules`, `ItemRules`, `ProfessionRules`, `BuildingRules`, `CalendarRules`, `CombatModifierRule`… | Configuración **inmutable** que el Dominio recibe desde Data | S2 |
-| `Grid` | `HexCoord`, `HexLine`, `OffsetCoord`, `Tile`, `Relief`, `CoverType`, `ResourceNode`, `RoadLevel`, `RoadMask`, `MapGrid` | Rejilla y casilla por capas (§5) | S2 |
+| `Grid` | `HexCoord`, `HexLine`, `OffsetCoord`, `Tile`, `Relief`, `CoverType`, `ResourceNode`, `RoadLevel`, `RoadMask`, `RiverMask`, `MapGrid` | Rejilla y casilla por capas (§5) | S2 |
 | `Map` | `MapData`, `Settlement`, `Zone`, `ZoneKind`, `PatrolRoute`, `SpawnPoint`, `MapValidator` | Mapa del escenario, pueblos, zonas, Plaza de Armas (§5.4) | S2 |
 | `Pathfinding` | `MovementCost`, `AStarPathfinder`, `PathResult` | Costos (terreno + relieve + camino, mín. 0,5) y A* (§5.6) | S2 |
 | `Vision` | `LineOfSight`, `VisionCalculator`, `VisibilityMap`, `VisibilityState` | Línea de visión por relieve y niebla **por bando** (rebelde y realista) (§5.7) | S2 |
@@ -102,7 +102,7 @@ Carpeta `Scripts/Data/<Área>/`. Los `.asset` viven en `Assets/_Project/Data/` y
 | Definición | Namespace | Campos clave | Notas |
 |---|---|---|---|
 | `GameBalanceConfig` (único) | `Data.Config` | consumo Abastecido/Desplegado, carga máx., límite de abandono, costo y bono de marcha forzada, mín. de movimiento, multiplicadores de camino, **reglas de relieve** (3 entradas), modificadores de combate, `turnosPorFase`, N y tope de refuerzos, tamaño mínimo del ejército, reserva inicial, **ocultación** (`revealAdjacentRange` = 1, `vigiaHiddenDetectRange` = 2 🔶, `rangedAttackRevealTurns`) | Valores en `03_Balance` §2–§10 |
-| `TerrainDefinition` | `Data.Map` | `id`, `moveCost`, `impassable`, `forageWorker`, `forageArmed`, `isRiver`, `isWater`, `canHostSettlement`, `paletteColor`, `visualPrefab` | Valle, Pradera/pajonal, Puna, Río, Laguna, Ciudad |
+| `TerrainDefinition` | `Data.Map` | `id`, `moveCost`, `impassable`, `forageWorker`, `forageArmed`, `isWater`, `canHostSettlement`, `paletteColor` (**tinte de la tapa**, §6.20), `detailProps` (props de detalle, §6.20), `visualPrefab` (solo Laguna y Ciudad) | Valle, Pradera/pajonal, Puna, Laguna, Ciudad. **Sin Río**: es máscara de aristas (§5.2). Se retira `isRiver` (07-10-2026) |
 | Reglas de relieve | `Data.Config` (dentro de `GameBalanceConfig`) | por `Relief`: `moveMode` (Sumar / Fijar), `moveValue`, `defense`, `visionBonus`, `blocksLineOfSight`, `seesOverBlockers`, `allowsBuilding`, `forageOverride` | El **enum** `Relief` es fijo (Plano, Colina, Montaña) porque el algoritmo de visión lo usa; los **valores** son datos |
 | `CoverDefinition` | `Data.Map` | `id` (Ninguna / Bosque), `defense`, `moveCostAdd`, `concealment` (bosque oculta a ambos bandos, §5.8) | `blocksLineOfSight` 🟡 retirado: lo sustituye `concealment` (P-03 §2.3) |
 | `ResourceDefinition` | `Data.Economy` | `type` (Comida, Madera, Metal, Pólvora, Textiles), `nameKey`, `icon`, `cap` | 5 assets |
@@ -163,7 +163,8 @@ public sealed class GameState {
 El "tipo" de casilla no es una subclase: es la **combinación de capas**.
 ```text
 Tile (HexCoord)
-├── Terrain       → TerrainRules (ref. a TerrainDefinition): Valle, Pradera/pajonal, Puna, Río, Laguna, Ciudad
+├── Terrain       → TerrainRules (ref. a TerrainDefinition): Valle, Pradera/pajonal, Puna, Laguna, Ciudad
+├── RiverEdges    → RiverMask (6 bits, mismo orden que RoadMask): arista con río hacia cada vecino
 ├── Relief        → enum Relief { Flat, Hill, Mountain }        (plano · colina · montaña)
 ├── Cover         → CoverType { None, Forest } + WoodStock (Fixed4, finito, DA-47)
 ├── Resource      → ResourceNode? (maíz, ovejas, vacas, llamas/alpacas, vizcachas…)
@@ -176,6 +177,7 @@ Tile (HexCoord)
 ```
 - **Destructibilidad:** una casilla de la zona del Cusco devuelve `IsDestructible == false` siempre (I1).
 - Agregar un terreno nuevo = crear un `TerrainDefinition`; no se toca `Tile`.
+- **Ríos en aristas (07-10-2026):** `RiverMask` guarda el bit *i* si la arista hacia el vecino en la dirección *i* (orden de `HexCoord.AllDirections`) tiene río. **Es simétrica:** si la casilla A tiene el bit hacia B, B tiene el bit opuesto hacia A; el editor siempre escribe ambos y `MapValidator` lo comprueba. Un río puede terminar en una laguna; no bloquea la visión (no entra en `HexLine`).
 
 ### 5.3 Caminos (DA-30)
 - `RoadMask`: bit *i* encendido si el vecino en la dirección *i* (orden de `HexCoord.AllDirections`: E, NE, NW, W, SW, SE) también tiene camino. `RoadNetwork.Recompute(coord)` actualiza la casilla **y sus 6 vecinas**; lo llaman el editor y el juego (camino construido 🟡).
@@ -186,7 +188,7 @@ Tile (HexCoord)
 - **Zonas de ciudad**: Tinta (raciones *Abastecido*) y Cusco (Lealtad a la corona, Comandante, Movilización, tomar el Cusco). Tamaños objetivo: Cusco 7–9 casillas, pueblos 3 (P-02 §17).
 - **Plaza de Armas**: una sola casilla marcada, dentro de la zona del Cusco (vía A, §6.15).
 - `PatrolRoute` (casillas en orden) y `SpawnPoint` (posiciones iniciales de unidades, líderes y caballos).
-- **`MapValidator`** (Dominio, lo usa el editor): una sola Plaza de Armas y dentro del Cusco; zonas sin solaparse; cada edificio pasa `PlacementValidator`; existe camino transitable Tungasuca → Cusco; cada pueblo realista con guarnición tiene casillas de aparición libres.
+- **`MapValidator`** (Dominio, lo usa el editor): una sola Plaza de Armas y dentro del Cusco; zonas sin solaparse; cada edificio pasa `PlacementValidator`; existe camino transitable Tungasuca → Cusco; **`RiverMask` simétrica entre casillas vecinas** (TC-MAP-15); cada pueblo realista con guarnición tiene casillas de aparición libres.
 
 ### 5.5 Validación de colocación
 `PlacementValidator.CanPlace(BuildingRules def, Tile tile) → ValidationResult`:
@@ -203,6 +205,7 @@ base  = relief.moveMode == Fijar ? relief.moveValue            // Montaña: 3 (t
 base += cover.moveCostAdd                                      // si 03_Balance §6.1 lo define (0 por defecto)
 costo = max(minMoveCost, base × roadMultiplier[road])          // camino real ×0,5 · sendero ×0,75 · mín. 0,5
 ```
+- **Costo de arista con río:** después del camino, `costo += riverCrossCost (+1)` si la arista origen→destino tiene río en `RiverMask`, **salvo** que ambas casillas tengan camino real y el bit del `RoadMask` hacia el vecino esté encendido (puente o vado: sin recargo) [D]. La heurística de A* sigue siendo admisible (el recargo solo suma). Previsualización y ejecución usan la misma función.
 - `terrain.impassable` (Laguna, agua) ⇒ costo infinito. Valores en `03_Balance` §6.1 (ejemplo: montaña + camino real = 3 × 0,5 = **1,5**).
 - **A\***: heurística = distancia hex × `minMoveCost` (admisible). Desempate determinista por (f, h, índice de casilla). `AStarPathfinder` reutiliza su montículo, diccionarios y listas (sin GC por consulta).
 - El presupuesto de la unidad es `Fixed4`. La ruta previsualizada es **la misma** que se ejecuta (una sola función).
@@ -384,7 +387,7 @@ Daño = max(1, Ataque + Σ bonosAtaque − Defensa − Σ bonosDefensa)
 | `relief_defense` | + defensa del relieve del defensor (colina +1, montaña +2) | P-02 §12.2 |
 | `ranged_high_ground` | +1 ataque a distancia desde relieve más alto | P-02 §8.2 |
 | `forest_defense` | +1 defensa en bosque | P-02 §8.2 |
-| `river_crossing` | −2 al atacante que ataca desde una casilla `isRiver` (interpretación técnica [D], confirmar en `03_Balance` §9) | P-02 §8.2 |
+| `river_crossing` | −2 al atacante que ataca **a través de** una arista con río: la arista compartida entre atacante y objetivo adyacentes (decisión 07-10-2026, reemplaza la interpretación "desde una casilla `isRiver`"). **Solo ataques entre casillas adyacentes** (cuerpo a cuerpo o a distancia 1): los ataques a distancia ≥ 2 no tienen esta penalización (decisión de planificación 07-10) | P-02 §8.2 |
 | `fortified` | +1 defensa si el defensor no se movió el turno anterior | P-02 §8.2 |
 | `flanking` | +1 ataque por cada aliado adicional adyacente al objetivo | P-02 §8.2 |
 | `cavalry_charge` | +2 ataque si el jinete se movió ≥ 2 casillas antes de atacar | P-02 §8.2 |
@@ -467,21 +470,24 @@ Serializar `GameState` (incluida la semilla) a JSON. Recomendación: fuera del M
 |---|---|
 | **Espacio** | Plano XZ; 1 unidad = 1 m. Hex *pointy-top* de ~2 m (el tamaño final se congela con DA-53 antes de meter arte) |
 | **`HexLayout`** | Convierte `HexCoord ↔ Vector3` (centro del hex) con tamaño como parámetro. Vive en Presentación (usa `Vector3`) |
-| **Relieve** | `ReliefHeights` (datos de Presentación): altura visual del prisma para plano/colina/montaña. Las unidades se apoyan en la altura de su casilla. El relieve es regla del Dominio; la altura es solo vista |
+| **Relieve** | `ReliefHeights` (datos de Presentación): altura visual del prisma para plano/colina/montaña. Las unidades se apoyan en la altura de su casilla. El relieve es regla del Dominio; la altura es solo vista. **Son 3 mallas** (plano, colina, montaña) |
+| **`TileView` con anclajes** | Instancia la malla de relieve y, sobre ella, **detalles**, **árboles** y **unidad/edificio** en los `Empty` exportados en el FBX: `anchor_center` (1), `anchor_decor_01…05` (detalles de `TerrainDefinition.detailProps`) y `anchor_tree_01…04` (árboles, solo con cobertura bosque; hacia el borde). Así todo sigue la altura y la forma del relieve (`07` §6.1.2b) |
+| **Tinte de tapa** | Cada forma de relieve tiene **2 ranuras de material** (0 = tapa, 1 = laderas), ambas `mat_palette`. La tapa usa la celda **blanca "Tapa"** de la paleta (`07` §3.3) y `TileView` la tiñe con `renderer.SetPropertyBlock(mpb, 0)` desde `TerrainDefinition.paletteColor`; las laderas (gris piedra) no se tiñen. Con ~450 casillas el costo de MPB (sale del SRP Batcher) es aceptable; si se nota, alternativa: color por vértice o GPU instancing con `_BaseColor` por instancia |
+| **Ríos** | `RiverView`: por cada bit de `RiverMask` (dibujando cada arista **una sola vez**) coloca un **segmento** de 1 m rotado 60°·k a la altura de la casilla más baja, y una **unión** en los vértices donde el río gira. Se redibuja con el evento de cambio de la casilla y sus vecinas (`07` §6.1.8) |
 | **Selección (picking)** | Con perspectiva el rayo ya no es vertical y debe respetar la altura de cada casilla. **Opción elegida: rayo contra la altura de la cima de cada casilla** (sin física): intersección con el plano de **cada altura de relieve** (3), de la más alta a la más baja → `HexLayout.WorldToHex()` con redondeo cúbico; se acepta la primera casilla cuya **altura de cima ≥ altura del plano** (si es igual, el rayo tocó su cima; si es mayor, entró por su pared lateral). **Por qué:** 3 intersecciones, sin colliders que reconstruir al pintar el mapa, misma función en juego y editor, fácil de probar (TC-CAM-04). Limitación: un rayo muy rasante que cruza una pared entre dos planos puede dar la casilla vecina; con inclinación ~55° y las alturas de `ReliefHeights` no ocurre. **Alternativa** si TC-CAM-04 falla: un único `MeshCollider` sobre una malla de alturas fusionada de baja resolución (`Physics.Raycast` + `WorldToHex` del punto de impacto desplazado ε hacia dentro de la normal). **Sin colliders por hex** |
 | **Cámara** | **Cinemachine 3**, perspectiva con **inclinación fija ~55°** y **FOV ~30–35°** (casi isométrica, conserva la lectura del relieve). Zoom por altura con **curva de inclinación** (más cerca = un poco más baja), límites de zoom y del mapa; WASD, arrastre con botón central, bordes de pantalla opcional. **Q/E**: rotación en **pasos de 60°** alineados al hexágono (P1); WASD y picking relativos a la rotación. Valores en un asset de cámara (datos de Presentación). 🟡 **Siluetas** de unidades tapadas por el relieve (URP *Render Objects*). Alternativa: ortográfica (un solo ajuste de Cinemachine; se compara en T-01; el relieve se ve plano) |
 | **Panel de órdenes** | `CommandPanelView` (abajo a la derecha): se **construye desde** `GetAvailableActions(unidad, estado)` (§6.22), un botón por acción, deshabilitado con tooltip de la razón. Atajos: **1** Mover · **2** Atacar · **3** Fortificar · **4** Forrajear · **5** Trabajar · **6** Equipar · **7** Montar/Desmontar · **8** Ocultarse (explorador) o Repartir (arriero) · **9** habilidad de líder (casillas fijas: cada orden va siempre en el mismo lugar)· habilidades de líder. Botón + clic en objetivo = orden explícita; `Esc` cancela. Clic derecho → `DefaultActionResolver` |
 | **Vistas** | `TileView`, `RoadView`, `UnitView`, `BuildingView`, `HorseView`, `TerritoryBorderView`: **solo** escuchan eventos del `EventBus`; nunca modifican `GameState` |
 | **Caminos** | `RoadView`: una pieza **centro** + un **rayo** por bit de `RoadMask`, rotado 60° × dirección; dos juegos de piezas (sendero, camino real). Se redibuja con el evento `RoadChanged` de la casilla y sus vecinas |
 | **Territorio** | `TerritoryBorderView`: recorre las aristas exteriores de la zona del pueblo y dibuja el borde con el patrón y color de `FactionDefinition` + icono de estandarte; se actualiza con `ControlChanged` |
-| **Greybox** | Cada prefab tiene un hijo **`Visual`**: prisma de color de paleta (terreno), cápsula (unidad), cubo (edificio). El FBX final reemplaza al hijo sin tocar código |
+| **Greybox** | Cada prefab tiene un hijo **`Visual`**: prisma de color de paleta (relieve/terreno), cápsula (unidad), cubo (edificio). En greybox, `TileView` ya expone los anclajes (aunque sean `Transform` vacíos) para que el FBX final los reemplace. El FBX final reemplaza al hijo sin tocar código |
 | **Animación** | `UnitView` traduce estados → Animator: `Idle`, `Moving`, `Busy` (`work`), `Attacking`, `Reloading` (opcional), `Retired` (`retreat`). Sin animaciones por terreno (DA-52): velocidad, altura y efectos (salpicadura en río, polvo en puna 🟡). El movimiento visual interpola entre centros; la lógica ya terminó |
 | **Niebla visual** | `TileView` cambia su `MaterialPropertyBlock` según `Unexplored/Explored/Visible` (desaturar, oscurecer, malla de nube). Unidades enemigas y caballos en casillas no visibles, y unidades enemigas fuera de `VisibleUnits` (ocultas, §5.8), se ocultan (`renderer.enabled = false`); la propia unidad oculta, semitransparente + icono de ojo cerrado |
 | **Rendimiento** | ≤ 150 k triángulos; material compartido (GPU instancing / SRP Batcher); sombras de baja resolución (§11) |
 | **Finales y cinemáticas** | `EndingView`: si `EndingDefinition.cinematic` existe, `PlayableDirector` y luego ilustración; si no, ilustración + texto. Saltable con `Esc` |
 
 ### 6.21 Editor de mapa (🟢 Núcleo, DA-29)
-- `MapEditorWindow : EditorWindow` en `Presentation/Editor/` (asmdef **solo Editor**, §7.1). Dibuja la rejilla en la *Scene view* y pinta con **pinceles por capa**: Terreno · Relieve · Cobertura (+ stock de madera) · Recurso · Camino (nivel) · Edificio inicial (validado con `PlacementValidator`, muestra la razón si no se puede) · Pueblo/zona (id, cupo, control inicial, guarnición, `generatesReinforcements`) · Zona de ciudad (Tinta, Cusco) · **Plaza de Armas** · `DefenseBonus` · Posiciones iniciales · Rutas de patrulla.
+- `MapEditorWindow : EditorWindow` en `Presentation/Editor/` (asmdef **solo Editor**, §7.1). Dibuja la rejilla en la *Scene view* y pinta con **pinceles por capa**: Terreno · Relieve · Cobertura (+ stock de madera) · Recurso · Camino (nivel) · **Ríos (pincel de aristas: se pinta sobre la arista entre dos casillas y escribe el bit en ambas)** · Edificio inicial (validado con `PlacementValidator`, muestra la razón si no se puede) · Pueblo/zona (id, cupo, control inicial, guarnición, `generatesReinforcements`) · Zona de ciudad (Tinta, Cusco) · **Plaza de Armas** · `DefenseBonus` · Posiciones iniciales · Rutas de patrulla.
 - Tamaño del pincel (1 casilla / radio 1–2), *Undo* de Unity, imagen de referencia de fondo opcional, y el cartel "Mapa a escala libre".
 - Botones **Validar** (`MapValidator`) y **Prueba de recorrido** (`RouteProbe` Tungasuca → Cusco con movimiento 2 y 3, informa turnos).
 - Guarda en `MapDefinition` (lista serializable de `TileData`). Los caminos se redibujan al pintar (misma `RoadNetwork` del Dominio).
@@ -546,7 +552,7 @@ Tests.PlayMode ── referencia todas
 - **Excepción a "namespace = carpeta":** el código de `Presentation/Editor/` usa el namespace `TupacAmaru.Presentation.EditorTools`, porque un namespace terminado en `Editor` tapa la clase `UnityEditor.Editor`.
 
 ## 8. Convenciones de código
-- Detalle en `AGENTS.md` §6–§8: identificadores en inglés, comentarios en español; `readonly struct` para valores pequeños; `sealed class` por defecto; un tipo por archivo.
+- Detalle en `docs/agentes/CODING_AGENT.md` §4–§5: identificadores en inglés, comentarios en español; `readonly struct` para valores pequeños; `sealed class` por defecto; un tipo por archivo.
 - Sin números mágicos: valores en definiciones o `GameBalanceConfig` (citar `03_Balance`).
 - Iterar colecciones del estado siempre en orden de `Id` (nunca depender del orden de un `Dictionary`/`HashSet`).
 - Ramas y commits: `CONTRIBUTING.md` (Conventional Commits).

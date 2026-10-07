@@ -36,7 +36,17 @@
       "Edit(**/*.meta)",
       "Edit(**/*.unity)",
       "Edit(**/*.prefab)",
-      "Edit(TupacAmaru1780/ProjectSettings/**)"
+      "Edit(TupacAmaru1780/ProjectSettings/**)",
+      "Bash(git add .:*)",
+      "Bash(git add -A:*)",
+      "Bash(git add --all:*)",
+      "Bash(git add -u:*)"
+    ],
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
     ]
   }
 }

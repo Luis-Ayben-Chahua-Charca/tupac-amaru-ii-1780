@@ -142,7 +142,7 @@ Reglas comunes: unidades únicas, no cuentan en el tope; las auras se evalúan *
 
 ## 6. Movimiento, terreno y visión
 ### 6.1 Costo por capa
-Costo de entrar = **terreno base** (si el relieve es plano) + **relieve** + **cobertura**, luego se aplica el **camino**. Mínimo **0,5**.
+Costo de entrar = **terreno base** (si el relieve es plano) + **relieve** + **cobertura**, luego se aplica el **camino**. Mínimo **0,5**. Después se suma el **cruce de arista con río** si corresponde (tabla de ríos más abajo).
 
 | Terreno base (`TerrainDefinition.moveCost`) | Costo | Forrajeo trabajador / armado | Nota |
 |---|---:|---:|---|
@@ -150,8 +150,14 @@ Costo de entrar = **terreno base** (si el relieve es plano) + **relieve** + **co
 | Pradera / pajonal | 1 | +1 / +0,5 | |
 | Puna | 2 | +0,5 / +0,25 | Auxiliares realistas: 1 |
 | Ciudad / pueblo | 1 | — (se abastece) | |
-| Río (vado) | 2 | +0,5 / +0,25 | Atacar cruzando: −2 (§9) |
 | Laguna | **intransitable** | — | |
+
+| Río (en la arista, no es terreno; decisión 07-10) | Efecto | Campo |
+|---|---|---|
+| Cruzar una arista con río | **+1** al costo de entrar en la casilla vecina [D] | `riverCrossCost = 1` |
+| …si el **camino real** cruza esa arista (puente o vado) | **sin recargo** | — |
+| Atacar a través de la arista (solo entre casillas **adyacentes**; a distancia ≥ 2 no aplica) | −2 al atacante (§9) | `riverAttackPenalty = 2` |
+| Visión | el río **no** la bloquea | — |
 
 | Relieve (`ReliefDefinition`) | Movimiento | Defensa | Visión |
 |---|---|---:|---|
@@ -343,7 +349,7 @@ Daño = max(1, Ataque + bonos_atacante − Defensa − bonos_defensor − bono_t
 | Pueblo o edificio (fuera del Cusco) | +1 defensa (de v1) | `TerrainDefinition[ciudad].defenseBonus = 1` |
 | **Zona de ciudad del Cusco** | **+2** defensa (DA-49) | `Tile.defenseBonus = 2` |
 | **Sacsayhuamán** | **+3** total = colina (+1) + `Tile.defenseBonus = 2` | `MapDefinition` |
-| Cruzar río | −2 al atacante que ataca cruzando | `riverAttackPenalty = 2` |
+| Río en la arista | −2 al atacante que ataca **a través de** una arista con río (solo adyacentes; a distancia ≥ 2 no aplica) | `riverAttackPenalty = 2` |
 | Fortificado | +1 defensa si no se movió el turno anterior | `fortifiedBonus = 1` |
 | Flanqueo | +1 ataque por cada aliado **adicional** adyacente al objetivo | `flankBonus = 1` |
 | Carga de jinete | +2 ataque si se movió ≥ 2 casillas; anulada contra lanza (+1 def) | §4.3 |

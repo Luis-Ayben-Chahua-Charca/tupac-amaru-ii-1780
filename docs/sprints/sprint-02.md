@@ -55,14 +55,14 @@ Mismo milestone *Sprint 2*, etiqueta `track:arte`, campo *Pista = Arte 3D* y *Ho
 | ART-U00 | `art(model): malla base humana A/B con rig` | 10 | P0 | ≤ 1 000 tris, ≤ 20 huesos (o auto-rig de Mixamo: ~6 h); FBX sin errores |
 | ART-U01 | `art(model): comunero` | 2 | P0 | Poncho; mano preparada para el prop de equipamiento |
 | ANI-H01/H02 | `art(anim): idle y walk humanos` | 3,5 | P0 | Bucles limpios; Animator en el prefab del comunero |
-| ART-T01/T02/T04/T05 (+T03, T11, T12) | `art(terrain): kit de terreno v0 (valle, puna, colina, montaña, agua, río, bosque)` | 12,5 | P0 | Reemplazan a los prismas de US-02 sin tocar código; relieve con su altura |
+| ART-T01/T02/T04/T05 (+T03, T11, T12) | `art(terrain): kit de terreno v0 (valle, puna, colina, montaña, agua, río, bosque)` | 12,5 | P0 | Reemplazan a los prismas de US-02 sin tocar código; relieve con su altura. Incluye decisiones 07-10: terreno por capas con anclajes y ríos en aristas |
 | **Total** | | **~35 h** (~31 h con Mixamo) | | ≈ 2,5 h/día de una persona hasta el 14 oct |
 
 **Registro de horas:** al cerrar cada issue de arte, anotar las horas reales en un comentario. En la review del 14 oct se comparan con las estimadas para recalibrar A2 y A3 (`10_Plan` §3b).
 
 ## Trabajo con agente de código (recomendado en este sprint)
 
-Ver `AGENTS.md` y `docs/agentes/PROMPTS.md`. Una sesión del agente = un Issue. El agente solo edita archivos; **las ramas, los commits, los PR y todo lo de GitHub los hace el equipo**.
+Ver `AGENTS.md`, `docs/agentes/CODING_AGENT.md` y `docs/agentes/PROMPTS.md`. Una sesión del agente = un Issue. El agente solo edita archivos; **las ramas, los commits, los PR y todo lo de GitHub los hace el equipo**.
 
 | Apto para agente | Issues | Qué hace el humano después |
 |---|---|---|

@@ -24,22 +24,22 @@
 
 ## 1. Arte 3D — Terrenos y mapa (casilla por capas, DA-48)
 
-**Kit de terreno v0 (A1):** valle, pradera/puna, colina, montaña, agua/laguna, río, bosque.
+**Kit de terreno v0 (A1):** formas de relieve con anclajes (plano, colina, montaña), color de tapa + detalles (valle, pradera/puna), laguna, río en aristas, bosque. **(07-10-2026)** El terreno base ya no es una malla: es color de tapa + props de detalle; los `Empty` de anclaje (`anchor_center`, `anchor_decor_01…05`, `anchor_tree_01…04`) viajan en el FBX del relieve (`07` §6.1). Mismas ~12,5 h dentro del Issue #23.
 
 | ID | Recurso | Descripción | Prio | Nivel | Horas est. | Sprint | Estado | Resp. | Origen/Licencia |
 |---|---|---|---|---|---:|---|---|---|---|
-| ART-T01 | Tile valle | Terreno base: prisma hex, tapa verde valle, 2 variantes | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio |
-| ART-T02 | Tile pradera/puna | Terreno base: pradera/pajonal y puna como 2 variantes de paleta (matas de ichu, piedras). *Antes "puna/altura": la altura ahora es relieve* | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio |
-| ART-T03 | Cobertura bosque | Grupo de 3–5 árboles (2 modelos) superpuesto a cualquier terreno base y relieve; sin eucaliptos **[B]**. *Antes "tile bosque": ahora es capa de cobertura* | P0 | 🟢 | 2.5 | S2 | ⬜ | — | Propio |
-| ART-T04 | Relieve montaña | Prisma alto (~1,2 m) + pico rocoso gris piedra. *Antes "tile montaña": ahora es relieve* | P0 | 🟢 | 2 | S2 | ⬜ | — | Propio |
-| ART-T05 | Tile agua/laguna | Agua plana con borde; intransitable. *El río pasa a ART-T11* | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio |
+| ART-T01 | Forma plano + color de tapa y detalles de valle | **Forma de relieve plano** (prisma ~0,2 m, radio 1 m) con anclajes y tapa en celda clara tintable (`paletteColor`); **props de detalle de valle** (matorral, 2–3 variantes). Surcos de maíz: del recurso/chacra, no del valle | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio |
+| ART-T02 | Detalles de pradera/puna | Terreno base = color de tapa + **props de detalle**: mata de ichu y piedras (2–3 variantes cada una); valida el tinte (verde puna / pradera). *Antes "puna/altura": la altura ahora es relieve* | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio |
+| ART-T03 | Cobertura bosque | **2 modelos de árbol** que `TileView` instancia (3–4 por casilla) en `anchor_tree_01…04`, hacia el borde del hex; sin eucaliptos **[B]**. *Antes "tile bosque": ahora es capa de cobertura* | P0 | 🟢 | 2.5 | S2 | ⬜ | — | Propio |
+| ART-T04 | Relieve montaña | **Forma de relieve con anclajes**: prisma alto (~1,2 m) + pico rocoso gris piedra (hasta ~2 m, fuera del centro); tapa en celda clara tintable. *Antes "tile montaña": ahora es relieve* | P0 | 🟢 | 2 | S2 | ⬜ | — | Propio |
+| ART-T05 | Tile agua/laguna | **Casilla completa, pieza propia**: agua plana con borde; intransitable. *El río pasa a ART-T11 (en aristas)* | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio |
 | ART-T06 | Kit de caminos procedurales | **Centro + rayo × 2 niveles** (sendero, camino real): 4 mallas; máscara de 6 bits; seguir el relieve con malla ajustada o decal (`07` §6.1.4) | P0 | 🟢 | 3 | S5 | ⬜ | — | Propio |
 | ART-T07 | Zona del Cusco | Kit para **7–9 casillas**: bloques de casas (3 variantes) + plaza de armas con catedral simplificada; **no destructible** | P0 | 🟢 | 7 | S5 | ⬜ | — | Propio |
 | ART-T08 | Marcadores de ruta/costo | Flechas/decals sobre el terreno (siguen el relieve) | P0 | 🟢 | 1.5 | S5 | ⬜ | — | Propio |
 | ART-T09 | Look de niebla de guerra | Material/efecto de nube baja por estado (no explorado / explorado / visible) | P0 | 🟢 | 2 | S5 | ⬜ | — | Propio |
 | ART-T10 | Props de ambientación | Rocas, cercas de piedra, pastos (5–8 piezas); dan también el placeholder de Sacsayhuamán | P1 | 🟢 | 3 | S5 | ⬜ | — | Propio |
-| ART-T11 | Tile río | Terreno base: cauce con orillas, pieza recta y curva rotables (cruzar = −2 al atacante) | P0 | 🟢 | 2 | S2 | ⬜ | — | Propio |
-| ART-T12 | Relieve colina | Prisma alto (~0,6 m) con loma redondeada; tapa con el color del terreno base, laderas con roca | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio |
+| ART-T11 | Segmento de río en arista + unión | **Ya no es un terreno base.** Segmento recto de arista (1 m, agua azul laguna + orillas ocre, hundido ~0,05 m, a la altura de la casilla más baja) + **pieza de unión** para los vértices donde gira el río (`07` §6.1.8). Reglas: cruzar +1, atacar a través −2 | P0 | 🟢 | 2 | S2 | ⬜ | — | Propio |
+| ART-T12 | Relieve colina | **Forma de relieve con anclajes**: prisma alto (~0,6 m) con loma redondeada; tapa en celda clara tintable (el juego la tiñe con el terreno base), laderas gris piedra | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio |
 | ART-T13 | Bordes de asentamiento (DA-54) | Línea por aristas exteriores de la zona con 4 patrones (continuo, doble, punteado, rayas) + estandartes (estrella, rombo, círculo, comunero) + relleno índigo del Cusco realista (`07` §6.1.6) | P0 | 🟢 | 3 | S5 | ⬜ | — | Propio |
 | ART-T14 | Sacsayhuamán | Muros de piedra sobre colina en el borde norte del Cusco (+3 defensa) | P0 | 🟢 | 2 | S5 | ⬜ | — | Propio |
 | ART-T15 | Efectos de terreno | Salpicadura al cruzar el río, polvo en la puna (DA-52) | P1 | 🟢 | 1.5 | S5 | ⬜ | — | Propio |
@@ -255,12 +255,12 @@ Pipeline validado, malla base + rig, comunero con `idle`/`walk`, kit de terreno 
 | ART-U01 | `art(unidades): comunero base` | 2 | P0 |
 | ANI-H01 | `art(anim): humano idle` | 1.5 | P0 |
 | ANI-H02 | `art(anim): humano walk` | 2 | P0 |
-| ART-T01 | `art(terreno): tile valle` | 1.5 | P0 |
-| ART-T02 | `art(terreno): tile pradera/puna` | 1.5 | P0 |
+| ART-T01 | `art(terreno): relieve plano y detalles de valle` | 1.5 | P0 |
+| ART-T02 | `art(terreno): detalles de pradera y puna` | 1.5 | P0 |
 | ART-T12 | `art(terreno): relieve colina` | 1.5 | P0 |
 | ART-T04 | `art(terreno): relieve montaña` | 2 | P0 |
 | ART-T05 | `art(terreno): tile agua/laguna` | 1.5 | P0 |
-| ART-T11 | `art(terreno): tile río` | 2 | P0 |
+| ART-T11 | `art(terreno): río en aristas (segmento y unión)` | 2 | P0 |
 | ART-T03 | `art(terreno): cobertura bosque` | 2.5 | P0 |
 | | **Total S2** | **35** | P0 35 |
 

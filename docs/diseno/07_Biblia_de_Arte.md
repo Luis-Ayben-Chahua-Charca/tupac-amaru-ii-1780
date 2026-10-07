@@ -1,11 +1,12 @@
 # 07 — Biblia de Arte (Art Bible)
-**Proyecto:** Tupac Amaru II 1780 · **Versión:** 2.2 · **Estado:** 🟡 dirección 3D low-poly decidida; elenco y mundo ampliados por el diseño v2.0 y P-03 (30-09-2026); pendiente validar con la prueba vertical A1 (mié 14 oct)
+**Proyecto:** Tupac Amaru II 1780 · **Versión:** 2.3 · **Estado:** 🟡 dirección 3D low-poly decidida; elenco y mundo ampliados por el diseño v2.0 y P-03 (30-09-2026); pendiente validar con la prueba vertical A1 (mié 14 oct)
 **Depende de:** `01_GDD`, `05_Biblia_de_Lore`, `09_Lista_de_Recursos`, `10_Plan_de_Produccion` (pista de arte)
 
 > Todo lo visual es propuesta **[D]**. Las referencias históricas de vestimenta y objetos deben **verificarse con fuentes** antes de modelarse (`DA-10`); hasta entonces, usar formas neutras.
 > **v2.0:** se cierra `DA-06` a favor de **3D low-poly** (antes opción C). Referencia de nivel de detalle: estrategia de finales de los 90 (*StarCraft*, *Age of Empires II*): siluetas claras, pocas caras, colores planos, animaciones cortas y legibles.
 > **v2.1: integra P-01 y P-02** (diseño v2.0): código de color de control territorial (DA-54), unidad = comunero + equipamiento + montura + profesión (sin mallas por profesión), caballos como entidad, burro/mula, relieve y cobertura por capas (DA-48), fauna andina (DA-51), edificios nuevos, bordes de asentamiento, caminos procedurales, líderes, sin animaciones por terreno (DA-52) y 3 ilustraciones de final obligatorias.
 > Niveles de alcance: 🟢 **Núcleo** (entrega) · 🟡 **Extensión** (solo si M3 se cumple el 11 nov) · 🔵 **Futuro** (después del curso).
+> **(07-10-2026): terreno por capas con anclajes y ríos en aristas** — el terreno base pasa a ser color de tapa + detalles (props); el relieve son 3 mallas con `Empty` de anclaje (§6.1, §6.1.2b); el río va sobre las aristas (§6.1.8); paleta fijada en `ART-P01` (§3.3).
 > **(30-09-2026): integra P-03** — equipo de explorador (§6.3.1), estado oculto/revelado (§6.3.6), bosque que oculta (§6.1.3), cámara en perspectiva de ángulo fijo con rotación Q/E (§5.4), iconos del panel de órdenes (§6.4). Hitos de arte: **A1** mié 14 oct · **A2** mié 11 nov (1.ª parte el 28 oct) · **A3** dom 22 nov (congelamiento) · entrega lun 30 nov.
 
 ---
@@ -92,7 +93,7 @@ Cuadrícula de **8 × 8 celdas de 32 px** (se usan 19 de 64; el resto queda libr
 |---|---|---|---|---|---|---|---|---|
 | **0** | Ocre | Terracota | Verde valle | Verde puna | Azul laguna | Gris piedra | Índigo | Crema |
 | **1** | Marrón tinta | Ámbar | Carmín apagado | Adobe | Teja | Gris de borde | Terracota claro | Ocre dorado |
-| **2** | Piel 1 | Piel 2 | Piel 3 | libre | libre | libre | libre | libre |
+| **2** | Piel 1 | Piel 2 | Piel 3 | **Tapa (blanco, tintable)** | libre | libre | libre | libre |
 
 Archivos: textura y material en `Assets/_Project/Art/Materials/` (`tex_palette_256.png`, `mat_palette.mat`: URP/Lit, *Filter Mode* Point, sin mipmaps, *Smoothness* 0); fuente editable en `art-source/palette/palette_256.xcf`. Si se agrega o mueve una celda, se actualiza esta tabla.
 
@@ -180,32 +181,64 @@ Se comparten entre todas las unidades humanas (mismo rig). Duración corta, en b
 
 ## 6. Elementos visuales
 
-### 6.1 Terrenos (casilla por capas, DA-48)
-La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: terreno base → relieve → cobertura → recurso → camino → edificio/obra → borde de zona. Cada capa es un hijo visual independiente: cambiar una capa no rehace las demás.
+### 6.1 Terrenos (casilla por capas con anclajes, DA-48; decisiones del 07-10-2026)
+La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: terreno base → relieve → cobertura → recurso → camino → edificio/obra → borde de zona. Cada capa es un hijo visual independiente: cambiar una capa no rehace las demás. Los **ríos** no son una capa de la casilla: van sobre sus aristas (§6.1.8).
 
-#### 6.1.1 Terreno base (color de la tapa del prisma)
-| Terreno base | Aspecto | Paleta |
+**Cómo se arma una casilla (pipeline por capas):**
+1. **Forma de relieve** = la única malla de la casilla: plano, colina o montaña (§6.1.2). Su tapa usa una celda clara de la paleta.
+2. **Terreno base** = el **color de la tapa** (el juego tiñe la celda clara con `MaterialPropertyBlock` según `TerrainDefinition.paletteColor`) + un conjunto de **detalles** (props sueltos).
+3. **Detalles, árboles y unidad/edificio** se instancian en los **anclajes** (`Empty`) que la forma de relieve exporta dentro de su FBX (§6.1.2b). Así todo sigue la altura y la forma del relieve.
+
+#### 6.1.1 Terreno base (color de la tapa + detalles; ya no es una malla)
+| Terreno base | Color de la tapa (`paletteColor`) | Detalles (props, §6.1.1b) | Nota |
+|---|---|---|---|
+| Valle (cultivable) | Verde valle | Matorral **[D]** | Los **surcos de maíz pertenecen al recurso o a la chacra** (§6.1.5, §6.2), no al valle |
+| Pradera / pajonal | Verde puna (claro) | Mata de ichu | |
+| Puna | Verde puna | Mata de ichu + piedras | Más piedra que la pradera **[D]** |
+| Laguna (agua) | Azul laguna | — | **Casilla completa, pieza propia** (`terr_laguna_01`), plana con borde; **intransitable** |
+| Ciudad | Ocre + adobe | — | Suelo de ciudad bajo el kit del Cusco o del pueblo |
+
+- Qué detalles usa cada terreno es un dato **[D]** (no código).
+- **Celda de la tapa [D, revisado por planificación 07-10]:** la tapa apunta a la celda **blanca "Tapa" (fila 2, col 3)**, que ya existe en blanco en la textura de `ART-P01` (§3.3), **no** a Crema: el tinte multiplica el color de la celda, y sobre Crema todos los terrenos saldrían más cálidos y apagados. Así el color final de la tapa es exactamente `TerrainDefinition.paletteColor`.
+- **Dos ranuras de material en cada forma de relieve:** ranura 0 = **tapa**, ranura 1 = **laderas** (ambas con `mat_palette`). `TileView` aplica el `MaterialPropertyBlock` **solo a la ranura 0** (`renderer.SetPropertyBlock(mpb, 0)`); las laderas en gris piedra no se tiñen. En Blender: dos *material slots* y las caras de la tapa asignadas al primero. Esto **cierra la duda** del color de la tapa: una sola malla por relieve, tapa tintable.
+- La laguna **no** se tiñe: lleva sus propias celdas (Azul laguna + borde).
+
+#### 6.1.1b Detalles (props sueltos)
+| Prop | Variantes | Presupuesto |
 |---|---|---|
-| Valle (cultivable) | Tapa plana, verde, 2 variantes | Verde valle |
-| Pradera / pajonal | Tapa con matas de ichu bajas | Verde puna (claro) |
-| Puna | Tapa ondulada, pasto ralo, piedras sueltas | Verde puna + gris |
-| Río | Cauce de agua con orillas; piezas recta y curva, rotables | Azul laguna + ocre |
-| Laguna (agua) | Agua plana con borde; **intransitable** | Azul laguna |
-| Ciudad | Suelo de ciudad bajo el kit del Cusco o del pueblo | Ocre + adobe |
+| Mata de ichu | 2–3 | 20–200 tris c/u (prop) |
+| Piedras | 2–3 | ídem |
+| Matorral | 2–3 | ídem |
 
-#### 6.1.2 Relieve (altura del prisma) [D, ajustar en A1]
-| Relieve | Forma | Altura de la tapa | Lectura |
+Se instancian en `anchor_decor_01…05` de la forma de relieve: nunca en el centro (`anchor_center`), para no tapar la unidad.
+
+#### 6.1.2 Relieve (3 mallas con altura y anclajes) [D, ajustar en A1]
+| Relieve | Malla | Altura de la tapa | Lectura |
 |---|---|---:|---|
 | Plano | Prisma bajo | ~0,2 m | Normal |
 | Colina | Prisma alto con loma redondeada; laderas con franjas de roca | ~0,6 m | Se reconoce por la loma y la sombra |
 | Montaña | Prisma alto + **pico rocoso** (gris piedra) que sobresale | ~1,2 m (pico hasta ~2 m) | Silueta dominante; tapa el horizonte, como en la regla de visión |
 
-- La tapa conserva el color del terreno base (una colina de puna es verde puna); las laderas usan gris piedra. Las unidades y edificios se apoyan a la altura de la tapa.
-- En montaña **no se construye** (P-02 §17): no hace falta resolver edificios sobre el pico.
+- La **tapa** usa la celda clara tintable (§6.1.1); las **laderas** van en **gris piedra**. Las unidades y edificios se apoyan a la altura de la tapa.
+- En montaña **no se construye** (P-02 §17): no hace falta resolver edificios sobre el pico. El pico se modela **desplazado del centro** para dejar `anchor_center` libre sobre la tapa **[D]**.
 - Legibilidad: plano, colina y montaña deben distinguirse **en escala de grises** desde la cámara de juego.
+- Nombres de archivo **[D]**: `rel_plano_01.fbx`, `rel_colina_01.fbx`, `rel_montana_01.fbx`.
+
+#### 6.1.2b Anclajes (Empties exportados en el FBX)
+Cada forma de relieve lleva estos `Empty`, con **estos nombres exactos**:
+
+| Anclaje | Cantidad | Para qué lo instancia `TileView` |
+|---|---:|---|
+| `anchor_center` | 1 | Unidad o edificio |
+| `anchor_decor_01 … 05` | 5 | Detalles del terreno base (§6.1.1b) |
+| `anchor_tree_01 … 04` | 4 | Árboles del bosque, **hacia el borde** del hex |
+
+- Los `Empty` se posan sobre la **superficie de la tapa** (siguen la loma de la colina). `TileView` solo instancia árboles donde la cobertura es bosque (nunca en montaña ni laguna, §6.1.3).
+- En Blender: `Add → Empty → Plain Axes`, nombrar exactamente, y en la exportación FBX incluir el tipo de objeto **Empty** además de **Mesh** (`Object Types`). En Unity aparecen como hijos del modelo.
+- Verificación: en el Sandbox, un cubo de prueba en cada `anchor_*` debe quedar sobre la tapa, no dentro ni flotando.
 
 #### 6.1.3 Cobertura: bosque
-- Grupo de 3–5 árboles low-poly (2 modelos) sobre cualquier terreno base y relieve (salvo montaña y agua). Especies a verificar **[B]** (p. ej., queñua, aliso); **sin eucaliptos**, que llegaron al Perú después de 1780 **[B, verificar fecha]**.
+- **Árboles** low-poly (2 modelos), de **3 a 4** por casilla, instanciados en `anchor_tree_01…04` (antes 3–5) sobre cualquier terreno base y relieve (salvo montaña y agua). Especies a verificar **[B]** (p. ej., queñua, aliso); **sin eucaliptos**, que llegaron al Perú después de 1780 **[B, verificar fecha]**.
 - Al agotarse el stock de madera **el bosque sigue existiendo** (DA-47): no hay cambio visual obligatorio. 🟡 Extensión: 1–2 tocones como indicador.
 - **El bosque oculta (P-03 §2.3):** es abstracción de cobertura (bosquecillos, quebradas, matorrales) **[D]**. Legibilidad:
   - Los árboles **no deben tapar** la unidad propia: se colocan hacia el borde del hex y dejan libre el centro; la unidad propia en bosque se ve normal (o semitransparente si además está *Oculta*, §6.3.6).
@@ -221,7 +254,7 @@ La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: ter
 #### 6.1.5 Recursos (fauna y cultivos) como props pequeños (DA-51)
 | Recurso | Prop | Nota |
 |---|---|---|
-| Maíz | Surcos con plantas (parte de la chacra) | — |
+| Maíz | Surcos con plantas (parte de la chacra; **no** del terreno valle) | — |
 | Ovejas | 3–4 ovejas | Introducidas en la Colonia, presentes en 1780 **[A]** |
 | Vacas | 2 vacas | Ídem **[A]** |
 | Llamas / alpacas | 2–3 animales; **una malla, dos texturas de paleta** | Identidad andina **[A: fauna; B: uso en 1780]** |
@@ -237,6 +270,17 @@ Props estáticos, pequeños y agrupados; nunca tapan la unidad que está en la c
 
 #### 6.1.7 Efectos de terreno (P1)
 Salpicadura al cruzar el río y polvo al moverse por la puna: partículas mínimas, sin sonido obligatorio (DA-52).
+
+#### 6.1.8 Ríos en aristas (decisión del 07-10-2026) [D]
+El río **no es un terreno base ni una casilla**: va sobre los **bordes entre casillas**. Las casillas a ambos lados conservan su terreno (valle, pueblo…).
+- **Datos:** máscara de **6 bits de aristas con río** por casilla, simétrica entre vecinas (`MapValidator` lo comprueba, TC-MAP-15). El editor de mapa pinta aristas (`11_TDD` §6.21).
+- **Piezas (2):**
+  - **Segmento recto de arista:** 1 m de largo (el lado del hex de radio 1 m), agua **Azul laguna** + orillas **ocre**, **hundido ~0,05 m**, a la altura de la **casilla más baja** de las dos que separa. Nombre **[D]**: `riv_segmento_01.fbx`.
+  - **Pieza de unión** para los **vértices** donde el río gira o se bifurca. Nombre **[D]**: `riv_union_01.fbx`.
+- La vista dibuja cada arista **una sola vez** (aunque la comparten dos casillas) y rota el segmento 60°·k.
+- Un río puede **terminar en una laguna**. El río **no bloquea la visión**.
+- Cruce con camino: si el camino real cruza esa arista (puente o vado) **no hay recargo** de movimiento (`03_Balance` §6.1); el rayo del camino se dibuja por encima del segmento. Un puente con modelo propio queda fuera del kit v0.
+- Reglas: cruzar una arista con río cuesta **+1** y atacar **a través** de ella da **−2** al atacante (`03_Balance` §6.1 y §9). Arte y efectos (salpicadura, §6.1.7) no cambian esas reglas.
 
 ### 6.2 Casillas-edificio
 Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesias se modelan como patrimonio vivo (**sin fuego, sin daño**).

@@ -93,10 +93,11 @@ Una sola clase `Tile`; el "tipo" de casilla es la combinación de capas, no una 
 
 | Capa | Valores | Qué define |
 |---|---|---|
-| **Terreno base** | Valle (cultivable), Pradera/pajonal, Puna, Río, Laguna, Ciudad | Costo base, forrajeo, qué se puede construir |
+| **Terreno base** | Valle (cultivable), Pradera/pajonal, Puna, Laguna, Ciudad | Costo base, forrajeo, qué se puede construir |
 | **Relieve** | Plano · Colina · Montaña | Movimiento, defensa, **visión** (§7.4) |
 | **Cobertura** | Ninguna · Bosque | Madera (stock finito), +1 defensa, **ocultación** (§7.5) |
 | **Recurso** | Maíz, ovejas, vacas, llamas/alpacas, vizcachas… (DA-51) | Qué trabajo se puede hacer |
+| **Ríos (aristas)** | Máscara de 6 aristas con río por casilla, simétrica entre vecinas | Cruzar la arista cuesta +1; atacar a través de ella da −2 al atacante (decisión 07-10) |
 | **Camino** | Ninguno · Sendero · Camino real | Reduce el costo; se dibuja solo (centro + un rayo por conexión) |
 | **Edificio** | Instancia de `BuildingDefinition` (§11) | Habilidades disponibles |
 | **Obra** | Construcción en curso (estructura 🟢; construir en partida 🟡) | Se convierte en edificio al terminar |
@@ -104,10 +105,12 @@ Una sola clase `Tile`; el "tipo" de casilla es la combinación de capas, no una 
 | **Fortificación** | `defenseBonus` de la casilla | Cusco +2, Sacsayhuamán +3 (DA-49) |
 
 - La laguna es intransitable (p. ej. **Laguna de Pomacanchi [A: existe; D: intransitable]**). En montaña no se construye.
+- **El río no es un terreno ni una casilla** (decisión 07-10-2026): va sobre las **aristas** entre casillas, y las casillas a ambos lados conservan su terreno. No bloquea la visión y puede terminar en una laguna.
 - Cada `BuildingDefinition` declara `allowedTerrains`, `allowedReliefs` y, si aplica, un recurso requerido (el corral requiere rebaño). Un tambo en colina es solo un dato (y gana +1 de visión por la regla de colina).
 
 ### 7.3 Movimiento 🟢 — DA-21
 - Puntos de movimiento por unidad (según equipamiento, montura y auras); costo por casilla = terreno + relieve (colina +1; montaña lenta pero transitable), reducido por el camino (**camino real −50 %, sendero −25 %, mín. 0,5**). Costos en `03_Balance` §6.
+- **Cruzar un río:** pasar de una casilla a otra por una arista con río cuesta **+1** [D]. Si el **camino real** cruza esa arista (puente o vado), **no hay recargo**.
 - **Previsualización obligatoria:** ruta A*, costo y casillas alcanzables antes de confirmar.
 - **Marcha forzada:** gastar raciones de la carga para ganar movimiento extra ese turno (ej.: 2 raciones → +50 %).
 - **Sin víveres:** solo 1 casilla por turno.
@@ -310,7 +313,7 @@ Diseño detallado pendiente (documento de IA). Reglas mínimas del Núcleo:
 | **Relieve** | Defensa: colina +1, montaña +2 para el defensor; +1 al ataque a distancia desde más alto |
 | **Bosque** | +1 defensa (el jinete defiende peor en bosque) |
 | **Fortificación** | `defenseBonus` de la casilla: Cusco +2, Sacsayhuamán +3 |
-| **Cruzar río** | Penalización al atacante que ataca cruzando |
+| **Río en la arista** | −2 al atacante que ataca **a través de** una arista con río, solo entre casillas adyacentes (a distancia ≥ 2 no aplica) |
 | **Fortificado** | +1 defensa si la unidad no se movió el turno anterior |
 | **Flanqueo** | +1 ataque por cada aliado adicional adyacente al objetivo |
 | **Jinete** | Bono de carga si se movió ≥ 2 casillas antes de atacar |

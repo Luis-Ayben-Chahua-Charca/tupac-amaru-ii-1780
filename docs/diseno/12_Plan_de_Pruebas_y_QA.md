@@ -79,6 +79,8 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-MAP-12 | Datos de casilla desde el mapa | Stock de madera (ej. 30) y `DefenseBonus` (Cusco +2, Sacsayhuamán +3) se cargan como se pintaron | P1 | S2 |
 | TC-MAP-13 | Editor de mapa (manual): pintar cada capa con su pincel y deshacer | Solo cambia la capa elegida; `Undo` revierte; los caminos se redibujan al pintar | P1 | S2 |
 | TC-MAP-14 | **Prueba de recorrido** Tungasuca → Cusco con movimiento 2 y 3 (greybox) | Entre **7 y 10 turnos** de marcha por el camino real; si no, se ajusta mapa o movimiento **antes** de meter arte | P0 | S2 |
+| TC-MAP-15 | `RiverMask` (ríos en aristas): pintar río en la arista A→B; `MapValidator` sobre un mapa con una máscara asimétrica a propósito | Se enciende el bit en **A y en B** (simétrica); quitar el río apaga ambos; el validador informa la arista asimétrica con sus dos casillas; las casillas conservan su terreno | P0 | S2 |
+| TC-MAP-16 | Editor de mapa (manual): pincel de aristas | Pinta y borra el río sobre la arista elegida (ambas casillas), `Undo` revierte, la vista dibuja un segmento por arista y una unión en los giros | P1 | S2 |
 
 ### 4.2 Movimiento y pathfinding (TC-MOV)
 | ID | Caso | Esperado | Prio | Sprint |
@@ -93,6 +95,8 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-MOV-08 | Casilla cuyo costo con camino quedaría < 0,5 | Costo = 0,5 (mínimo) | P0 | S2 |
 | TC-MOV-09 | A* con desvío por camino más barato | Elige la ruta de menor costo; la ruta previsualizada es idéntica a la ejecutada (mismas casillas, mismo costo) | P0 | S2 |
 | TC-MOV-10 | Destino con costo **exactamente** igual al movimiento restante | Llega; movimiento restante 0 | P0 | S2 |
+| TC-MOV-11 | Cruzar una arista con río, sin camino (valle plano, costo 1) | Costo 2 (1 + 1 de `riverCrossCost`); el costo se aplica solo al cruzar, no al avanzar por la casilla vecina | P0 | S2 |
+| TC-MOV-12 | Cruzar una arista con río por donde pasa el **camino real** (puente o vado) | Sin recargo: costo 0,5 (camino real); con **sendero** o sin camino sí hay +1; la ruta previsualizada es la ejecutada | P0 | S2 |
 
 ### 4.3 Visión y línea de visión (TC-VIS)
 | ID | Caso | Esperado | Prio | Sprint |
@@ -235,7 +239,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-COMB-04 | Desactivar un modificador en la configuración | El resultado cambia sin tocar código; cada modificador aplicado aparece en el desglose | P0 | S4 |
 | TC-COMB-05 | Defensor en colina / montaña; atacante a distancia desde más alto | +1 / +2 defensa; +1 ataque a distancia | P0 | S4 |
 | TC-COMB-06 | Defensor en bosque | +1 defensa | P0 | S4 |
-| TC-COMB-07 | Atacar cruzando el río | −2 al atacante | P0 | S4 |
+| TC-COMB-07 | Atacar **a través de** una arista con río (atacante y objetivo adyacentes, río en la arista que los separa) | −2 al atacante; aparece en el desglose del modificador `river_crossing` | P0 | S4 |
 | TC-COMB-08 | Defensor que no se movió el turno anterior / que se movió | +1 defensa (fortificado) / sin bono | P0 | S4 |
 | TC-COMB-09 | 1, 2 y 3 aliados adyacentes al objetivo | +0, +1, +2 ataque (flanqueo) | P0 | S4 |
 | TC-COMB-10 | Jinete que se movió 2 casillas y ataca; jinete defendiendo en bosque | +2 ataque (carga); −1 defensa | P0 | S4 |
@@ -245,6 +249,8 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-COMB-14 | Contraataque | Cuerpo a cuerpo contraataca; un atacante a distancia 2 no recibe contraataque cuerpo a cuerpo | P1 | S4 |
 | TC-COMB-15 | Mismo combate 1 000 veces | Siempre el mismo resultado | P1 | S4 |
 | TC-COMB-16 | Unidad realista con *Formación militar* | +1 ataque y +1 defensa | P1 | S4 |
+| TC-COMB-17 | Atacante **parado junto a un río** pero sin río en la arista que lo separa del objetivo (el río está en otra arista) | **Sin** penalización: solo cuenta la arista entre atacante y objetivo (reemplaza "atacar desde una casilla río") | P0 | S4 |
+| TC-COMB-18 | Hondero a distancia 2 dispara a un objetivo con un río de por medio | **Sin** penalización por río (solo aplica entre casillas adyacentes) | P1 | S4 |
 
 ### 4.15 Líderes y auras (TC-LEAD)
 | ID | Caso | Esperado | Prio | Sprint |
@@ -360,9 +366,9 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 
 | Sprint | Casos |
 |---|---|
-| **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-14 · TC-MOV-01 … TC-MOV-10 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-CAM-01 … TC-CAM-06 |
+| **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-16 · TC-MOV-01 … TC-MOV-12 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-CAM-01 … TC-CAM-06 |
 | **S3 — Economía y logística** (15 – 28 oct) | TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-11 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
-| **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-COMB-01 … TC-COMB-16 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-12 · TC-REC-05 · TC-AI-10 · TC-3D-02, TC-3D-03 |
+| **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-COMB-01 … TC-COMB-18 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-12 · TC-REC-05 · TC-AI-10 · TC-3D-02, TC-3D-03 |
 | **S5 — Campaña, finales y entrega** (12 – 30 nov) | TC-TURN-09 … TC-TURN-14 · TC-END-01 … TC-END-11 · TC-CTRL-03 · TC-OBJ-01 … TC-OBJ-04 · TC-PROD-06 🟡 · TC-3D-06, TC-3D-07 · TC-INV-04 · SIM-01 … SIM-13 |
 
 ### 4.25 Ocultación (TC-HIDE) — P-03 §2, TDD §5.8
