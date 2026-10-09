@@ -237,7 +237,7 @@ Finales: 3 **ilustraciones** obligatorias (ILL-01…03). Cinemáticas (Timeline 
 
 | Necesitas | Documento |
 |---|---|
-| Estilo, paleta, control territorial, presupuestos, pipeline, representación | `docs/diseno/07_Biblia_de_Arte.md` (v2.1) |
+| Estilo, paleta, control territorial, presupuestos, pipeline, representación | `docs/diseno/07_Biblia_de_Arte.md` (v2.3) |
 | Lista de recursos, prioridades, horas, estado y **plan de arte por sprint** | `docs/diseno/09_Lista_de_Recursos.md` (v2.1) §1–§3c y **§9** |
 | Backlog y criterios de cada sprint | `docs/sprints/sprint-02.md` … `sprint-05.md` |
 | Hitos A1–A3 y capacidad | `docs/diseno/10_Plan_de_Produccion.md` §2.2, §3b |

@@ -185,8 +185,8 @@ Se comparten entre todas las unidades humanas (mismo rig). Duración corta, en b
 La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: terreno base → relieve → cobertura → recurso → camino → edificio/obra → borde de zona. Cada capa es un hijo visual independiente: cambiar una capa no rehace las demás. Los **ríos** no son una capa de la casilla: van sobre sus aristas (§6.1.8).
 
 **Cómo se arma una casilla (pipeline por capas):**
-1. **Forma de relieve** = la única malla de la casilla: plano, colina o montaña (§6.1.2). Su tapa usa una celda clara de la paleta.
-2. **Terreno base** = el **color de la tapa** (el juego tiñe la celda clara con `MaterialPropertyBlock` según `TerrainDefinition.paletteColor`) + un conjunto de **detalles** (props sueltos).
+1. **Forma de relieve** = la única malla de la casilla: plano, colina o montaña (§6.1.2). Su tapa usa la celda **blanca "Tapa"** de la paleta (§3.3).
+2. **Terreno base** = el **color de la tapa** (el juego tiñe la celda blanca "Tapa" con `MaterialPropertyBlock` según `TerrainDefinition.paletteColor`) + un conjunto de **detalles** (props sueltos).
 3. **Detalles, árboles y unidad/edificio** se instancian en los **anclajes** (`Empty`) que la forma de relieve exporta dentro de su FBX (§6.1.2b). Así todo sigue la altura y la forma del relieve.
 
 #### 6.1.1 Terreno base (color de la tapa + detalles; ya no es una malla)
@@ -219,7 +219,7 @@ Se instancian en `anchor_decor_01…05` de la forma de relieve: nunca en el cent
 | Colina | Prisma alto con loma redondeada; laderas con franjas de roca | ~0,6 m | Se reconoce por la loma y la sombra |
 | Montaña | Prisma alto + **pico rocoso** (gris piedra) que sobresale | ~1,2 m (pico hasta ~2 m) | Silueta dominante; tapa el horizonte, como en la regla de visión |
 
-- La **tapa** usa la celda clara tintable (§6.1.1); las **laderas** van en **gris piedra**. Las unidades y edificios se apoyan a la altura de la tapa.
+- La **tapa** usa la celda blanca "Tapa", tintable (§6.1.1); las **laderas** van en **gris piedra**. Las unidades y edificios se apoyan a la altura de la tapa.
 - En montaña **no se construye** (P-02 §17): no hace falta resolver edificios sobre el pico. El pico se modela **desplazado del centro** para dejar `anchor_center` libre sobre la tapa **[D]**.
 - Legibilidad: plano, colina y montaña deben distinguirse **en escala de grises** desde la cámara de juego.
 - Nombres de archivo **[D]**: `rel_plano_01.fbx`, `rel_colina_01.fbx`, `rel_montana_01.fbx`.
