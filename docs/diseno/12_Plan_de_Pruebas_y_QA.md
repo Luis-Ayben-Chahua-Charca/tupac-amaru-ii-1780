@@ -341,6 +341,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-3D-10 | Reemplazar el hijo `Visual` de un prefab por otro modelo | Selección, movimiento y niebla siguen funcionando sin tocar código | P1 | S2 |
 | TC-3D-11 | Niebla visual | Tres estados distinguibles (MaterialPropertyBlock); se actualizan solo las casillas que cambian | P0 | S2 |
 | TC-3D-12 | Dos casillas de plano vecinas; rejilla oculta y luego con `G` / previsualización de movimiento | Sin rejilla se ven como un terreno continuo (sin bisel ni costura); con `G` o al previsualizar aparece la rejilla siguiendo la altura de cada casilla | P1 | S2 |
+| TC-3D-13 | `ReliefVisualSet` con 3 variantes de colina; mismo mapa cargado dos veces y en dos PCs | Cada casilla muestra la **misma** variante y rotación en cada carga; vecinas empalman sin costura en cualquier rotación; cambiar la lista a 1 elemento no requiere código | P1 | S2 |
 
 ### 4.22 Reglas duras e invariantes (TC-INV)
 | ID | Caso | Esperado | Prio | Sprint |
@@ -367,7 +368,7 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 
 | Sprint | Casos |
 |---|---|
-| **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-16 · TC-MOV-01 … TC-MOV-12 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11, TC-3D-12 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-CAM-01 … TC-CAM-06 |
+| **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-16 · TC-MOV-01 … TC-MOV-12 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11, TC-3D-12, TC-3D-13 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-CAM-01 … TC-CAM-06 |
 | **S3 — Economía y logística** (15 – 28 oct) | TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-11 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
 | **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-COMB-01 … TC-COMB-18 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-12 · TC-REC-05 · TC-AI-10 · TC-3D-02, TC-3D-03 |
 | **S5 — Campaña, finales y entrega** (12 – 30 nov) | TC-TURN-09 … TC-TURN-14 · TC-END-01 … TC-END-11 · TC-CTRL-03 · TC-OBJ-01 … TC-OBJ-04 · TC-PROD-06 🟡 · TC-3D-06, TC-3D-07 · TC-INV-04 · SIM-01 … SIM-13 |

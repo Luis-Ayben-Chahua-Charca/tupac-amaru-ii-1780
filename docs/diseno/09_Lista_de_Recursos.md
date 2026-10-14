@@ -39,10 +39,12 @@
 | ART-T09 | Look de niebla de guerra | Material/efecto de nube baja por estado (no explorado / explorado / visible) | P0 | 🟢 | 2 | S5 | ⬜ | — | Propio |
 | ART-T10 | Props de ambientación | Rocas, cercas de piedra, pastos (5–8 piezas); dan también el placeholder de Sacsayhuamán | P1 | 🟢 | 3 | S5 | ⬜ | — | Propio |
 | ART-T11 | Segmento de río en arista + unión | **Ya no es un terreno base.** **Franja sobre la tapa** (decisión 14-10): segmento recto de arista (1 m de largo × ~0,3 m de ancho, agua azul laguna + orillas ocre, apoyada +0,01 m sobre la tapa, centrada en la arista) + **pieza de unión** para los vértices donde gira el río; en la desembocadura en laguna la unión baja con una pequeña rampa de ~0,2 a ~0,15 m (`07` §6.1.8). Reglas: cruzar +1, atacar a través −2 | P0 | 🟢 | 2 | S2 | ⬜ | — | Propio |
-| ART-T12 | Relieve colina | **Forma de relieve con anclajes**: prisma alto (~0,6 m) con loma redondeada; tapa en la celda blanca "Tapa" tintable (el juego la tiñe con el terreno base), **sin bisel: tapa plana hasta el borde** (decisión 14-10), laderas gris piedra | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio |
+| ART-T12 | Relieve colina | **Forma de relieve con anclajes**: prisma bajo (borde ~0,2 m, como el plano) con loma redondeada de **cima ~0,4 m** (rebajada de ~0,6 m en A1, 14-10); tapa en la celda blanca "Tapa" tintable (el juego la tiñe con el terreno base), **sin bisel: tapa plana hasta el borde** (decisión 14-10), laderas gris piedra | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio |
 | ART-T13 | Bordes de asentamiento (DA-54) | Línea por aristas exteriores de la zona con 4 patrones (continuo, doble, punteado, rayas) + estandartes (estrella, rombo, círculo, comunero) + relleno índigo del Cusco realista (`07` §6.1.6) | P0 | 🟢 | 3 | S5 | ⬜ | — | Propio |
 | ART-T14 | Sacsayhuamán | Muros de piedra sobre colina en el borde norte del Cusco (+3 defensa) | P0 | 🟢 | 2 | S5 | ⬜ | — | Propio |
 | ART-T15 | Efectos de terreno | Salpicadura al cruzar el río, polvo en la puna (DA-52) | P1 | 🟢 | 1.5 | S5 | ⬜ | — | Propio |
+| ART-T16 | Variantes de colina | 2 mallas extra (`rel_colina_02…03`) con el contrato común de `07` §6.1.2 (mismo perímetro, cima ±0,02 m, 10 anclajes, 2 ranuras) | P1 | 🟢 | 1.5 | S5 | ⬜ | — | Propio |
+| ART-T17 | Variantes de montaña | 2 mallas extra (`rel_montana_02…03`), mismo contrato; varían la silueta del pico | P1 | 🟢 | 2 | S5 | ⬜ | — | Propio |
 
 ## 2. Arte 3D — Casillas-edificio
 
@@ -346,6 +348,8 @@ Cusco, caminos, bordes, niebla, fauna, edificios restantes y las 3 ilustraciones
 | ART-T15 | `art(mapa): efectos de río y puna` | 1.5 | P1 |
 | ART-U24 | `art(fauna): vacas` | 1 | P1 |
 | ART-U26 | `art(fauna): vizcachas` | 0.5 | P1 |
+| ART-T16 | `art(terreno): variantes de colina (2)` | 1.5 | P1 |
+| ART-T17 | `art(terreno): variantes de montaña (2)` | 2 | P1 |
 | ART-B14 | `art(edificios): herrería improvisada` | 1.5 | P2 |
 | ANI-H08 | `art(anim): humano lookout` | 1 | P2 |
 | ANI-C05 | `art(anim): caballo gallop` | 2 | P2 |
@@ -353,7 +357,7 @@ Cusco, caminos, bordes, niebla, fauna, edificios restantes y las 3 ilustraciones
 | CIN-01 | `art(cinematicas): prólogo` | 12 | P2 |
 | CIN-02 | `art(cinematicas): llegada a las alturas` | 6 | P2 |
 | CIN-03 | `art(cinematicas): cierre` | 8 | P2 |
-| | **Total S5** | **66,5** | P0 28 · P1 6 · P2 32,5 |
+| | **Total S5** | **70** | P0 28 · P1 9,5 · P2 32,5 |
 
 > **Opcional P1 del Sprint 5 (fuera de los totales, 13-10-2026):** `art(terreno): orilla de laguna por arista` **[D, ~2,5 h]**: base de agua sin orilla + piezas de orilla que `TileView` coloca solo en las aristas cuyo vecino **no** es laguna (máscara derivada del terreno de las vecinas, sin dato nuevo ni cambio en el editor). Solo si sobra tiempo; hoy la orilla la dan las laderas de las casillas de tierra.
 

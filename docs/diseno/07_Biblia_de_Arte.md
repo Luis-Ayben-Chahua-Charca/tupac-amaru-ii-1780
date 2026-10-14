@@ -218,13 +218,20 @@ Se instancian en `anchor_decor_01…05` de la forma de relieve: nunca en el cent
 | Relieve | Malla | Altura de la tapa | Lectura |
 |---|---|---:|---|
 | Plano | Prisma bajo | ~0,2 m | Normal |
-| Colina | Prisma alto con loma redondeada; laderas con franjas de roca | ~0,6 m | Se reconoce por la loma y la sombra |
+| Colina | Prisma bajo (igual que el plano, borde a ~0,2 m) con una **loma redondeada** de 3 anillos que sube hasta la cima; laderas con franjas de roca | **cima ~0,4 m** (borde ~0,2 m) **[D, rebajada de ~0,6 m tras probarla en A1, 14-10]** | Se reconoce por la loma y la sombra |
 | Montaña | Prisma alto + **pico rocoso** (gris piedra) que sobresale | ~1,2 m (pico hasta ~2 m) | Silueta dominante; tapa el horizonte, como en la regla de visión |
 
 - La **tapa** usa la celda blanca "Tapa", tintable (§6.1.1); las **laderas** van en **gris piedra**. Las unidades y edificios se apoyan a la altura de la tapa.
 - **Sin bisel ni marco en la tapa (planificación 14-10) [D]:** la tapa llega **plana hasta el borde** del hexágono. Así dos casillas vecinas de la misma altura se ven como **un solo terreno continuo** (como las lagunas) y los caminos y ríos pasan de una casilla a otra sin escalón. Las divisiones solo se ven donde cambia el relieve (laderas de colina y montaña), que es donde aportan información.
 - **La rejilla es un overlay, no geometría:** las líneas del hexágono las dibuja el juego encima del terreno (líneas finas que siguen la altura de cada casilla) y se muestran **durante la previsualización de movimiento, al seleccionar una unidad y con la tecla `G`** (alternar). Fuera de esos momentos el terreno se ve natural.
 - 🟡 Variación sutil: `TileView` puede variar ±3 % el tono de cada tapa según su coordenada, para que una llanura no parezca un tablero.
+- **Variantes de malla por relieve (planificación 14-10) [D]:** cada relieve admite una **lista** de mallas (hoy 1; **3 para colina y montaña** en el Sprint 5, P1; el plano se varía solo con tono y detalles). `TileView` elige la variante y una **rotación en pasos de 60°** de forma **determinista** a partir de la coordenada de la casilla (sin dato nuevo en el mapa, el editor ni el guardado). Toda variante cumple el **contrato común**:
+  1. hex *pointy-top* de radio 1 m, pivote en el centro de la base;
+  2. **mismo perímetro**: la tapa llega al borde a la misma altura que las demás piezas de ese relieve (empalme sin costura con cualquier vecina y en cualquier rotación);
+  3. **misma cima** ±0,02 m respecto a `ReliefHeights` (no rompe el picking ni la colocación de unidades);
+  4. los **10 anclajes** con los mismos nombres (rotan con la malla);
+  5. las **2 ranuras de material** (0 tapa tintable, 1 laderas).
+  Nombres: `rel_colina_01…03`, `rel_montana_01…03`. La misma elección determinista sirve para variar qué detalle va en cada `anchor_decor`.
 - En montaña **no se construye** (P-02 §17): no hace falta resolver edificios sobre el pico. El pico se modela **desplazado del centro** para dejar `anchor_center` libre sobre la tapa **[D]**.
 - Legibilidad: plano, colina y montaña deben distinguirse **en escala de grises** desde la cámara de juego.
 - Nombres de archivo **[D]**: `rel_plano_01.fbx`, `rel_colina_01.fbx`, `rel_montana_01.fbx`.
