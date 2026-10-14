@@ -30,7 +30,7 @@
 |---|---|---|---|---|---:|---|---|---|---|
 | ART-T01 | Forma plano + color de tapa y detalles de valle | **Forma de relieve plano** (prisma ~0,2 m, radio 1 m) con anclajes y tapa en la celda blanca "Tapa" tintable (`paletteColor`), **sin bisel: tapa plana hasta el borde** (decisión 14-10); **props de detalle de valle** (matorral, 2–3 variantes). Surcos de maíz: del recurso/chacra, no del valle. `rel_plano_01` rehecho sin bisel el 14-10 | P0 | 🟢 | 1.5 | S2 | ✅ | — | Propio |
 | ART-T02 | Detalles de pradera/puna | Terreno base = color de tapa + **props de detalle**: mata de ichu y piedras (2–3 variantes cada una); valida el tinte (verde puna / pradera). *Antes "puna/altura": la altura ahora es relieve* | P0 | 🟢 | 1.5 | S2 | ✅ | — | Propio |
-| ART-T03 | Cobertura bosque | **2 modelos de árbol** que `TileView` instancia (3–4 por casilla) en `anchor_tree_01…04`, hacia el borde del hex; sin eucaliptos **[B]**. *Antes "tile bosque": ahora es capa de cobertura* | P0 | 🟢 | 2.5 | S2 | ⬜ | — | Propio |
+| ART-T03 | Cobertura bosque | **2 modelos de árbol: queñual y aliso** (decisión 14-10; sin roble ni eucalipto) que `TileView` instancia (3–4 por casilla) en `anchor_tree_01…04`, hacia el borde del hex **[B]**. *Antes "tile bosque": ahora es capa de cobertura* | P0 | 🟢 | 2.5 | S2 | ⬜ | — | Propio |
 | ART-T04 | Relieve montaña | **Forma de relieve con anclajes**: prisma bajo (borde ~0,2 m) con masa rocosa de **cima ~0,9 m** (rebajada de ~1,2 m en A1, 14-10) y parches de roca en celda propia; tapa en la celda blanca "Tapa" tintable, **sin bisel: tapa llega hasta el borde** (decisión 14-10). *Antes "tile montaña": ahora es relieve* | P0 | 🟢 | 2 | S2 | ✅ | — | Propio |
 | ART-T05 | Tile agua/laguna | **Casilla completa, pieza propia**: **solo agua, sin orilla**, superficie ~0,05 m bajo la tapa del plano (~0,15 m); la orilla la forman las laderas de las casillas vecinas y las lagunas adyacentes se funden; intransitable. *El río pasa a ART-T11 (en aristas)* | P0 | 🟢 | 2 | S2 | ✅ | — | Propio |
 | ART-T06 | Kit de caminos procedurales | **Centro + rayo × 2 niveles** (sendero, camino real): 4 mallas; máscara de 6 bits; seguir el relieve con malla ajustada o decal (`07` §6.1.4) | P0 | 🟢 | 3 | S5 | ⬜ | — | Propio |
@@ -45,6 +45,8 @@
 | ART-T15 | Efectos de terreno | Salpicadura al cruzar el río, polvo en la puna (DA-52) | P1 | 🟢 | 1.5 | S5 | ⬜ | — | Propio |
 | ART-T16 | Variantes de colina | 2 mallas extra (`rel_colina_02…03`) con el contrato común de `07` §6.1.2 (mismo perímetro, cima ±0,02 m, 10 anclajes, 2 ranuras) | P1 | 🟢 | 1.5 | S5 | ⬜ | — | Propio |
 | ART-T17 | Variantes de montaña | 2 mallas extra (`rel_montana_02…03`), mismo contrato; varían la silueta del pico | P1 | 🟢 | 2 | S5 | ⬜ | — | Propio |
+| ART-T18 | Capulí (frutales) + icono del recurso | Árbol frutal (copa redondeada, fruto oscuro), 1–2 por casilla de **frutales** en `anchor_decor` (decisión 14-10: recurso de recolección, `03_Balance` §7.5) + icono del recurso. Introducido en la Colonia **[B]**; el fruto en la campaña es licencia creativa (`05_Lore` §3.3). Placeholder: icono | P1 | 🟢 | 2 | S5 | ⬜ | — | Propio |
+| ART-T19 | Molle (variante de matorral) | 2–3 por casilla de **frutales** en `anchor_decor`: copa colgante verde claro con racimos rojizos; reutilizable como detalle de valle | P1 | 🟢 | 1 | S5 | ⬜ | — | Propio |
 
 ## 2. Arte 3D — Casillas-edificio
 
@@ -350,6 +352,8 @@ Cusco, caminos, bordes, niebla, fauna, edificios restantes y las 3 ilustraciones
 | ART-U26 | `art(fauna): vizcachas` | 0.5 | P1 |
 | ART-T16 | `art(terreno): variantes de colina (2)` | 1.5 | P1 |
 | ART-T17 | `art(terreno): variantes de montaña (2)` | 2 | P1 |
+| ART-T18 | `art(terreno): capulí e icono de frutales` | 2 | P1 |
+| ART-T19 | `art(terreno): molle (variante de matorral)` | 1 | P1 |
 | ART-B14 | `art(edificios): herrería improvisada` | 1.5 | P2 |
 | ANI-H08 | `art(anim): humano lookout` | 1 | P2 |
 | ANI-C05 | `art(anim): caballo gallop` | 2 | P2 |
@@ -357,7 +361,7 @@ Cusco, caminos, bordes, niebla, fauna, edificios restantes y las 3 ilustraciones
 | CIN-01 | `art(cinematicas): prólogo` | 12 | P2 |
 | CIN-02 | `art(cinematicas): llegada a las alturas` | 6 | P2 |
 | CIN-03 | `art(cinematicas): cierre` | 8 | P2 |
-| | **Total S5** | **70** | P0 28 · P1 9,5 · P2 32,5 |
+| | **Total S5** | **73** | P0 28 · P1 12,5 · P2 32,5 |
 
 > **Opcional P1 del Sprint 5 (fuera de los totales, 13-10-2026):** `art(terreno): orilla de laguna por arista` **[D, ~2,5 h]**: base de agua sin orilla + piezas de orilla que `TileView` coloca solo en las aristas cuyo vecino **no** es laguna (máscara derivada del terreno de las vecinas, sin dato nuevo ni cambio en el editor). Solo si sobra tiempo; hoy la orilla la dan las laderas de las casillas de tierra.
 
@@ -366,14 +370,14 @@ Cusco, caminos, bordes, niebla, fauna, edificios restantes y las 3 ilustraciones
 ### 10.1 Totales
 | Categoría | Total | P0 | P1 | P2 | Obsoletos | Horas est. (P0 / todo) | ✅ listos |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Arte 3D (pipeline, terreno, edificios, unidades, animales, animaciones) | 73 | 62 | 8 | 3 | 3 | **141,5 h / 157 h** | 0 |
+| Arte 3D (pipeline, terreno, edificios, unidades, animales, animaciones) | 77 | 62 | 12 | 3 | 3 | **141,5 h / 163,5 h** | 0 |
 | Ilustraciones de final y cinemáticas | 7 | 3 | 0 | 4 | 0 | **9 h / 37 h** | 0 |
 | Arte 2D — UI | 21 | 18 | 2 | 1 | 1 | — | 0 |
 | Música | 6 | 3 | 2 | 1 | 0 | — | 0 |
 | SFX/Ambiente | 35 | 15 | 16 | 4 | 0 | — | 0 |
 | Datos | 12 | 12 | 0 | 0 | 0 | — | 0 |
 | Fuentes/otros | 4 | 3 | 1 | 0 | 0 | — | 0 |
-| **Total** | **158** | **116** | **29** | **13** | **4** | **Arte P0: 150,5 h · todo: 194 h** | **0** |
+| **Total** | **162** | **116** | **33** | **13** | **4** | **Arte P0: 150,5 h · todo: 200,5 h** | **0** |
 
 *(Totales sin contar los obsoletos. Actualizar al modificar la lista.)*
 
@@ -382,11 +386,11 @@ Cusco, caminos, bordes, niebla, fauna, edificios restantes y las 3 ilustraciones
 | S2 → A1 (14 oct) | 14 | 35 h | — | — | 35 h | 2,5 |
 | S3 → A2 parte 1 (28 oct) | 14 | 43,5 h | — | — | 43,5 h | 3,1 |
 | S4 → A2 (11 nov) + ILL-01…03 | 14 | 43,5 h | 5 h | — | 48,5 h | 3,5 |
-| S5 → A3 (22 nov) | 11 | 28 h | 6 h | 32,5 h | 66,5 h | 3,1 |
-| **Total** | **53** | **150 h** | **11 h** | **32,5 h** | **193,5 h** | **3,0** |
+| S5 → A3 (22 nov) | 11 | 28 h | 12,5 h | 32,5 h | 73 h | 3,7 |
+| **Total** | **53** | **150 h** | **17,5 h** | **32,5 h** | **200 h** | **3,2** |
 
 ### 10.2 Carga con el nuevo plazo (P-03, DA-08)
-- **P0 + P1 = 161 h** en **~8,5 semanas** (1 oct – 30 nov) ≈ **2,7 h/día** de una persona; contando solo hasta el congelamiento de arte (22 nov) son ~3 h/día. El plan anterior (entrega 1 nov) pedía ~4–5 h/día.
+- **P0 + P1 = 167,5 h** en **~8,5 semanas** (1 oct – 30 nov) ≈ **2,8 h/día** de una persona; contando solo hasta el congelamiento de arte (22 nov) son ~3 h/día. El plan anterior (entrega 1 nov) pedía ~4–5 h/día.
 - **Recorte 1 revertido:** ART-B01 base de mando, ART-B05 iglesia, ART-B06 tambo, ART-B10 obraje, ART-B11 casa del corregidor, ART-B12 establo, ART-T14 Sacsayhuamán, ART-U07 tropa regular, ART-U20 Pumacahua y ART-U21 Avilés vuelven a **P0** con modelo propio (+22 h). Sus placeholders (ART-B15 casa colonial genérica + icono, capilla de ART-B04, milicia/auxiliar + estandarte de líder) siguen siendo el respaldo mientras no estén.
 - **P-03 suma 2 h P0** (ART-U27, ART-U28) en S4.
 - **Ilustraciones de final adelantadas al Sprint 4** (ILL-01…03, 9 h) para aliviar el S5: S4 queda en ~3,5 h/día y S5 en ~3,1 h/día (34 h P0 + P1 en 11 días). Si S5 se atrasa, sus P1 quedan con placeholder.

@@ -152,6 +152,7 @@ Capas según `01_GDD` §7.2. Costos (`03_Balance` §6), defensa (§9) y forrajeo
 | **Vacas** | Combapata, Andahuaylillas | 2 |
 | **Llamas / alpacas** | Punas de Pitumarca, Ccatcca, Pomacanchi | 3–4 |
 | **Vizcachas** (caza) | Colinas rocosas: laderas de Urcos, Picchu, alrededores de Acos y Paruro | 4–5 |
+| **Frutales** (capulí y molle; recolección) | Valles junto a pueblos del corredor, **fuera** de las zonas de ciudad y pueblo; propuesta: cerca de Checacupe, Cusipata, Huaro y Urcos 🔶 (se fija en el editor) | 4 |
 | **Bosque maderable** | §4, stock 30 c/u (DA-47) | 6–8 |
 Rendimientos y ciclos: `03_Balance` §7.5 (ej.: chacra, ciclo 3 turnos, +8 Comida).
 

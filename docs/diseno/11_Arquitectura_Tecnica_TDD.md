@@ -106,7 +106,7 @@ Carpeta `Scripts/Data/<Área>/`. Los `.asset` viven en `Assets/_Project/Data/` y
 | Reglas de relieve | `Data.Config` (dentro de `GameBalanceConfig`) | por `Relief`: `moveMode` (Sumar / Fijar), `moveValue`, `defense`, `visionBonus`, `blocksLineOfSight`, `seesOverBlockers`, `allowsBuilding`, `forageOverride` | El **enum** `Relief` es fijo (Plano, Colina, Montaña) porque el algoritmo de visión lo usa; los **valores** son datos |
 | `CoverDefinition` | `Data.Map` | `id` (Ninguna / Bosque), `defense`, `moveCostAdd`, `concealment` (bosque oculta a ambos bandos, §5.8) | `blocksLineOfSight` 🟡 retirado: lo sustituye `concealment` (P-03 §2.3) |
 | `ResourceDefinition` | `Data.Economy` | `type` (Comida, Madera, Metal, Pólvora, Textiles), `nameKey`, `icon`, `cap` | 5 assets |
-| `ResourceNodeDefinition` | `Data.Map` | `id` (maíz, ovejas, vacas, llamas/alpacas, vizcachas…), `workKind` (Cosecha, Rebaño, Caza, Tala), `icon`, `visualPrefab` | Fauna andina (DA-51) |
+| `ResourceNodeDefinition` | `Data.Map` | `id` (maíz, ovejas, vacas, llamas/alpacas, vizcachas…), `workKind` (Cosecha, Rebaño, Caza, Tala, **Recolección**), **`stock`** (0 = sin límite; frutales 12), `icon`, `visualPrefab` | Fauna andina (DA-51) · **frutales** (capulí y molle, decisión 14-10) |
 | `ItemDefinition` / `EquipmentDefinition` | `Data.Items` | costo (recursos), `baseTurns`, `producedAt` (Herrería / Obraje), `slot` (Equipamiento / Montura / Animal), `grantsWork`, `grantsActions` (p. ej. Ocultarse del Equipo de explorador), `attack`, `defense`, `range`, `reloadTurns`, `movementMod`, `carryCapacity` | `EquipmentDefinition : ItemDefinition` |
 | `ProfessionDefinition` | `Data.Units` | `id`, `associatedTool`, bonos (% de rendimiento, −turnos de fabricación/extracción, +mov.), `factionOnly` | Agricultor, Pastor, Artesano, Constructor, Formación militar |
 | `TalentDefinition` 🟡 | `Data.Units` | `id`, bonos | Estructura en el Núcleo, contenido 🟡 |
@@ -167,7 +167,7 @@ Tile (HexCoord)
 ├── RiverEdges    → RiverMask (6 bits, mismo orden que RoadMask): arista con río hacia cada vecino
 ├── Relief        → enum Relief { Flat, Hill, Mountain }        (plano · colina · montaña)
 ├── Cover         → CoverType { None, Forest } + WoodStock (Fixed4, finito, DA-47)
-├── Resource      → ResourceNode? (maíz, ovejas, vacas, llamas/alpacas, vizcachas…)
+├── Resource      → ResourceNode? (maíz, ovejas, vacas, llamas/alpacas, vizcachas, frutales…) + RemainingStock (si el nodo tiene stock)
 ├── Road          → RoadLevel { None, Trail, RoyalRoad } + RoadMask (6 bits, calculada)
 ├── Building      → Building? (instancia de BuildingDefinition + estado: lotes restantes, ranuras)
 ├── Construction  → Construction? (obra en curso: definición, turnos restantes, constructor)
@@ -347,9 +347,9 @@ TileWork (vive en la CASILLA, no en la unidad)
 ├── Progress      : int             ← +1 en el paso 1d
 └── YieldSnapshot : ResourceBundle  ← calculado al iniciar el ciclo (profesión +50 %, Micaela recolección +1)
 ```
-- Al llegar `Progress == CycleTurns`: entrega `YieldSnapshot` (a la reserva; la caza de vizcachas va a la carga de la unidad, con tope), `Progress = 0` y **se toma un nuevo snapshot** para el ciclo siguiente. El trabajo sigue en bucle sin nueva orden.
+- Al llegar `Progress == CycleTurns`: entrega `YieldSnapshot` (a la reserva; la caza de vizcachas y la **recolección de frutales** van a la carga de la unidad, con tope). Si el nodo tiene **stock**, el snapshot se limita al stock restante y se descuenta; con stock 0 el trabajo termina y la unidad queda libre (el nodo sigue en la casilla, agotado). Mismo mecanismo que el stock de madera de la tala: una sola lógica de stock para ambos, `Progress = 0` y **se toma un nuevo snapshot** para el ciclo siguiente. El trabajo sigue en bucle sin nueva orden.
 - **Anti-abuso:** (1) snapshot al iniciar el ciclo; (2) si el trabajador se va o se cambia, `Progress = 0`; (3) **un solo trabajador por casilla** (I11); (4) el trabajador puede dejar el trabajo cuando quiera, perdiendo el progreso.
-- Requisitos: herramienta correcta (`EquipmentDefinition.grantsWork`: taclla → cosecha, lazo → rebaño, hacha → tala, pico/martillo → desmantelar) y la casilla adecuada. Corral fuera de la ciudad: sin textiles.
+- Requisitos: herramienta correcta (`EquipmentDefinition.grantsWork`: taclla → cosecha, lazo → rebaño, hacha → tala, pico/martillo → desmantelar; caza y **recolección**: sin herramienta, cualquier unidad) y la casilla adecuada. Corral fuera de la ciudad: sin textiles. Recolectar frutales **no** suma abandono (a diferencia de forrajear, `03_Balance` §7.3).
 - **Stocks finitos:** `Tile.WoodStock` (ej. 30, pintado en el editor): entrega `min(snapshot, stock)`; con 0 ya no se puede asignar tala, pero **el bosque sigue** (defensa, ocultamiento). Casa del corregidor: `Building.RemainingBatches` (máx. 6). 🟡 Regeneración de madera.
 - Rendimientos y ciclos: `03_Balance` §7.5 (ej.: chacra ciclo 3, +8 Comida).
 

@@ -96,7 +96,7 @@ Una sola clase `Tile`; el "tipo" de casilla es la combinación de capas, no una 
 | **Terreno base** | Valle (cultivable), Pradera/pajonal, Puna, Laguna, Ciudad | Costo base, forrajeo, qué se puede construir |
 | **Relieve** | Plano · Colina · Montaña | Movimiento, defensa, **visión** (§7.4) |
 | **Cobertura** | Ninguna · Bosque | Madera (stock finito), +1 defensa, **ocultación** (§7.5) |
-| **Recurso** | Maíz, ovejas, vacas, llamas/alpacas, vizcachas… (DA-51) | Qué trabajo se puede hacer |
+| **Recurso** | Maíz, ovejas, vacas, llamas/alpacas, vizcachas, **frutales (capulí y molle)**… (DA-51) | Qué trabajo se puede hacer |
 | **Ríos (aristas)** | Máscara de 6 aristas con río por casilla, simétrica entre vecinas | Cruzar la arista cuesta +1; atacar a través de ella da −2 al atacante (decisión 07-10) |
 | **Camino** | Ninguno · Sendero · Camino real | Reduce el costo; se dibuja solo (centro + un rayo por conexión) |
 | **Edificio** | Instancia de `BuildingDefinition` (§11) | Habilidades disponibles |
@@ -235,6 +235,7 @@ El caballo es una **entidad propia** que está **en el Establo**, **montado** o 
 | Chacra | Trabajo en bucle (Comida; taclla) | 🟢 |
 | Corral | Trabajo en bucle (Comida + Textil en ciudad; lazo) · Entregar animal de carga | 🟢 |
 | Rebaño / caza (recurso en casilla) | Trabajo en bucle (Comida; vizcachas: cualquier unidad, a su carga) | 🟢 |
+| Frutales (recurso en casilla: capulí y molle) | **Recolectar** (decisión 14-10): trabajo en bucle, cualquier unidad sin herramienta, Comida **a su carga**, stock finito por casilla; **no sube el abandono** (es trabajo, no forrajeo): alternativa al forrajeo para unidades desplegadas | 🟢 |
 | Bosque (cobertura) | Talar (hacha) | 🟢 |
 | **Depósito** (almacén + despensa) | Equipar · Reabastecer (a 1 casilla) · Inventario | 🟢 |
 | Herrería | Fabricar (1 ranura) | 🟢 |
