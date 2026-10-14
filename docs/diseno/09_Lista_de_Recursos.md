@@ -24,7 +24,7 @@
 
 ## 1. Arte 3D — Terrenos y mapa (casilla por capas, DA-48)
 
-**Kit de terreno v0 (A1):** formas de relieve con anclajes (plano, colina, montaña), color de tapa + detalles (valle, pradera/puna), laguna, río en aristas, bosque. **(07-10-2026)** El terreno base ya no es una malla: es color de tapa + props de detalle; los `Empty` de anclaje (`anchor_center`, `anchor_decor_01…05`, `anchor_tree_01…04`) viajan en el FBX del relieve (`07` §6.1). Mismas ~12,5 h dentro del Issue #23.
+**Kit de terreno v0 (A1):** formas de relieve con anclajes (plano, colina, montaña), color de tapa + detalles (valle, pradera/puna), laguna, río en aristas, bosque. **(07-10-2026)** El terreno base ya no es una malla: es color de tapa + props de detalle; los `Empty` de anclaje (`anchor_center`, `anchor_decor_01…05`, `anchor_tree_01…04`) viajan en el FBX del relieve (`07` §6.1). Mismas ~12,5 h dentro del Issue #23. **(13-10-2026)** La laguna es solo agua sin orilla (la orilla la forman las laderas de las casillas vecinas): ART-T05 pasa a 2 h (+0,5 h dentro del #23, kit ≈ 13 h).
 
 | ID | Recurso | Descripción | Prio | Nivel | Horas est. | Sprint | Estado | Resp. | Origen/Licencia |
 |---|---|---|---|---|---:|---|---|---|---|
@@ -32,7 +32,7 @@
 | ART-T02 | Detalles de pradera/puna | Terreno base = color de tapa + **props de detalle**: mata de ichu y piedras (2–3 variantes cada una); valida el tinte (verde puna / pradera). *Antes "puna/altura": la altura ahora es relieve* | P0 | 🟢 | 1.5 | S2 | ✅ | — | Propio |
 | ART-T03 | Cobertura bosque | **2 modelos de árbol** que `TileView` instancia (3–4 por casilla) en `anchor_tree_01…04`, hacia el borde del hex; sin eucaliptos **[B]**. *Antes "tile bosque": ahora es capa de cobertura* | P0 | 🟢 | 2.5 | S2 | ⬜ | — | Propio |
 | ART-T04 | Relieve montaña | **Forma de relieve con anclajes**: prisma alto (~1,2 m) + pico rocoso gris piedra (hasta ~2 m, fuera del centro); tapa en la celda blanca "Tapa" tintable. *Antes "tile montaña": ahora es relieve* | P0 | 🟢 | 2 | S2 | ⬜ | — | Propio |
-| ART-T05 | Tile agua/laguna | **Casilla completa, pieza propia**: agua plana con borde; intransitable. *El río pasa a ART-T11 (en aristas)* | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio |
+| ART-T05 | Tile agua/laguna | **Casilla completa, pieza propia**: **solo agua, sin orilla**, superficie ~0,05 m bajo la tapa del plano (~0,15 m); la orilla la forman las laderas de las casillas vecinas y las lagunas adyacentes se funden; intransitable. *El río pasa a ART-T11 (en aristas)* | P0 | 🟢 | 2 | S2 | ✅ | — | Propio |
 | ART-T06 | Kit de caminos procedurales | **Centro + rayo × 2 niveles** (sendero, camino real): 4 mallas; máscara de 6 bits; seguir el relieve con malla ajustada o decal (`07` §6.1.4) | P0 | 🟢 | 3 | S5 | ⬜ | — | Propio |
 | ART-T07 | Zona del Cusco | Kit para **7–9 casillas**: bloques de casas (3 variantes) + plaza de armas con catedral simplificada; **no destructible** | P0 | 🟢 | 7 | S5 | ⬜ | — | Propio |
 | ART-T08 | Marcadores de ruta/costo | Flechas/decals sobre el terreno (siguen el relieve) | P0 | 🟢 | 1.5 | S5 | ⬜ | — | Propio |
@@ -259,10 +259,10 @@ Pipeline validado, malla base + rig, comunero con `idle`/`walk`, kit de terreno 
 | ART-T02 | `art(terreno): detalles de pradera y puna` | 1.5 | P0 |
 | ART-T12 | `art(terreno): relieve colina` | 1.5 | P0 |
 | ART-T04 | `art(terreno): relieve montaña` | 2 | P0 |
-| ART-T05 | `art(terreno): tile agua/laguna` | 1.5 | P0 |
+| ART-T05 | `art(terreno): tile agua/laguna` | 2 | P0 |
 | ART-T11 | `art(terreno): río en aristas (segmento y unión)` | 2 | P0 |
 | ART-T03 | `art(terreno): cobertura bosque` | 2.5 | P0 |
-| | **Total S2** | **35** | P0 35 |
+| | **Total S2** | **35,5** | P0 35,5 |
 
 > Si se usa el auto-rig de Mixamo, ART-U00 baja a ~6 h y el sprint cierra en ~31 h.
 
@@ -355,19 +355,21 @@ Cusco, caminos, bordes, niebla, fauna, edificios restantes y las 3 ilustraciones
 | CIN-03 | `art(cinematicas): cierre` | 8 | P2 |
 | | **Total S5** | **66,5** | P0 28 · P1 6 · P2 32,5 |
 
+> **Opcional P1 del Sprint 5 (fuera de los totales, 13-10-2026):** `art(terreno): orilla de laguna por arista` **[D, ~2,5 h]**: base de agua sin orilla + piezas de orilla que `TileView` coloca solo en las aristas cuyo vecino **no** es laguna (máscara derivada del terreno de las vecinas, sin dato nuevo ni cambio en el editor). Solo si sobra tiempo; hoy la orilla la dan las laderas de las casillas de tierra.
+
 ## 10. Resumen de horas
 
 ### 10.1 Totales
 | Categoría | Total | P0 | P1 | P2 | Obsoletos | Horas est. (P0 / todo) | ✅ listos |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Arte 3D (pipeline, terreno, edificios, unidades, animales, animaciones) | 73 | 62 | 8 | 3 | 3 | **141 h / 156,5 h** | 0 |
+| Arte 3D (pipeline, terreno, edificios, unidades, animales, animaciones) | 73 | 62 | 8 | 3 | 3 | **141,5 h / 157 h** | 0 |
 | Ilustraciones de final y cinemáticas | 7 | 3 | 0 | 4 | 0 | **9 h / 37 h** | 0 |
 | Arte 2D — UI | 21 | 18 | 2 | 1 | 1 | — | 0 |
 | Música | 6 | 3 | 2 | 1 | 0 | — | 0 |
 | SFX/Ambiente | 35 | 15 | 16 | 4 | 0 | — | 0 |
 | Datos | 12 | 12 | 0 | 0 | 0 | — | 0 |
 | Fuentes/otros | 4 | 3 | 1 | 0 | 0 | — | 0 |
-| **Total** | **158** | **116** | **29** | **13** | **4** | **Arte P0: 150 h · todo: 193,5 h** | **0** |
+| **Total** | **158** | **116** | **29** | **13** | **4** | **Arte P0: 150,5 h · todo: 194 h** | **0** |
 
 *(Totales sin contar los obsoletos. Actualizar al modificar la lista.)*
 

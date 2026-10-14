@@ -197,13 +197,13 @@ La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: ter
 | Valle (cultivable) | Verde valle | Matorral **[D]** | Los **surcos de maíz pertenecen al recurso o a la chacra** (§6.1.5, §6.2), no al valle |
 | Pradera / pajonal | Verde puna (claro) | Mata de ichu | |
 | Puna | Verde puna | Mata de ichu + piedras | Más piedra que la pradera **[D]** |
-| Laguna (agua) | Azul laguna | — | **Casilla completa, pieza propia** (`terr_laguna_01`), plana con borde; **intransitable** |
+| Laguna (agua) | Azul laguna | — | **Casilla completa, pieza propia** (`terr_laguna_01`): **solo agua, sin orilla**, con la superficie ~0,05 m **por debajo de la tapa del plano** (~0,15 m); **intransitable**. La orilla la forman las **laderas** (ranura 1, gris piedra) de las casillas de tierra vecinas. Decisión de planificación 13-10 |
 | Ciudad | Ocre + adobe | — | Suelo de ciudad bajo el kit del Cusco o del pueblo |
 
 - Qué detalles usa cada terreno es un dato **[D]** (no código).
 - **Celda de la tapa [D, revisado por planificación 07-10]:** la tapa apunta a la celda **blanca "Tapa" (fila 2, col 3)**, que ya existe en blanco en la textura de `ART-P01` (§3.3), **no** a Crema: el tinte multiplica el color de la celda, y sobre Crema todos los terrenos saldrían más cálidos y apagados. Así el color final de la tapa es exactamente `TerrainDefinition.paletteColor`.
 - **Dos ranuras de material en cada forma de relieve:** ranura 0 = **tapa**, ranura 1 = **laderas** (ambas con `mat_palette`). `TileView` aplica el `MaterialPropertyBlock` **solo a la ranura 0** (`renderer.SetPropertyBlock(mpb, 0)`); las laderas en gris piedra no se tiñen. En Blender: dos *material slots* y las caras de la tapa asignadas al primero. Esto **cierra la duda** del color de la tapa: una sola malla por relieve, tapa tintable.
-- La laguna **no** se tiñe: lleva sus propias celdas (Azul laguna + borde).
+- La laguna **no** se tiñe: lleva sus propias celdas (Azul laguna en la superficie, Gris piedra en los laterales) y un solo material. Sin bisel ni orilla propia, **las lagunas adyacentes se funden** sin piezas extra. Si más adelante se quiere una orilla por arista derivada de las vecinas, queda como **P1 opcional del Sprint 5** (`09` §9.4); hoy no se hace.
 
 #### 6.1.1b Detalles (props sueltos)
 | Prop | Variantes | Presupuesto |
@@ -280,7 +280,7 @@ El río **no es un terreno base ni una casilla**: va sobre los **bordes entre ca
   - **Segmento recto de arista:** 1 m de largo (el lado del hex de radio 1 m), agua **Azul laguna** + orillas **ocre**, **hundido ~0,05 m**, a la altura de la **casilla más baja** de las dos que separa. Nombre **[D]**: `riv_segmento_01.fbx`.
   - **Pieza de unión** para los **vértices** donde el río gira o se bifurca. Nombre **[D]**: `riv_union_01.fbx`.
 - La vista dibuja cada arista **una sola vez** (aunque la comparten dos casillas) y rota el segmento 60°·k.
-- Un río puede **terminar en una laguna**. El río **no bloquea la visión**.
+- Un río puede **terminar en una laguna**: el segmento (hundido ~0,05 m bajo la tapa, ~0,15 m) **entra al nivel del agua** de la laguna (~0,15 m), sin escalón. El río **no bloquea la visión**.
 - Cruce con camino: si el camino real cruza esa arista (puente o vado) **no hay recargo** de movimiento (`03_Balance` §6.1); el rayo del camino se dibuja por encima del segmento. Un puente con modelo propio queda fuera del kit v0.
 - Reglas: cruzar una arista con río cuesta **+1** y atacar **a través** de ella da **−2** al atacante (`03_Balance` §6.1 y §9). Arte y efectos (salpicadura, §6.1.7) no cambian esas reglas.
 
