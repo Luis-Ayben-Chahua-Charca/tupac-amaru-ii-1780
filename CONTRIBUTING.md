@@ -61,8 +61,13 @@ Seguimos la especificación **[Conventional Commits 1.0.0](https://www.conventio
 
 [cuerpo opcional: qué y por qué, no cómo; líneas de ≤ 72 caracteres]
 
-[pie opcional: Refs #12 · Closes #12 · BREAKING CHANGE: …]
+[BREAKING CHANGE: … (solo si rompe datos o escenas)]
+
+Refs #12
 ```
+
+- **Cada commit termina con `Refs #<issue>` como última línea** (una línea en blanco antes). Vincula el commit con su Issue sin cerrarlo.
+- **Los commits nunca llevan `Closes`.** El Issue se cierra solo desde el **Pull Request** (`Closes #<issue>` en su descripción, ver §5).
 
 - **Tipo y ámbito en inglés** (son palabras clave de la convención); **descripción en español**, en imperativo: *agrega*, *corrige*, *elimina* (no *agregado*, *agregando*).
 - Encabezado de **máximo 72 caracteres**.
@@ -141,7 +146,7 @@ El archivo `.gitmessage` de la raíz recuerda el formato cada vez que se ejecuta
 - **Título del PR = mensaje de commit convencional**, porque usamos **Squash and merge** y ese título queda en el historial de `develop`.
   Ej.: `feat(movement): implementa A* con costos de terreno (#15)`
 - **Descripción:** completar la plantilla (`.github/pull_request_template.md`): qué cambia, cómo probarlo, capturas si hay UI, checklist de DoD.
-- **Enlazar el Issue:** `Closes #15` en la descripción.
+- **Enlazar el Issue:** `Closes #15` en la descripción. **Es el único lugar donde se usa `Closes`**: los commits de la rama solo llevan `Refs #15` (§3.1).
 - **Revisión:** aprobación del otro miembro. Revisar especialmente: dominio sin `UnityEngine`, datos en ScriptableObjects, pruebas nuevas, escenas tocadas.
 - **Tamaño:** idealmente < 400 líneas de código (sin contar `.meta`/escenas). Si es más grande, dividir.
 - Tras fusionar: borrar la rama remota.

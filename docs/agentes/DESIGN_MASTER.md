@@ -218,7 +218,7 @@ FICHA — <ID> · <título del Issue> · Sprint <n> · <horas est.> h · <priori
      cámara de juego y en escala de grises · [ ] está en su prefab (hijo Visual) · [ ] TC-* que aplique
 5. Dependencias (qué Issue debe estar antes) y qué Issues desbloquea
 6. Errores típicos y cómo evitarlos (3 como máximo)
-7. Cierre: lista exacta de archivos a commitear (§1b), commit sugerido (art(<ámbito>): …), PR a develop con "Closes #<n>", línea para
+7. Cierre: lista exacta de archivos a commitear (§1b), commit sugerido (art(<ámbito>): …, terminado con "Refs #<n>"), PR a develop con "Closes #<n>" (el Closes va solo en el PR), línea para
    09_Lista_de_Recursos (ID → ✅, horas reales) y horas reales en un comentario del Issue
 ```
 
