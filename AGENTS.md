@@ -38,6 +38,25 @@ Modificados NO añadidos: <ruta> — <por qué> (p. ej. ProjectSettings/* que Un
 Commit sugerido:         <tipo(ámbito): descripción>   (Conventional Commits, CONTRIBUTING.md §3)
 ```
 
+### 3.1 Propuesta de commit: `.git/PROPUESTA_COMMIT.txt`
+
+Además del reporte en el chat, el agente deja su propuesta de commit en un archivo **dentro de `.git/`**, para que el humano la ejecute sin copiar y pegar y **sin que el archivo se suba al repositorio** (`.git/` nunca se versiona).
+
+- **Ruta:** `.git/PROPUESTA_COMMIT.txt`. Si `.git` no es una carpeta (por ejemplo, un *worktree*), usa `$(git rev-parse --git-dir)/PROPUESTA_COMMIT.txt`.
+- **Contenido: solo el mensaje del commit**, listo para `git commit -F`, en Conventional Commits (`CONTRIBUTING.md` §3): encabezado de ≤ 72 caracteres, línea en blanco, cuerpo de líneas ≤ 72 caracteres (qué y por qué) y, si corresponde, un pie `Closes #<n>`. Sin comentarios, sin `Co-Authored-By`, sin "Generated with…", sin enlaces ni firmas.
+- **Una propuesta a la vez, y solo del índice.** El archivo describe **exactamente** lo que está en `git diff --cached` en ese momento y se **sobrescribe** en cada propuesta nueva.
+- **Un commit = un cambio lógico.** Si el trabajo pendiente son varios cambios lógicos (por ejemplo, paleta, props y documentos), añade **un solo grupo** al índice, escribe su propuesta y lista en el chat los grupos que quedan. **No añadas el grupo siguiente hasta que el humano haya commiteado el anterior** (`git log` / `git status` lo muestran) y diga "siguiente".
+- **Flujo completo:**
+  1. El agente hace `git add <rutas explícitas>` de **un** grupo (condiciones de §3).
+  2. Escribe `.git/PROPUESTA_COMMIT.txt` con el mensaje.
+  3. En el chat entrega el reporte de §3 y el comando para el humano.
+  4. El humano revisa `git diff --cached` y el archivo (puede editarlo) y ejecuta:
+     ```bash
+     git commit -F .git/PROPUESTA_COMMIT.txt
+     ```
+- **El agente nunca ejecuta `git commit`**, ni siquiera con `-F`, salvo orden explícita en ese mismo mensaje (excepción de arriba).
+- Si el índice ya tiene cambios que no son de tu tarea, no los mezcles: avisa al humano (§6.1).
+
 **Excepción:** solo si el humano lo ordena de forma **explícita en ese mismo mensaje** (*"haz tú el commit"*), puedes hacer exactamente eso. Nunca te atribuyas autoría ni coautoría: sin `Co-Authored-By:`, sin `Generated with …`, sin enlaces de sesión ni firmas. Aun con orden explícita: nunca `push --force`, nunca a `main`, nunca fusionar PR.
 
 ## 4. Fuentes de verdad

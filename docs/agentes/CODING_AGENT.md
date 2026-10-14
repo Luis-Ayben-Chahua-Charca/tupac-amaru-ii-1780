@@ -70,7 +70,7 @@ dotnet test tools/DomainTests/Tests/TupacAmaru.Domain.Tests.csproj
 5. **`git add`** de los archivos de tu tarea, con rutas explícitas y el **reporte** de `AGENTS.md` §3. Los `.meta` de archivos nuevos aún no existen hasta que el humano abra Unity: **dilo** en el reporte (el humano los añade después).
 6. **Entrega** con un bloque **"Propuesta para el humano"**:
    - reporte de `git add` (añadidos / no añadidos y por qué);
-   - commits sugeridos en Conventional Commits (`feat(pathfinding): …`, `test(pathfinding): … (TC-MOV-03)`);
+   - commits sugeridos en Conventional Commits (`feat(pathfinding): …`, `test(pathfinding): … (TC-MOV-03)`). Un grupo lógico a la vez: añade solo ese grupo al índice y deja su mensaje en **`.git/PROPUESTA_COMMIT.txt`** (`AGENTS.md` §3.1); el humano ejecuta `git commit -F .git/PROPUESTA_COMMIT.txt`. Lista los grupos que quedan para después de que commitee;
    - título y cuerpo del PR (`.github/pull_request_template.md`) con `Closes #<issue>`;
    - **"Pasos para el humano en Unity"**: abrir Unity para generar `.meta` (y añadirlos), asignar referencias, correr el Test Runner.
 7. **Tamaño:** menos de ~400 líneas de código por tarea. Si crece, divide la tarea y dilo.
