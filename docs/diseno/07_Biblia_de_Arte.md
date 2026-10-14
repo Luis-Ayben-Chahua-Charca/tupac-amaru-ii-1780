@@ -87,13 +87,15 @@ El **borde de la zona de cada asentamiento** (las casillas marcadas como zona de
 Los distintivos (§6.3.2) usan celdas **que no sean** terracota ni índigo, para no confundirse con el bando. Reutilizan celdas que ya existen (Verde valle, Crema, Marrón tinta, Gris piedra y Adobe); `ART-P01` no añadió celdas para ellos.
 
 ### 3.3 Disposición de `tex_palette_256.png` (fijada en `ART-P01`) [D]
-Cuadrícula de **8 × 8 celdas de 32 px** (se usan 19 de 64; el resto queda libre y en blanco). Fila 0 = arriba. Para las UV, apuntar siempre al **centro** de la celda: `u = (col·32 + 16) / 256`, `v = 1 − (fila·32 + 16) / 256`.
+Cuadrícula de **8 × 8 celdas de 32 px** (se usan 20 de 64; el resto queda libre y en blanco). Fila 0 = arriba. Para las UV, apuntar siempre al **centro** de la celda: `u = (col·32 + 16) / 256`, `v = 1 − (fila·32 + 16) / 256`.
 
 | Fila \ Col | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
 | **0** | Ocre | Terracota | Verde valle | Verde puna | Azul laguna | Gris piedra | Índigo | Crema |
 | **1** | Marrón tinta | Ámbar | Carmín apagado | Adobe | Teja | Gris de borde | Terracota claro | Ocre dorado |
-| **2** | Piel 1 | Piel 2 | Piel 3 | **Tapa (blanco, tintable)** | libre | libre | libre | libre |
+| **2** | Piel 1 | Piel 2 | Piel 3 | **Tapa (blanco, tintable)** | Ichu semiseco `#93884D` [D] | libre | libre | libre |
+
+La celda "Ichu semiseco" (fila 2, col 4: u 0,5625 · v 0,6875) es la mezcla a partes iguales de Ocre y Verde puna; la usa la variante intermedia del ichu (§6.1.1b, T02).
 
 Archivos: textura y material en `Assets/_Project/Art/Materials/` (`tex_palette_256.png`, `mat_palette.mat`: URP/Lit, *Filter Mode* Point, sin mipmaps, *Smoothness* 0); fuente editable en `art-source/palette/palette_256.xcf`. Si se agrega o mueve una celda, se actualiza esta tabla.
 
