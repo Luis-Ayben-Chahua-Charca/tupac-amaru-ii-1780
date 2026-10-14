@@ -87,15 +87,17 @@ El **borde de la zona de cada asentamiento** (las casillas marcadas como zona de
 Los distintivos (§6.3.2) usan celdas **que no sean** terracota ni índigo, para no confundirse con el bando. Reutilizan celdas que ya existen (Verde valle, Crema, Marrón tinta, Gris piedra y Adobe); `ART-P01` no añadió celdas para ellos.
 
 ### 3.3 Disposición de `tex_palette_256.png` (fijada en `ART-P01`) [D]
-Cuadrícula de **8 × 8 celdas de 32 px** (se usan 20 de 64; el resto queda libre y en blanco). Fila 0 = arriba. Para las UV, apuntar siempre al **centro** de la celda: `u = (col·32 + 16) / 256`, `v = 1 − (fila·32 + 16) / 256`.
+Cuadrícula de **8 × 8 celdas de 32 px** (se usan 21 de 64; el resto queda libre y en blanco). Fila 0 = arriba. Para las UV, apuntar siempre al **centro** de la celda: `u = (col·32 + 16) / 256`, `v = 1 − (fila·32 + 16) / 256`.
 
 | Fila \ Col | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
 | **0** | Ocre | Terracota | Verde valle | Verde puna | Azul laguna | Gris piedra | Índigo | Crema |
 | **1** | Marrón tinta | Ámbar | Carmín apagado | Adobe | Teja | Gris de borde | Terracota claro | Ocre dorado |
-| **2** | Piel 1 | Piel 2 | Piel 3 | **Tapa (blanco, tintable)** | Ichu semiseco `#93884D` [D] | libre | libre | libre |
+| **2** | Piel 1 | Piel 2 | Piel 3 | **Tapa (blanco, tintable)** | Ichu semiseco `#93884D` [D] | Roca parda `#7A6652` [D] | libre | libre |
 
 La celda "Ichu semiseco" (fila 2, col 4: u 0,5625 · v 0,6875) es la mezcla a partes iguales de Ocre y Verde puna; la usa la variante intermedia del ichu (§6.1.1b, T02).
+
+La celda "Roca parda" (fila 2, col 5: u 0,6875 · v 0,6875) es un marrón grisáceo cálido, distinto del Gris piedra, del Ocre y de la terracota de los rebeldes; la usan los **parches de roca de la montaña** (§6.1.2, T04). Esos parches van en la ranura 1 (laderas): el color lo da el UV, no la ranura.
 
 Archivos: textura y material en `Assets/_Project/Art/Materials/` (`tex_palette_256.png`, `mat_palette.mat`: URP/Lit, *Filter Mode* Point, sin mipmaps, *Smoothness* 0); fuente editable en `art-source/palette/palette_256.xcf`. Si se agrega o mueve una celda, se actualiza esta tabla.
 
@@ -202,7 +204,7 @@ La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: ter
 
 - Qué detalles usa cada terreno es un dato **[D]** (no código).
 - **Celda de la tapa [D, revisado por planificación 07-10]:** la tapa apunta a la celda **blanca "Tapa" (fila 2, col 3)**, que ya existe en blanco en la textura de `ART-P01` (§3.3), **no** a Crema: el tinte multiplica el color de la celda, y sobre Crema todos los terrenos saldrían más cálidos y apagados. Así el color final de la tapa es exactamente `TerrainDefinition.paletteColor`.
-- **Dos ranuras de material en cada forma de relieve:** ranura 0 = **tapa**, ranura 1 = **laderas** (ambas con `mat_palette`). `TileView` aplica el `MaterialPropertyBlock` **solo a la ranura 0** (`renderer.SetPropertyBlock(mpb, 0)`); las laderas en gris piedra no se tiñen. En Blender: dos *material slots* y las caras de la tapa asignadas al primero. Esto **cierra la duda** del color de la tapa: una sola malla por relieve, tapa tintable.
+- **Dos ranuras de material en cada forma de relieve:** ranura 0 = **tapa**, ranura 1 = **laderas** (ambas con `mat_palette`). `TileView` aplica el `MaterialPropertyBlock` **solo a la ranura 0** (`renderer.SetPropertyBlock(mpb, 0)`); las laderas en gris piedra no se tiñen. En Blender: dos *material slots* (`0_Tapa` y `1_Laderas`) y las caras de la tapa asignadas al primero. **Antes de exportar: `Edit Mode → Mesh → Sort Elements → Material`** (las caras de la tapa deben ir **primero** en la malla): Unity numera las ranuras en el orden en que aparecen las caras, no por el índice del material, y sin ordenar la tapa puede quedar como ranura 1 (hallazgo del 14-10 con `TerrainTintTest`). Esto **cierra la duda** del color de la tapa: una sola malla por relieve, tapa tintable.
 - La laguna **no** se tiñe: lleva sus propias celdas (Azul laguna en la superficie, Gris piedra en los laterales) y un solo material. Sin bisel ni orilla propia, **las lagunas adyacentes se funden** sin piezas extra. Si más adelante se quiere una orilla por arista derivada de las vecinas, queda como **P1 opcional del Sprint 5** (`09` §9.4); hoy no se hace.
 
 #### 6.1.1b Detalles (props sueltos)
@@ -219,7 +221,7 @@ Se instancian en `anchor_decor_01…05` de la forma de relieve: nunca en el cent
 |---|---|---:|---|
 | Plano | Prisma bajo | ~0,2 m | Normal |
 | Colina | Prisma bajo (igual que el plano, borde a ~0,2 m) con una **loma redondeada** de 3 anillos que sube hasta la cima; laderas con franjas de roca | **cima ~0,4 m** (borde ~0,2 m) **[D, rebajada de ~0,6 m tras probarla en A1, 14-10]** | Se reconoce por la loma y la sombra |
-| Montaña | Prisma alto + **pico rocoso** (gris piedra) que sobresale | ~1,2 m (pico hasta ~2 m) | Silueta dominante; tapa el horizonte, como en la regla de visión |
+| Montaña | Prisma bajo (borde a ~0,2 m, como el plano) con una **masa rocosa alta** de varios anillos y **parches de roca** (celda propia, §3.3) en las laderas | **cima ~0,9 m** (borde ~0,2 m) **[D, rebajada de ~1,2 m (pico ~2 m) tras probarla en A1, 14-10]** | Silueta dominante, más alta que la colina (cima ~0,4 m); la regla de visión (`01_GDD` §7.4) no depende de la altura visual |
 
 - La **tapa** usa la celda blanca "Tapa", tintable (§6.1.1); las **laderas** van en **gris piedra**. Las unidades y edificios se apoyan a la altura de la tapa.
 - **Sin bisel ni marco en la tapa (planificación 14-10) [D]:** la tapa llega **plana hasta el borde** del hexágono. Así dos casillas vecinas de la misma altura se ven como **un solo terreno continuo** (como las lagunas) y los caminos y ríos pasan de una casilla a otra sin escalón. Las divisiones solo se ven donde cambia el relieve (laderas de colina y montaña), que es donde aportan información.
