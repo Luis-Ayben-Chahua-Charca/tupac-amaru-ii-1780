@@ -28,8 +28,8 @@
 
 | ID | Recurso | Descripción | Prio | Nivel | Horas est. | Sprint | Estado | Resp. | Origen/Licencia |
 |---|---|---|---|---|---:|---|---|---|---|
-| ART-T01 | Forma plano + color de tapa y detalles de valle | **Forma de relieve plano** (prisma ~0,2 m, radio 1 m) con anclajes y tapa en la celda blanca "Tapa" tintable (`paletteColor`); **props de detalle de valle** (matorral, 2–3 variantes). Surcos de maíz: del recurso/chacra, no del valle | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio |
-| ART-T02 | Detalles de pradera/puna | Terreno base = color de tapa + **props de detalle**: mata de ichu y piedras (2–3 variantes cada una); valida el tinte (verde puna / pradera). *Antes "puna/altura": la altura ahora es relieve* | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio |
+| ART-T01 | Forma plano + color de tapa y detalles de valle | **Forma de relieve plano** (prisma ~0,2 m, radio 1 m) con anclajes y tapa en la celda blanca "Tapa" tintable (`paletteColor`); **props de detalle de valle** (matorral, 2–3 variantes). Surcos de maíz: del recurso/chacra, no del valle | P0 | 🟢 | 1.5 | S2 | ✅ | — | Propio |
+| ART-T02 | Detalles de pradera/puna | Terreno base = color de tapa + **props de detalle**: mata de ichu y piedras (2–3 variantes cada una); valida el tinte (verde puna / pradera). *Antes "puna/altura": la altura ahora es relieve* | P0 | 🟢 | 1.5 | S2 | ✅ | — | Propio |
 | ART-T03 | Cobertura bosque | **2 modelos de árbol** que `TileView` instancia (3–4 por casilla) en `anchor_tree_01…04`, hacia el borde del hex; sin eucaliptos **[B]**. *Antes "tile bosque": ahora es capa de cobertura* | P0 | 🟢 | 2.5 | S2 | ⬜ | — | Propio |
 | ART-T04 | Relieve montaña | **Forma de relieve con anclajes**: prisma alto (~1,2 m) + pico rocoso gris piedra (hasta ~2 m, fuera del centro); tapa en la celda blanca "Tapa" tintable. *Antes "tile montaña": ahora es relieve* | P0 | 🟢 | 2 | S2 | ⬜ | — | Propio |
 | ART-T05 | Tile agua/laguna | **Casilla completa, pieza propia**: agua plana con borde; intransitable. *El río pasa a ART-T11 (en aristas)* | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio |
