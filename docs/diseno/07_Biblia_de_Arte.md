@@ -222,6 +222,9 @@ Se instancian en `anchor_decor_01…05` de la forma de relieve: nunca en el cent
 | Montaña | Prisma alto + **pico rocoso** (gris piedra) que sobresale | ~1,2 m (pico hasta ~2 m) | Silueta dominante; tapa el horizonte, como en la regla de visión |
 
 - La **tapa** usa la celda blanca "Tapa", tintable (§6.1.1); las **laderas** van en **gris piedra**. Las unidades y edificios se apoyan a la altura de la tapa.
+- **Sin bisel ni marco en la tapa (planificación 14-10) [D]:** la tapa llega **plana hasta el borde** del hexágono. Así dos casillas vecinas de la misma altura se ven como **un solo terreno continuo** (como las lagunas) y los caminos y ríos pasan de una casilla a otra sin escalón. Las divisiones solo se ven donde cambia el relieve (laderas de colina y montaña), que es donde aportan información.
+- **La rejilla es un overlay, no geometría:** las líneas del hexágono las dibuja el juego encima del terreno (líneas finas que siguen la altura de cada casilla) y se muestran **durante la previsualización de movimiento, al seleccionar una unidad y con la tecla `G`** (alternar). Fuera de esos momentos el terreno se ve natural.
+- 🟡 Variación sutil: `TileView` puede variar ±3 % el tono de cada tapa según su coordenada, para que una llanura no parezca un tablero.
 - En montaña **no se construye** (P-02 §17): no hace falta resolver edificios sobre el pico. El pico se modela **desplazado del centro** para dejar `anchor_center` libre sobre la tapa **[D]**.
 - Legibilidad: plano, colina y montaña deben distinguirse **en escala de grises** desde la cámara de juego.
 - Nombres de archivo **[D]**: `rel_plano_01.fbx`, `rel_colina_01.fbx`, `rel_montana_01.fbx`.
@@ -277,10 +280,10 @@ Salpicadura al cruzar el río y polvo al moverse por la puna: partículas mínim
 El río **no es un terreno base ni una casilla**: va sobre los **bordes entre casillas**. Las casillas a ambos lados conservan su terreno (valle, pueblo…).
 - **Datos:** máscara de **6 bits de aristas con río** por casilla, simétrica entre vecinas (`MapValidator` lo comprueba, TC-MAP-15). El editor de mapa pinta aristas (`11_TDD` §6.21).
 - **Piezas (2):**
-  - **Segmento recto de arista:** 1 m de largo (el lado del hex de radio 1 m), agua **Azul laguna** + orillas **ocre**, **hundido ~0,05 m**, a la altura de la **casilla más baja** de las dos que separa. Nombre **[D]**: `riv_segmento_01.fbx`.
+  - **Segmento recto de arista:** 1 m de largo (el lado del hex de radio 1 m) y ~0,3 m de ancho, agua **Azul laguna** + orillas **ocre**, como **franja apoyada sobre la tapa** (+0,01 m) centrada en la arista. Como las tapas no tienen bisel (§6.1.2), entre dos casillas de igual altura la franja queda continua. Si las alturas difieren, se apoya sobre la tapa de la **casilla más baja**, pegada al pie de la ladera de la más alta. Nombre **[D]**: `riv_segmento_01.fbx`.
   - **Pieza de unión** para los **vértices** donde el río gira o se bifurca. Nombre **[D]**: `riv_union_01.fbx`.
 - La vista dibuja cada arista **una sola vez** (aunque la comparten dos casillas) y rota el segmento 60°·k.
-- Un río puede **terminar en una laguna**: el segmento (hundido ~0,05 m bajo la tapa, ~0,15 m) **entra al nivel del agua** de la laguna (~0,15 m), sin escalón. El río **no bloquea la visión**.
+- Un río puede **terminar en una laguna**: en la desembocadura, la **unión** baja de la tapa (~0,2 m) al nivel del agua (~0,15 m) con una pequeña rampa. El río **no bloquea la visión**.
 - Cruce con camino: si el camino real cruza esa arista (puente o vado) **no hay recargo** de movimiento (`03_Balance` §6.1); el rayo del camino se dibuja por encima del segmento. Un puente con modelo propio queda fuera del kit v0.
 - Reglas: cruzar una arista con río cuesta **+1** y atacar **a través** de ella da **−2** al atacante (`03_Balance` §6.1 y §9). Arte y efectos (salpicadura, §6.1.7) no cambian esas reglas.
 

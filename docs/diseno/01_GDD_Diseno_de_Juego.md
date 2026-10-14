@@ -373,6 +373,7 @@ Reglas de UI: un objetivo principal y, como máximo, uno secundario visibles; lo
 | Cancelar orden | `Esc` |
 | Terminar turno | Botón · `Espacio` |
 | Siguiente unidad sin orden | `Tab` |
+| Mostrar/ocultar la rejilla (también aparece sola al previsualizar movimiento) | `G` |
 | Cámara | Arrastre con botón central / `WASD` · rueda para zoom · `Q`/`E` rotar 60° (🟢 P1) (§18.6) |
 | Objetivos · Correspondencia/diario | `O` · `C` |
 | Pausa / menú · Saltar cinemática | `Esc` |
