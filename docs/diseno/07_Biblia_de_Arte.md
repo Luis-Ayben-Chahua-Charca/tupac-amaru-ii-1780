@@ -87,17 +87,20 @@ El **borde de la zona de cada asentamiento** (las casillas marcadas como zona de
 Los distintivos (§6.3.2) usan celdas **que no sean** terracota ni índigo, para no confundirse con el bando. Reutilizan celdas que ya existen (Verde valle, Crema, Marrón tinta, Gris piedra y Adobe); `ART-P01` no añadió celdas para ellos.
 
 ### 3.3 Disposición de `tex_palette_256.png` (fijada en `ART-P01`) [D]
-Cuadrícula de **8 × 8 celdas de 32 px** (se usan 21 de 64; el resto queda libre y en blanco). Fila 0 = arriba. Para las UV, apuntar siempre al **centro** de la celda: `u = (col·32 + 16) / 256`, `v = 1 − (fila·32 + 16) / 256`.
+Cuadrícula de **8 × 8 celdas de 32 px** (se usan 23 de 64; el resto queda libre y en blanco). Fila 0 = arriba. Para las UV, apuntar siempre al **centro** de la celda: `u = (col·32 + 16) / 256`, `v = 1 − (fila·32 + 16) / 256`.
 
 | Fila \ Col | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
 | **0** | Ocre | Terracota | Verde valle | Verde puna | Azul laguna | Gris piedra | Índigo | Crema |
 | **1** | Marrón tinta | Ámbar | Carmín apagado | Adobe | Teja | Gris de borde | Terracota claro | Ocre dorado |
-| **2** | Piel 1 | Piel 2 | Piel 3 | **Tapa (blanco, tintable)** | Ichu semiseco `#93884D` [D] | Roca parda `#7A6652` [D] | libre | libre |
+| **2** | Piel 1 | Piel 2 | Piel 3 | **Tapa (blanco, tintable)** | Ichu semiseco `#93884D` [D] | Roca parda `#7A6652` [D] | Verde oscuro `#4B6340` [D] | Fruto oscuro `#5B2335` [D] |
 
 La celda "Ichu semiseco" (fila 2, col 4: u 0,5625 · v 0,6875) es la mezcla a partes iguales de Ocre y Verde puna; la usa la variante intermedia del ichu (§6.1.1b, T02).
 
 La celda "Roca parda" (fila 2, col 5: u 0,6875 · v 0,6875) es un marrón grisáceo cálido, distinto del Gris piedra, del Ocre y de la terracota de los rebeldes; la usan los **parches de roca de la montaña** (§6.1.2, T04). Esos parches van en la ranura 1 (laderas): el color lo da el UV, no la ranura.
+
+Las celdas "Verde oscuro" (fila 2, col 6: u 0,8125 · v 0,6875) y "Fruto oscuro" (fila 2, col 7: u 0,9375 · v 0,6875) se añadieron el 14-10 para los árboles (§6.1.3, §6.1.5). **Verde oscuro** es el follaje del **queñual** y del **capulí**; **Fruto oscuro** es un carmesí casi negro para los frutos del capulí.
+Asignación propuesta **[D]**: queñual = copa Verde oscuro + tronco **Teja** (corteza rojiza); aliso = copa **Verde puna** (más clara y alta) + tronco **Gris piedra**; capulí = copa Verde oscuro + tronco **Marrón tinta** + frutos Fruto oscuro; molle = copa **Verde valle** + racimos rojizos (**Carmín apagado**). Así queñual y capulí se distinguen por silueta y fruto, y el aliso por el tono.
 
 Archivos: textura y material en `Assets/_Project/Art/Materials/` (`tex_palette_256.png`, `mat_palette.mat`: URP/Lit, *Filter Mode* Point, sin mipmaps, *Smoothness* 0); fuente editable en `art-source/palette/palette_256.xcf`. Si se agrega o mueve una celda, se actualiza esta tabla.
 
