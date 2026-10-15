@@ -5,6 +5,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Cambiado — diseño de terreno y recursos (13/14-10-2026, Issue #23)
+- Terreno sin bisel con rejilla superpuesta (`G`), ríos en aristas como franja, laguna solo agua, variantes de relieve (ART-T16/T17, P1 S5).
+- Bosque: queñual + aliso (sin roble ni eucalipto).
+- Nuevo recurso **frutales** (capulí y molle): recolección sin herramienta, a la carga, stock 12, sin abandono; 4 casillas (`03` §7.5, `02` §4; licencia creativa en `05` §3.3). Arte ART-T18/T19 (P1, S5); código dentro de US-09 (S3).
+
+### Cambiado — agentes (07-10-2026)
+- `AGENTS.md` pasa a ser **lineamientos comunes** para los tres agentes (roles, Regla 0 con `git add` autorizado y reportado, coordinación, representación). Lo propio de cada rol: `docs/agentes/CODING_AGENT.md` (nuevo, con lo que antes era específico del agente de código), `docs/agentes/PLANIFICADOR.md` (nuevo) y `docs/agentes/DESIGN_MASTER.md`.
+- `CLAUDE.md`: el rol por defecto en Claude Code es el agente de código. `.claude/settings.json`: `git add` permitido con rutas; `git add .`/`-A`/`--all`/`-u` denegados.
+- Diseño (#23): terreno por capas con anclajes y tapa tintable (2 ranuras de material); ríos en aristas (+1 al cruzar, −2 al atacar a través entre adyacentes).
+
 ### Por hacer — Sprint 2: Mapa y movimiento (2 – 14 oct 2026)
 - Casilla por capas, editor de mapa, mapa del escenario en greybox y prueba de recorrido, cámara, A*, panel de órdenes y clic derecho, visión por relieve y niebla, turno en 5 pasos y calendario (M1 → `v0.1.0`).
 - Arte: prueba vertical (textura-paleta, malla base con rig, comunero animado, kit de terreno v0) (A1).

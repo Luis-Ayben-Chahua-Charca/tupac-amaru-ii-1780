@@ -1,8 +1,8 @@
 # Prompts para trabajar con agentes
 
-Los agentes leen `AGENTS.md` automáticamente (Claude Code lo hace a través de `CLAUDE.md`). Estos prompts solo dicen **qué** hacer en cada sesión; el **cómo** está en `AGENTS.md`.
+Los agentes leen `AGENTS.md` (lineamientos comunes) automáticamente; Claude Code lo hace a través de `CLAUDE.md`, que además lo pone en el rol de **agente de código** (`docs/agentes/CODING_AGENT.md`) si no se le indica otro. Estos prompts dicen **qué** hacer en cada sesión; el **cómo** está en `AGENTS.md` y en `CODING_AGENT.md`.
 
-**Regla de uso:** una sesión = un Issue. El agente **no hace commits ni toca GitHub** (`AGENTS.md`, Regla 0): deja los cambios en el árbol de trabajo y una *Propuesta para el humano*. El humano revisa el diff, abre Unity (genera los `.meta`), hace los commits, abre el PR y fusiona.
+**Regla de uso:** una sesión = un Issue. El agente **no hace commits ni toca GitHub** (`AGENTS.md` §3): puede hacer `git add` de los archivos de su tarea con rutas explícitas y un reporte, y termina con una *Propuesta para el humano*. El humano revisa el diff, abre Unity (genera los `.meta`), hace los commits, abre el PR y fusiona.
 
 | # | Prompt | Cuándo |
 |---|---|---|
@@ -22,14 +22,14 @@ en Unity 6 LTS (URP 3D) y C#, con entrega el 1 de noviembre de 2026.
 
 En esta sesión NO modifiques ningún archivo. Tu objetivo es orientarte y confirmar que el entorno funciona.
 
-1. Lee AGENTS.md completo y confírmame en 5 viñetas las reglas que más te limitan.
+1. Lee AGENTS.md y docs/agentes/CODING_AGENT.md completos y confírmame en 5 viñetas las reglas que más te limitan.
 2. Lee docs/diseno/00_INDICE.md, 11_Arquitectura_Tecnica_TDD.md (§2, §3, §5, §6, §9) y
    docs/sprints/sprint-02.md.
 3. Ejecuta: dotnet test tools/DomainTests/Tests/TupacAmaru.Domain.Tests.csproj
    e infórmame del resultado (cuántas pruebas pasan).
 4. Recorre TupacAmaru1780/Assets/_Project/Scripts/ y dime qué existe ya.
 5. De la tabla del backlog del Sprint 2, dime qué Issues puedes hacer tú casi completos (zona verde de
-   AGENTS.md), cuáles solo en parte (zona amarilla) y cuáles son de los humanos, en ese orden de
+   CODING_AGENT.md), cuáles solo en parte (zona amarilla) y cuáles son de los humanos, en ese orden de
    dependencias.
 6. Lista cualquier contradicción que encuentres entre documentos.
 
@@ -51,14 +51,15 @@ Contexto:
 
 Ya estoy en la rama feature/<número>-<descripcion-corta> (compruébalo con git branch --show-current).
 
-Sigue AGENTS.md §9 al pie de la letra:
+Sigue docs/agentes/CODING_AGENT.md §6 al pie de la letra:
 1. Antes de escribir código, muéstrame un plan corto (archivos, clases públicas con sus firmas,
    pruebas que escribirás, dudas). ESPERA mi confirmación.
 2. Escribe primero las pruebas en Assets/Tests/EditMode/Domain/, después el código en
    Assets/_Project/Scripts/Domain/. Nada de UnityEngine en el Dominio. Ningún número de balance
    inventado: si falta un valor, pregúntame.
 3. Ejecuta dotnet test hasta que todo esté en verde.
-4. NO hagas commits, push, ramas ni nada en GitHub (Regla 0). Termina con la "Propuesta para el
+4. NO hagas commits, push, ramas ni nada en GitHub (AGENTS.md §3). Sí puedes hacer git add de los archivos
+   de la tarea, con rutas explícitas, y reportarlos. Termina con la "Propuesta para el
    humano": archivos agrupados por commit sugerido, mensajes en Conventional Commits (tipo y ámbito
    en inglés, descripción en español), título y cuerpo sugeridos del PR con "Closes #<número>",
    y "Pasos para el humano en Unity".
@@ -83,7 +84,7 @@ HexMap (diccionario HexCoord→Tile, consultas de vecinos transitables) y un map
 ~15 casillas construido en código (no .asset) para las pruebas. La ciudad (Cusco) marca IsDestructible
 = false (invariante I1) con su prueba.
 
-Ya estoy en la rama feature/1-hex-map. Sigue AGENTS.md §9 al pie de la letra: plan primero y
+Ya estoy en la rama feature/1-hex-map. Sigue docs/agentes/CODING_AGENT.md §6 al pie de la letra: plan primero y
 espera mi confirmación; pruebas → código → dotnet test en verde; sin commits ni acciones en GitHub;
 termina con la "Propuesta para el humano" (commits sugeridos, texto del PR con "Closes #1" y
 "Pasos para el humano en Unity").
@@ -92,7 +93,7 @@ termina con la "Propuesta para el humano" (commits sugeridos, texto del PR con "
 ## 3. Revisar un PR
 
 ```text
-Revisa el PR #<número> (usa solo gh pr view / gh pr diff) contra AGENTS.md y CONTRIBUTING.md.
+Revisa el PR #<número> (usa solo gh pr view / gh pr diff) contra AGENTS.md, docs/agentes/CODING_AGENT.md y CONTRIBUTING.md.
 No modifiques archivos ni comentes en GitHub: la revisión me la entregas aquí y yo decido qué publicar.
 
 Verifica y responde con una tabla (criterio | ✅/❌ | evidencia archivo:línea):

@@ -25,7 +25,7 @@
 |---|---|---|:-:|:-:|---|---|
 | US-01 | `feat(grid): casilla por capas y MapDefinition configurable` *(carry-over)* | Dominio + Datos | L | P0 | `Tile` con terreno, relieve, cobertura, recurso, camino (máscara de 6 bits), edificio, obra, zona, `defenseBonus`; `MapDefinition` ancho × alto; validación de colocación (`allowedTerrains`/`allowedReliefs`) → **TC-MAP-01…10, TC-MAP-12** | `feature/<n>-tile-layers` |
 | US-12 | `feat(editor): editor de mapa con pincel por capas` | Editor (Presentación) | L | P0 | Ventana de editor: paleta de terrenos, relieve, cobertura, recurso, camino, zonas, Plaza de Armas, pueblos y cupos, posiciones iniciales; imagen de referencia de fondo; `Undo`; `MapValidator` → **TC-MAP-11, TC-MAP-13** | `feature/<n>-map-editor` |
-| US-02 | `feat(grid): rejilla hexagonal 3D en greybox con relieve y caminos` | Presentación | M | P0 | Prisma por casilla (*pointy-top*), altura por relieve, color por terreno; caminos centro + rayo; hijo `Visual` → **TC-3D-08, TC-3D-09, TC-3D-10** | `feature/<n>-grid-view` |
+| US-02 | `feat(grid): rejilla hexagonal 3D en greybox con relieve y caminos` | Presentación | M | P0 | Prisma por casilla (*pointy-top*), altura por relieve, color por terreno; caminos centro + rayo; hijo `Visual` → **TC-3D-08, TC-3D-09, TC-3D-10** · `ReliefVisualSet` con **lista** de mallas por relieve y elección determinista de variante y rotación 60° por coordenada (`11_TDD` §6.20; hoy 1 malla por relieve) · rejilla como overlay (`G`) → **TC-3D-13** | `feature/<n>-grid-view` |
 | T-01 | `feat(camera): cámara RTS en perspectiva y selección por rayo` | Presentación | M | P0 | Perspectiva fija ~55°, FOV 30–35°, WASD, arrastre y zoom, **Q/E rotación 60°** (P1), límites; picking por rayo contra la altura de la casilla (`11_TDD` §6.20) → **TC-3D-01, TC-CAM-01…06** | `feature/<n>-camera` |
 | US-03 | `feat(pathfinding): A* con costos de terreno, relieve y caminos` | Dominio | L | P0 | Costo = terreno + relieve, camino real −50 % / sendero −25 %, mínimo 0,5; laguna intransitable; colecciones reutilizadas → **TC-MOV-01…08, TC-MOV-10** | `feature/<n>-astar` |
 | US-04 | `feat(units): unidad compuesta (comunero + equipamiento + montura + profesión) y selección` | Dominio + Datos | M | P0 | `UnitDefinition`, `EquipmentDefinition`, `ProfessionDefinition` (SO); estadísticas = base + equipamiento + montura + profesión (`03_Balance` §4); selección con clic y `Tab` → **TC-UNIT-01, TC-UNIT-02, TC-UNIT-04** | `feature/<n>-units` |
@@ -55,14 +55,14 @@ Mismo milestone *Sprint 2*, etiqueta `track:arte`, campo *Pista = Arte 3D* y *Ho
 | ART-U00 | `art(model): malla base humana A/B con rig` | 10 | P0 | ≤ 1 000 tris, ≤ 20 huesos (o auto-rig de Mixamo: ~6 h); FBX sin errores |
 | ART-U01 | `art(model): comunero` | 2 | P0 | Poncho; mano preparada para el prop de equipamiento |
 | ANI-H01/H02 | `art(anim): idle y walk humanos` | 3,5 | P0 | Bucles limpios; Animator en el prefab del comunero |
-| ART-T01/T02/T04/T05 (+T03, T11, T12) | `art(terrain): kit de terreno v0 (valle, puna, colina, montaña, agua, río, bosque)` | 12,5 | P0 | Reemplazan a los prismas de US-02 sin tocar código; relieve con su altura |
+| ART-T01/T02/T04/T05 (+T03, T11, T12) | `art(terrain): kit de terreno v0 (valle, puna, colina, montaña, agua, río, bosque)` | 12,5 | P0 | Reemplazan a los prismas de US-02 sin tocar código; relieve con su altura. Incluye decisiones 07-10: terreno por capas con anclajes y ríos en aristas |
 | **Total** | | **~35 h** (~31 h con Mixamo) | | ≈ 2,5 h/día de una persona hasta el 14 oct |
 
 **Registro de horas:** al cerrar cada issue de arte, anotar las horas reales en un comentario. En la review del 14 oct se comparan con las estimadas para recalibrar A2 y A3 (`10_Plan` §3b).
 
 ## Trabajo con agente de código (recomendado en este sprint)
 
-Ver `AGENTS.md` y `docs/agentes/PROMPTS.md`. Una sesión del agente = un Issue. El agente solo edita archivos; **las ramas, los commits, los PR y todo lo de GitHub los hace el equipo**.
+Ver `AGENTS.md`, `docs/agentes/CODING_AGENT.md` y `docs/agentes/PROMPTS.md`. Una sesión del agente = un Issue. El agente solo edita archivos; **las ramas, los commits, los PR y todo lo de GitHub los hace el equipo**.
 
 | Apto para agente | Issues | Qué hace el humano después |
 |---|---|---|
@@ -103,7 +103,10 @@ Arte (en paralelo)
 
 | Historia | Estado | Nota |
 |---|---|---|
-| | | |
+| #23 · Kit de terreno v0 (arte) | ✅ entregado el 15 oct | **Entregado 1 día después de finalizado el Sprint 2** (fin: 14 oct). Incluye plano, colina, montaña, laguna, río en aristas, bosque (queñual y aliso), props de detalle y, como adelanto, el capulí y la salida del río |
+| A1 · Pipeline de arte validado | 🟨 parcial | Cerrados: paleta, material y kit de terreno. Pendientes: ART-P02 (luz y cámara), ART-U00 y ART-U01 (malla base y comunero) y ANI-H01/H02 (idle y walk). **Decisión del equipo (15-10): no se aplican recortes; se continúa con el plan.** |
+
+> **Convención de observaciones:** cuando un Issue se entrega después de terminado su sprint, se anota en esta tabla como *"#N entregado X día(s) después de finalizado el Sprint M"*. Sirve para recalibrar las horas en la siguiente review.
 
 ## Retrospectiva (completar el 14 oct)
 

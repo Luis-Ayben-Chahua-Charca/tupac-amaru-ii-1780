@@ -132,12 +132,12 @@ Capas según `01_GDD` §7.2. Costos (`03_Balance` §6), defensa (§9) y forrajeo
 | **Montaña** (relieve) | **Pachatusan** (bloque de 3–4 casillas al norte de Oropesa–Saylla), **Ausangate** (esquina NE), cordón entre Urcos y Acos, bordes | ~40 |
 | **Bosque** (cobertura) | Manchas pequeñas en quebradas y laderas (queñuales / alisos **[B]**; nada de eucalipto, que es posterior) | 6–8 casillas, **stock 30** de madera c/u; **ocultan unidades** (ver abajo) |
 | **Laguna** (intransitable) | **Pomacanchi** (3–4 casillas); **Huacarpay** (1–2); Acopía y Pampamarca (1 c/u, opcional **[B]**) | 6–8 |
-| **Río** | Vilcanota: de Tinta al noroeste junto al camino hasta Huacarpay; luego al norte hacia Pisac **[B]**. Pitumarca: afluente corto | ~25 |
+| **Río** (en **aristas**, no en casillas) | Vilcanota: de Tinta al noroeste junto al camino hasta Huacarpay; luego al norte hacia Pisac **[B]**. Pitumarca: afluente corto. Se **pinta en las aristas** entre casillas a lo largo del Vilcanota; las casillas a ambos lados siguen siendo valle, pueblo, etc. **Ambas deben permitir río** (`ReliefRules.allowsRiver`) y no ser laguna (decisión 15-10, `07` §6.1.8): hasta el S5 solo el plano (el cauce va por el fondo del valle); desde ART-T20 también colina y montaña (quebradas) | ≈ 25 aristas [D: recontar al pintar] |
 | **Camino real** | Tungasuca – Tinta – Combapata – Checacupe – Cusipata – Quiquijana – Urcos – Huaro – Andahuaylillas – Oropesa – Saylla – San Jerónimo – San Sebastián – Cusco (ruta 3S) | ~22 |
 | **Sendero** | Tinta–Pampamarca–Pomacanchi; Acopía–Sangarará–Acomayo–Acos–Rondocán–Paruro–Cusco (ruta 117); Urcos–Ccatcca; Checacupe–Pitumarca; Cusco–Pisac | ~40 |
 | **Ciudad** (terreno base) | Las 7 casillas de la zona de ciudad del Cusco (plano) | 7 |
 
-- **Río:** transitable con el costo de `03_Balance` §6.1; atacar **desde/cruzando** el río tiene penalización (DA-43). El camino real cruza en **puentes** (casilla río + camino); Checacupe como puente principal **[B]**.
+- **Río (en aristas):** cruzar una arista con río cuesta +1 (`03_Balance` §6.1); atacar **a través de** ella da −2 al atacante (DA-43). El camino real cruza en **puentes o vados** (arista con río + camino real, sin recargo); Checacupe como puente principal **[B]**. No bloquea la visión y puede terminar en una laguna (Huacarpay).
 - **Montaña:** transitable pero lenta, sin construcción, forrajeo 0; **bloquea la visión** de quien está abajo y da visión +2 a quien está en la cima. Colocar el Pachatusan de modo que **oculte Saylla desde Andahuaylillas**: obliga a explorar.
 - **Bosque (P-03, `🔶 DA-59`):** toda unidad en bosque queda **oculta** para el enemigo salvo con un enemigo adyacente o tras atacar (`01_GDD` §7.5; valores en `03_Balance` §6.4). Por eso **dónde** se pinta cada mancha decide las **emboscadas de ambos bandos**: un bosque junto al camino real o a una ruta de patrulla es un escondite rebelde y también un lugar donde la IA realista puede esperar. Evitar bosques pegados a Tinta o a la Plaza de Armas; preferir quebradas y laderas del corredor y de las rutas de senderos (§2.4).
   - **Nota histórica [B]:** no conocemos combates en bosques en esta campaña (el cerco se peleó en valles, laderas, alturas y pueblos: Sangarará, Saylla, el Picchu); verificar que no haya ninguno registrado. Los bosques de la sierra eran pequeños (queñuales, alisos) y **no había eucaliptos** (llegaron en el siglo XIX). El bosque que oculta es una **abstracción de la cobertura** (bosquecillos, quebradas, matorrales) [D].
@@ -152,6 +152,7 @@ Capas según `01_GDD` §7.2. Costos (`03_Balance` §6), defensa (§9) y forrajeo
 | **Vacas** | Combapata, Andahuaylillas | 2 |
 | **Llamas / alpacas** | Punas de Pitumarca, Ccatcca, Pomacanchi | 3–4 |
 | **Vizcachas** (caza) | Colinas rocosas: laderas de Urcos, Picchu, alrededores de Acos y Paruro | 4–5 |
+| **Frutales** (capulí y molle; recolección) | Valles junto a pueblos del corredor, **fuera** de las zonas de ciudad y pueblo; propuesta: cerca de Checacupe, Cusipata, Huaro y Urcos 🔶 (se fija en el editor) | 4 |
 | **Bosque maderable** | §4, stock 30 c/u (DA-47) | 6–8 |
 Rendimientos y ciclos: `03_Balance` §7.5 (ej.: chacra, ciclo 3 turnos, +8 Comida).
 

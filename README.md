@@ -24,7 +24,7 @@ tupac-amaru-ii-1780/
 ├── README.md                 ← este archivo
 ├── CONTRIBUTING.md           ← flujo de trabajo, ramas y Conventional Commits
 ├── CHANGELOG.md              ← notas de versión por sprint
-├── AGENTS.md / CLAUDE.md     ← directiva para agentes de código (opcional)
+├── AGENTS.md / CLAUDE.md     ← lineamientos comunes para agentes de IA (roles en docs/agentes/)
 ├── tools/DomainTests/        ← pruebas del Dominio con `dotnet test`, sin abrir Unity
 ├── .gitignore                ← Unity + SO + secretos
 ├── .gitattributes            ← finales de línea, UnityYAMLMerge y Git LFS

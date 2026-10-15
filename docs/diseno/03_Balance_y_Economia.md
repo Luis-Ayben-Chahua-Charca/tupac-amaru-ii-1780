@@ -73,7 +73,7 @@ El ataque base 3 representa piedras, garrotes y armas improvisadas **[A: armamen
 ### 4.2 Equipamiento (`EquipmentDefinition`, 1 ranura)
 | Equipamiento | Ataque | Defensa | Rango | Trabajo / regla | Nivel |
 |---|---:|---:|---:|---|---|
-| Sin equipamiento | +0 | +0 | 1 | Puede cazar vizcachas y forrajear | 🟢 |
+| Sin equipamiento | +0 | +0 | 1 | Puede cazar vizcachas, recolectar frutos y forrajear | 🟢 |
 | Taclla | +0 | +0 | 1 | Chacra (Agricultor) | 🟢 |
 | Lazo | +0 | +0 | 1 | Corral / rebaño (Pastor) | 🟢 |
 | Martillo | +1 | +0 | 1 | Fabricar en Herrería; desmantelar Casa del corregidor | 🟢 |
@@ -142,7 +142,7 @@ Reglas comunes: unidades únicas, no cuentan en el tope; las auras se evalúan *
 
 ## 6. Movimiento, terreno y visión
 ### 6.1 Costo por capa
-Costo de entrar = **terreno base** (si el relieve es plano) + **relieve** + **cobertura**, luego se aplica el **camino**. Mínimo **0,5**.
+Costo de entrar = **terreno base** (si el relieve es plano) + **relieve** + **cobertura**, luego se aplica el **camino**. Mínimo **0,5**. Después se suma el **cruce de arista con río** si corresponde (tabla de ríos más abajo).
 
 | Terreno base (`TerrainDefinition.moveCost`) | Costo | Forrajeo trabajador / armado | Nota |
 |---|---:|---:|---|
@@ -150,8 +150,14 @@ Costo de entrar = **terreno base** (si el relieve es plano) + **relieve** + **co
 | Pradera / pajonal | 1 | +1 / +0,5 | |
 | Puna | 2 | +0,5 / +0,25 | Auxiliares realistas: 1 |
 | Ciudad / pueblo | 1 | — (se abastece) | |
-| Río (vado) | 2 | +0,5 / +0,25 | Atacar cruzando: −2 (§9) |
 | Laguna | **intransitable** | — | |
+
+| Río (en la arista, no es terreno; decisión 07-10) | Efecto | Campo |
+|---|---|---|
+| Cruzar una arista con río | **+1** al costo de entrar en la casilla vecina [D] | `riverCrossCost = 1` |
+| …si el **camino real** cruza esa arista (puente o vado) | **sin recargo** | — |
+| Atacar a través de la arista (solo entre casillas **adyacentes**; a distancia ≥ 2 no aplica) | −2 al atacante (§9) | `riverAttackPenalty = 2` |
+| Visión | el río **no** la bloquea | — |
 
 | Relieve (`ReliefDefinition`) | Movimiento | Defensa | Visión |
 |---|---|---:|---|
@@ -254,6 +260,7 @@ Rendimiento fijado al iniciar cada ciclo (`yieldSnapshot`); si el trabajador se 
 | Corral (en ciudad) | Lazo | 2 | +4 Comida y +2 Textil | 2 / 1 | Pastor ×1,5 · Micaela +1 |
 | Rebaño fuera de la ciudad (ovejas, vacas, llamas/alpacas) | Lazo | 2 | +4 Comida (sin textil) | 2 | Pastor ×1,5 |
 | Vizcachas (caza) | cualquiera | 2 | +3 Comida **a su carga** | 1,5 | — |
+| Frutales (recolección; capulí y molle) | cualquiera, sin herramienta | 2 | +4 Comida **a su carga** · stock **12** por casilla (3 cosechas), sin regeneración; **no sube el abandono** | 2 | Sin bonus de profesión ni de Micaela · `ResourceNodeDefinition[frutales]`: `cycleTurns = 2`, `yield = 4`, `stock = 12` 🔶 |
 | Bosque (talar) | Hacha | 2 | +5 Madera del stock (30) | 2,5 | — |
 | Obraje | — | 2 | +3 Textil | 1,5 | Micaela logística −1 turno |
 | Casa del corregidor | Pico o martillo | 2 | +3 Metal · **máx. 6 lotes** (`maxLots = 6`) → 18 | 1,5 | Constructor −1 turno |
@@ -343,7 +350,7 @@ Daño = max(1, Ataque + bonos_atacante − Defensa − bonos_defensor − bono_t
 | Pueblo o edificio (fuera del Cusco) | +1 defensa (de v1) | `TerrainDefinition[ciudad].defenseBonus = 1` |
 | **Zona de ciudad del Cusco** | **+2** defensa (DA-49) | `Tile.defenseBonus = 2` |
 | **Sacsayhuamán** | **+3** total = colina (+1) + `Tile.defenseBonus = 2` | `MapDefinition` |
-| Cruzar río | −2 al atacante que ataca cruzando | `riverAttackPenalty = 2` |
+| Río en la arista | −2 al atacante que ataca **a través de** una arista con río (solo adyacentes; a distancia ≥ 2 no aplica) | `riverAttackPenalty = 2` |
 | Fortificado | +1 defensa si no se movió el turno anterior | `fortifiedBonus = 1` |
 | Flanqueo | +1 ataque por cada aliado **adicional** adyacente al objetivo | `flankBonus = 1` |
 | Carga de jinete | +2 ataque si se movió ≥ 2 casillas; anulada contra lanza (+1 def) | §4.3 |
@@ -394,6 +401,7 @@ Avilés + **4 tropa regular de Lima** (de v1: "+4 unidades realistas"), en el bo
 ## 11. Comprobación de equilibrio (corregida)
 - **Comida.** Chacra: 8 cada 3 turnos ≈ **2,7/turno** (Agricultor ≈ **4**). 10 unidades en la ciudad consumen **5/turno** → **2 chacras + 1 corral** trabajados (2,7 + 2,7 + 2 = 7,4) las sostienen, pero son 3 trabajadores que no combaten.
 - **Ejército desplegado.** 4 trabajadores en la ciudad (2/turno) + 8 desplegados (8/turno) = **10/turno** contra ~7,4–9 producidos: la reserva inicial (40) cubre el déficit ~20–30 turnos. El forrajeo ayuda pero sube el abandono. La logística manda.
+- **Frutales (14-10).** 4 casillas × 12 = **48** de Comida en toda la partida (≈ 1,2 veces la reserva inicial; ≈ 0,8/turno repartido en 60 turnos): alivian sin anular el déficit. Su valor es que una unidad desplegada come **sin forrajear** (sin +1 de abandono), a cambio de desviarse hacia un stock que se agota.
 - **Arriero.** Carga 20 = 2,5 recargas completas: sostiene ~3 unidades desplegadas unos 6–7 turnos por viaje.
 - **Pólvora.** 12 iniciales = **4 mosquetes nuevos** (+3 del Depósito = 7). Cada encargo (+6) = 2 más cada 6 turnos si se dedica un Arriero. Sigue escasa.
 - **Metal.** 6 iniciales + 18 (6 lotes) = **24 en toda la partida**: 24 lanzas u 8 mosquetes como máximo teórico; en la práctica, con 2–3 herramientas, alforjas y monturas, alcanza para ~10–12 lanzas **o** ~5–6 mosquetes. Obliga a elegir.
@@ -414,6 +422,7 @@ Avilés + **4 tropa regular de Lima** (de v1: "+4 unidades realistas"), en el bo
 | 8 | `t20PrepPositionsRequired` y avisos T16/T18 | 3 | ¿El aviso alcanza para reaccionar? |
 | 9 | Cupos (§8.1) y `alliedTownInterval` | 46 · 5 | ¿Se llega al tope de 16 muy pronto o muy tarde? |
 | 10 | 🔶 Tamaño del mapa, movimiento y camino (`MapDefinition`, `UnitDefinition[comunero].movement`, `royalRoadFactor`, `trailFactor`) | ~450 · 3 · 0,5 · 0,75 | ¿7–10 turnos de marcha Tungasuca → Cusco? Con estos valores salen ~4 (§6.1). La prueba de recorrido del S2 decide: movimiento base 2, bono de camino −25 % (o −50 % solo en camino real) o más casillas |
+| 11 | 🔶 `ResourceNodeDefinition[frutales].stock` · casillas de frutales | 12 · 4 | ¿48 de Comida en todo el mapa alivian la logística sin anularla? Si sobra: 3 casillas o stock 8 |
 | 11 | `powderOrderTurns` / `powderOrderAmount` | 6 / 6 | ¿Vale la pena dedicar un Arriero? |
 | 12 | Cría del Establo | 4 t · 3 C · 6 | ¿Hay jinetes suficientes para el relevo? |
 | 13 | `earlyEndMinUnits` | 3 | ¿Evita partidas vacías sin cortar remontadas? |
@@ -428,6 +437,7 @@ Otras preguntas: ¿un jugador que no se prepara en la fase 1 sobrevive a la fase
 | 30-09-2026 | Documento completo | v1.0 → v2.0 | Integra P-01 y P-02: reemplaza tipos fijos por equipamiento, "suministros" por 5 recursos, reclutar con comida por contacto/Convocar/aliados, eventos T20/T32 por el calendario de 60 turnos, victoria/derrota por finales y final anticipado; chacra corregida a ciclo 3 (+8) |
 | 30-09-2026 | Consistencia con `02_LDD` | — | §7.4 unidades iniciales unificadas (7 comuneros, profesionales con su herramienta, 1 caballo ensillado, Tomasa en Acos); §8.1 cupos alineados por pueblo con `02_LDD` §3 (37 → 46); §10.1 lista única de guarniciones P1–P6 (10 → 11 + Pumacahua; Sacsayhuamán fuera de la zona de ciudad; guarnición de Oropesa); §10.2 Oropesa y Paruro generan; 🔶 tiempo de marcha (§6.1) |
 | 30-09-2026 | Integra P-03 | v2.0 → v2.1 | §4.2 equipo de explorador (visión 5, +1 mov, −1 atq, Ocultarse); §4.4 Pastor: la visión 5 pasa del lazo al equipo, conserva +1 mov con el equipo; §4.5 ejemplos; §6.1 el bosque oculta (reemplaza 🟡 "bloquea visión desde el plano"); §6.4 ocultación; §7.4 +1 equipo de explorador en el Depósito; §7.7 fabricación del equipo |
+| 14-10-2026 | Frutales (capulí y molle) | — → ciclo 2, +4 a la carga, stock 12, 4 casillas | Nuevo recurso de recolección (licencia creativa, `05_Lore` §3.3): alternativa al forrajeo sin abandono; ≈ 48 de Comida en el mapa (≈ 0,8/turno) frente a un déficit de 1–2,6/turno |
 | — | — | — | (se llena durante las pruebas) |
 
 ## 14. Decisiones abiertas de este documento

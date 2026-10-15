@@ -1,11 +1,12 @@
 # 07 — Biblia de Arte (Art Bible)
-**Proyecto:** Tupac Amaru II 1780 · **Versión:** 2.2 · **Estado:** 🟡 dirección 3D low-poly decidida; elenco y mundo ampliados por el diseño v2.0 y P-03 (30-09-2026); pendiente validar con la prueba vertical A1 (mié 14 oct)
+**Proyecto:** Tupac Amaru II 1780 · **Versión:** 2.3 · **Estado:** 🟡 dirección 3D low-poly decidida; elenco y mundo ampliados por el diseño v2.0 y P-03 (30-09-2026); pendiente validar con la prueba vertical A1 (mié 14 oct)
 **Depende de:** `01_GDD`, `05_Biblia_de_Lore`, `09_Lista_de_Recursos`, `10_Plan_de_Produccion` (pista de arte)
 
 > Todo lo visual es propuesta **[D]**. Las referencias históricas de vestimenta y objetos deben **verificarse con fuentes** antes de modelarse (`DA-10`); hasta entonces, usar formas neutras.
 > **v2.0:** se cierra `DA-06` a favor de **3D low-poly** (antes opción C). Referencia de nivel de detalle: estrategia de finales de los 90 (*StarCraft*, *Age of Empires II*): siluetas claras, pocas caras, colores planos, animaciones cortas y legibles.
 > **v2.1: integra P-01 y P-02** (diseño v2.0): código de color de control territorial (DA-54), unidad = comunero + equipamiento + montura + profesión (sin mallas por profesión), caballos como entidad, burro/mula, relieve y cobertura por capas (DA-48), fauna andina (DA-51), edificios nuevos, bordes de asentamiento, caminos procedurales, líderes, sin animaciones por terreno (DA-52) y 3 ilustraciones de final obligatorias.
 > Niveles de alcance: 🟢 **Núcleo** (entrega) · 🟡 **Extensión** (solo si M3 se cumple el 11 nov) · 🔵 **Futuro** (después del curso).
+> **(07-10-2026): terreno por capas con anclajes y ríos en aristas** — el terreno base pasa a ser color de tapa + detalles (props); el relieve son 3 mallas con `Empty` de anclaje (§6.1, §6.1.2b); el río va sobre las aristas (§6.1.8); paleta fijada en `ART-P01` (§3.3).
 > **(30-09-2026): integra P-03** — equipo de explorador (§6.3.1), estado oculto/revelado (§6.3.6), bosque que oculta (§6.1.3), cámara en perspectiva de ángulo fijo con rotación Q/E (§5.4), iconos del panel de órdenes (§6.4). Hitos de arte: **A1** mié 14 oct · **A2** mié 11 nov (1.ª parte el 28 oct) · **A3** dom 22 nov (congelamiento) · entrega lun 30 nov.
 
 ---
@@ -86,13 +87,20 @@ El **borde de la zona de cada asentamiento** (las casillas marcadas como zona de
 Los distintivos (§6.3.2) usan celdas **que no sean** terracota ni índigo, para no confundirse con el bando. Reutilizan celdas que ya existen (Verde valle, Crema, Marrón tinta, Gris piedra y Adobe); `ART-P01` no añadió celdas para ellos.
 
 ### 3.3 Disposición de `tex_palette_256.png` (fijada en `ART-P01`) [D]
-Cuadrícula de **8 × 8 celdas de 32 px** (se usan 19 de 64; el resto queda libre y en blanco). Fila 0 = arriba. Para las UV, apuntar siempre al **centro** de la celda: `u = (col·32 + 16) / 256`, `v = 1 − (fila·32 + 16) / 256`.
+Cuadrícula de **8 × 8 celdas de 32 px** (se usan 23 de 64; el resto queda libre y en blanco). Fila 0 = arriba. Para las UV, apuntar siempre al **centro** de la celda: `u = (col·32 + 16) / 256`, `v = 1 − (fila·32 + 16) / 256`.
 
 | Fila \ Col | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
 | **0** | Ocre | Terracota | Verde valle | Verde puna | Azul laguna | Gris piedra | Índigo | Crema |
 | **1** | Marrón tinta | Ámbar | Carmín apagado | Adobe | Teja | Gris de borde | Terracota claro | Ocre dorado |
-| **2** | Piel 1 | Piel 2 | Piel 3 | libre | libre | libre | libre | libre |
+| **2** | Piel 1 | Piel 2 | Piel 3 | **Tapa (blanco, tintable)** | Ichu semiseco `#93884D` [D] | Roca parda `#7A6652` [D] | Verde oscuro `#4B6340` [D] | Fruto oscuro `#5B2335` [D] |
+
+La celda "Ichu semiseco" (fila 2, col 4: u 0,5625 · v 0,6875) es la mezcla a partes iguales de Ocre y Verde puna; la usa la variante intermedia del ichu (§6.1.1b, T02).
+
+La celda "Roca parda" (fila 2, col 5: u 0,6875 · v 0,6875) es un marrón grisáceo cálido, distinto del Gris piedra, del Ocre y de la terracota de los rebeldes; la usan los **parches de roca de la montaña** (§6.1.2, T04). Esos parches van en la ranura 1 (laderas): el color lo da el UV, no la ranura.
+
+Las celdas "Verde oscuro" (fila 2, col 6: u 0,8125 · v 0,6875) y "Fruto oscuro" (fila 2, col 7: u 0,9375 · v 0,6875) se añadieron el 14-10 para los árboles (§6.1.3, §6.1.5). **Verde oscuro** es el follaje del **queñual** y del **capulí**; **Fruto oscuro** es un carmesí casi negro para los frutos del capulí.
+Asignación propuesta **[D]**: queñual = copa Verde oscuro + tronco **Teja** (corteza rojiza); aliso = copa **Verde puna** (más clara y alta) + tronco **Gris piedra**; capulí = copa Verde oscuro + tronco **Marrón tinta** + frutos Fruto oscuro; molle = copa **Verde valle** + racimos rojizos (**Carmín apagado**). Así queñual y capulí se distinguen por silueta y fruto, y el aliso por el tono.
 
 Archivos: textura y material en `Assets/_Project/Art/Materials/` (`tex_palette_256.png`, `mat_palette.mat`: URP/Lit, *Filter Mode* Point, sin mipmaps, *Smoothness* 0); fuente editable en `art-source/palette/palette_256.xcf`. Si se agrega o mueve una celda, se actualiza esta tabla.
 
@@ -180,32 +188,76 @@ Se comparten entre todas las unidades humanas (mismo rig). Duración corta, en b
 
 ## 6. Elementos visuales
 
-### 6.1 Terrenos (casilla por capas, DA-48)
-La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: terreno base → relieve → cobertura → recurso → camino → edificio/obra → borde de zona. Cada capa es un hijo visual independiente: cambiar una capa no rehace las demás.
+### 6.1 Terrenos (casilla por capas con anclajes, DA-48; decisiones del 07-10-2026)
+La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: terreno base → relieve → cobertura → recurso → camino → edificio/obra → borde de zona. Cada capa es un hijo visual independiente: cambiar una capa no rehace las demás. Los **ríos** no son una capa de la casilla: van sobre sus aristas (§6.1.8).
 
-#### 6.1.1 Terreno base (color de la tapa del prisma)
-| Terreno base | Aspecto | Paleta |
+**Cómo se arma una casilla (pipeline por capas):**
+1. **Forma de relieve** = la única malla de la casilla: plano, colina o montaña (§6.1.2). Su tapa usa la celda **blanca "Tapa"** de la paleta (§3.3).
+2. **Terreno base** = el **color de la tapa** (el juego tiñe la celda blanca "Tapa" con `MaterialPropertyBlock` según `TerrainDefinition.paletteColor`) + un conjunto de **detalles** (props sueltos).
+3. **Detalles, árboles y unidad/edificio** se instancian en los **anclajes** (`Empty`) que la forma de relieve exporta dentro de su FBX (§6.1.2b). Así todo sigue la altura y la forma del relieve.
+
+#### 6.1.1 Terreno base (color de la tapa + detalles; ya no es una malla)
+| Terreno base | Color de la tapa (`paletteColor`) | Detalles (props, §6.1.1b) | Nota |
+|---|---|---|---|
+| Valle (cultivable) | Verde valle | Matorral **[D]** | Los **surcos de maíz pertenecen al recurso o a la chacra** (§6.1.5, §6.2), no al valle |
+| Pradera / pajonal | Verde puna (claro) | Mata de ichu | |
+| Puna | Verde puna | Mata de ichu + piedras | Más piedra que la pradera **[D]** |
+| Laguna (agua) | Azul laguna | — | **Casilla completa, pieza propia** (`terr_laguna_01`): **solo agua, sin orilla**, con la superficie ~0,05 m **por debajo de la tapa del plano** (~0,15 m); **intransitable**. La orilla la forman las **laderas** (ranura 1, gris piedra) de las casillas de tierra vecinas. Decisión de planificación 13-10 |
+| Ciudad | Ocre + adobe | — | Suelo de ciudad bajo el kit del Cusco o del pueblo |
+
+- Qué detalles usa cada terreno es un dato **[D]** (no código).
+- **Celda de la tapa [D, revisado por planificación 07-10]:** la tapa apunta a la celda **blanca "Tapa" (fila 2, col 3)**, que ya existe en blanco en la textura de `ART-P01` (§3.3), **no** a Crema: el tinte multiplica el color de la celda, y sobre Crema todos los terrenos saldrían más cálidos y apagados. Así el color final de la tapa es exactamente `TerrainDefinition.paletteColor`.
+- **Dos ranuras de material en cada forma de relieve:** ranura 0 = **tapa**, ranura 1 = **laderas** (ambas con `mat_palette`). `TileView` aplica el `MaterialPropertyBlock` **solo a la ranura 0** (`renderer.SetPropertyBlock(mpb, 0)`); las laderas en gris piedra no se tiñen. En Blender: dos *material slots* (`0_Tapa` y `1_Laderas`) y las caras de la tapa asignadas al primero. **Antes de exportar: `Edit Mode → Mesh → Sort Elements → Material`** (las caras de la tapa deben ir **primero** en la malla): Unity numera las ranuras en el orden en que aparecen las caras, no por el índice del material, y sin ordenar la tapa puede quedar como ranura 1 (hallazgo del 14-10 con `TerrainTintTest`). Esto **cierra la duda** del color de la tapa: una sola malla por relieve, tapa tintable.
+- La laguna **no** se tiñe: lleva sus propias celdas (Azul laguna en la superficie, Gris piedra en los laterales) y un solo material. Sin bisel ni orilla propia, **las lagunas adyacentes se funden** sin piezas extra. Si más adelante se quiere una orilla por arista derivada de las vecinas, queda como **P1 opcional del Sprint 5** (`09` §9.4); hoy no se hace.
+
+#### 6.1.1b Detalles (props sueltos)
+| Prop | Variantes | Presupuesto |
 |---|---|---|
-| Valle (cultivable) | Tapa plana, verde, 2 variantes | Verde valle |
-| Pradera / pajonal | Tapa con matas de ichu bajas | Verde puna (claro) |
-| Puna | Tapa ondulada, pasto ralo, piedras sueltas | Verde puna + gris |
-| Río | Cauce de agua con orillas; piezas recta y curva, rotables | Azul laguna + ocre |
-| Laguna (agua) | Agua plana con borde; **intransitable** | Azul laguna |
-| Ciudad | Suelo de ciudad bajo el kit del Cusco o del pueblo | Ocre + adobe |
+| Mata de ichu | 2–3 | 20–200 tris c/u (prop) |
+| Piedras | 2–3 | ídem |
+| Matorral | 2–3 | ídem |
 
-#### 6.1.2 Relieve (altura del prisma) [D, ajustar en A1]
-| Relieve | Forma | Altura de la tapa | Lectura |
+Se instancian en `anchor_decor_01…05` de la forma de relieve: nunca en el centro (`anchor_center`), para no tapar la unidad.
+
+#### 6.1.2 Relieve (3 mallas con altura y anclajes) [D, ajustar en A1]
+| Relieve | Malla | Altura de la tapa | Lectura |
 |---|---|---:|---|
 | Plano | Prisma bajo | ~0,2 m | Normal |
-| Colina | Prisma alto con loma redondeada; laderas con franjas de roca | ~0,6 m | Se reconoce por la loma y la sombra |
-| Montaña | Prisma alto + **pico rocoso** (gris piedra) que sobresale | ~1,2 m (pico hasta ~2 m) | Silueta dominante; tapa el horizonte, como en la regla de visión |
+| Colina | Prisma bajo (igual que el plano, borde a ~0,2 m) con una **loma redondeada** de 3 anillos que sube hasta la cima; laderas con franjas de roca | **cima ~0,4 m** (borde ~0,2 m) **[D, rebajada de ~0,6 m tras probarla en A1, 14-10]** | Se reconoce por la loma y la sombra |
+| Montaña | Prisma bajo (borde a ~0,2 m, como el plano) con una **masa rocosa alta** de varios anillos y **parches de roca** (celda propia, §3.3) en las laderas | **cima ~0,9 m** (borde ~0,2 m) **[D, rebajada de ~1,2 m (pico ~2 m) tras probarla en A1, 14-10]** | Silueta dominante, más alta que la colina (cima ~0,4 m); la regla de visión (`01_GDD` §7.4) no depende de la altura visual |
 
-- La tapa conserva el color del terreno base (una colina de puna es verde puna); las laderas usan gris piedra. Las unidades y edificios se apoyan a la altura de la tapa.
-- En montaña **no se construye** (P-02 §17): no hace falta resolver edificios sobre el pico.
+- La **tapa** usa la celda blanca "Tapa", tintable (§6.1.1); las **laderas** van en **gris piedra**. Las unidades y edificios se apoyan a la altura de la tapa.
+- **Sin bisel ni marco en la tapa (planificación 14-10) [D]:** la tapa llega **plana hasta el borde** del hexágono. Así dos casillas vecinas de la misma altura se ven como **un solo terreno continuo** (como las lagunas) y los caminos y ríos pasan de una casilla a otra sin escalón. Las divisiones solo se ven donde cambia el relieve (laderas de colina y montaña), que es donde aportan información.
+- **La rejilla es un overlay, no geometría:** las líneas del hexágono las dibuja el juego encima del terreno (líneas finas que siguen la altura de cada casilla) y se muestran **durante la previsualización de movimiento, al seleccionar una unidad y con la tecla `G`** (alternar). Fuera de esos momentos el terreno se ve natural.
+- 🟡 Variación sutil: `TileView` puede variar ±3 % el tono de cada tapa según su coordenada, para que una llanura no parezca un tablero.
+- **Variantes de malla por relieve (planificación 14-10) [D]:** cada relieve admite una **lista** de mallas (hoy 1; **3 para colina y montaña** en el Sprint 5, P1; el plano se varía solo con tono y detalles). `TileView` elige la variante y una **rotación en pasos de 60°** de forma **determinista** a partir de la coordenada de la casilla (sin dato nuevo en el mapa, el editor ni el guardado). Toda variante cumple el **contrato común**:
+  1. hex *pointy-top* de radio 1 m, pivote en el centro de la base;
+  2. **mismo perímetro**: la tapa llega al borde a la misma altura que las demás piezas de ese relieve (empalme sin costura con cualquier vecina y en cualquier rotación);
+  3. **misma cima** ±0,02 m respecto a `ReliefHeights` (no rompe el picking ni la colocación de unidades);
+  4. los **10 anclajes** con los mismos nombres (rotan con la malla);
+  5. las **2 ranuras de material** (0 tapa tintable, 1 laderas);
+  6. **(desde el Sprint 5, ART-T20)** una **faja plana de ~0,2 m** en todo el borde, a la altura del borde (~0,2 m), antes de que empiece la loma o la masa rocosa: ahí se apoya el río sin hundirse ni flotar.
+  Nombres: `rel_colina_01…03`, `rel_montana_01…03`. La misma elección determinista sirve para variar qué detalle va en cada `anchor_decor`.
+- En montaña **no se construye** (P-02 §17): no hace falta resolver edificios sobre el pico. El pico se modela **desplazado del centro** para dejar `anchor_center` libre sobre la tapa **[D]**.
 - Legibilidad: plano, colina y montaña deben distinguirse **en escala de grises** desde la cámara de juego.
+- Nombres de archivo **[D]**: `rel_plano_01.fbx`, `rel_colina_01.fbx`, `rel_montana_01.fbx`.
+
+#### 6.1.2b Anclajes (Empties exportados en el FBX)
+Cada forma de relieve lleva estos `Empty`, con **estos nombres exactos**:
+
+| Anclaje | Cantidad | Para qué lo instancia `TileView` |
+|---|---:|---|
+| `anchor_center` | 1 | Unidad o edificio |
+| `anchor_decor_01 … 05` | 5 | Detalles del terreno base (§6.1.1b) |
+| `anchor_tree_01 … 04` | 4 | Árboles del bosque, **hacia el borde** del hex |
+
+- Los `Empty` se posan sobre la **superficie de la tapa** (siguen la loma de la colina). `TileView` solo instancia árboles donde la cobertura es bosque (nunca en montaña ni laguna, §6.1.3).
+- En Blender: `Add → Empty → Plain Axes`, nombrar exactamente, y en la exportación FBX incluir el tipo de objeto **Empty** además de **Mesh** (`Object Types`). En Unity aparecen como hijos del modelo.
+- Verificación: en el Sandbox, un cubo de prueba en cada `anchor_*` debe quedar sobre la tapa, no dentro ni flotando.
 
 #### 6.1.3 Cobertura: bosque
-- Grupo de 3–5 árboles low-poly (2 modelos) sobre cualquier terreno base y relieve (salvo montaña y agua). Especies a verificar **[B]** (p. ej., queñua, aliso); **sin eucaliptos**, que llegaron al Perú después de 1780 **[B, verificar fecha]**.
+- **Árboles** low-poly (2 modelos), de **3 a 4** por casilla, instanciados en `anchor_tree_01…04` (antes 3–5) sobre cualquier terreno base y relieve (salvo montaña y agua). Especies **(planificación 14-10)**: **queñual** (tronco rojizo, copa baja e irregular) y **aliso** (copa verde, más alto), ambos en `05_Lore` §3.3 **[B]**. **Sin roble** (no es nativo de los Andes peruanos) y **sin eucaliptos** (posteriores a 1780). Paleta: se puede reservar **1 celda libre 'Verde oscuro'** para el follaje (§3.3).
+- **Frutales (recurso, decisión 14-10):** la casilla con el recurso *frutales* muestra **1–2 capulíes** (ART-T18: copa redondeada, racimos de fruto oscuro) y **2–3 molles** (ART-T19, variante de matorral: copa colgante verde claro, racimos rojizos) en los `anchor_decor`, en lugar de los detalles de valle. Solo en valles fuera de pueblos y ciudades (`02_LDD` §4). Paleta: 'Verde oscuro' para el follaje del capulí; el fruto usa una celda oscura existente (o 1 celda 'Fruto oscuro' si ninguna sirve). Al agotarse el stock **los árboles se quedan** y solo se oculta el icono del recurso. Nunca como cobertura de bosque.
 - Al agotarse el stock de madera **el bosque sigue existiendo** (DA-47): no hay cambio visual obligatorio. 🟡 Extensión: 1–2 tocones como indicador.
 - **El bosque oculta (P-03 §2.3):** es abstracción de cobertura (bosquecillos, quebradas, matorrales) **[D]**. Legibilidad:
   - Los árboles **no deben tapar** la unidad propia: se colocan hacia el borde del hex y dejan libre el centro; la unidad propia en bosque se ve normal (o semitransparente si además está *Oculta*, §6.3.6).
@@ -221,7 +273,7 @@ La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: ter
 #### 6.1.5 Recursos (fauna y cultivos) como props pequeños (DA-51)
 | Recurso | Prop | Nota |
 |---|---|---|
-| Maíz | Surcos con plantas (parte de la chacra) | — |
+| Maíz | Surcos con plantas (parte de la chacra; **no** del terreno valle) | — |
 | Ovejas | 3–4 ovejas | Introducidas en la Colonia, presentes en 1780 **[A]** |
 | Vacas | 2 vacas | Ídem **[A]** |
 | Llamas / alpacas | 2–3 animales; **una malla, dos texturas de paleta** | Identidad andina **[A: fauna; B: uso en 1780]** |
@@ -237,6 +289,20 @@ Props estáticos, pequeños y agrupados; nunca tapan la unidad que está en la c
 
 #### 6.1.7 Efectos de terreno (P1)
 Salpicadura al cruzar el río y polvo al moverse por la puna: partículas mínimas, sin sonido obligatorio (DA-52).
+
+#### 6.1.8 Ríos en aristas (decisión del 07-10-2026) [D]
+El río **no es un terreno base ni una casilla**: va sobre los **bordes entre casillas**. Las casillas a ambos lados conservan su terreno (valle, pueblo…).
+- **Datos:** máscara de **6 bits de aristas con río** por casilla, simétrica entre vecinas (`MapValidator` lo comprueba, TC-MAP-15). El editor de mapa pinta aristas (`11_TDD` §6.21).
+- **Pieza única (decisión 15-10, reemplaza segmento + unión):** `riv_segmento_01.fbx`, franja de **1,3 × 0,3 m** con **extremos redondos** (semicírculos de radio 0,15 m centrados en los dos vértices de la arista) y **dos capas**: orilla **ocre** a +0,006 m y agua **Azul laguna** a +0,012 m sobre la tapa, centrada en la arista. Eje largo en **X**, origen en el centro.
+  - Los extremos redondos de dos segmentos que comparten vértice forman **solos** el codo y la confluencia (como un trazo con uniones redondas); el agua siempre queda por encima de la orilla vecina. **Sin piezas de unión ni lógica de vértices.**
+  - Altura: todos los relieves tienen el **borde a ~0,2 m** (§6.1.2), así que la franja se apoya a la altura del borde común, sin depender de qué casilla es más alta.
+- La vista dibuja cada arista **una sola vez**: cada casilla recorre solo las direcciones **E, NE y NW** de su máscara (las otras tres las dibuja la vecina) y coloca una instancia en el **punto medio de la arista**, con giro Y = **90°, 30° y −30°** respectivamente (hex *pointy-top*).
+- **Laguna:** v0 sin pieza propia; en la desembocadura el extremo redondo asoma ~0,15 m sobre el agua. Pieza de desembocadura (`riv_salida_01`) **opcional**: **ya existe** (adelantada en A1, 19 tris, X de −0,65 a +0,80 m). Es el segmento con el extremo +X convertido en una **rampa que se ensancha hasta ~1,04 m y baja hasta el nivel de la laguna (~0,15 m)**; el extremo −X sigue redondo. Su uso en el juego (elegirla cuando la tercera casilla de un extremo es laguna, con giro 0° o 180°) está **pendiente de aprobación del Planificador** y el código aún no la usa. El río **no bloquea la visión**.
+- **Regla de relieve (decisión 15-10, guiada por datos):** el río solo va en aristas cuyas **dos casillas** tienen un relieve con `allowsRiver = true` (`ReliefRules`, `11_TDD` §5) y no son laguna. `MapValidator` lo rechaza y el pincel de aristas no lo pinta (TC-MAP-17). **Hasta el Sprint 5** solo el plano lo permite: la lámina es plana y junto a una colina o montaña se hundiría en la loma o quedaría flotando.
+- **Ríos por colinas y montañas (Sprint 5, P1, ART-T20):** el borde de cada arista está siempre a ~0,2 m, así que el cauce nunca sube ni baja; el problema es solo la mitad de la franja (0,15 m) que entra en la casilla vecina. Solución: colinas y montañas llevan una **faja plana de ~0,2 m** en el borde (punto 6 del contrato de §6.1.2) y se pone `allowsRiver = true` en sus reglas: **sin código nuevo** y el mismo `riv_segmento_01`. Entre dos montañas el río se lee como una **quebrada**. Para escenarios futuros basta con cambiar el dato.
+- **A futuro (fuera del alcance de la entrega):** malla procedural que se **adapta al relieve** (`TerrainDrape`: muestrea la altura de la malla de relieve y genera una cinta), la misma pieza que puede usar el camino de ART-T06 (§6.1.4). Permitiría ríos con curvas suavizadas (spline) o que crucen casillas por dentro.
+- Cruce con camino: si el camino real cruza esa arista (puente o vado) **no hay recargo** de movimiento (`03_Balance` §6.1); el rayo del camino se dibuja por encima del segmento. Un puente con modelo propio queda fuera del kit v0.
+- Reglas: cruzar una arista con río cuesta **+1** y atacar **a través** de ella da **−2** al atacante (`03_Balance` §6.1 y §9). Arte y efectos (salpicadura, §6.1.7) no cambian esas reglas.
 
 ### 6.2 Casillas-edificio
 Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesias se modelan como patrimonio vivo (**sin fuego, sin daño**).

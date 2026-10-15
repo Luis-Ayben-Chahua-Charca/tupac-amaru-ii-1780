@@ -61,8 +61,13 @@ Seguimos la especificación **[Conventional Commits 1.0.0](https://www.conventio
 
 [cuerpo opcional: qué y por qué, no cómo; líneas de ≤ 72 caracteres]
 
-[pie opcional: Refs #12 · Closes #12 · BREAKING CHANGE: …]
+[BREAKING CHANGE: … (solo si rompe datos o escenas)]
+
+Refs #12
 ```
+
+- **Cada commit termina con `Refs #<issue>` como última línea** (una línea en blanco antes). Vincula el commit con su Issue sin cerrarlo.
+- **Los commits nunca llevan `Closes`.** El Issue se cierra solo desde el **Pull Request** (`Closes #<issue>` en su descripción, ver §5).
 
 - **Tipo y ámbito en inglés** (son palabras clave de la convención); **descripción en español**, en imperativo: *agrega*, *corrige*, *elimina* (no *agregado*, *agregando*).
 - Encabezado de **máximo 72 caracteres**.
@@ -141,7 +146,7 @@ El archivo `.gitmessage` de la raíz recuerda el formato cada vez que se ejecuta
 - **Título del PR = mensaje de commit convencional**, porque usamos **Squash and merge** y ese título queda en el historial de `develop`.
   Ej.: `feat(movement): implementa A* con costos de terreno (#15)`
 - **Descripción:** completar la plantilla (`.github/pull_request_template.md`): qué cambia, cómo probarlo, capturas si hay UI, checklist de DoD.
-- **Enlazar el Issue:** `Closes #15` en la descripción.
+- **Enlazar el Issue:** `Closes #15` en la descripción. **Es el único lugar donde se usa `Closes`**: los commits de la rama solo llevan `Refs #15` (§3.1).
 - **Revisión:** aprobación del otro miembro. Revisar especialmente: dominio sin `UnityEngine`, datos en ScriptableObjects, pruebas nuevas, escenas tocadas.
 - **Tamaño:** idealmente < 400 líneas de código (sin contar `.meta`/escenas). Si es más grande, dividir.
 - Tras fusionar: borrar la rama remota.
@@ -205,8 +210,8 @@ El archivo `.gitmessage` de la raíz recuerda el formato cada vez que se ejecuta
 
 ## 10b. Trabajo con agentes de código
 
-Se permite usar agentes (Claude Code, Codex, Copilot, etc.) bajo `AGENTS.md`:
-- **Los commits, las ramas, los PR y todo lo que pasa en GitHub los hace un humano.** El agente solo edita archivos en la rama que el humano ya creó y entrega una *Propuesta para el humano* con los commits y el PR sugeridos (`AGENTS.md`, Regla 0).
+Se permite usar agentes (Claude Code, Codex, Copilot, etc.) bajo `AGENTS.md` (lineamientos comunes) y la directiva de su rol en `docs/agentes/` (`PLANIFICADOR.md`, `DESIGN_MASTER.md`, `CODING_AGENT.md`):
+- **Los commits, las ramas, los PR y todo lo que pasa en GitHub los hace un humano.** El agente edita archivos en la rama que el humano ya creó, puede hacer `git add` de los archivos de su tarea (rutas explícitas, con reporte) y entrega una *Propuesta para el humano* con los commits y el PR sugeridos (`AGENTS.md` §3). El mensaje del commit pendiente queda en `.git/PROPUESTA_COMMIT.txt` (dentro de `.git/`, no se sube; `AGENTS.md` §3.1): antes de commitear, revisar con `git diff --cached` y ejecutar `git commit -F .git/PROPUESTA_COMMIT.txt`.
 - Si un humano le ordena explícitamente a un agente hacer un commit o un PR, **no lleva coautoría ni firma de la herramienta** (`Co-Authored-By`, "Generated with…", enlaces de sesión). Si aparece, se corrige con `git commit --amend` antes del push.
 - Un agente trabaja **un Issue por sesión**. Quien hace el commit de ese trabajo responde por él como si fuera propio: debe poder explicar el código (es un proyecto de curso).
 - Antes de commitear, el humano abre Unity (se generan los `.meta`) y corre el Test Runner; los `.meta` van en el mismo commit o en `chore(unity): agrega .meta de <área>`.
