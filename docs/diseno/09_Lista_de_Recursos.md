@@ -38,7 +38,7 @@
 | ART-T08 | Marcadores de ruta/costo | Flechas/decals sobre el terreno (siguen el relieve) | P0 | 🟢 | 1.5 | S5 | ⬜ | — | Propio |
 | ART-T09 | Look de niebla de guerra | Material/efecto de nube baja por estado (no explorado / explorado / visible) | P0 | 🟢 | 2 | S5 | ⬜ | — | Propio |
 | ART-T10 | Props de ambientación | Rocas, cercas de piedra, pastos (5–8 piezas); dan también el placeholder de Sacsayhuamán | P1 | 🟢 | 3 | S5 | ⬜ | — | Propio |
-| ART-T11 | Segmento de río en arista + unión | **Ya no es un terreno base.** **Franja sobre la tapa** (decisión 14-10): segmento recto de arista (1 m de largo × ~0,3 m de ancho, agua azul laguna + orillas ocre, apoyada +0,01 m sobre la tapa, centrada en la arista) + **pieza de unión** para los vértices donde gira el río; en la desembocadura en laguna la unión baja con una pequeña rampa de ~0,2 a ~0,15 m (`07` §6.1.8). Reglas: cruzar +1, atacar a través −2 | P0 | 🟢 | 2 | S2 | ⬜ | — | Propio |
+| ART-T11 | Segmento de río en arista | **Ya no es un terreno base.** **Pieza única** (decisión 15-10): `riv_segmento_01`, franja de 1,3 × 0,3 m con extremos redondos y 2 capas (orilla ocre +0,006 m, agua azul laguna +0,012 m), centrada en la arista; los extremos forman codos y confluencias, **sin pieza de unión**. Laguna: sin pieza de desembocadura en v0 (`07` §6.1.8). Reglas: cruzar +1, atacar a través −2 | P0 | 🟢 | 2 | S2 | ⬜ | — | Propio |
 | ART-T12 | Relieve colina | **Forma de relieve con anclajes**: prisma bajo (borde ~0,2 m, como el plano) con loma redondeada de **cima ~0,4 m** (rebajada de ~0,6 m en A1, 14-10); tapa en la celda blanca "Tapa" tintable (el juego la tiñe con el terreno base), **sin bisel: tapa plana hasta el borde** (decisión 14-10), laderas gris piedra | P0 | 🟢 | 1.5 | S2 | ✅ | — | Propio |
 | ART-T13 | Bordes de asentamiento (DA-54) | Línea por aristas exteriores de la zona con 4 patrones (continuo, doble, punteado, rayas) + estandartes (estrella, rombo, círculo, comunero) + relleno índigo del Cusco realista (`07` §6.1.6) | P0 | 🟢 | 3 | S5 | ⬜ | — | Propio |
 | ART-T14 | Sacsayhuamán | Muros de piedra sobre colina en el borde norte del Cusco (+3 defensa) | P0 | 🟢 | 2 | S5 | ⬜ | — | Propio |
@@ -264,7 +264,7 @@ Pipeline validado, malla base + rig, comunero con `idle`/`walk`, kit de terreno 
 | ART-T12 | `art(terreno): relieve colina` | 1.5 | P0 |
 | ART-T04 | `art(terreno): relieve montaña` | 2 | P0 |
 | ART-T05 | `art(terreno): tile agua/laguna` | 2 | P0 |
-| ART-T11 | `art(terreno): río en aristas (segmento y unión)` | 2 | P0 |
+| ART-T11 | `art(terreno): río en aristas (segmento único)` | 2 | P0 |
 | ART-T03 | `art(terreno): cobertura bosque` | 2.5 | P0 |
 | | **Total S2** | **35,5** | P0 35,5 |
 

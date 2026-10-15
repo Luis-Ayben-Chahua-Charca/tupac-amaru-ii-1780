@@ -292,11 +292,11 @@ Salpicadura al cruzar el río y polvo al moverse por la puna: partículas mínim
 #### 6.1.8 Ríos en aristas (decisión del 07-10-2026) [D]
 El río **no es un terreno base ni una casilla**: va sobre los **bordes entre casillas**. Las casillas a ambos lados conservan su terreno (valle, pueblo…).
 - **Datos:** máscara de **6 bits de aristas con río** por casilla, simétrica entre vecinas (`MapValidator` lo comprueba, TC-MAP-15). El editor de mapa pinta aristas (`11_TDD` §6.21).
-- **Piezas (2):**
-  - **Segmento recto de arista:** 1 m de largo (el lado del hex de radio 1 m) y ~0,3 m de ancho, agua **Azul laguna** + orillas **ocre**, como **franja apoyada sobre la tapa** (+0,01 m) centrada en la arista. Como las tapas no tienen bisel (§6.1.2), entre dos casillas de igual altura la franja queda continua. Si las alturas difieren, se apoya sobre la tapa de la **casilla más baja**, pegada al pie de la ladera de la más alta. Nombre **[D]**: `riv_segmento_01.fbx`.
-  - **Pieza de unión** para los **vértices** donde el río gira o se bifurca. Nombre **[D]**: `riv_union_01.fbx`.
-- La vista dibuja cada arista **una sola vez** (aunque la comparten dos casillas) y rota el segmento 60°·k.
-- Un río puede **terminar en una laguna**: en la desembocadura, la **unión** baja de la tapa (~0,2 m) al nivel del agua (~0,15 m) con una pequeña rampa. El río **no bloquea la visión**.
+- **Pieza única (decisión 15-10, reemplaza segmento + unión):** `riv_segmento_01.fbx`, franja de **1,3 × 0,3 m** con **extremos redondos** (semicírculos de radio 0,15 m centrados en los dos vértices de la arista) y **dos capas**: orilla **ocre** a +0,006 m y agua **Azul laguna** a +0,012 m sobre la tapa, centrada en la arista. Eje largo en **X**, origen en el centro.
+  - Los extremos redondos de dos segmentos que comparten vértice forman **solos** el codo y la confluencia (como un trazo con uniones redondas); el agua siempre queda por encima de la orilla vecina. **Sin piezas de unión ni lógica de vértices.**
+  - Altura: todos los relieves tienen el **borde a ~0,2 m** (§6.1.2), así que la franja se apoya a la altura del borde común, sin depender de qué casilla es más alta.
+- La vista dibuja cada arista **una sola vez**: cada casilla recorre solo las direcciones **E, NE y NW** de su máscara (las otras tres las dibuja la vecina) y coloca una instancia en el **punto medio de la arista**, con giro Y = **90°, 30° y −30°** respectivamente (hex *pointy-top*).
+- **Laguna:** v0 sin pieza propia; en la desembocadura el extremo redondo asoma ~0,15 m sobre el agua. Pieza de desembocadura (`riv_salida_01`) **opcional** más adelante, solo si molesta. El editor **no debe pintar río en una arista con laguna** a un lado (la orilla ya la forman las laderas). El río **no bloquea la visión**.
 - Cruce con camino: si el camino real cruza esa arista (puente o vado) **no hay recargo** de movimiento (`03_Balance` §6.1); el rayo del camino se dibuja por encima del segmento. Un puente con modelo propio queda fuera del kit v0.
 - Reglas: cruzar una arista con río cuesta **+1** y atacar **a través** de ella da **−2** al atacante (`03_Balance` §6.1 y §9). Arte y efectos (salpicadura, §6.1.7) no cambian esas reglas.
 
