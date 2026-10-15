@@ -235,7 +235,8 @@ Se instancian en `anchor_decor_01…05` de la forma de relieve: nunca en el cent
   2. **mismo perímetro**: la tapa llega al borde a la misma altura que las demás piezas de ese relieve (empalme sin costura con cualquier vecina y en cualquier rotación);
   3. **misma cima** ±0,02 m respecto a `ReliefHeights` (no rompe el picking ni la colocación de unidades);
   4. los **10 anclajes** con los mismos nombres (rotan con la malla);
-  5. las **2 ranuras de material** (0 tapa tintable, 1 laderas).
+  5. las **2 ranuras de material** (0 tapa tintable, 1 laderas);
+  6. **(desde el Sprint 5, ART-T20)** una **faja plana de ~0,2 m** en todo el borde, a la altura del borde (~0,2 m), antes de que empiece la loma o la masa rocosa: ahí se apoya el río sin hundirse ni flotar.
   Nombres: `rel_colina_01…03`, `rel_montana_01…03`. La misma elección determinista sirve para variar qué detalle va en cada `anchor_decor`.
 - En montaña **no se construye** (P-02 §17): no hace falta resolver edificios sobre el pico. El pico se modela **desplazado del centro** para dejar `anchor_center` libre sobre la tapa **[D]**.
 - Legibilidad: plano, colina y montaña deben distinguirse **en escala de grises** desde la cámara de juego.
@@ -296,7 +297,10 @@ El río **no es un terreno base ni una casilla**: va sobre los **bordes entre ca
   - Los extremos redondos de dos segmentos que comparten vértice forman **solos** el codo y la confluencia (como un trazo con uniones redondas); el agua siempre queda por encima de la orilla vecina. **Sin piezas de unión ni lógica de vértices.**
   - Altura: todos los relieves tienen el **borde a ~0,2 m** (§6.1.2), así que la franja se apoya a la altura del borde común, sin depender de qué casilla es más alta.
 - La vista dibuja cada arista **una sola vez**: cada casilla recorre solo las direcciones **E, NE y NW** de su máscara (las otras tres las dibuja la vecina) y coloca una instancia en el **punto medio de la arista**, con giro Y = **90°, 30° y −30°** respectivamente (hex *pointy-top*).
-- **Laguna:** v0 sin pieza propia; en la desembocadura el extremo redondo asoma ~0,15 m sobre el agua. Pieza de desembocadura (`riv_salida_01`) **opcional** más adelante, solo si molesta. El editor **no debe pintar río en una arista con laguna** a un lado (la orilla ya la forman las laderas). El río **no bloquea la visión**.
+- **Laguna:** v0 sin pieza propia; en la desembocadura el extremo redondo asoma ~0,15 m sobre el agua. Pieza de desembocadura (`riv_salida_01`) **opcional** más adelante, solo si molesta. El río **no bloquea la visión**.
+- **Regla de relieve (decisión 15-10, guiada por datos):** el río solo va en aristas cuyas **dos casillas** tienen un relieve con `allowsRiver = true` (`ReliefRules`, `11_TDD` §5) y no son laguna. `MapValidator` lo rechaza y el pincel de aristas no lo pinta (TC-MAP-17). **Hasta el Sprint 5** solo el plano lo permite: la lámina es plana y junto a una colina o montaña se hundiría en la loma o quedaría flotando.
+- **Ríos por colinas y montañas (Sprint 5, P1, ART-T20):** el borde de cada arista está siempre a ~0,2 m, así que el cauce nunca sube ni baja; el problema es solo la mitad de la franja (0,15 m) que entra en la casilla vecina. Solución: colinas y montañas llevan una **faja plana de ~0,2 m** en el borde (punto 6 del contrato de §6.1.2) y se pone `allowsRiver = true` en sus reglas: **sin código nuevo** y el mismo `riv_segmento_01`. Entre dos montañas el río se lee como una **quebrada**. Para escenarios futuros basta con cambiar el dato.
+- **A futuro (fuera del alcance de la entrega):** malla procedural que se **adapta al relieve** (`TerrainDrape`: muestrea la altura de la malla de relieve y genera una cinta), la misma pieza que puede usar el camino de ART-T06 (§6.1.4). Permitiría ríos con curvas suavizadas (spline) o que crucen casillas por dentro.
 - Cruce con camino: si el camino real cruza esa arista (puente o vado) **no hay recargo** de movimiento (`03_Balance` §6.1); el rayo del camino se dibuja por encima del segmento. Un puente con modelo propio queda fuera del kit v0.
 - Reglas: cruzar una arista con río cuesta **+1** y atacar **a través** de ella da **−2** al atacante (`03_Balance` §6.1 y §9). Arte y efectos (salpicadura, §6.1.7) no cambian esas reglas.
 

@@ -81,6 +81,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-MAP-14 | **Prueba de recorrido** Tungasuca → Cusco con movimiento 2 y 3 (greybox) | Entre **7 y 10 turnos** de marcha por el camino real; si no, se ajusta mapa o movimiento **antes** de meter arte | P0 | S2 |
 | TC-MAP-15 | `RiverMask` (ríos en aristas): pintar río en la arista A→B; `MapValidator` sobre un mapa con una máscara asimétrica a propósito | Se enciende el bit en **A y en B** (simétrica); quitar el río apaga ambos; el validador informa la arista asimétrica con sus dos casillas; las casillas conservan su terreno | P0 | S2 |
 | TC-MAP-16 | Editor de mapa (manual): pincel de aristas | Pinta y borra el río sobre la arista elegida (ambas casillas), `Undo` revierte, la vista dibuja un segmento por arista, sin piezas de unión | P1 | S2 |
+| TC-MAP-17 | Río junto a relieve: con colina y montaña en `allowsRiver = false`, pintar río en aristas plano–colina, plano–montaña y plano–laguna; `MapValidator` sobre un mapa con esas aristas; luego `allowsRiver = true` en colina | El pincel no pinta y muestra la razón; el validador informa cada arista inválida con sus dos casillas; plano–plano sí se pinta; con el dato cambiado, plano–colina pasa **sin tocar código**; laguna nunca | P1 | S3 |
 
 ### 4.2 Movimiento y pathfinding (TC-MOV)
 | ID | Caso | Esperado | Prio | Sprint |
@@ -346,6 +347,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-3D-12 | Dos casillas de plano vecinas; rejilla oculta y luego con `G` / previsualización de movimiento | Sin rejilla se ven como un terreno continuo (sin bisel ni costura); con `G` o al previsualizar aparece la rejilla siguiendo la altura de cada casilla | P1 | S2 |
 | TC-3D-13 | `ReliefVisualSet` con 3 variantes de colina; mismo mapa cargado dos veces y en dos PCs | Cada casilla muestra la **misma** variante y rotación en cada carga; vecinas empalman sin costura en cualquier rotación; cambiar la lista a 1 elemento no requiere código | P1 | S2 |
 | TC-3D-14 | Río recto, con codo de 120° y confluencia de 3 aristas en un vértice | Cada arista con río tiene **una** instancia (E/NE/NW por casilla), giro 90°/30°/−30°; codos y confluencias continuos, sin huecos ni arcos sueltos; el agua no queda bajo la orilla vecina (`RiverLayout` en EditMode + revisión visual) | P0 | S2 |
+| TC-3D-15 | Río por colinas y montañas (tras ART-T20): aristas colina–colina, montaña–montaña, plano–montaña, con codo y confluencia | La franja se apoya en la faja plana: no se hunde ni flota en ninguna rotación ni variante; entre dos montañas se lee como quebrada | P1 | S5 |
 
 ### 4.22 Reglas duras e invariantes (TC-INV)
 | ID | Caso | Esperado | Prio | Sprint |
@@ -373,9 +375,9 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 | Sprint | Casos |
 |---|---|
 | **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-16 · TC-MOV-01 … TC-MOV-12 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11, TC-3D-12, TC-3D-13, TC-3D-14 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-CAM-01 … TC-CAM-06 |
-| **S3 — Economía y logística** (15 – 28 oct) | TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-14 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
+| **S3 — Economía y logística** (15 – 28 oct) | TC-MAP-17 · TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-14 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
 | **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-COMB-01 … TC-COMB-18 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-12 · TC-REC-05 · TC-AI-10 · TC-3D-02, TC-3D-03 |
-| **S5 — Campaña, finales y entrega** (12 – 30 nov) | TC-TURN-09 … TC-TURN-14 · TC-END-01 … TC-END-11 · TC-CTRL-03 · TC-OBJ-01 … TC-OBJ-04 · TC-PROD-06 🟡 · TC-3D-06, TC-3D-07 · TC-INV-04 · SIM-01 … SIM-13 |
+| **S5 — Campaña, finales y entrega** (12 – 30 nov) | TC-3D-15 · TC-TURN-09 … TC-TURN-14 · TC-END-01 … TC-END-11 · TC-CTRL-03 · TC-OBJ-01 … TC-OBJ-04 · TC-PROD-06 🟡 · TC-3D-06, TC-3D-07 · TC-INV-04 · SIM-01 … SIM-13 |
 
 ### 4.25 Ocultación (TC-HIDE) — P-03 §2, TDD §5.8
 | ID | Caso | Esperado | Prio | Sprint |

@@ -52,7 +52,8 @@
 | ART-T17 | `art(terreno): variantes de montaña (2)` | 2 | P1 |
 | ART-T18 | `art(terreno): capulí e icono de frutales` | 2 | P1 |
 | ART-T19 | `art(terreno): molle (variante de matorral)` | 1 | P1 |
-| **Total P0 + P1** | | **40,5 h** (P0 28 · P1 12,5) | ≈ 3,7 h/día hasta el 22 nov |
+| ART-T20 | `art(terreno): faja plana para ríos en colina y montaña` | 1,5 | P1 |
+| **Total P0 + P1** | | **42 h** (P0 28 · P1 14) | ≈ 3,8 h/día hasta el 22 nov |
 
 **P2 (sin Issue hasta que A3 esté cerrado):** herrería improvisada, `lookout`, `gallop`, ilustración de la intimación, cinemáticas CIN-01…03 (`09_Lista_de_Recursos` §9.4, `DA-20`).
 
