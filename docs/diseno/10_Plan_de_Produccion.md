@@ -235,3 +235,14 @@ Propuesta en PPT (hecha) · documento técnico de planeación (este conjunto, en
 
 ## 10. Decisiones abiertas
 `DA-08` (plazo 30 nov fijado; confirmar con el docente si hay entregas intermedias y asignar roles) · `DA-13` (evaluación educativa) · `DA-15` (guardado) · `DA-20` (cinemáticas) · `DA-56` (objetivos v2).
+
+## 11. Backlog post-curso (sin fecha, fuera del plan de 5 sprints)
+Ideas registradas para seguir el proyecto después del 30 nov (p. ej. para publicarlo). No tienen Issue ni sprint; se revisan solo si el equipo continúa.
+
+| Idea | Origen | Nota |
+|---|---|---|
+| Niebla como *Renderer Feature* de URP: pase de pantalla con máscara de niebla y nubes volumétricas (opción C) | ART-P02, 16-10 | Parte de la textura de niebla de ART-T21 |
+| Revisión de rendimiento y del aspecto general para publicar (Steam u otra plataforma) | ART-P02, 16-10 | Perfilado, LOD, batching, pulido visual |
+| Malla procedural `TerrainDrape` para ríos y caminos adaptados al relieve (curvas, ríos dentro de casillas) | 15-10 (`07` §6.1.8) | Compartida con los caminos de ART-T06 |
+| Escenarios adicionales con el mismo motor de reglas | 15-10 | `ReliefRules.allowsRiver` y el resto de reglas ya son datos |
+
