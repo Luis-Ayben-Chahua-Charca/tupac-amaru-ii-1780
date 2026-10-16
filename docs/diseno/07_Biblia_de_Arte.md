@@ -184,7 +184,36 @@ Se comparten entre todas las unidades humanas (mismo rig). Duración corta, en b
 - 🟡 **Silueta de unidades tapadas por el relieve** (URP *Render Objects*): contorno plano del color de bando, sin detalle.
 - La ortográfica queda como alternativa (un solo ajuste de Cinemachine 3); se compara en la prueba vertical A1. Desventaja: el relieve se ve plano.
 - Validar siempre la legibilidad (siluetas a 60 px, §1.1) con **esta** cámara, en los extremos del zoom.
+- **Valores de ART-P02 (16-10, [D]; validados en `Sandbox_Terrain` con el prefab `PF_LightingRig`).** El Planificador los pasa a `01` §18.6 y `11`:
+
+  | Ajuste | Valor |
+  |---|---|
+  | **Sol** (Directional) | Color `#FFE0B8`, intensidad **1,5**, rotación **(45°, 90°, 0°)** fija en el mundo, Soft Shadows con Strength 0,8. Se eligió una luz **lateral** entre 4 azimuts: con la luz en el mismo sentido que la cámara las laderas visibles quedan todas en sombra y el relieve se aplana |
+  | **Ambiente** | *Environment Lighting*: Gradient. Cielo `#252A32` · horizonte `#464D58` · suelo `#363532` (frío y oscuro, para dar contraste a las caras iluminadas). Sin skybox ni GI horneado. **Vive en la escena, no en el prefab:** repetirlo en `Main.unity` (o un componente en el rig que lo aplique, propuesta para el agente de código) |
+  | **Volume** | `VP_LightingRig`: solo *Tonemapping* (Neutral). En la cámara de pruebas el *Post Processing* estaba **apagado** y las validaciones se hicieron sin él: activarlo en la cámara de `Main` si se quiere usar |
+  | **Sombras** (URP Assets) | PC (`PC_RPAsset`): resolución 1024, distancia 40 m, 2 cascadas, suaves. Mobile: 512, 30 m, 1 cascada, suaves |
+  | **Cámara** | Perspectiva, inclinación **55°**, FOV **32°** |
+  | **Zoom por altura** | Mínimo **7 m**, máximo **16 m**. El foco queda en el suelo con la cámara a una distancia horizontal ≈ 0,70 × altura (p. ej. posición `(0, 7,4, −5,2)`) |
+  | **Inclinación según zoom** | 55° validada en los dos extremos. La curva "más cerca = algo más baja" (p. ej. 50° → 55°) **no se probó**: queda para T-01 |
+  | **Rotación 60° (Q/E)** | La luz lateral funciona a 0° y a 60° (la montaña no queda a contraluz) |
+
+  - **DA-60, recomendación: perspectiva.** (1) Es la base de estos documentos y, con FOV 32°, la ortográfica no leyó mejor el relieve en las capturas. (2) El zoom por altura y la distancia de sombra funcionan de forma natural; en ortográfica el zoom es un tamaño y esos ajustes dejan de depender de la altura. (3) La leve perspectiva da paralaje al rotar y hace que las montañas se lean más altas. A favor de la ortográfica: el tamaño de la casilla en pantalla es constante, lo que simplifica los iconos. Decide el Planificador.
+  - **Resultado de la validación:** plano, colina y montaña se distinguen en color y en escala de grises (adelanto de TC-3D-06); los tintes de tapa (valle, pradera, puna) no derivan con la luz cálida y el blanco no se quema; el agua de río y laguna y los árboles se leen; la niebla se distingue en los 3 estados; al zoom máximo (16 m) se mantiene la lectura del relieve y las sombras llegan. Las capturas se verificaron en la sesión y **no se versionan**.
+  - **Observaciones [D] para el Planificador:** (a) en grises la **colina se separa de la pradera solo por un gradiente suave**: se propone subir su cima de 0,4 m a ~0,55 m (`ReliefHeights`, `11` §6.20), a valorar con las variantes del S5 (ART-T16); (b) la cara de la montaña en sombra queda **casi negra**: revisar con las unidades (#17, #21) y, si se pierden, subir el color de suelo del ambiente (p. ej. hacia `#4A4944`); (c) en grises el **agua** y la tapa visible tienen un valor parecido: se lee por forma y borde; si se quiere reforzar, bajar 10–15 % la luminosidad de la celda de agua (§3.3).
+  - **Para T-01 (código):** respetar inclinación 55°, FOV 32°, alturas 7–16 m, foco en el suelo (distancia ≈ 0,70 × altura), rotación en pasos de 60° alrededor del foco (eje Y) y la curva de inclinación pendiente. La cámara de pruebas es una `Camera` normal en `Sandbox_Terrain`, sin Cinemachine.
 - **Niebla de guerra en 3D:** hex no explorado = oscuro y desaturado con "nube" baja; explorado = desaturado; visible = color pleno (TDD §6.3). La visión la limita el **relieve** (la montaña bloquea, la cima ve por encima): la niebla solo muestra el resultado.
+  - **Qué se ve por estado (decisión 16-10, ART-P02):**
+
+    | Estado | Se ve | Se oculta |
+    |---|---|---|
+    | No explorado | **Geografía**: forma de relieve, color base de la tapa, ríos, caminos y los **asentamientos** (pueblos y Cusco, con su icono: el jugador sabe dónde están) | Detalles (matorral, ichu, piedras), **árboles** (cobertura), **recursos** (fauna, frutales, chacras) y edificios que no son de asentamiento |
+    | Explorado | Todo, oscurecido, con el **último estado conocido** (`01_GDD`) | Unidades enemigas y caballos (`11_TDD`, Niebla visual) |
+    | Visible | Todo | — |
+
+  - **Color por estado (MVP, [D]):** multiplicador de `_BaseColor` por `MaterialPropertyBlock` en todos los renderers de la casilla: no explorado **(0,16 · 0,17 · 0,21)**, explorado **(0,60 · 0,60 · 0,62)**, visible **blanco**. Los valores viven en un asset de Presentación (no en código). Es una **aproximación**: oscurece y tiñe, no desatura. Es el método del MVP.
+  - **Ríos en el MVP (decisión 16-10):** los ríos **no se tiñen** con la niebla y se ven siempre iguales. Motivo: el multiplicador de "no explorado" vuelve negra el agua, y los segmentos solapados en los vértices (0,15 m) con estados distintos producirían z-fighting; además una arista es de dos casillas. Laguna y caminos sí se tiñen (pertenecen a una sola casilla).
+  - **Sprint 5 — niebla por posición (ART-T21, P1, opción B):** un **shader propio** (Shader Graph, URP) para terreno, props, ríos y laguna que lee una **textura de niebla** con la posición XZ del mundo (1 texel por casilla; el código la escribe desde `VisibilityMap`). Da desaturación real, oscurecido y bordes suaves, sin costuras en ríos (dos piezas en el mismo punto leen el mismo texel) y sin `MaterialPropertyBlock` de niebla por objeto. La nube baja sigue en ART-T09. **Punto de control: mié 18 nov.** Si T21 no está listo, se aplica la opción A en ART-T09: estado de la arista = el más conocido de sus dos casillas (en `RiverLayout`), factores propios del río en `FogVisualSettings` y 1 mm de separación de altura entre segmentos solapados.
+  - Más allá del curso: niebla como *Renderer Feature* de URP con nubes volumétricas (`10_Plan` §11).
 
 ## 6. Elementos visuales
 
