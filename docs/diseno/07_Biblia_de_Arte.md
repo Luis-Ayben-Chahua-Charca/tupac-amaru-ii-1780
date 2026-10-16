@@ -185,6 +185,15 @@ Se comparten entre todas las unidades humanas (mismo rig). Duración corta, en b
 - La ortográfica queda como alternativa (un solo ajuste de Cinemachine 3); se compara en la prueba vertical A1. Desventaja: el relieve se ve plano.
 - Validar siempre la legibilidad (siluetas a 60 px, §1.1) con **esta** cámara, en los extremos del zoom.
 - **Niebla de guerra en 3D:** hex no explorado = oscuro y desaturado con "nube" baja; explorado = desaturado; visible = color pleno (TDD §6.3). La visión la limita el **relieve** (la montaña bloquea, la cima ve por encima): la niebla solo muestra el resultado.
+  - **Qué se ve por estado (decisión 16-10, ART-P02):**
+
+    | Estado | Se ve | Se oculta |
+    |---|---|---|
+    | No explorado | **Geografía**: forma de relieve, color base de la tapa, ríos, caminos y los **asentamientos** (pueblos y Cusco, con su icono: el jugador sabe dónde están) | Detalles (matorral, ichu, piedras), **árboles** (cobertura), **recursos** (fauna, frutales, chacras) y edificios que no son de asentamiento |
+    | Explorado | Todo, oscurecido, con el **último estado conocido** (`01_GDD`) | Unidades enemigas y caballos (`11_TDD`, Niebla visual) |
+    | Visible | Todo | — |
+
+  - **Color por estado (MVP, [D]):** multiplicador de `_BaseColor` por `MaterialPropertyBlock` en todos los renderers de la casilla: no explorado **(0,16 · 0,17 · 0,21)**, explorado **(0,60 · 0,60 · 0,62)**, visible **blanco**. Los valores viven en un asset de Presentación (no en código). Es una **aproximación**: oscurece y tiñe, no desatura. La desaturación real (Shader Graph sobre el material único de la paleta con un `_Saturation` por `MaterialPropertyBlock`) y la nube baja quedan en **ART-T09 (S5)**, solo si la prueba en grises (TC-3D-06) lo pide.
 
 ## 6. Elementos visuales
 
