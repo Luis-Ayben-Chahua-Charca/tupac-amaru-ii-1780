@@ -104,7 +104,8 @@ Arte (en paralelo)
 | Historia | Estado | Nota |
 |---|---|---|
 | #23 · Kit de terreno v0 (arte) | ✅ entregado el 15 oct | **Entregado 1 día después de finalizado el Sprint 2** (fin: 14 oct). Incluye plano, colina, montaña, laguna, río en aristas, bosque (queñual y aliso), props de detalle y, como adelanto, el capulí y la salida del río |
-| A1 · Pipeline de arte validado | 🟨 parcial | Cerrados: paleta, material y kit de terreno. Pendientes: ART-P02 (luz y cámara), ART-U00 y ART-U01 (malla base y comunero) y ANI-H01/H02 (idle y walk). **Decisión del equipo (15-10): no se aplican recortes; se continúa con el plan.** |
+| #19 · Iluminación y cámara de juego (ART-P02) | ✅ entregado el 16 oct | **Entregado 2 días después de finalizado el Sprint 2** (fin: 14 oct). Incluye el prefab `PF_LightingRig`, el ambiente de `Sandbox_Terrain`, las sombras de los URP Assets, una cámara de referencia y la tabla de valores propuestos (`07` §5.4) |
+| A1 · Pipeline de arte validado | 🟨 parcial | Cerrados: paleta, material, kit de terreno y luz/cámara (ART-P02). Pendientes: ART-U00 y ART-U01 (malla base y comunero) y ANI-H01/H02 (idle y walk). **Decisión del equipo (15-10): no se aplican recortes; se continúa con el plan.** |
 
 > **Convención de observaciones:** cuando un Issue se entrega después de terminado su sprint, se anota en esta tabla como *"#N entregado X día(s) después de finalizado el Sprint M"*. Sirve para recalibrar las horas en la siguiente review.
 
