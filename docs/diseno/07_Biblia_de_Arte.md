@@ -149,7 +149,7 @@ Blender (modelado, UV a paleta, rig, animación)
 |---|---|
 | Textura | Una textura-paleta 256×256 compartida; sin mapas normales ni PBR complejo |
 | Material | 1 material URP *Lit* (o *Simple Lit*) compartido; variante con color de bando por *MaterialPropertyBlock* |
-| Escala | 1 unidad Unity = 1 m; humano ≈ 1,7 m; hex ≈ 2 m de ancho (*pointy-top*) |
+| Escala | 1 unidad Unity = 1 m; humano ≈ 1,7 m **de alto y ~0,5 m de ancho** (hombros); hex ≈ 2 m de ancho (*pointy-top*). **Una unidad por casilla** (`01_GDD` §7.3). Se modela a escala real; si en el juego se ve grande, se ajusta un **`unitVisualScale`** en el prefab (escala del hijo `Visual`, probar 0,8–1,0 con T-01), **sin remodelar** (decisión 17-10). El anillo de selección (ART-U10) se dimensiona a la casilla (~1,2 m de diámetro), no a la unidad |
 | Pivote | En los pies (unidades) o en el centro de la base (hex/edificios) |
 | Orientación | Mirando a +Z en Unity |
 | Nombres | `categoria_nombre_variante` en minúsculas: `unit_comunero_a.fbx`, `prop_taclla.fbx`, `anim_humano_walk.fbx`, `bld_deposito_01.fbx`, `terr_valle_01.fbx`, `relief_colina_01.fbx`, `road_real_rayo.fbx`, `fauna_llama.fbx`, `ill_final_01.png` |

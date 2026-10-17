@@ -164,7 +164,7 @@ Rendimientos y ciclos: `03_Balance` §7.5 (ej.: chacra, ciclo 3 turnos, +8 Comid
 | **Túpac Amaru II** | Tungasuca (Base de mando) | A pie; puede montar en el Establo de Tinta |
 | **Micaela Bastidas** | Tinta | Modo inicial: *Maestra de la recolección* |
 | **Tomasa Tito Condemayta** | Acos | Controlable desde T1 (visión propia en la zona B). Alternativa `🔶 DA-56`: se une al primer contacto con Acos |
-| 7 comuneros | Tinta | 2 Agricultores con taclla, 1 Pastor con lazo, 1 Artesano con martillo; 3 sin profesión ni equipamiento (se equipan en el Depósito, objetivo 1.1) |
+| 7 comuneros | Tinta (**una unidad por casilla**: en la zona de ciudad y sus casillas vecinas; las posiciones exactas se fijan en el editor) | 2 Agricultores con taclla, 1 Pastor con lazo, 1 Artesano con martillo; 3 sin profesión ni equipamiento (se equipan en el Depósito, objetivo 1.1) |
 | Caballos | Establo de Tinta | 2 (1 ensillado con una montura del stock inicial) |
 | Animales de carga | Corral de Tinta | 2 (para formar arrieros) |
 | Depósito | Tinta | Reserva inicial y objetos restantes: `03_Balance` §7.4 (3 mosquetes, 4 lanzas, 4 huaracas, 1 montura, 2 alforjas, 1 equipo de explorador) |
