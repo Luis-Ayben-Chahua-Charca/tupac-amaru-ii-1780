@@ -56,7 +56,7 @@ Raíz: `Assets/_Project/Scripts/Domain/` · namespace `TupacAmaru.Domain.<Módul
 | Módulo (carpeta) | Tipos principales | Responsabilidad | Sprint |
 |---|---|---|:-:|
 | `Common` | `Fixed4`, `UnitId`, `SettlementId`, `HorseId`, `BuildingId`, `Faction`, `ValidationResult`, `IRandomSource`, `SplitMix64Random` | Tipos base, identificadores, punto fijo, RNG con semilla | S2 |
-| `Config` | `BalanceConfig`, `TerrainRules`, `ReliefRules`, `CoverRules`, `RoadRules`, `ItemRules`, `ProfessionRules`, `BuildingRules`, `CalendarRules`, `CombatModifierRule`… | Configuración **inmutable** que el Dominio recibe desde Data | S2 |
+| `Config` | `BalanceConfig`, `TerrainRules`, `ReliefRules`, `CoverRules`, **`ResourceRules`**, `RoadRules`, `ItemRules`, `ProfessionRules`, `BuildingRules`, `CalendarRules`, `CombatModifierRule`… | Configuración **inmutable** que el Dominio recibe desde Data | S2 |
 | `Grid` | `HexCoord`, `HexLine`, `OffsetCoord`, `Tile`, `Relief`, `CoverType`, `ResourceNode`, `RoadLevel`, `RoadMask`, `RiverMask`, `MapGrid` | Rejilla y casilla por capas (§5) | S2 |
 | `Map` | `MapData`, `Settlement`, `Zone`, `ZoneKind`, `PatrolRoute`, `SpawnPoint`, `MapValidator` | Mapa del escenario, pueblos, zonas, Plaza de Armas (§5.4) | S2 |
 | `Pathfinding` | `MovementCost`, `AStarPathfinder`, `PathResult` | Costos (terreno + relieve + camino, mín. 0,5) y A* (§5.6) | S2 |
@@ -122,6 +122,8 @@ Carpeta `Scripts/Data/<Área>/`. Los `.asset` viven en `Assets/_Project/Data/` y
 
 ### 4.2 De Data al Dominio
 Cada definición expone `ToRules()` (o un `DefinitionMapper` en Data) que produce un objeto **inmutable** del namespace `TupacAmaru.Domain.Config`. `GameSession` arma un `BalanceConfig` completo al iniciar la partida. Las pruebas del Dominio construyen esos objetos a mano con un `TestConfigBuilder`, y cada valor lleva el comentario de su origen (`// 03_Balance §x`).
+- **Recursos de casilla (decisión 17-10, opción A):** `ResourceNodeDefinition.ToRules()` produce `ResourceRules` (`id`, `workKind`, `stock`). La carga es `MapLoader.Load(spec, resourceRules)`: `TileSpec` guarda **solo el id** del recurso y el loader arma el `ResourceNode` con su `WorkKind` y su `RemainingStock` inicial desde `ResourceRules` (stock 0 en la definición → `null`). Un id desconocido hace que `MapLoader` lance una excepción con el id y la casilla; `MapValidator` lo informa antes en el editor. Sin stock por casilla para recursos por ahora (la madera del bosque sí se pinta por casilla, TC-MAP-12). `PlacementValidator` no cambia de firma: lee `tile.ResourceNode.WorkKind`.
+
 Un `DefinitionValidator` (EditMode) comprueba los assets: ids únicos, `EndingDefinition` con ilustración, relieve Montaña con `allowsBuilding = false`, etc.
 
 ### 4.3 Punto fijo y aleatoriedad
