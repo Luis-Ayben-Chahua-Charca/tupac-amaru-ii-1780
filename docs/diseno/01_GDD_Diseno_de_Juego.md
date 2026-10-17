@@ -114,6 +114,7 @@ Una sola clase `Tile`; el "tipo" de casilla es la combinación de capas, no una 
 - **Previsualización obligatoria:** ruta A*, costo y casillas alcanzables antes de confirmar.
 - **Marcha forzada:** gastar raciones de la carga para ganar movimiento extra ese turno (ej.: 2 raciones → +50 %).
 - **Sin víveres:** solo 1 casilla por turno.
+- **Una unidad por casilla** (decisión 17-10) [D]: cada casilla tiene como máximo **una unidad** (comunero, arriero, líder o realista). Se puede **atravesar** una casilla con una unidad **aliada**, pero no terminar el movimiento en ella; una casilla con enemigo **visible** no se puede atravesar (la emboscada con enemigo no visto sigue la regla de §7.5). Los **caballos sueltos** y los animales del corral son marcadores, no unidades: comparten casilla. Una unidad que aparece (reclutamiento, *Convocar*, pueblo aliado, refuerzo realista) lo hace en la casilla libre más cercana de su pueblo o zona.
 
 ### 7.4 Visión y niebla de guerra 🟢
 | Relieve | Visión |

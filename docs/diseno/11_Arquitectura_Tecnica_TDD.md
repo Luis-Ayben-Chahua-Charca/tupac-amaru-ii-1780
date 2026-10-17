@@ -210,6 +210,7 @@ costo = max(minMoveCost, base × roadMultiplier[road])          // camino real �
 - **A\***: heurística = distancia hex × `minMoveCost` (admisible). Desempate determinista por (f, h, índice de casilla). `AStarPathfinder` reutiliza su montículo, diccionarios y listas (sin GC por consulta).
 - El presupuesto de la unidad es `Fixed4`. La ruta previsualizada es **la misma** que se ejecuta (una sola función).
 - **Parada por emboscada** (P-03 §2.2): la ruta se ejecuta **casilla a casilla**; si el siguiente paso entra en una casilla ocupada por una unidad enemiga **no vista** por quien se mueve, la unidad se detiene en la casilla anterior (determinista, sin reembolso del movimiento gastado) y esa adyacencia revela a la oculta (§5.8). Vale para ambos bandos. La previsualización solo usa lo visible: no filtra información.
+- **Una unidad por casilla** (decisión 17-10, invariante **I23**): A* trata como **intransitable** la casilla con enemigo visible para quien se mueve, y como **transitable pero no final** la casilla con aliado (el destino de la ruta y las casillas alcanzables excluyen las ocupadas). La ejecución casilla a casilla comprueba lo mismo. La aparición de unidades usa `SpawnPlacement.NearestFree(zona)` (BFS determinista por distancia e índice de casilla).
 - *Sin víveres* limita a 1 casilla por turno; la marcha forzada suma +50 % (§6.4). Los reclutados en marcha usan el mismo A* con +2 de movimiento.
 - **Prueba de recorrido** (P-02 §17): `RouteProbe.Measure(map, from, to, movement)` devuelve turnos de marcha; objetivo Tungasuca → Cusco **7–10 turnos**.
 
@@ -585,6 +586,7 @@ Tests.PlayMode ── referencia todas
 | I20 | Ninguna unidad "muere": a 0 PV se retira; los líderes siempre vuelven | Combat, Leaders | TC-COMB-13, TC-LEAD-08 |
 | I21 | La IA nunca lee, elige como objetivo ni reacciona a una unidad que no esté en `VisibleUnits(Realist)` | AI, Concealment | TC-HIDE-11, TC-HIDE-13, TC-AI-04 |
 | I22 | Una unidad oculta sin víveres queda revelada (y no puede volver a ocultarse mientras siga sin víveres) | Concealment | TC-HIDE-06 |
+| I23 | Una casilla tiene como máximo **una** unidad (los caballos sueltos y animales no cuentan) | Grid, Movement, Recruitment | TC-MOV-13, TC-MOV-14 |
 
 `InvariantChecker.Check(state)` corre al final de cada paso en builds de desarrollo y en todas las simulaciones (`12_QA` §5).
 
