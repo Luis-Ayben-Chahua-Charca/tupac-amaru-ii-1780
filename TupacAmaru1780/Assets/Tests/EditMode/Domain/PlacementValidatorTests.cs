@@ -3,6 +3,7 @@ using NUnit.Framework;
 using TupacAmaru.Domain.Buildings;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
+using TupacAmaru.Domain.Economy;
 using TupacAmaru.Domain.Grid;
 
 namespace TupacAmaru.Tests.EditMode
@@ -19,13 +20,13 @@ namespace TupacAmaru.Tests.EditMode
             "chacra",
             new[] { Valle },                     // 03_Balance §7.8
             new[] { Relief.Flat },               // 03_Balance §7.8
-            new[] { "maiz" });                   // 03_Balance §7.8
+            WorkKind.Harvest);                   // 03_Balance §7.8
 
         private static readonly BuildingRules Corral = new BuildingRules(
             "corral",
             new[] { Valle, Pradera, Puna, Ciudad },          // 03_Balance §7.8
             new[] { Relief.Flat, Relief.Hill },              // 03_Balance §7.8
-            new[] { "ovejas", "vacas", "llamas_alpacas" });  // 03_Balance §7.8
+            WorkKind.Herd);                                  // 03_Balance §7.8
 
         private static readonly BuildingRules Tambo = new BuildingRules(
             "tambo",
@@ -72,7 +73,7 @@ namespace TupacAmaru.Tests.EditMode
         public void CanPlace_CualquierEdificioEnMontana_EsRechazadoConRazon() // TC-MAP-06, I16
         {
             Tile mountain = NewTile(Valle, Relief.Mountain);
-            mountain.Resource = new ResourceNode("maiz", Fixed4.Zero);
+            mountain.Resource = TestConfigBuilder.NodeOf("maiz");
             foreach (BuildingRules building in new[] { Chacra, Corral, Tambo, Herreria })
             {
                 ValidationResult result = NewValidator().CanPlace(building, mountain);
@@ -85,7 +86,7 @@ namespace TupacAmaru.Tests.EditMode
         public void CanPlace_ChacraEnPuna_EsRechazadaConRazon() // TC-MAP-07
         {
             Tile puna = NewTile(Puna);
-            puna.Resource = new ResourceNode("maiz", Fixed4.Zero);
+            puna.Resource = TestConfigBuilder.NodeOf("maiz");
             ValidationResult result = NewValidator().CanPlace(Chacra, puna);
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(PlacementValidator.TerrainNotAllowed, result.ReasonKey);
@@ -95,7 +96,7 @@ namespace TupacAmaru.Tests.EditMode
         public void CanPlace_ChacraEnValleConMaiz_EsPermitida() // TC-MAP-07
         {
             Tile valle = NewTile(Valle);
-            valle.Resource = new ResourceNode("maiz", Fixed4.Zero);
+            valle.Resource = TestConfigBuilder.NodeOf("maiz");
             Assert.IsTrue(NewValidator().CanPlace(Chacra, valle).IsValid);
         }
 
@@ -111,7 +112,7 @@ namespace TupacAmaru.Tests.EditMode
         public void CanPlace_ChacraEnColina_EsRechazadaPorRelieve()
         {
             Tile hill = NewTile(Valle, Relief.Hill);
-            hill.Resource = new ResourceNode("maiz", Fixed4.Zero);
+            hill.Resource = TestConfigBuilder.NodeOf("maiz");
             ValidationResult result = NewValidator().CanPlace(Chacra, hill);
             Assert.AreEqual(PlacementValidator.ReliefNotAllowed, result.ReasonKey);
         }
@@ -130,16 +131,19 @@ namespace TupacAmaru.Tests.EditMode
         public void CanPlace_CorralConCualquierRebano_EsPermitido(string herd) // TC-MAP-08
         {
             Tile tile = NewTile(Pradera);
-            tile.Resource = new ResourceNode(herd, Fixed4.Zero);
+            tile.Resource = TestConfigBuilder.NodeOf(herd);
             Assert.IsTrue(NewValidator().CanPlace(Corral, tile).IsValid);
         }
 
         [Test]
         public void CanPlace_CorralConRecursoQueNoEsRebano_EsRechazado() // TC-MAP-08
         {
-            Tile tile = NewTile(Pradera);
-            tile.Resource = new ResourceNode("maiz", Fixed4.Zero);
-            Assert.AreEqual(PlacementValidator.MissingResource, NewValidator().CanPlace(Corral, tile).ReasonKey);
+            foreach (string resource in new[] { "maiz", "vizcachas", "frutales" })
+            {
+                Tile tile = NewTile(Pradera);
+                tile.Resource = TestConfigBuilder.NodeOf(resource);
+                Assert.AreEqual(PlacementValidator.MissingResource, NewValidator().CanPlace(Corral, tile).ReasonKey, resource);
+            }
         }
 
         [Test]

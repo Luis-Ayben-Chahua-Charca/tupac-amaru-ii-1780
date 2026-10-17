@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Map;
 using UnityEngine;
@@ -33,6 +35,7 @@ namespace TupacAmaru.Data.Map
         public MapSpec ToSpec() =>
             new MapSpec(_width, _height, _tiles, new OffsetCoord(_plazaCol, _plazaRow), _settlements);
 
-        public MapData ToMapData() => MapLoader.Load(ToSpec());
+        /// <param name="resourceRules">Reglas de recurso (de <c>ResourceNodeDefinition.ToRules()</c>).</param>
+        public MapData ToMapData(IEnumerable<ResourceRules> resourceRules) => MapLoader.Load(ToSpec(), resourceRules);
     }
 }

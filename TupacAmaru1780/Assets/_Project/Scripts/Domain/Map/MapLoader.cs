@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TupacAmaru.Domain.Buildings;
 using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Grid;
 
 namespace TupacAmaru.Domain.Map
@@ -13,21 +14,32 @@ namespace TupacAmaru.Domain.Map
     /// </summary>
     public static class MapLoader
     {
-        public static MapData Load(MapSpec spec)
+        /// <param name="resourceRules">Reglas de cada recurso de casilla; dan su <c>workKind</c> y stock inicial.</param>
+        public static MapData Load(MapSpec spec, IEnumerable<ResourceRules> resourceRules)
         {
             if (spec == null) throw new ArgumentNullException(nameof(spec));
+            if (resourceRules == null) throw new ArgumentNullException(nameof(resourceRules));
             if (spec.Width <= 0 || spec.Height <= 0)
                 throw new ArgumentException($"El mapa necesita ancho y alto mayores que cero (tiene {spec.Width} × {spec.Height}).", nameof(spec));
             if (spec.Tiles == null || spec.Tiles.Length != spec.Width * spec.Height)
                 throw new ArgumentException(
                     $"El mapa de {spec.Width} × {spec.Height} necesita {spec.Width * spec.Height} casillas.", nameof(spec));
 
+            Dictionary<string, ResourceRules> resources = IndexResources(resourceRules);
             var grid = new MapGrid(spec.Width, spec.Height, spec.Tiles[0].Terrain);
             for (int i = 0; i < spec.Tiles.Length; i++)
-                Apply(grid.Tiles[i], spec.Tiles[i]);
+                Apply(grid.Tiles[i], spec.Tiles[i], resources);
             RoadNetwork.RecomputeAll(grid);
 
             return new MapData(grid, spec.PlazaDeArmas.ToHex(), BuildSettlements(spec.Settlements));
+        }
+
+        private static Dictionary<string, ResourceRules> IndexResources(IEnumerable<ResourceRules> resourceRules)
+        {
+            var resources = new Dictionary<string, ResourceRules>();
+            foreach (ResourceRules rules in resourceRules)
+                resources[rules.Id] = rules;
+            return resources;
         }
 
         private static List<Settlement> BuildSettlements(SettlementSpec[] specs)
@@ -38,7 +50,15 @@ namespace TupacAmaru.Domain.Map
             return settlements;
         }
 
-        private static void Apply(Tile tile, TileSpec data)
+        private static ResourceNode CreateResource(Tile tile, string resourceId, Dictionary<string, ResourceRules> resources)
+        {
+            if (string.IsNullOrEmpty(resourceId)) return null;
+            if (!resources.TryGetValue(resourceId, out ResourceRules rules))
+                throw new ArgumentException($"La casilla {tile.Coord} usa el recurso '{resourceId}', que no tiene reglas.");
+            return rules.CreateNode();
+        }
+
+        private static void Apply(Tile tile, TileSpec data, Dictionary<string, ResourceRules> resources)
         {
             if (data.WoodStockQuarters < 0)
                 throw new ArgumentException($"La casilla {tile.Coord} tiene stock de madera negativo.");
@@ -47,9 +67,7 @@ namespace TupacAmaru.Domain.Map
             tile.Relief = data.Relief;
             tile.Cover = data.Cover;
             tile.WoodStock = Fixed4.FromQuarters(data.WoodStockQuarters);
-            tile.Resource = string.IsNullOrEmpty(data.ResourceId)
-                ? null
-                : new ResourceNode(data.ResourceId, Fixed4.FromQuarters(data.ResourceStockQuarters));
+            tile.Resource = CreateResource(tile, data.ResourceId, resources);
             tile.Road = data.Road;
             tile.RiverMask = RiverMask.FromBits(data.RiverBits);
             tile.DefenseBonus = data.DefenseBonus;

@@ -1,6 +1,7 @@
 using System;
 using NUnit.Framework;
 using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Economy;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Map;
 
@@ -49,7 +50,7 @@ namespace TupacAmaru.Tests.EditMode
             tiles[Index(0, 3)].SettlementId = Tinta;
             tiles[Index(0, 3)].Zone = ZoneKind.City;
 
-            MapData map = MapLoader.Load(spec);
+            MapData map = MapLoader.Load(spec, TestConfigBuilder.Resources());
 
             Assert.IsTrue(map.IsInZone(Hex(2, 1), new SettlementId(Cusco)));
             Assert.IsTrue(map.IsInZone(Hex(3, 1), new SettlementId(Cusco)));
@@ -64,7 +65,7 @@ namespace TupacAmaru.Tests.EditMode
             MapSpec spec = NewSpec(out TileSpec[] tiles, new OffsetCoord(2, 1));
             PaintCusco(tiles, Index(2, 1));
 
-            MapData map = MapLoader.Load(spec);
+            MapData map = MapLoader.Load(spec, TestConfigBuilder.Resources());
 
             Assert.AreEqual(Hex(2, 1), map.PlazaDeArmas);
             Assert.IsTrue(map.IsInZone(map.PlazaDeArmas, new SettlementId(Cusco)));
@@ -73,7 +74,7 @@ namespace TupacAmaru.Tests.EditMode
         [Test]
         public void IsInZone_FueraDelMapa_EsFalso()
         {
-            MapData map = MapLoader.Load(NewSpec(out _));
+            MapData map = MapLoader.Load(NewSpec(out _), TestConfigBuilder.Resources());
             Assert.IsFalse(map.IsInZone(new HexCoord(99, 99), new SettlementId(Cusco)));
         }
 
@@ -83,7 +84,7 @@ namespace TupacAmaru.Tests.EditMode
             MapSpec spec = NewSpec(out TileSpec[] tiles);
             PaintCusco(tiles, Index(3, 2), Index(2, 1), Index(4, 1)); // fuera de orden a propósito
 
-            MapData map = MapLoader.Load(spec);
+            MapData map = MapLoader.Load(spec, TestConfigBuilder.Resources());
 
             Settlement cusco = map.GetSettlement(new SettlementId(Cusco));
             CollectionAssert.AreEqual(new[] { Hex(2, 1), Hex(4, 1), Hex(3, 2) }, cusco.Zone);
@@ -93,7 +94,7 @@ namespace TupacAmaru.Tests.EditMode
         [Test]
         public void Load_Pueblo_ConservaIdNameKeyEIndestructibilidad()
         {
-            MapData map = MapLoader.Load(NewSpec(out _));
+            MapData map = MapLoader.Load(NewSpec(out _), TestConfigBuilder.Resources());
 
             Settlement cusco = map.GetSettlement(new SettlementId(Cusco));
             Assert.AreEqual("settlement.cusco", cusco.NameKey);
@@ -107,7 +108,7 @@ namespace TupacAmaru.Tests.EditMode
         {
             MapSpec spec = NewSpec(out TileSpec[] tiles);
             tiles[Index(1, 1)].SettlementId = "fantasma";
-            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec));
+            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec, TestConfigBuilder.Resources()));
         }
 
         [Test]
@@ -119,7 +120,7 @@ namespace TupacAmaru.Tests.EditMode
                 new SettlementSpec { Id = Cusco, NameKey = "b" }
             };
             MapSpec spec = NewSpec(out _, settlements: duplicated);
-            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec));
+            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec, TestConfigBuilder.Resources()));
         }
 
         [Test]
@@ -133,7 +134,7 @@ namespace TupacAmaru.Tests.EditMode
             tiles[Index(4, 2)].Relief = Relief.Hill;
             tiles[Index(4, 2)].DefenseBonus = 3;  // 01_GDD, Fortificación: Sacsayhuamán +3 (DA-49)
 
-            MapData map = MapLoader.Load(spec);
+            MapData map = MapLoader.Load(spec, TestConfigBuilder.Resources());
 
             Assert.AreEqual(Fixed4.FromUnits(30), map.Grid.Get(Hex(1, 1)).WoodStock);
             Assert.AreEqual(2, map.Grid.Get(Hex(2, 1)).DefenseBonus);
@@ -145,17 +146,52 @@ namespace TupacAmaru.Tests.EditMode
         public void Load_RecursoYEdificio_SeCargan()
         {
             MapSpec spec = NewSpec(out TileSpec[] tiles);
-            tiles[Index(0, 0)].ResourceId = "ovejas";
-            tiles[Index(0, 0)].ResourceStockQuarters = 12 * 4;
             tiles[Index(1, 0)].BuildingId = "tambo";
 
-            MapData map = MapLoader.Load(spec);
+            MapData map = MapLoader.Load(spec, TestConfigBuilder.Resources());
 
-            Tile sheep = map.Grid.Get(Hex(0, 0));
-            Assert.AreEqual("ovejas", sheep.Resource.Id);
-            Assert.AreEqual(Fixed4.FromUnits(12), sheep.Resource.RemainingStock);
             Assert.AreEqual("tambo", map.Grid.Get(Hex(1, 0)).Building.DefinitionId);
             Assert.IsNull(map.Grid.Get(Hex(2, 0)).Building);
+        }
+
+        [Test]
+        public void Load_RecursoSinLimite_ArmaElNodoConSuWorkKindYStockNulo() // 11_TDD §4.2
+        {
+            MapSpec spec = NewSpec(out TileSpec[] tiles);
+            tiles[Index(0, 0)].ResourceId = "ovejas";
+
+            MapData map = MapLoader.Load(spec, TestConfigBuilder.Resources());
+
+            ResourceNode sheep = map.Grid.Get(Hex(0, 0)).Resource;
+            Assert.AreEqual("ovejas", sheep.Id);
+            Assert.AreEqual(WorkKind.Herd, sheep.WorkKind);
+            Assert.IsTrue(sheep.IsUnlimited);
+            Assert.IsNull(map.Grid.Get(Hex(1, 0)).Resource);
+        }
+
+        [Test]
+        public void Load_Frutales_ArrancanConElStockDeLaDefinicion() // 03_Balance §7.5: 12
+        {
+            MapSpec spec = NewSpec(out TileSpec[] tiles);
+            tiles[Index(4, 3)].ResourceId = "frutales";
+
+            MapData map = MapLoader.Load(spec, TestConfigBuilder.Resources());
+
+            ResourceNode fruit = map.Grid.Get(Hex(4, 3)).Resource;
+            Assert.AreEqual(WorkKind.Gather, fruit.WorkKind);
+            Assert.AreEqual(Fixed4.FromUnits(12), fruit.RemainingStock);
+        }
+
+        [Test]
+        public void Load_RecursoSinReglas_LanzaExcepcionConElIdYLaCasilla()
+        {
+            MapSpec spec = NewSpec(out TileSpec[] tiles);
+            tiles[Index(2, 2)].ResourceId = "oro";
+
+            var error = Assert.Throws<ArgumentException>(() => MapLoader.Load(spec, TestConfigBuilder.Resources()));
+
+            StringAssert.Contains("oro", error.Message);
+            StringAssert.Contains(Hex(2, 2).ToString(), error.Message);
         }
 
         [Test]
@@ -165,7 +201,7 @@ namespace TupacAmaru.Tests.EditMode
             tiles[Index(1, 1)].Road = RoadLevel.RoyalRoad;
             tiles[Index(2, 1)].Road = RoadLevel.RoyalRoad;
 
-            MapData map = MapLoader.Load(spec);
+            MapData map = MapLoader.Load(spec, TestConfigBuilder.Resources());
 
             Assert.IsTrue(map.Grid.Get(Hex(1, 1)).RoadMask.Has(0));
             Assert.IsTrue(map.Grid.Get(Hex(2, 1)).RoadMask.Has(3));
@@ -177,7 +213,7 @@ namespace TupacAmaru.Tests.EditMode
             MapSpec spec = NewSpec(out TileSpec[] tiles);
             tiles[Index(1, 1)].RiverBits = 1; // bit 0 (E) sin su par en la vecina
 
-            MapData map = MapLoader.Load(spec);
+            MapData map = MapLoader.Load(spec, TestConfigBuilder.Resources());
 
             Assert.IsTrue(map.Grid.Get(Hex(1, 1)).RiverMask.Has(0));
             Assert.AreEqual(0, map.Grid.Get(Hex(2, 1)).RiverMask.Bits);
@@ -189,7 +225,7 @@ namespace TupacAmaru.Tests.EditMode
             MapSpec spec = NewSpec(out TileSpec[] tiles);
             PaintCusco(tiles, Index(2, 1), Index(3, 1));
 
-            MapData map = MapLoader.Load(spec);
+            MapData map = MapLoader.Load(spec, TestConfigBuilder.Resources());
 
             Assert.IsFalse(map.Grid.Get(Hex(2, 1)).IsDestructible);
             Assert.IsFalse(map.Grid.Get(Hex(3, 1)).IsDestructible);
@@ -202,7 +238,7 @@ namespace TupacAmaru.Tests.EditMode
             tiles[Index(0, 3)].SettlementId = Tinta;
             tiles[Index(0, 3)].Zone = ZoneKind.City;
 
-            MapData map = MapLoader.Load(spec);
+            MapData map = MapLoader.Load(spec, TestConfigBuilder.Resources());
 
             Assert.IsTrue(map.Grid.Get(Hex(0, 3)).IsDestructible);
             Assert.IsTrue(map.Grid.Get(Hex(0, 0)).IsDestructible);
@@ -212,21 +248,21 @@ namespace TupacAmaru.Tests.EditMode
         public void Load_CantidadDeCasillasIncorrecta_LanzaExcepcion()
         {
             var spec = new MapSpec(Width, Height, new TileSpec[3], OffsetCoord.FromHex(HexCoord.Zero), Settlements());
-            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec));
+            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec, TestConfigBuilder.Resources()));
         }
 
         [Test]
         public void Load_MapaSinTamano_LanzaExcepcion() // MapDefinition nace en 0 × 0
         {
             var spec = new MapSpec(0, 0, new TileSpec[0], new OffsetCoord(0, 0), Settlements());
-            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec));
+            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec, TestConfigBuilder.Resources()));
         }
 
         [Test]
         public void Load_PlazaFueraDelMapa_LanzaExcepcion()
         {
             MapSpec spec = NewSpec(out _, new OffsetCoord(Width, 0));
-            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec));
+            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec, TestConfigBuilder.Resources()));
         }
 
         [Test]
@@ -234,7 +270,7 @@ namespace TupacAmaru.Tests.EditMode
         {
             MapSpec spec = NewSpec(out TileSpec[] tiles);
             tiles[Index(3, 3)].Terrain = "";
-            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec));
+            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec, TestConfigBuilder.Resources()));
         }
 
         [Test]
@@ -242,7 +278,7 @@ namespace TupacAmaru.Tests.EditMode
         {
             MapSpec spec = NewSpec(out TileSpec[] tiles);
             tiles[Index(0, 0)].WoodStockQuarters = -1;
-            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec));
+            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec, TestConfigBuilder.Resources()));
         }
     }
 }

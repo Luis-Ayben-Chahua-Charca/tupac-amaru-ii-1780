@@ -7,7 +7,8 @@ namespace TupacAmaru.Domain.Map
     /// Datos pintados de una casilla, tal como los escribe el editor de mapa. Es un valor plano
     /// y serializable: <c>MapDefinition</c> (Data) lo guarda y <see cref="MapLoader"/> lo convierte
     /// en <see cref="Tile"/>. Los campos son públicos para que Unity los serialice.
-    /// Cantidades en cuartos (<c>Fixed4.Quarters</c>); cadena vacía = sin recurso, sin edificio o sin pueblo.
+    /// Madera en cuartos (<c>Fixed4.Quarters</c>); cadena vacía = sin recurso, sin edificio o sin pueblo.
+    /// El recurso guarda solo su id: <c>workKind</c> y stock salen de <c>ResourceRules</c> al cargar.
     /// </summary>
     [Serializable]
     public struct TileSpec
@@ -17,7 +18,6 @@ namespace TupacAmaru.Domain.Map
         public CoverType Cover;
         public int WoodStockQuarters;
         public string ResourceId;
-        public int ResourceStockQuarters;
         public RoadLevel Road;
 
         /// <summary>Bits de <c>RiverMask</c> tal como se pintaron (6 bits).</summary>

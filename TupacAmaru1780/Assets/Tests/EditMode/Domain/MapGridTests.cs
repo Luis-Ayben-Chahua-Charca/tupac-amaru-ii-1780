@@ -17,7 +17,7 @@ namespace TupacAmaru.Tests.EditMode
                 Relief = Relief.Hill,
                 Cover = CoverType.Forest,
                 WoodStock = Fixed4.FromUnits(30), // ejemplo de 12_QA TC-MAP-12
-                Resource = new ResourceNode("maiz", Fixed4.Zero)
+                Resource = TestConfigBuilder.NodeOf("maiz")
             };
 
             tile.Relief = Relief.Flat;
