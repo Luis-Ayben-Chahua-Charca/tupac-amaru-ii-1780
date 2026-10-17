@@ -191,6 +191,12 @@ Una sola vez por partida, desactivables. Voz: narrador. **[D]**
 | N-04 Revelado | Una unidad propia oculta es descubierta | *"La unidad de {pueblo} ha sido descubierta."* |
 | TT-01 Ocultarse (deshabilitado) | Tooltip del botón **O** sin víveres | *"Sin víveres no puede ocultarse. Vuelve al Depósito o busca a un arriero."* |
 | TT-02 Bosque | Tooltip de una casilla de bosque | *"Bosque: +{n} defensa y madera. Oculta a las unidades que están dentro."* |
+| TT-03 `placement.tileOccupied` | No se puede colocar: casilla con edificio u obra | *"Aquí ya hay un edificio o una obra."* |
+| TT-04 `placement.impassableTerrain` | No se puede colocar: laguna | *"No se puede construir sobre el agua."* |
+| TT-05 `placement.reliefForbidsBuilding` | No se puede colocar: montaña | *"En la montaña no se construye: es demasiado empinada."* |
+| TT-06 `placement.terrainNotAllowed` | Terreno no permitido para ese edificio | *"Este edificio no se puede levantar en este tipo de terreno."* |
+| TT-07 `placement.reliefNotAllowed` | Relieve no permitido para ese edificio | *"Este edificio necesita un terreno más llano."* |
+| TT-08 `placement.missingResource` | Falta el recurso requerido | *"Falta lo que este edificio necesita en la casilla: maíz para la chacra, un rebaño para el corral."* |
 
 **Eliminados en v2.0:** reclutar con comida, vía de negociación, "se revela 1 posición" (E-01c), "−3 comuneros" (E-02), avisos T27/T29 y evento T32, X-04 (→ F-01b).
 

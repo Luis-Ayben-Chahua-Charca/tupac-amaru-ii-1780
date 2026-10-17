@@ -106,7 +106,7 @@ Carpeta `Scripts/Data/<Área>/`. Los `.asset` viven en `Assets/_Project/Data/` y
 | Reglas de relieve | `Data.Config` (dentro de `GameBalanceConfig`) | por `Relief`: `moveMode` (Sumar / Fijar), `moveValue`, `defense`, `visionBonus`, `blocksLineOfSight`, `seesOverBlockers`, `allowsBuilding`, **`allowsRiver`** (plano `true`; colina y montaña `false` hasta ART-T20 en el S5), `forageOverride` | El **enum** `Relief` es fijo (Plano, Colina, Montaña) porque el algoritmo de visión lo usa; los **valores** son datos |
 | `CoverDefinition` | `Data.Map` | `id` (Ninguna / Bosque), `defense`, `moveCostAdd`, `concealment` (bosque oculta a ambos bandos, §5.8) | `blocksLineOfSight` 🟡 retirado: lo sustituye `concealment` (P-03 §2.3) |
 | `ResourceDefinition` | `Data.Economy` | `type` (Comida, Madera, Metal, Pólvora, Textiles), `nameKey`, `icon`, `cap` | 5 assets |
-| `ResourceNodeDefinition` | `Data.Map` | `id` (maíz, ovejas, vacas, llamas/alpacas, vizcachas…), `workKind` (Cosecha, Rebaño, Caza, Tala, **Recolección**), **`stock`** (0 = sin límite; frutales 12), `icon`, `visualPrefab` | Fauna andina (DA-51) · **frutales** (capulí y molle, decisión 14-10) |
+| `ResourceNodeDefinition` | `Data.Map` | `id` (**ids fijos, decisión 17-10:** `maiz`, `ovejas`, `vacas`, `llamas_alpacas`, `vizcachas`, `frutales`), `workKind` (Cosecha: maiz · Rebaño: ovejas, vacas, llamas_alpacas · Caza: vizcachas · **Recolección**: frutales), **`stock`** (0 = sin límite; frutales 12). En la casilla, `RemainingStock` es `Fixed4?`: **`null` = sin límite** y `0` = agotado (nunca 0 = sin límite en el estado), `icon`, `visualPrefab` | Fauna andina (DA-51) · **frutales** (capulí y molle, decisión 14-10) |
 | `ItemDefinition` / `EquipmentDefinition` | `Data.Items` | costo (recursos), `baseTurns`, `producedAt` (Herrería / Obraje), `slot` (Equipamiento / Montura / Animal), `grantsWork`, `grantsActions` (p. ej. Ocultarse del Equipo de explorador), `attack`, `defense`, `range`, `reloadTurns`, `movementMod`, `carryCapacity` | `EquipmentDefinition : ItemDefinition` |
 | `ProfessionDefinition` | `Data.Units` | `id`, `associatedTool`, bonos (% de rendimiento, −turnos de fabricación/extracción, +mov.), `factionOnly` | Agricultor, Pastor, Artesano, Constructor, Formación militar |
 | `TalentDefinition` 🟡 | `Data.Units` | `id`, bonos | Estructura en el Núcleo, contenido 🟡 |
@@ -114,7 +114,7 @@ Carpeta `Scripts/Data/<Área>/`. Los `.asset` viven en `Assets/_Project/Data/` y
 | `LeaderDefinition` | `Data.Units` | `unitBase`, lista de `AbilityDefinition` (aura / activa / pasiva: `range`, `cooldownTurns`, `maxUses`, parámetros), `returnTurns` | Túpac Amaru, Micaela, Tomasa, Pumacahua, Avilés |
 | `BuildingDefinition` | `Data.Buildings` | `allowedTerrains[]`, `allowedReliefs[]`, `requiredResource?`, `requiredCover?`, `abilities[]`, `slots`, `turnPenalty`, costo y turnos de construcción, `isDestructible`, `visualPrefab` | §6.8 |
 | `FactionDefinition` | `Data.Factions` | `id`, `color`, `borderPattern` (Continuo, Punteado, Rayas, Doble), `bannerIcon`, `fillColor?` | Un asset por estado de control (§6.16); colores DA-54 |
-| `MapDefinition` | `Data.Map` | `width`, `height`, `tiles[]` (capas por casilla), `settlements[]`, `zones[]`, `plazaDeArmas`, `patrolRoutes[]`, `spawns[]`, `referenceImage` (solo editor) | Lo escribe el editor de mapa (§6.21) |
+| `MapDefinition` | `Data.Map` | `width`, `height` (**sin valor por defecto en código**: 0 × 0; el tamaño real vive en el asset del escenario, D-04), `tiles[]` (capas por casilla, con su `SettlementId?`/`ZoneKind`), `settlements[]`, `plazaDeArmas` (una `HexCoord`), `patrolRoutes[]`, `spawns[]`, `referenceImage` (solo editor). `zones[]` ya no se guarda: se deriva de las casillas (§5.4) | Lo escribe el editor de mapa (§6.21). Reparto (17-10): `width`, `height`, `tiles[]`, `plazaDeArmas` y `settlements[]` mínimo en **US-01**; `spawns[]` y `referenceImage` en **US-12**; `patrolRoutes[]` en **US-20**. `MapLoader` carga sin validar; valida `MapValidator` (US-12) |
 | `CalendarEventDefinition` | `Data.Narrative` | `id`, `phaseFraction`, `warningTurnsBefore[]`, `condition?`, `effects[]`, `letterKey`, `illustration?` | T0, T20, T40, T50, T60 (§6.2) |
 | `EndingDefinition` | `Data.Narrative` | `id`, `titleKey`, `bodyKey`, `label` (Histórico / Alternativo), `condition`, **`illustration` (obligatoria)**, `cinematic?` (Timeline, opcional), `statsToShow[]` | P-02 §3.1 |
 | `ObjectiveDefinition` | `Data.Narrative` | `id`, `phase`, `titleKey`, `briefingKey`, `completion`, `nextObjectiveId` | 🔶 `DA-56` |
@@ -125,7 +125,7 @@ Cada definición expone `ToRules()` (o un `DefinitionMapper` en Data) que produc
 Un `DefinitionValidator` (EditMode) comprueba los assets: ids únicos, `EndingDefinition` con ilustración, relieve Montaña con `allowsBuilding = false`, etc.
 
 ### 4.3 Punto fijo y aleatoriedad
-- **`Fixed4`**: `readonly struct` que guarda **cuartos** en un `int` (1,0 = 4). Se usa para raciones (0,25 / 0,5), costos de movimiento (0,5 / 0,75 / 1,5) y recursos. Evita diferencias de `float` entre Unity (Mono/IL2CPP) y `dotnet test`. Porcentajes (+50 %) se aplican con redondeo hacia abajo al cuarto, definido en una sola función.
+- **`Fixed4`**: `readonly struct` que guarda **cuartos** en un `int` (1,0 = 4). Se usa para raciones (0,25 / 0,5), costos de movimiento (0,5 / 0,75 / 1,5) y recursos. Evita diferencias de `float` entre Unity (Mono/IL2CPP) y `dotnet test`. Porcentajes se aplican con **`Fixed4.ScalePercent(p)`** (decisión 17-10): multiplica por `p/100` (50 = ×0,5; 75 = ×0,75; 150 = +50 %), **redondea hacia abajo al cuarto** y lanza excepción si `p < 0`. Es la única función de porcentajes. Los factores de `03_Balance` se guardan en datos como **porcentaje entero** (`royalRoadFactor = 0.5` → 50, `trailFactor = 0.75` → 75).
 - **RNG:** `IRandomSource` con implementación propia `SplitMix64Random` (misma secuencia en cualquier *runtime*); la semilla y el número de extracciones viven en `GameState`. Solo se usa en elementos estéticos (burro o mula) y en talentos 🟡. **Nunca en combate.**
 
 ### 4.4 Estado de juego (Dominio)
@@ -172,10 +172,10 @@ Tile (HexCoord)
 ├── Building      → Building? (instancia de BuildingDefinition + estado: lotes restantes, ranuras)
 ├── Construction  → Construction? (obra en curso: definición, turnos restantes, constructor)
 ├── Work          → TileWork? (trabajo en bucle, §6.7)
-├── Settlement    → SettlementId? + ZoneKind (Ninguna / Pueblo / Ciudad-Tinta / Ciudad-Cusco)
+├── Settlement    → SettlementId? + ZoneKind { None, Town, City } (decisión 17-10: el pueblo concreto lo da SettlementId, no el enum)
 └── DefenseBonus  → int (fortificación: zona del Cusco +2, Sacsayhuamán +3 — DA-49, valores en MapDefinition/03_Balance §9)
 ```
-- **Destructibilidad:** una casilla de la zona del Cusco devuelve `IsDestructible == false` siempre (I1).
+- **Destructibilidad:** `IsDestructible` sale del dato `Settlement.isIndestructible` de su pueblo (solo el Cusco = `true` en este escenario): una casilla de la zona del Cusco devuelve `false` siempre (I1). Sin casos especiales en código (decisión 17-10).
 - Agregar un terreno nuevo = crear un `TerrainDefinition`; no se toca `Tile`.
 - **Ríos en aristas (07-10-2026):** `RiverMask` guarda el bit *i* si la arista hacia el vecino en la dirección *i* (orden de `HexCoord.AllDirections`) tiene río. **Es simétrica:** si la casilla A tiene el bit hacia B, B tiene el bit opuesto hacia A; el editor siempre escribe ambos y `MapValidator` lo comprueba. Un río puede terminar en una laguna; no bloquea la visión (no entra en `HexLine`).
 
@@ -184,18 +184,21 @@ Tile (HexCoord)
 - La vista dibuja **centro + un rayo por bit** (§6.20). El nivel del camino afecta el costo (§5.6).
 
 ### 5.4 Mapa del escenario (`MapData`)
-- `Settlement`: `id`, `nameKey`, `zone` (lista de casillas), `neutralQuota`, `initialControl`, `garrison` (unidades realistas iniciales), `generatesReinforcements` (Oropesa y Paruro = `true`; Chinchero y Cusco = `false`, DA-55), `isAlliedSender`.
+- **Fuente de verdad de las zonas (decisión 17-10):** cada casilla guarda su `SettlementId?` y `ZoneKind` (lo pinta el editor); `Settlement.zone` **no se guarda**: `MapData` la **deriva** al cargar (lista de casillas por pueblo, en orden de índice). Así el editor pinta por casilla y las consultas por pueblo siguen siendo O(1).
+- `Settlement`: `id`, `nameKey`, `zone` (derivada), `neutralQuota`, `initialControl`, `garrison` (unidades realistas iniciales), `generatesReinforcements` (Oropesa y Paruro = `true`; Chinchero y Cusco = `false`, DA-55), `isAlliedSender`, **`isIndestructible`** (Cusco). Reparto por Issue (17-10): `id`, `nameKey`, `isIndestructible` en **US-01**; `neutralQuota`, `initialControl` y `garrison` en **US-12** (pincel Pueblo/zona); `generatesReinforcements` en **US-20**; `isAlliedSender` en **US-19**.
 - **Zonas de ciudad**: Tinta (raciones *Abastecido*) y Cusco (Lealtad a la corona, Comandante, Movilización, tomar el Cusco). Tamaños objetivo: Cusco 7–9 casillas, pueblos 3 (P-02 §17).
 - **Plaza de Armas**: una sola casilla marcada, dentro de la zona del Cusco (vía A, §6.15).
 - `PatrolRoute` (casillas en orden) y `SpawnPoint` (posiciones iniciales de unidades, líderes y caballos).
 - **`MapValidator`** (Dominio, lo usa el editor): una sola Plaza de Armas y dentro del Cusco; zonas sin solaparse; cada edificio pasa `PlacementValidator`; existe camino transitable Tungasuca → Cusco; **`RiverMask` simétrica entre casillas vecinas** (TC-MAP-15); **río solo en aristas cuyas dos casillas tienen `ReliefRules.allowsRiver` y no son laguna** (decisión 15-10, dato y no código; el pincel de aristas aplica la misma regla y muestra la razón, TC-MAP-17); cada pueblo realista con guarnición tiene casillas de aparición libres.
 
 ### 5.5 Validación de colocación
-`PlacementValidator.CanPlace(BuildingRules def, Tile tile) → ValidationResult`:
-1. La casilla no tiene edificio ni obra.
-2. `tile.Terrain ∈ def.allowedTerrains` y `tile.Relief ∈ def.allowedReliefs`.
-3. `ReliefRules[tile.Relief].allowsBuilding` (Montaña = `false`: **nada se construye en montaña**).
-4. Si `def.requiredResource` → la casilla tiene ese recurso (corral ⇒ rebaño; chacra ⇒ maíz en Valle).
+`new PlacementValidator(TerrainRules, ReliefRules).CanPlace(BuildingRules def, Tile tile) → ValidationResult` (instancia con las reglas inyectadas, decisión 17-10). **Orden fijo** de comprobación, con su clave de razón (textos en `04_Guion` §6, TT-03…TT-08):
+1. La casilla no tiene edificio ni obra → `placement.tileOccupied`.
+2. El terreno no es intransitable (laguna) → `placement.impassableTerrain`.
+3. `ReliefRules[tile.Relief].allowsBuilding` (Montaña = `false`: **nada se construye en montaña**) → `placement.reliefForbidsBuilding`. Va antes que 4 y 5 para que la montaña dé siempre su razón propia.
+4. `tile.Terrain ∈ def.allowedTerrains` → `placement.terrainNotAllowed`.
+5. `tile.Relief ∈ def.allowedReliefs` → `placement.reliefNotAllowed`.
+6. Si `def.requiredWorkKind` → la casilla tiene un recurso de ese `workKind` (chacra ⇒ Cosecha; corral ⇒ Rebaño) → `placement.missingResource`.
 Ejemplo de datos: Tambo `allowedReliefs = {Plano, Colina}` → en colina gana +1 de visión por la regla general del relieve, sin código extra (P-02 §17).
 
 ### 5.6 Costo de movimiento y A*
