@@ -293,6 +293,16 @@ Rendimiento fijado al iniciar cada ciclo (`yieldSnapshot`); si el trabajador se 
 - `ProductionOrder` (DA-42): recursos descontados al iniciar; `totalTurns = max(1, base − Artesano − Micaela)` calculado **una vez**; sin reembolso al cancelar (DA-18).
 - Ranuras: Herrería **1** (`BuildingDefinition.slots = 1`); Herrería improvisada 🟡 **+1 turno** a todo (`craftTurnPenalty = 1`).
 
+### 7.8 Colocación de edificios (`BuildingDefinition.allowedTerrains` / `.allowedReliefs` / `.requiredResource`) [D] (decisión 17-10)
+La valida `PlacementValidator` (editor de mapa y `MapValidator`; construir en partida es 🟡). Reglas generales: **nada en montaña** (`ReliefRules[montaña].allowsBuilding = false`, I16), **nada en laguna** (intransitable) y **un edificio u obra por casilla** (TC-MAP-09).
+
+| Edificio | `allowedTerrains` | `allowedReliefs` | `requiredResource` | Nota |
+|---|---|---|---|---|
+| **Chacra** | Valle | Plano | Maíz | "Valle admite chacra" (§6.1); TC-MAP-07 |
+| **Corral** | Valle, Pradera/pajonal, Puna, Ciudad/pueblo | Plano, Colina | Rebaño (ovejas, vacas o llamas/alpacas) | En la zona de ciudad da Comida + Textil (§7.5); TC-MAP-08 |
+| **Tambo** | Valle, Pradera/pajonal, Puna, Ciudad/pueblo | Plano, Colina | — | En colina gana +1 de visión por la regla general (§6.1); TC-MAP-04, TC-MAP-05 |
+| Edificios de asentamiento (Base de mando, Depósito, Herrería, Establo, Obraje, Casa del corregidor, iglesia/capilla) | Ciudad/pueblo, Valle | Plano, Colina | — | Solo se colocan en el editor; se afinan si el mapa lo pide |
+
 ## 8. Reclutamiento (DA-37, DA-50)
 ### 8.1 Cupos por pueblo (`MapDefinition.towns[x].quota`; ubicación y estado en `02_LDD`) [D] 🔶 DA-57
 Zonas A–G y estado inicial según `02_LDD` §2.2 y §3 (la columna "Cupo" de `02_LDD` §3 repite estos valores).
@@ -438,6 +448,7 @@ Otras preguntas: ¿un jugador que no se prepara en la fase 1 sobrevive a la fase
 | 30-09-2026 | Consistencia con `02_LDD` | — | §7.4 unidades iniciales unificadas (7 comuneros, profesionales con su herramienta, 1 caballo ensillado, Tomasa en Acos); §8.1 cupos alineados por pueblo con `02_LDD` §3 (37 → 46); §10.1 lista única de guarniciones P1–P6 (10 → 11 + Pumacahua; Sacsayhuamán fuera de la zona de ciudad; guarnición de Oropesa); §10.2 Oropesa y Paruro generan; 🔶 tiempo de marcha (§6.1) |
 | 30-09-2026 | Integra P-03 | v2.0 → v2.1 | §4.2 equipo de explorador (visión 5, +1 mov, −1 atq, Ocultarse); §4.4 Pastor: la visión 5 pasa del lazo al equipo, conserva +1 mov con el equipo; §4.5 ejemplos; §6.1 el bosque oculta (reemplaza 🟡 "bloquea visión desde el plano"); §6.4 ocultación; §7.4 +1 equipo de explorador en el Depósito; §7.7 fabricación del equipo |
 | 14-10-2026 | Frutales (capulí y molle) | — → ciclo 2, +4 a la carga, stock 12, 4 casillas | Nuevo recurso de recolección (licencia creativa, `05_Lore` §3.3): alternativa al forrajeo sin abandono; ≈ 48 de Comida en el mapa (≈ 0,8/turno) frente a un déficit de 1–2,6/turno |
+| 17-10-2026 | Colocación de edificios (§7.8) | — → tabla nueva | Pedido del Issue #1 (US-01): Chacra, Corral, Tambo y edificios de asentamiento |
 | — | — | — | (se llena durante las pruebas) |
 
 ## 14. Decisiones abiertas de este documento
