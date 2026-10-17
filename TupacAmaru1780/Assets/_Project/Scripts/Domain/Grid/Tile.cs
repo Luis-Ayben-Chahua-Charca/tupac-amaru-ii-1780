@@ -55,10 +55,16 @@ namespace TupacAmaru.Domain.Grid
         /// <summary>Obra en curso; ocupa la casilla igual que un edificio (TC-MAP-09).</summary>
         public Construction Construction { get; set; }
 
+        /// <summary>Pueblo al que pertenece la casilla, si alguno; lo pinta el editor de mapa.</summary>
+        public SettlementId? SettlementId { get; set; }
+
         public ZoneKind Zone { get; set; }
 
-        /// <summary>La zona del Cusco nunca se destruye ni se arrasa (I1).</summary>
-        public bool IsDestructible => Zone != ZoneKind.CityCusco;
+        /// <summary>
+        /// Falso en las casillas de un pueblo indestructible (el Cusco, I1). Lo deriva <c>MapData</c>
+        /// del dato <c>Settlement.IsIndestructible</c> al cargar; no hay casos especiales en código.
+        /// </summary>
+        public bool IsDestructible { get; internal set; } = true;
 
         public Tile(HexCoord coord, string terrain)
         {

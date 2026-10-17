@@ -10,51 +10,116 @@ namespace TupacAmaru.Tests.EditMode
     {
         private const int Width = 6;
         private const int Height = 4;
+        private const string Cusco = "cusco";
+        private const string Tinta = "tinta";
 
         private static TileSpec Plain() => new TileSpec { Terrain = "valle" };
 
-        private static MapSpec NewSpec(out TileSpec[] tiles, OffsetCoord? plaza = null)
+        private static SettlementSpec[] Settlements() => new[]
+        {
+            new SettlementSpec { Id = Cusco, NameKey = "settlement.cusco", IsIndestructible = true },  // 11_TDD §5.4: solo el Cusco
+            new SettlementSpec { Id = Tinta, NameKey = "settlement.tinta", IsIndestructible = false }
+        };
+
+        private static MapSpec NewSpec(out TileSpec[] tiles, OffsetCoord? plaza = null, SettlementSpec[] settlements = null)
         {
             tiles = new TileSpec[Width * Height];
             for (int i = 0; i < tiles.Length; i++) tiles[i] = Plain();
-            return new MapSpec(Width, Height, tiles, plaza ?? new OffsetCoord(2, 1));
+            return new MapSpec(Width, Height, tiles, plaza ?? new OffsetCoord(2, 1), settlements ?? Settlements());
         }
 
         private static int Index(int col, int row) => row * Width + col;
 
+        private static HexCoord Hex(int col, int row) => new OffsetCoord(col, row).ToHex();
+
+        private static void PaintCusco(TileSpec[] tiles, params int[] indices)
+        {
+            foreach (int index in indices)
+            {
+                tiles[index].SettlementId = Cusco;
+                tiles[index].Zone = ZoneKind.City;
+            }
+        }
+
         [Test]
-        public void Load_ZonaDelCuscoYPlaza_IsInZoneEsCorrecto() // TC-MAP-10
+        public void Load_ZonaDelCusco_IsInZoneEsCorrecto() // TC-MAP-10
         {
             MapSpec spec = NewSpec(out TileSpec[] tiles);
-            tiles[Index(2, 1)].Zone = ZoneKind.CityCusco;
-            tiles[Index(3, 1)].Zone = ZoneKind.CityCusco;
-            tiles[Index(0, 3)].Zone = ZoneKind.Town;
+            PaintCusco(tiles, Index(2, 1), Index(3, 1));
+            tiles[Index(0, 3)].SettlementId = Tinta;
+            tiles[Index(0, 3)].Zone = ZoneKind.City;
 
             MapData map = MapLoader.Load(spec);
 
-            Assert.IsTrue(map.IsInZone(new OffsetCoord(2, 1).ToHex(), ZoneKind.CityCusco));
-            Assert.IsTrue(map.IsInZone(new OffsetCoord(3, 1).ToHex(), ZoneKind.CityCusco));
-            Assert.IsFalse(map.IsInZone(new OffsetCoord(0, 3).ToHex(), ZoneKind.CityCusco));
-            Assert.IsTrue(map.IsInZone(new OffsetCoord(0, 3).ToHex(), ZoneKind.Town));
+            Assert.IsTrue(map.IsInZone(Hex(2, 1), new SettlementId(Cusco)));
+            Assert.IsTrue(map.IsInZone(Hex(3, 1), new SettlementId(Cusco)));
+            Assert.IsFalse(map.IsInZone(Hex(0, 3), new SettlementId(Cusco)));
+            Assert.IsTrue(map.IsInZone(Hex(0, 3), new SettlementId(Tinta)));
+            Assert.IsFalse(map.IsInZone(Hex(0, 0), new SettlementId(Cusco)));
         }
 
         [Test]
         public void Load_PlazaDeArmas_EstaDentroDeLaZonaDelCusco() // TC-MAP-10
         {
             MapSpec spec = NewSpec(out TileSpec[] tiles, new OffsetCoord(2, 1));
-            tiles[Index(2, 1)].Zone = ZoneKind.CityCusco;
+            PaintCusco(tiles, Index(2, 1));
 
             MapData map = MapLoader.Load(spec);
 
-            Assert.AreEqual(new OffsetCoord(2, 1).ToHex(), map.PlazaDeArmas);
-            Assert.IsTrue(map.IsInZone(map.PlazaDeArmas, ZoneKind.CityCusco));
+            Assert.AreEqual(Hex(2, 1), map.PlazaDeArmas);
+            Assert.IsTrue(map.IsInZone(map.PlazaDeArmas, new SettlementId(Cusco)));
         }
 
         [Test]
         public void IsInZone_FueraDelMapa_EsFalso()
         {
             MapData map = MapLoader.Load(NewSpec(out _));
-            Assert.IsFalse(map.IsInZone(new HexCoord(99, 99), ZoneKind.CityCusco));
+            Assert.IsFalse(map.IsInZone(new HexCoord(99, 99), new SettlementId(Cusco)));
+        }
+
+        [Test]
+        public void Load_Pueblo_DerivaSuZonaEnOrdenDeIndice() // 11_TDD §5.4
+        {
+            MapSpec spec = NewSpec(out TileSpec[] tiles);
+            PaintCusco(tiles, Index(3, 2), Index(2, 1), Index(4, 1)); // fuera de orden a propósito
+
+            MapData map = MapLoader.Load(spec);
+
+            Settlement cusco = map.GetSettlement(new SettlementId(Cusco));
+            CollectionAssert.AreEqual(new[] { Hex(2, 1), Hex(4, 1), Hex(3, 2) }, cusco.Zone);
+            Assert.AreEqual(0, map.GetSettlement(new SettlementId(Tinta)).Zone.Count);
+        }
+
+        [Test]
+        public void Load_Pueblo_ConservaIdNameKeyEIndestructibilidad()
+        {
+            MapData map = MapLoader.Load(NewSpec(out _));
+
+            Settlement cusco = map.GetSettlement(new SettlementId(Cusco));
+            Assert.AreEqual("settlement.cusco", cusco.NameKey);
+            Assert.IsTrue(cusco.IsIndestructible);
+            Assert.IsFalse(map.GetSettlement(new SettlementId(Tinta)).IsIndestructible);
+            Assert.AreEqual(2, map.Settlements.Count);
+        }
+
+        [Test]
+        public void Load_CasillaConPuebloInexistente_LanzaExcepcion()
+        {
+            MapSpec spec = NewSpec(out TileSpec[] tiles);
+            tiles[Index(1, 1)].SettlementId = "fantasma";
+            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec));
+        }
+
+        [Test]
+        public void Load_PueblosConIdDuplicado_LanzaExcepcion()
+        {
+            var duplicated = new[]
+            {
+                new SettlementSpec { Id = Cusco, NameKey = "a" },
+                new SettlementSpec { Id = Cusco, NameKey = "b" }
+            };
+            MapSpec spec = NewSpec(out _, settlements: duplicated);
+            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec));
         }
 
         [Test]
@@ -63,17 +128,17 @@ namespace TupacAmaru.Tests.EditMode
             MapSpec spec = NewSpec(out TileSpec[] tiles);
             tiles[Index(1, 1)].Cover = CoverType.Forest;
             tiles[Index(1, 1)].WoodStockQuarters = Fixed4.FromUnits(30).Quarters; // ejemplo de 12_QA TC-MAP-12
-            tiles[Index(2, 1)].Zone = ZoneKind.CityCusco;
+            PaintCusco(tiles, Index(2, 1));
             tiles[Index(2, 1)].DefenseBonus = 2;  // 01_GDD, Fortificación: Cusco +2 (DA-49)
             tiles[Index(4, 2)].Relief = Relief.Hill;
             tiles[Index(4, 2)].DefenseBonus = 3;  // 01_GDD, Fortificación: Sacsayhuamán +3 (DA-49)
 
             MapData map = MapLoader.Load(spec);
 
-            Assert.AreEqual(Fixed4.FromUnits(30), map.Grid.Get(new OffsetCoord(1, 1).ToHex()).WoodStock);
-            Assert.AreEqual(2, map.Grid.Get(new OffsetCoord(2, 1).ToHex()).DefenseBonus);
-            Assert.AreEqual(3, map.Grid.Get(new OffsetCoord(4, 2).ToHex()).DefenseBonus);
-            Assert.AreEqual(0, map.Grid.Get(new OffsetCoord(0, 0).ToHex()).DefenseBonus);
+            Assert.AreEqual(Fixed4.FromUnits(30), map.Grid.Get(Hex(1, 1)).WoodStock);
+            Assert.AreEqual(2, map.Grid.Get(Hex(2, 1)).DefenseBonus);
+            Assert.AreEqual(3, map.Grid.Get(Hex(4, 2)).DefenseBonus);
+            Assert.AreEqual(0, map.Grid.Get(Hex(0, 0)).DefenseBonus);
         }
 
         [Test]
@@ -86,11 +151,11 @@ namespace TupacAmaru.Tests.EditMode
 
             MapData map = MapLoader.Load(spec);
 
-            Tile sheep = map.Grid.Get(new OffsetCoord(0, 0).ToHex());
+            Tile sheep = map.Grid.Get(Hex(0, 0));
             Assert.AreEqual("ovejas", sheep.Resource.Id);
             Assert.AreEqual(Fixed4.FromUnits(12), sheep.Resource.RemainingStock);
-            Assert.AreEqual("tambo", map.Grid.Get(new OffsetCoord(1, 0).ToHex()).Building.DefinitionId);
-            Assert.IsNull(map.Grid.Get(new OffsetCoord(2, 0).ToHex()).Building);
+            Assert.AreEqual("tambo", map.Grid.Get(Hex(1, 0)).Building.DefinitionId);
+            Assert.IsNull(map.Grid.Get(Hex(2, 0)).Building);
         }
 
         [Test]
@@ -102,8 +167,8 @@ namespace TupacAmaru.Tests.EditMode
 
             MapData map = MapLoader.Load(spec);
 
-            Assert.IsTrue(map.Grid.Get(new OffsetCoord(1, 1).ToHex()).RoadMask.Has(0));
-            Assert.IsTrue(map.Grid.Get(new OffsetCoord(2, 1).ToHex()).RoadMask.Has(3));
+            Assert.IsTrue(map.Grid.Get(Hex(1, 1)).RoadMask.Has(0));
+            Assert.IsTrue(map.Grid.Get(Hex(2, 1)).RoadMask.Has(3));
         }
 
         [Test]
@@ -114,28 +179,46 @@ namespace TupacAmaru.Tests.EditMode
 
             MapData map = MapLoader.Load(spec);
 
-            Assert.IsTrue(map.Grid.Get(new OffsetCoord(1, 1).ToHex()).RiverMask.Has(0));
-            Assert.AreEqual(0, map.Grid.Get(new OffsetCoord(2, 1).ToHex()).RiverMask.Bits);
+            Assert.IsTrue(map.Grid.Get(Hex(1, 1)).RiverMask.Has(0));
+            Assert.AreEqual(0, map.Grid.Get(Hex(2, 1)).RiverMask.Bits);
         }
 
         [Test]
-        public void IsDestructible_ZonaDelCusco_EsFalso() // I1, TC-INV-01 (propiedad de la casilla)
+        public void IsDestructible_ZonaDelCusco_EsFalso() // I1, TC-INV-01 (solo la zona del Cusco)
         {
             MapSpec spec = NewSpec(out TileSpec[] tiles);
-            tiles[Index(2, 1)].Zone = ZoneKind.CityCusco;
-            tiles[Index(3, 1)].Zone = ZoneKind.Town;
+            PaintCusco(tiles, Index(2, 1), Index(3, 1));
 
             MapData map = MapLoader.Load(spec);
 
-            Assert.IsFalse(map.Grid.Get(new OffsetCoord(2, 1).ToHex()).IsDestructible);
-            Assert.IsTrue(map.Grid.Get(new OffsetCoord(3, 1).ToHex()).IsDestructible);
-            Assert.IsTrue(map.Grid.Get(new OffsetCoord(0, 0).ToHex()).IsDestructible);
+            Assert.IsFalse(map.Grid.Get(Hex(2, 1)).IsDestructible);
+            Assert.IsFalse(map.Grid.Get(Hex(3, 1)).IsDestructible);
+        }
+
+        [Test]
+        public void IsDestructible_PuebloNoIndestructibleOSinPueblo_EsVerdadero() // TC-INV-01
+        {
+            MapSpec spec = NewSpec(out TileSpec[] tiles);
+            tiles[Index(0, 3)].SettlementId = Tinta;
+            tiles[Index(0, 3)].Zone = ZoneKind.City;
+
+            MapData map = MapLoader.Load(spec);
+
+            Assert.IsTrue(map.Grid.Get(Hex(0, 3)).IsDestructible);
+            Assert.IsTrue(map.Grid.Get(Hex(0, 0)).IsDestructible);
         }
 
         [Test]
         public void Load_CantidadDeCasillasIncorrecta_LanzaExcepcion()
         {
-            var spec = new MapSpec(Width, Height, new TileSpec[3], OffsetCoord.FromHex(HexCoord.Zero));
+            var spec = new MapSpec(Width, Height, new TileSpec[3], OffsetCoord.FromHex(HexCoord.Zero), Settlements());
+            Assert.Throws<ArgumentException>(() => MapLoader.Load(spec));
+        }
+
+        [Test]
+        public void Load_MapaSinTamano_LanzaExcepcion() // MapDefinition nace en 0 × 0
+        {
+            var spec = new MapSpec(0, 0, new TileSpec[0], new OffsetCoord(0, 0), Settlements());
             Assert.Throws<ArgumentException>(() => MapLoader.Load(spec));
         }
 

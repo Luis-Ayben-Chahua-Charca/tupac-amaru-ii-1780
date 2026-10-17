@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TupacAmaru.Domain.Buildings;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Grid;
@@ -15,6 +16,8 @@ namespace TupacAmaru.Domain.Map
         public static MapData Load(MapSpec spec)
         {
             if (spec == null) throw new ArgumentNullException(nameof(spec));
+            if (spec.Width <= 0 || spec.Height <= 0)
+                throw new ArgumentException($"El mapa necesita ancho y alto mayores que cero (tiene {spec.Width} × {spec.Height}).", nameof(spec));
             if (spec.Tiles == null || spec.Tiles.Length != spec.Width * spec.Height)
                 throw new ArgumentException(
                     $"El mapa de {spec.Width} × {spec.Height} necesita {spec.Width * spec.Height} casillas.", nameof(spec));
@@ -24,10 +27,15 @@ namespace TupacAmaru.Domain.Map
                 Apply(grid.Tiles[i], spec.Tiles[i]);
             RoadNetwork.RecomputeAll(grid);
 
-            HexCoord plaza = spec.PlazaDeArmas.ToHex();
-            if (!grid.Contains(plaza))
-                throw new ArgumentException($"La Plaza de Armas {spec.PlazaDeArmas} está fuera del mapa.", nameof(spec));
-            return new MapData(grid, plaza);
+            return new MapData(grid, spec.PlazaDeArmas.ToHex(), BuildSettlements(spec.Settlements));
+        }
+
+        private static List<Settlement> BuildSettlements(SettlementSpec[] specs)
+        {
+            var settlements = new List<Settlement>(specs.Length);
+            foreach (SettlementSpec data in specs)
+                settlements.Add(new Settlement(new SettlementId(data.Id), data.NameKey, data.IsIndestructible));
+            return settlements;
         }
 
         private static void Apply(Tile tile, TileSpec data)
@@ -45,6 +53,7 @@ namespace TupacAmaru.Domain.Map
             tile.Road = data.Road;
             tile.RiverMask = RiverMask.FromBits(data.RiverBits);
             tile.DefenseBonus = data.DefenseBonus;
+            tile.SettlementId = string.IsNullOrEmpty(data.SettlementId) ? (SettlementId?)null : new SettlementId(data.SettlementId);
             tile.Zone = data.Zone;
             tile.Building = string.IsNullOrEmpty(data.BuildingId) ? null : new Building(data.BuildingId);
         }

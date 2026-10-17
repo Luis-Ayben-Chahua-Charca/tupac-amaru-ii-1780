@@ -1,14 +1,13 @@
 namespace TupacAmaru.Domain.Map
 {
     /// <summary>
-    /// Zona de una casilla: pueblo o ciudad (11_TDD §5.2, §5.4). Las zonas de ciudad son
-    /// Tinta (raciones) y el Cusco (objetivo final, indestructible, I1).
+    /// Clase de zona de una casilla: ninguna, pueblo o ciudad. El pueblo concreto lo da
+    /// <c>Tile.SettlementId</c>, no este enum (11_TDD §5.2).
     /// </summary>
     public enum ZoneKind
     {
         None,
         Town,
-        CityTinta,
-        CityCusco
+        City
     }
 }

@@ -4,7 +4,7 @@ namespace TupacAmaru.Domain.Map
 {
     /// <summary>
     /// Descripción completa de un mapa antes de cargarlo: tamaño, casillas fila por fila
-    /// (<c>índice = fila × ancho + columna</c>) y la Plaza de Armas.
+    /// (<c>índice = fila × ancho + columna</c>), la Plaza de Armas y los pueblos.
     /// </summary>
     public sealed class MapSpec
     {
@@ -12,13 +12,15 @@ namespace TupacAmaru.Domain.Map
         public int Height { get; }
         public TileSpec[] Tiles { get; }
         public OffsetCoord PlazaDeArmas { get; }
+        public SettlementSpec[] Settlements { get; }
 
-        public MapSpec(int width, int height, TileSpec[] tiles, OffsetCoord plazaDeArmas)
+        public MapSpec(int width, int height, TileSpec[] tiles, OffsetCoord plazaDeArmas, SettlementSpec[] settlements)
         {
             Width = width;
             Height = height;
             Tiles = tiles;
             PlazaDeArmas = plazaDeArmas;
+            Settlements = settlements ?? new SettlementSpec[0];
         }
     }
 }
