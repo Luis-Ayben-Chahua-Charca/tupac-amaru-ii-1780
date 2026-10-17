@@ -13,6 +13,13 @@ namespace TupacAmaru.Domain.Grid
             Recompute(grid, coord);
         }
 
+        /// <summary>Recalcula la máscara de todas las casillas (al cargar un mapa).</summary>
+        public static void RecomputeAll(MapGrid grid)
+        {
+            for (int i = 0; i < grid.Count; i++)
+                RecomputeTile(grid, grid.Tiles[i]);
+        }
+
         /// <summary>Recalcula la máscara de la casilla y la de sus 6 vecinas dentro del mapa.</summary>
         public static void Recompute(MapGrid grid, HexCoord coord)
         {

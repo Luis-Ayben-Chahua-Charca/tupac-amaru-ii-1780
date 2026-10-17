@@ -1,5 +1,7 @@
 using System;
+using TupacAmaru.Domain.Buildings;
 using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Map;
 
 namespace TupacAmaru.Domain.Grid
 {
@@ -7,7 +9,8 @@ namespace TupacAmaru.Domain.Grid
     /// Casilla por capas (DA-48): terreno, relieve, cobertura, recurso, camino y ríos en aristas.
     /// El "tipo" de casilla es la combinación de capas, no una subclase. No guarda unidades
     /// (una unidad por casilla, I23): las ubica el estado de juego.
-    /// Edificio, obra, zona y pueblo se agregan en la capa de mapa. Ver 11_TDD §5.2.
+    /// Pueblo (<c>SettlementId</c>) y trabajo en bucle (<c>TileWork</c>) llegan en sprints posteriores.
+    /// Ver 11_TDD §5.2.
     /// </summary>
     public sealed class Tile
     {
@@ -46,6 +49,16 @@ namespace TupacAmaru.Domain.Grid
 
         /// <summary>Fortificación (Cusco +2, Sacsayhuamán +3): viene de los datos del mapa.</summary>
         public int DefenseBonus { get; set; }
+
+        public Building Building { get; set; }
+
+        /// <summary>Obra en curso; ocupa la casilla igual que un edificio (TC-MAP-09).</summary>
+        public Construction Construction { get; set; }
+
+        public ZoneKind Zone { get; set; }
+
+        /// <summary>La zona del Cusco nunca se destruye ni se arrasa (I1).</summary>
+        public bool IsDestructible => Zone != ZoneKind.CityCusco;
 
         public Tile(HexCoord coord, string terrain)
         {

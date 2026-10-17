@@ -18,6 +18,14 @@ namespace TupacAmaru.Domain.Grid
             Bits = bits;
         }
 
+        /// <summary>Carga una máscara tal como se pintó (6 bits), sin forzar la simetría.</summary>
+        internal static RiverMask FromBits(int bits)
+        {
+            if (bits < 0 || bits >= (1 << HexDirections.Count))
+                throw new ArgumentOutOfRangeException(nameof(bits), "La máscara de río debe caber en 6 bits.");
+            return new RiverMask(bits);
+        }
+
         public bool Has(int direction)
         {
             HexDirections.Validate(direction);
