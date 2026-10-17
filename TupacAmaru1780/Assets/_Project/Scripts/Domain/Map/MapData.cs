@@ -1,0 +1,77 @@
+using System;
+using System.Collections.Generic;
+using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Grid;
+
+namespace TupacAmaru.Domain.Map
+{
+    /// <summary>
+    /// Mapa del escenario ya cargado: la rejilla, la Plaza de Armas (una sola casilla marcada) y los
+    /// pueblos. La fuente de verdad de las zonas es la casilla (<c>SettlementId</c> y <c>ZoneKind</c>);
+    /// al construirse, <see cref="MapData"/> deriva la zona de cada pueblo (casillas en orden de índice)
+    /// y la destructibilidad de cada casilla. Ver 11_Arquitectura_Tecnica_TDD §5.4.
+    /// </summary>
+    public sealed class MapData
+    {
+        private readonly Dictionary<SettlementId, Settlement> _byId = new Dictionary<SettlementId, Settlement>();
+        private readonly List<Settlement> _settlements = new List<Settlement>();
+
+        public MapGrid Grid { get; }
+
+        /// <summary>Casilla de la Plaza de Armas; que esté dentro de la zona del Cusco lo valida <c>MapValidator</c>.</summary>
+        public HexCoord PlazaDeArmas { get; }
+
+        public IReadOnlyList<Settlement> Settlements => _settlements;
+
+        public MapData(MapGrid grid, HexCoord plazaDeArmas, IEnumerable<Settlement> settlements)
+        {
+            Grid = grid ?? throw new ArgumentNullException(nameof(grid));
+            if (!grid.Contains(plazaDeArmas))
+                throw new ArgumentException($"La Plaza de Armas {plazaDeArmas} está fuera del mapa.", nameof(plazaDeArmas));
+            PlazaDeArmas = plazaDeArmas;
+
+            foreach (Settlement settlement in settlements ?? throw new ArgumentNullException(nameof(settlements)))
+            {
+                if (_byId.ContainsKey(settlement.Id))
+                    throw new ArgumentException($"El pueblo '{settlement.Id}' está repetido.", nameof(settlements));
+                _byId.Add(settlement.Id, settlement);
+                _settlements.Add(settlement);
+            }
+            DeriveFromTiles();
+        }
+
+        public bool TryGetSettlement(SettlementId id, out Settlement settlement) => _byId.TryGetValue(id, out settlement);
+
+        public Settlement GetSettlement(SettlementId id)
+        {
+            if (!_byId.TryGetValue(id, out Settlement settlement))
+                throw new ArgumentException($"No existe el pueblo '{id}'.", nameof(id));
+            return settlement;
+        }
+
+        /// <summary>Verdadero si la casilla existe y pertenece al pueblo indicado.</summary>
+        public bool IsInZone(HexCoord coord, SettlementId settlement) =>
+            Grid.TryGet(coord, out Tile tile) && tile.SettlementId.HasValue && tile.SettlementId.Value == settlement;
+
+        private void DeriveFromTiles()
+        {
+            for (int i = 0; i < Grid.Count; i++)
+            {
+                Tile tile = Grid.Tiles[i];
+                tile.IsDestructible = true;
+                if (!tile.SettlementId.HasValue) continue;
+
+                Settlement settlement = GetSettlementOfTile(tile);
+                settlement.AddToZone(tile.Coord);
+                tile.IsDestructible = !settlement.IsIndestructible;
+            }
+        }
+
+        private Settlement GetSettlementOfTile(Tile tile)
+        {
+            if (!_byId.TryGetValue(tile.SettlementId.Value, out Settlement settlement))
+                throw new ArgumentException($"La casilla {tile.Coord} pertenece al pueblo '{tile.SettlementId.Value}', que no existe.");
+            return settlement;
+        }
+    }
+}
