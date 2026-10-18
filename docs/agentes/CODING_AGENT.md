@@ -64,7 +64,9 @@ dotnet test tools/DomainTests/Tests/TupacAmaru.Domain.Tests.csproj
 ## 6. Flujo por tarea
 
 1. **Una tarea = un Issue.** Léelo (`gh issue view <n>`) junto con su fila de `docs/sprints/sprint-0X.md` y las secciones que cita.
-2. **Plan corto** (5–10 líneas): archivos, tipos públicos con firmas, pruebas `TC-*`, dudas. Si hay una duda de diseño o una `DA-xx` abierta, **pregunta y espera**.
+2. **Plan corto** (5–10 líneas): archivos, tipos públicos con firmas, pruebas `TC-*`, dudas. Si hay una duda de diseño o una `DA-xx` abierta, **pregunta y espera**. En el plan, separa tus decisiones en dos grupos (regla de §7):
+   - **Preguntar antes:** todo lo que se aparta de un documento (otro modelo de datos que el de `11_TDD`, un campo que se omite o se cambia de lugar), recorta o amplía el alcance del Issue, deja algo "para otro Issue", pone un valor por defecto o un número en código, o fija un dato que otro Issue va a usar (ids, claves de texto, semántica de una función compartida).
+   - **Decidir y reportar:** detalles internos que no cambian ningún documento ni contrato público (instancia o estática, setters `internal`, orden interno, cómo divides los commits). Van en la entrega, sin esperar respuesta.
 3. **Trabaja en la rama que el humano ya tiene activa** (`git branch --show-current`). En `develop` o `main`, **detente** y pide la rama `feature/<issue>-<descripcion>`.
 4. **Pruebas → código → `dotnet test` en verde.**
 5. **`git add`** de los archivos de tu tarea, con rutas explícitas y el **reporte** de `AGENTS.md` §3. Los `.meta` de archivos nuevos aún no existen hasta que el humano abra Unity: **dilo** en el reporte (el humano los añade después).
@@ -81,6 +83,7 @@ dotnet test tools/DomainTests/Tests/TupacAmaru.Domain.Tests.csproj
 - Las pruebas existentes fallan **antes** de tu cambio.
 - Necesitas tocar la zona 🔴 o un paquete nuevo.
 - La tarea pide más de ~400 líneas o más de un día de trabajo.
+- Una decisión del grupo **"preguntar antes"** del paso 2 del §6. No la resuelvas con la opción que te parezca mejor marcándola [D]: propón opciones (con tu recomendación) y espera la respuesta del Planificador. Que la decisión quede bien explicada en el reporte final **no** la convierte en "decidir y reportar".
 
 ## 8. Definición de Hecho
 
