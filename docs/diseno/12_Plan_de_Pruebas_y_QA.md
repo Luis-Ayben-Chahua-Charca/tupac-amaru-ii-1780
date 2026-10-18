@@ -131,7 +131,10 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-TURN-05 | Calendario con L = 15 | Hitos en T0, T15, T30, T37 (2,5 × 15 redondeado hacia abajo), T45; último turno 45 | P0 | S2 |
 | TC-TURN-06 | Avisos de las cartas (L = 20) | Aviso en T16 y T18; ninguno en otro turno | P0 | S2 |
 | TC-TURN-07 | Hito ya disparado; repetir el paso 1a del mismo turno o saltar turnos en depuración | No se vuelve a disparar (exactamente una vez) | P0 | S2 |
-| TC-TURN-08 | Cada paso publica sus eventos en el `EventBus` | `TurnStarted`, `StepChanged`, `MilestoneFired`… en orden y con causa | P1 | S2 |
+| TC-TURN-08 | Cada paso publica sus eventos en el `EventBus` (**se cierra en US-08**; la mecánica del bus es TC-BUS-01…03) | `TurnStarted`, `StepChanged`, `MilestoneFired`… en orden y con causa | P1 | S2 |
+| TC-BUS-01 | `EventBus`: publicar un evento con 0, 1 y 2 suscriptores del mismo tipo y de otro tipo | Lo reciben solo los suscritos a ese tipo, en el orden en que se suscribieron; con 0 no falla | P0 | S2 |
+| TC-BUS-02 | Desuscribirse (también durante la entrega de un evento) | No recibe los siguientes; la entrega en curso termina sin error ni saltarse a otros suscriptores | P0 | S2 |
+| TC-BUS-03 | Log de desarrollo activo / inactivo | Activo: un `EventLogEntry` por evento con turno, evento y causa (y paso cuando exista); inactivo: ninguno | P1 | S2 |
 | TC-TURN-09 | T20 **sin** preparación (< 3 posiciones realistas descubiertas) | Carta mostrada; +2 abandono a todas las desplegadas; −1 cupo en los 2 pueblos del asset | P0 | S5 |
 | TC-TURN-10 | T20 **con** preparación (3 descubiertas en T19) | Carta mostrada; **ningún** efecto | P0 | S5 |
 | TC-TURN-11 | T40 con el Cusco sin tomar | Se retiran las 2 unidades con más abandono (empate: menor id) + aviso de refuerzos | P0 | S5 |
@@ -377,7 +380,7 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 
 | Sprint | Casos |
 |---|---|
-| **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-16 · TC-MOV-01 … TC-MOV-13 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11, TC-3D-12, TC-3D-13, TC-3D-14 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-CAM-01 … TC-CAM-06 |
+| **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-16 · TC-MOV-01 … TC-MOV-13 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-BUS-01 … TC-BUS-03 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11, TC-3D-12, TC-3D-13, TC-3D-14 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-CAM-01 … TC-CAM-06 |
 | **S3 — Economía y logística** (15 – 28 oct) | TC-MAP-17 · TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-14 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
 | **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-MOV-14 · TC-COMB-01 … TC-COMB-18 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-12 · TC-REC-05 · TC-AI-10 · TC-3D-02, TC-3D-03 |
 | **S5 — Campaña, finales y entrega** (12 – 30 nov) | TC-3D-15, TC-3D-16 · TC-TURN-09 … TC-TURN-14 · TC-END-01 … TC-END-11 · TC-CTRL-03 · TC-OBJ-01 … TC-OBJ-04 · TC-PROD-06 🟡 · TC-3D-06, TC-3D-07 · TC-INV-04 · SIM-01 … SIM-13 |
