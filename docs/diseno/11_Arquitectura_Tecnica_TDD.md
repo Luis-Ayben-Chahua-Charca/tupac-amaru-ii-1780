@@ -78,7 +78,7 @@ Raíz: `Assets/_Project/Scripts/Domain/` · namespace `TupacAmaru.Domain.<Módul
 | `Territory` | `SettlementControl`, `TerritorySystem` | Control de pueblos Rebelde / Realista / Neutral / Neutral aliado (§6.16) | S4 |
 | `Endings` | `CuscoCaptureRule`, `EndingEvaluator`, `EndingId`, `ArmyDissolvedRule` | Tomar el Cusco (2 vías), 3 finales, final anticipado (§6.15) | S5 |
 | `Objectives` | `ObjectiveState`, `ObjectiveSystem` | Objetivos v2 por fase 🔶 `DA-56` (§6.17) | S5 |
-| `State` | `GameState`, `GameStateHasher`, `InvariantChecker`, `DomainEvent` | Estado completo, hash para pruebas de determinismo, invariantes (§4.4, §9) | S2 |
+| `State` | `GameState`, `GameStateHasher`, `InvariantChecker`, `DomainEvent` (base mínima en **US-07**: `Turn` y `Cause`; **US-08** le agrega `Step`, decisión 17-10) | Estado completo, hash para pruebas de determinismo, invariantes (§4.4, §9) | S2 |
 
 **Sprints (P-03 §1, `10_Plan`):** S2 2–14 oct (rejilla, editor de mapa, movimiento, visión/niebla, turno + calendario, panel de órdenes/clic derecho, cámara) · S3 15–28 oct (recursos, producción/trabajo en bucle, raciones, edificios, objetos, paneles de UI, caballos, arriero) · S4 29 oct–11 nov (combate, IA + visibilidad realista, reclutamiento, territorio, Animator, ocultación, líderes) · S5 12–30 nov (eventos del calendario, finales, objetivos, narrativa, audio, menús, QA, entrega). Hitos: **M1** 14 oct · **M2** 28 oct · **M3** 11 nov · **M4** 22 nov (congelamiento) · **M5** 30 nov.
 
@@ -87,7 +87,7 @@ Raíz: `Assets/_Project/Scripts/Domain/` · namespace `TupacAmaru.Domain.<Módul
 |---|---|---|
 | `GameSession` | `Core.Game` | Crea `GameState` desde `MapDefinition` + `GameBalanceConfig`; recibe órdenes; guarda la semilla y el `CommandLog` |
 | `TurnRunner` | `Core.Turns` | Ejecuta `TurnPipeline` paso a paso y publica cada `DomainEvent` en el `EventBus` (sustituye al `TurnManager` v1) |
-| `EventBus` | `Core.Events` | Publicar/suscribir tipado; log estructurado en desarrollo (§13) |
+| `EventBus` | `Core.Events` | Publicar/suscribir tipado; log estructurado en desarrollo (§13). **`Core/Events` es C# puro** (sin `UnityEngine`; decisión 17-10): compila en Unity y en `tools/DomainTests` (el `.csproj` incluye `Core/Events/**`), y sus pruebas corren con `dotnet test` |
 | `AiRunner` | `Core.Ai` | Llama a `RealistAI` en el paso 4 y reproduce sus acciones con tiempo para la vista |
 | `NarrativeService` | `Core.Narrative` | Resuelve claves de texto (briefings, cartas, finales) y muestra fichas |
 | `EndingPresenter` | `Core.Endings` | Recibe `EndingId` y pide a la vista cinemática (si existe) + ilustración |
@@ -607,7 +607,7 @@ Unity Test Framework · **`tools/DomainTests`** (compila el Dominio como `netsta
 > Las pruebas que solo usan el Dominio viven en `Assets/Tests/EditMode/Domain/` para correr en ambos lados. Si el Dominio necesitara `UnityEngine`, la compilación `netstandard2.1` falla.
 
 ## 13. Logging y depuración
-- Log estructurado del `EventBus` (turno, paso, evento, causa) en desarrollo.
+- Log estructurado del `EventBus` (turno, paso, evento, causa) en desarrollo. **Formato (decisión 17-10):** Core emite un **objeto** `EventLogEntry` (`sealed class` o `readonly struct`: `Turn`, `Step?`, `EventName`, `Cause`) a un sumidero inyectado `Action<EventLogEntry>`; Core no decide cómo se escribe. La Presentación lo formatea y lo manda a `Debug.Log`; las pruebas lo capturan en una lista. Sin `record` (C# 9 sin `IsExternalInit`).
 - **Modo depuración:** avanzar turnos, saltar a un hito (T19, T39, T49, T59), cambiar `turnosPorFase`, revelar el mapa, dar recursos, forzar abandono (solo builds de desarrollo).
 - Registro de partidas para reproducir bugs: **semilla + `CommandLog`** + hash del estado por turno.
 
