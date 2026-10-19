@@ -1,0 +1,165 @@
+using System;
+using System.Collections.Generic;
+using TupacAmaru.Core.Events;
+using TupacAmaru.Data.Map;
+using TupacAmaru.Domain.Grid;
+using TupacAmaru.Domain.Map;
+using TupacAmaru.Domain.State;
+using TupacAmaru.Presentation.Config;
+using TupacAmaru.Presentation.Layout;
+using UnityEngine;
+
+namespace TupacAmaru.Presentation.Views
+{
+    /// <summary>
+    /// Raíz de la vista del mapa: crea por código una casilla (<see cref="TileView"/>, <see cref="RoadView"/>,
+    /// <see cref="RiverView"/>) por cada <see cref="Tile"/> de <see cref="MapData"/> y las mantiene al día
+    /// escuchando <see cref="TileChanged"/>. Solo lee datos y eventos: nunca modifica el estado de juego.
+    /// No necesita prefab de casilla. Ver 11_TDD §6.20.
+    /// </summary>
+    public sealed class MapView : MonoBehaviour
+    {
+        private sealed class Slot
+        {
+            public TileView Tile;
+            public RoadView Road;
+            public RiverView River;
+        }
+
+        [SerializeField] private ReliefVisualSet _reliefSet;
+        [SerializeField] private ReliefHeights _heights;
+        [SerializeField] private GridVisualSettings _settings;
+
+        [Tooltip("Los 5 terrenos (valle, pradera, puna, laguna, ciudad); se buscan por id.")]
+        [SerializeField] private TerrainDefinition[] _terrains = new TerrainDefinition[0];
+
+        private readonly Dictionary<HexCoord, Slot> _slots = new Dictionary<HexCoord, Slot>();
+        private readonly Dictionary<string, TerrainDefinition> _terrainById = new Dictionary<string, TerrainDefinition>();
+
+        private MapData _map;
+        private Transform _tilesRoot;
+        private IDisposable _subscription;
+
+        public HexLayout Layout { get; private set; }
+        public MapData Map => _map;
+        public ReliefHeights Heights => _heights;
+        public GridVisualSettings Settings => _settings;
+
+        /// <summary>Crea la vista de todo el mapa y se suscribe a los cambios de casilla.</summary>
+        public void Build(MapData map, EventBus bus)
+        {
+            if (map == null) throw new ArgumentNullException(nameof(map), "Falta el mapa que dibujar.");
+            if (bus == null) throw new ArgumentNullException(nameof(bus), "Falta el EventBus.");
+            if (_reliefSet == null || _heights == null || _settings == null)
+                throw new InvalidOperationException(
+                    "MapView necesita asignar ReliefVisualSet, ReliefHeights y GridVisualSettings en el Inspector.");
+
+            Clear();
+            _tilesRoot = new GameObject("Tiles").transform;
+            _tilesRoot.SetParent(transform, false);
+            _map = map;
+            Layout = new HexLayout(_settings.HexRadius);
+            IndexTerrains();
+
+            foreach (Tile tile in map.Grid.Tiles)
+                _slots.Add(tile.Coord, CreateSlot(tile));
+            _subscription = bus.Subscribe<TileChanged>(OnTileChanged);
+        }
+
+        public bool TryGetTileView(HexCoord coord, out TileView view)
+        {
+            bool found = _slots.TryGetValue(coord, out Slot slot);
+            view = found ? slot.Tile : null;
+            return found;
+        }
+
+        /// <summary>Punto donde se apoya una unidad o edificio en la casilla.</summary>
+        public Vector3 GetSurfacePoint(HexCoord coord) => _slots[coord].Tile.SurfacePoint;
+
+        private void OnDestroy() => _subscription?.Dispose();
+
+        private Slot CreateSlot(Tile tile)
+        {
+            var tileObject = new GameObject();
+            tileObject.transform.SetParent(_tilesRoot, false);
+            TileView tileView = tileObject.AddComponent<TileView>();
+            tileView.Initialize(tile.Coord, Layout.ToWorld(tile.Coord), _reliefSet, _heights, _settings);
+
+            RoadView road = CreateChild<RoadView>(tileObject.transform, "Road");
+            road.Initialize(Layout, _heights, _settings);
+            RiverView river = CreateChild<RiverView>(tileObject.transform, "River");
+            river.Initialize(Layout, _heights, _settings);
+
+            tileView.Refresh(tile, TerrainOf(tile), TileLayers.Terrain | TileLayers.Relief | TileLayers.Cover);
+            road.Refresh(tile);
+            river.Refresh(tile);
+            return new Slot { Tile = tileView, Road = road, River = river };
+        }
+
+        private static T CreateChild<T>(Transform parent, string childName) where T : Component
+        {
+            var child = new GameObject(childName);
+            child.transform.SetParent(parent, false);
+            return child.AddComponent<T>();
+        }
+
+        private void OnTileChanged(TileChanged change)
+        {
+            if (!_slots.TryGetValue(change.Coord, out Slot slot)) return;
+            Tile tile = _map.Grid.Get(change.Coord);
+
+            if (change.Affects(TileLayers.Terrain | TileLayers.Relief | TileLayers.Cover))
+                slot.Tile.Refresh(tile, TerrainOf(tile), change.Layers);
+
+            // El camino y el río dependen de las vecinas (máscaras y aristas propias): se redibujan juntas.
+            if (change.Affects(TileLayers.Road))
+                ForSelfAndNeighbors(change.Coord, s => s.Road, (view, t) => view.Refresh(t));
+            else if (change.Affects(TileLayers.Relief))
+                slot.Road.Refresh(tile);
+
+            if (change.Affects(TileLayers.River))
+                ForSelfAndNeighbors(change.Coord, s => s.River, (view, t) => view.Refresh(t));
+        }
+
+        private void ForSelfAndNeighbors<TView>(HexCoord coord, Func<Slot, TView> pick, Action<TView, Tile> refresh)
+        {
+            refresh(pick(_slots[coord]), _map.Grid.Get(coord));
+            for (int direction = 0; direction < HexDirections.Count; direction++)
+            {
+                HexCoord neighbor = coord.Neighbor(direction);
+                if (_slots.TryGetValue(neighbor, out Slot slot))
+                    refresh(pick(slot), _map.Grid.Get(neighbor));
+            }
+        }
+
+        private TerrainDefinition TerrainOf(Tile tile)
+        {
+            _terrainById.TryGetValue(tile.Terrain, out TerrainDefinition terrain);
+            return terrain;
+        }
+
+        private void IndexTerrains()
+        {
+            _terrainById.Clear();
+            foreach (TerrainDefinition terrain in _terrains)
+            {
+                if (terrain == null) continue;
+                if (_terrainById.ContainsKey(terrain.Id))
+                    Debug.LogWarning($"MapView: el terreno '{terrain.Id}' está repetido; se usa el primero.", this);
+                else
+                    _terrainById.Add(terrain.Id, terrain);
+            }
+        }
+
+        private void Clear()
+        {
+            _subscription?.Dispose();
+            _subscription = null;
+            _slots.Clear();
+            if (_tilesRoot == null) return;
+            _tilesRoot.SetParent(null);
+            Destroy(_tilesRoot.gameObject);
+            _tilesRoot = null;
+        }
+    }
+}
