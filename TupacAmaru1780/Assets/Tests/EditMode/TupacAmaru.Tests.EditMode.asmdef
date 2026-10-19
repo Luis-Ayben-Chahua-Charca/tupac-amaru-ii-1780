@@ -6,7 +6,8 @@
         "UnityEditor.TestRunner",
         "TupacAmaru.Domain",
         "TupacAmaru.Data",
-        "TupacAmaru.Core"
+        "TupacAmaru.Core",
+        "TupacAmaru.Presentation"
     ],
     "includePlatforms": [
         "Editor"

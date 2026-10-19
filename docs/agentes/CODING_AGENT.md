@@ -59,7 +59,7 @@ dotnet test tools/DomainTests/Tests/TupacAmaru.Domain.Tests.csproj
 - Un tipo por archivo, con su nombre. `readonly struct` para valores pequeños e inmutables; `sealed class` por defecto. Métodos de menos de ~40 líneas. Excepciones con mensaje en español; nada de `catch` vacíos.
 - NUnit **3** (API clásica). Nombre `Metodo_Escenario_ResultadoEsperado`; cita el ID de QA (`// TC-MOV-02`).
 - Primero la prueba que falla, luego el código. Cubre bordes: costo mínimo 0,5, casilla intransitable, presupuesto exacto, recurso en 0, acción de N turnos en T+N−1 y T+N.
-- Las pruebas del Dominio van en `Assets/Tests/EditMode/Domain/` para correr en Unity **y** con `dotnet test`. Excepción en Core: **`Core/Events` es C# puro** (sin `UnityEngine`) y sus pruebas también corren con `dotnet test` (`tools/DomainTests` incluye esa carpeta); el resto de Core sigue siendo "requiere verificación en Unity".
+- Las pruebas del Dominio van en `Assets/Tests/EditMode/Domain/` para correr en Unity **y** con `dotnet test`. Excepción en Core: **`Core/Events` es C# puro** (sin `UnityEngine`) y sus pruebas también corren con `dotnet test` (`tools/DomainTests` incluye esa carpeta); el resto de Core sigue siendo "requiere verificación en Unity". Lo mismo para **`Presentation/Layout`** (geometría pura: `HexLayout`, `TileVisualHash`, `RiverLayout`, `RoadLayout`), con pruebas en `Assets/Tests/EditMode/Presentation/Layout/`.
 
 ## 6. Flujo por tarea
 

@@ -4,7 +4,8 @@
     "references": [
         "TupacAmaru.Domain",
         "TupacAmaru.Data",
-        "TupacAmaru.Core"
+        "TupacAmaru.Core",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -54,7 +54,8 @@
 | ART-T19 | `art(terreno): molle (variante de matorral)` | 1 | P1 |
 | ART-T20 | `art(terreno): faja plana para ríos en colina y montaña` | 1,5 | P1 |
 | ART-T21 | `art(mapa): shader de niebla por posición` (punto de control 18 nov; si no, opción A en ART-T09) | 6 | P1 |
-| **Total P0 + P1** | | **48 h** (P0 28 · P1 20) | ≈ 4,4 h/día hasta el 22 nov |
+| ART-T22 | `art(mapa): variantes de piezas de camino` (opción A; lista en `GridVisualSettings`) | 1,5 | P1 |
+| **Total P0 + P1** | | **49,5 h** (P0 28 · P1 21,5) | ≈ 4,5 h/día hasta el 22 nov |
 
 **P2 (sin Issue hasta que A3 esté cerrado):** herrería improvisada, `lookout`, `gallop`, ilustración de la intimación, cinemáticas CIN-01…03 (`09_Lista_de_Recursos` §9.4, `DA-20`).
 

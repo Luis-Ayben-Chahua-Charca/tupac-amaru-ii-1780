@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80abf7f85e3637046934ee3bda8578f8, type: 3}
+  m_Name: Terrain_Puna
+  m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Map.TerrainDefinition
+  _id: puna
+  _paletteColor: {r: 0.43137255, g: 0.54509807, b: 0.35686275, a: 1}
+  _detailProps:
+  - {fileID: 8344960428782226773, guid: 207bf0e8f2e599d48b204f43ba34acb8, type: 3}
+  - {fileID: 7575575368208559395, guid: 8c4911e09afaa3143a5ffe1201b71dab, type: 3}
+  - {fileID: 8118200533460733651, guid: f1782283f1d328e4a9e77e7ded376aac, type: 3}
+  - {fileID: 890801387466307190, guid: eaa8d122dcaa9ba4d98b8389eaa1e53d, type: 3}
+  - {fileID: 7774747645633094533, guid: 9fc8cd2f02ee2d94d93b181b5ae36fab, type: 3}
+  - {fileID: 6371101531209211198, guid: f55d36de31359324bb4412f1d633eec0, type: 3}
+  _detailAnchorCount: 3
+  _visualPrefab: {fileID: 0}

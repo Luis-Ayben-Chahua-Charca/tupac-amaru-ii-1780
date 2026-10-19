@@ -126,6 +126,9 @@ Blender (modelado, UV a paleta, rig, animación)
   → prueba en escena Sandbox con la cámara de juego
 ```
 
+- **Prefab envoltorio obligatorio (decisión 19-10):** el código y los assets de Data **nunca** apuntan a un `.fbx`; apuntan a un **prefab** (`Prefabs/<categoria>/PF_<nombre>`) que lleva el FBX con **`mat_palette` asignado** (los FBX se importan con `materialImportMode = None`). Cambiar a un modelo más elaborado = cambiar el prefab, sin tocar código. Vale para el kit de terreno (relieves, laguna, río, árboles, detalles), edificios, unidades y props.
+- **Contrato del tinte de tapa:** la tapa es la **ranura 0** y el material usa la propiedad **`_BaseColor`** (URP Lit/Simple Lit con `mat_palette`). Un modelo con otro shader o con textura de tapa propia debe mantener esas dos cosas; si no, se usa la alternativa de `11_TDD` §6.20 (color por vértice o *instancing*).
+
 - **Archivos fuente `.blend`** en `art-source/` en la raíz del repo (**fuera** de `Assets/`, por Git LFS). En `Assets/` solo entra el `.fbx` exportado.
 - **Opcional para humanos:** auto-rig y animaciones base de **Mixamo** (gratuito para uso en juegos; registrar en créditos). El caballo se rigea a mano; **el burro/mula reutiliza el rig del caballo** con otras proporciones [D].
 
@@ -235,6 +238,8 @@ La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: ter
 | Ciudad | Ocre + adobe | — | Suelo de ciudad bajo el kit del Cusco o del pueblo |
 
 - Qué detalles usa cada terreno es un dato **[D]** (no código).
+- **Cuántos `anchor_decor` se llenan por terreno** (`TerrainDefinition.detailAnchorCount`, decisión 19-10, valores iniciales [D] que se ajustan con TC-3D-05, ≤ 150 k triángulos): Valle **2** · Pradera/pajonal **2** · Puna **3** · Ciudad **0** · Laguna **0**. Con bosque, los árboles van en `anchor_tree` aparte (3–4).
+- **Ciudad sin prefab propio todavía:** la casilla de ciudad usa la forma de relieve con la tapa teñida **Ocre** hasta que exista el kit de pueblo/Cusco (ART-T07).
 - **Celda de la tapa [D, revisado por planificación 07-10]:** la tapa apunta a la celda **blanca "Tapa" (fila 2, col 3)**, que ya existe en blanco en la textura de `ART-P01` (§3.3), **no** a Crema: el tinte multiplica el color de la celda, y sobre Crema todos los terrenos saldrían más cálidos y apagados. Así el color final de la tapa es exactamente `TerrainDefinition.paletteColor`.
 - **Dos ranuras de material en cada forma de relieve:** ranura 0 = **tapa**, ranura 1 = **laderas** (ambas con `mat_palette`). `TileView` aplica el `MaterialPropertyBlock` **solo a la ranura 0** (`renderer.SetPropertyBlock(mpb, 0)`); las laderas en gris piedra no se tiñen. En Blender: dos *material slots* (`0_Tapa` y `1_Laderas`) y las caras de la tapa asignadas al primero. **Antes de exportar: `Edit Mode → Mesh → Sort Elements → Material`** (las caras de la tapa deben ir **primero** en la malla): Unity numera las ranuras en el orden en que aparecen las caras, no por el índice del material, y sin ordenar la tapa puede quedar como ranura 1 (hallazgo del 14-10 con `TerrainTintTest`). Esto **cierra la duda** del color de la tapa: una sola malla por relieve, tapa tintable.
 - La laguna **no** se tiñe: lleva sus propias celdas (Azul laguna en la superficie, Gris piedra en los laterales) y un solo material. Sin bisel ni orilla propia, **las lagunas adyacentes se funden** sin piezas extra. Si más adelante se quiere una orilla por arista derivada de las vecinas, queda como **P1 opcional del Sprint 5** (`09` §9.4); hoy no se hace.
@@ -297,7 +302,8 @@ Cada forma de relieve lleva estos `Empty`, con **estos nombres exactos**:
 #### 6.1.4 Caminos procedurales (DA-30)
 - Piezas: **centro + rayo × 2 niveles** → `road_sendero_centro`, `road_sendero_rayo`, `road_real_centro`, `road_real_rayo` (4 mallas en total).
 - Cada casilla con camino calcula su máscara de 6 bits y la vista coloca el centro + un rayo rotado 60°·k por conexión. El **sendero** es tierra estrecha (ocre); el **camino real** es más ancho con bordes de piedra.
-- Entre casillas de distinto relieve el rayo debe seguir la pendiente. Dos opciones, se decide en A1: malla superpuesta con los vértices del extremo ajustados a la altura del vecino, o **URP Decal Projector** proyectado sobre el terreno.
+- Entre casillas de distinto relieve el rayo debe seguir la pendiente. Dos opciones, se decide en **ART-T06 (S5)**: malla superpuesta con los vértices del extremo ajustados a la altura del vecino, o **URP Decal Projector** proyectado sobre el terreno. Hasta entonces el rayo greybox de US-02 sube en recta del centro al borde y puede quedar cortado bajo la loma (limitación conocida).
+- **Variantes de camino (decisión 19-10, ART-T22, P1 S5, opción A):** cada nivel tiene una **lista** de centros y de rayos; `RoadView` elige con `TileVisualHash` (como `ReliefVisualSet`). Piezas por patrón de máscara (curvas y rectas, opción B) y cinta procedural `TerrainDrape` (opción C) quedan en el backlog post-curso (`10_Plan` §11).
 
 #### 6.1.5 Recursos (fauna y cultivos) como props pequeños (DA-51)
 | Recurso | Prop | Nota |
