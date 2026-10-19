@@ -126,6 +126,9 @@ Blender (modelado, UV a paleta, rig, animación)
   → prueba en escena Sandbox con la cámara de juego
 ```
 
+- **Prefab envoltorio obligatorio (decisión 19-10):** el código y los assets de Data **nunca** apuntan a un `.fbx`; apuntan a un **prefab** (`Prefabs/<categoria>/PF_<nombre>`) que lleva el FBX con **`mat_palette` asignado** (los FBX se importan con `materialImportMode = None`). Cambiar a un modelo más elaborado = cambiar el prefab, sin tocar código. Vale para el kit de terreno (relieves, laguna, río, árboles, detalles), edificios, unidades y props.
+- **Contrato del tinte de tapa:** la tapa es la **ranura 0** y el material usa la propiedad **`_BaseColor`** (URP Lit/Simple Lit con `mat_palette`). Un modelo con otro shader o con textura de tapa propia debe mantener esas dos cosas; si no, se usa la alternativa de `11_TDD` §6.20 (color por vértice o *instancing*).
+
 - **Archivos fuente `.blend`** en `art-source/` en la raíz del repo (**fuera** de `Assets/`, por Git LFS). En `Assets/` solo entra el `.fbx` exportado.
 - **Opcional para humanos:** auto-rig y animaciones base de **Mixamo** (gratuito para uso en juegos; registrar en créditos). El caballo se rigea a mano; **el burro/mula reutiliza el rig del caballo** con otras proporciones [D].
 
@@ -299,7 +302,8 @@ Cada forma de relieve lleva estos `Empty`, con **estos nombres exactos**:
 #### 6.1.4 Caminos procedurales (DA-30)
 - Piezas: **centro + rayo × 2 niveles** → `road_sendero_centro`, `road_sendero_rayo`, `road_real_centro`, `road_real_rayo` (4 mallas en total).
 - Cada casilla con camino calcula su máscara de 6 bits y la vista coloca el centro + un rayo rotado 60°·k por conexión. El **sendero** es tierra estrecha (ocre); el **camino real** es más ancho con bordes de piedra.
-- Entre casillas de distinto relieve el rayo debe seguir la pendiente. Dos opciones, se decide en A1: malla superpuesta con los vértices del extremo ajustados a la altura del vecino, o **URP Decal Projector** proyectado sobre el terreno.
+- Entre casillas de distinto relieve el rayo debe seguir la pendiente. Dos opciones, se decide en **ART-T06 (S5)**: malla superpuesta con los vértices del extremo ajustados a la altura del vecino, o **URP Decal Projector** proyectado sobre el terreno. Hasta entonces el rayo greybox de US-02 sube en recta del centro al borde y puede quedar cortado bajo la loma (limitación conocida).
+- **Variantes de camino (decisión 19-10, ART-T22, P1 S5, opción A):** cada nivel tiene una **lista** de centros y de rayos; `RoadView` elige con `TileVisualHash` (como `ReliefVisualSet`). Piezas por patrón de máscara (curvas y rectas, opción B) y cinta procedural `TerrainDrape` (opción C) quedan en el backlog post-curso (`10_Plan` §11).
 
 #### 6.1.5 Recursos (fauna y cultivos) como props pequeños (DA-51)
 | Recurso | Prop | Nota |

@@ -245,4 +245,5 @@ Ideas registradas para seguir el proyecto después del 30 nov (p. ej. para publi
 | Revisión de rendimiento y del aspecto general para publicar (Steam u otra plataforma) | ART-P02, 16-10 | Perfilado, LOD, batching, pulido visual |
 | Malla procedural `TerrainDrape` para ríos y caminos adaptados al relieve (curvas, ríos dentro de casillas) | 15-10 (`07` §6.1.8) | Compartida con los caminos de ART-T06 |
 | Escenarios adicionales con el mismo motor de reglas | 15-10 | `ReliefRules.allowsRiver` y el resto de reglas ya son datos |
+| Caminos por patrón de máscara: piezas de curva 60°/120°, recta de 180° y cruces (13 clases por rotación) en lugar de centro + rayo (opción B) | US-02, 19-10 | Arte: más piezas; código: tabla máscara → pieza. La cinta `TerrainDrape` (opción C) es la fila de arriba |
 
