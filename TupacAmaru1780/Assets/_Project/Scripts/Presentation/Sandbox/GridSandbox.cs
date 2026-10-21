@@ -2,6 +2,9 @@ using TupacAmaru.Core.Events;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Map;
 using TupacAmaru.Domain.State;
+using TupacAmaru.Presentation.CameraRig;
+using TupacAmaru.Presentation.Controllers;
+using TupacAmaru.Presentation.Layout;
 using TupacAmaru.Presentation.Views;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -37,6 +40,10 @@ namespace TupacAmaru.Presentation.Sandbox
         [Tooltip("Cámara con la que se ubican los números; vacía = la de la etiqueta MainCamera.")]
         [SerializeField] private Camera _camera;
 
+        [Header("Cámara RTS y picking (T-01); opcionales")]
+        [SerializeField] private RtsCameraController _cameraController;
+        [SerializeField] private HexPointerInput _pointerInput;
+
         private const string Cause = "prueba del sandbox";
 
         private EventBus _bus;
@@ -53,6 +60,36 @@ namespace TupacAmaru.Presentation.Sandbox
             _mapView.Build(_map, _bus);
             if (_overlay != null) _overlay.Rebuild();
             BuildCoordinateTexts();
+            ConfigureCamera();
+        }
+
+        private void OnDestroy()
+        {
+            if (_pointerInput != null) _pointerInput.HexClicked -= OnHexClicked;
+        }
+
+        // T-01: da a la cámara los límites del mapa y al picking el mapa, la rejilla y las alturas de relieve.
+        private void ConfigureCamera()
+        {
+            if (_cameraController != null)
+            {
+                PlaneBounds bounds = PlaneBounds.FromMap(_mapView.Layout, _map.Grid);
+                var center = new PlanePoint((bounds.MinX + bounds.MaxX) / 2f, (bounds.MinZ + bounds.MaxZ) / 2f);
+                _cameraController.Configure(bounds, center);
+            }
+
+            Camera view = _camera != null ? _camera : Camera.main;
+            if (_pointerInput == null || view == null) return;
+
+            _pointerInput.Configure(_map.Grid, _mapView.Layout, _mapView.Heights, view);
+            _pointerInput.HexClicked += OnHexClicked;
+        }
+
+        // Solo para comprobar el picking (TC-3D-01): la columna y la fila coinciden con los números de la tecla Y.
+        private void OnHexClicked(HexCoord coord, PointerButton button)
+        {
+            OffsetCoord offset = OffsetCoord.FromHex(coord);
+            Debug.Log($"Clic {button} sobre la casilla {offset.Col},{offset.Row} ({_map.Grid.Get(coord).Relief})", this);
         }
 
         private void Update()
