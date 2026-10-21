@@ -424,8 +424,8 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 | TC-CAM-02 | Zoom al mínimo y al máximo; WASD / arrastre hasta los bordes | El zoom no pasa sus límites y la inclinación sigue la curva (más cerca = más baja); la cámara no sale del mapa | P0 | S2 |
 | TC-CAM-03 | Q/E: un paso y seis pasos seguidos | Rota exactamente 60° por paso; tras 6 pasos vuelve a la orientación inicial sin deriva; WASD y picking siguen correctos | P1 | S2 |
 | TC-CAM-04 | Clic en la cima (centro y borde) y en la pared visible de colinas y montañas, con varios zooms y rotaciones | Se selecciona la casilla cuya cima o pared está bajo el cursor (rayo contra la altura de cima por casilla) | P0 | S2 |
-| TC-CAM-05 | Cambiar a proyección ortográfica (alternativa, comparación T-01) | Zoom, paneo y picking siguen funcionando sin tocar código | P2 | S2 |
-| TC-CAM-06 | 🟡 Unidad tapada por una montaña | Se dibuja su silueta (URP *Render Objects*) | P2 | S2 |
+| TC-CAM-05 (fuera de #12) | Cambiar a proyección ortográfica (alternativa, comparación T-01) | Zoom, paneo y picking siguen funcionando sin tocar código | P2 | S2 |
+| TC-CAM-06 (fuera de #12) | 🟡 Unidad tapada por una montaña | Se dibuja su silueta (URP *Render Objects*) | P2 | S2 |
 
 ## 5. Pruebas de soft-lock y simulaciones (bots)
 
