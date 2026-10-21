@@ -131,12 +131,13 @@ Blender (modelado, UV a paleta, rig, animación)
 
 - **Archivos fuente `.blend`** en `art-source/` en la raíz del repo (**fuera** de `Assets/`, por Git LFS). En `Assets/` solo entra el `.fbx` exportado.
 - **Opcional para humanos:** auto-rig y animaciones base de **Mixamo** (gratuito para uso en juegos; registrar en créditos). El caballo se rigea a mano; **el burro/mula reutiliza el rig del caballo** con otras proporciones [D].
+- **Rig humano en `ART-U00` (21-10, [D]):** se usó el **auto-rig de Mixamo sin dedos**, **22 huesos** (se quitaron los 3 huesos hoja sin peso: `HeadTop_End` y los dos `Toe_End`), con nombres `mixamorig:` sin renombrar y avatar *Humanoid* en Unity. Hay **tres FBX**, cada uno con su armadura y sin ninguna animación: `unit_base_a` (hombre A, 1,7 m, piel 2), `unit_base_b` (la misma malla para el realista, piel 1) y `unit_base_mujer` (1,6 m, piel 2); la fuente es `art-source/units/unit_humano_base.blend`. El **socket de la mano** es el punto `Prop` del prefab, que se cuelga de la mano derecha al montar el comunero (`ART-U01`, `ANI-H01/H02`). Si en el juego la mujer debe verse igual de alta, se ajusta la escala del `Visual`, sin remodelar.
 
 ### 5.2 Presupuestos
 
 | Elemento | Triángulos | Huesos | Notas |
 |---|---:|---:|---|
-| Unidad humana | 400–1 000 | ≤ 20 | Una malla base + variantes de vestuario; props de mano aparte |
+| Unidad humana | 400–1 000 | ≤ 20 | Una malla base + variantes de vestuario (carcasas, §6.3); props de mano aparte. **Excepciones [D] de `ART-U00` (21-10):** el auto-rig de Mixamo usa **22 huesos** y el cuerpo de la mujer tiene **~1 090 tris** sin prendas; la escena sigue muy por debajo de su tope (30 unidades × ~1,4 k tris ≈ 42 k) |
 | Prop de mano (herramienta, arma, alforjas) | 20–150 | — | Se engancha a un *socket* de la mano (hueso `hand_R`) o de la espalda |
 | Jinete (caballo + humano) | 1 200–2 000 | ≤ 35 | Caballo con rig propio; el humano va "montado" como hijo (pose `ride`) |
 | Burro/mula con alforjas | 600–1 000 | rig del caballo | Una malla, dos texturas de paleta |
@@ -367,10 +368,11 @@ Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesia
 
 | Capa | Qué se ve | Cómo |
 |---|---|---|
-| Malla base | Comunero (Humano A) · realista (Humano B) | Variantes de la **misma** malla y rig |
+| Malla base | Comunero (Humano A) · realista (Humano B) · variante de mujer (líderes) | Variantes de la **misma** malla y rig |
+| Prendas | Poncho, chullo, chaqueta, chaleco, sombrero… | **Carcasa** (decisión 18-10): malla aparte, algo mayor que el cuerpo, con los pesos del mismo rig, y **una celda de paleta por prenda** (UV colapsada). Lo pegado al cuerpo (pantalón, camisa) puede pintarse por UV en el propio cuerpo, sin tris extra [D]. Cuerpo + prendas ≤ 1 000 tris |
 | Equipamiento | **Prop en la mano**: taclla, lazo, martillo, pico, hacha, lanza, huaraca, mosquete, alforjas; o **equipo de explorador** (manta, soga, morral) | Socket `hand_R` (alforjas: al hombro o en el animal; equipo de explorador: sobre el cuerpo) |
 | Montura / animal | Caballo ensillado (jinete) · burro/mula con alforjas (arriero) | Humano en pose `ride` / animal al lado |
-| Profesión | **Distintivo**: color de faja o chullo + icono | Celda de paleta + icono sobre la unidad al seleccionar |
+| Profesión | **Distintivo**: color de **una prenda** (chaleco, faja, chullo, espuelas… según la unidad) + icono | Celda de paleta + icono sobre la unidad al seleccionar |
 | Bando | Estandarte, anillo (círculo / rombo), color | `ART-U09`, `ART-U10` |
 
 #### 6.3.1 Props de mano (equipamiento)
@@ -388,16 +390,18 @@ Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesia
 | **Equipo de explorador** (P-03) | **Manta oscura** sobre los hombros + **soga** cruzada + **morral** a la cadera; sin arma en la mano | La manta oscura cambia la silueta y el valor del poncho: debe leerse distinto del **lazo** del Pastor y de las **alforjas** a distancia de juego (`ART-U27`) |
 
 #### 6.3.2 Distintivos de profesión [D]
-| Profesión | Faja/chullo (celda de paleta) | Icono |
+| Profesión | Prenda distintiva (celda de paleta) | Icono |
 |---|---|---|
 | Agricultor | Verde valle | Mazorca |
 | Pastor | Crema | Cabeza de llama |
 | Artesano | Marrón tinta | Yunque |
 | Constructor 🟡 | Gris piedra | Pico |
-| Sin profesión | Faja neutra (adobe) | — |
+| Sin profesión | Prenda neutra (adobe) | — |
 | *Formación militar* (solo realistas) | Sin distintivo: se lee por el uniforme (Humano B) | — |
 
-Color **+** icono, nunca solo color. La profesión **no** es el equipamiento: un agricultor con lanza lleva lanza en la mano y faja verde.
+Color **+** icono, nunca solo color. La profesión **no** es el equipamiento: un agricultor con lanza lleva lanza en la mano y su prenda distintiva verde.
+
+**Decisión 18-10:** el distintivo de profesión es el **color de una prenda** (por ejemplo un chaleco, una faja, el chullo o unas espuelas); **qué prenda** concreta se decide al modelar cada unidad (`ART-U01`, `ART-U15`). Lo fijo es el color por profesión de la tabla y el icono. **[D]** Cómo se aplica el color (una pieza por profesión con su celda fija, o una pieza con la celda blanca tintable por `MaterialPropertyBlock`) se resuelve en `ART-U15`.
 
 #### 6.3.3 Caballos, monturas y animales de carga (DA-34)
 | Estado del caballo | Visual |
@@ -510,6 +514,8 @@ Contraste AA en textos; iconos + forma; anillos de selección con forma por band
 
 ## 10. Licencias y origen
 Todo asset propio, libre (CC0/CC-BY con atribución) o con licencia verificada (incluye animaciones de Mixamo si se usan). Registrar en `09_Lista_de_Recursos.md` columna *Origen/Licencia*.
+
+**Créditos pendientes de la pantalla de créditos:** **Mixamo (Adobe)**: auto-rig de las mallas base humanas (`ART-U00`) y, si se usan, las animaciones de `ANI-H01/H02`.
 
 ## 11. Decisiones abiertas
 ~~`DA-06` (estilo)~~ ✅ 3D low-poly · ✅ DA-52 (sin animaciones por terreno) · ✅ DA-54 (código de color territorial, §3.1) · `DA-07` (texto en quechua) · `DA-10` (referencias históricas de vestimenta, prendas de líderes, especies de árboles) · `DA-20` (alcance de cinemáticas: recomendado todas P2).
