@@ -19,4 +19,4 @@ MonoBehaviour:
   _pitchFarDegrees: 60
   _rotationSeconds: 1
   _panSpeed: 5
-  _dragSensitivity: 5
+  _dragSensitivity: 0.001
