@@ -76,8 +76,8 @@
 
 | ID | Recurso | Descripción | Prio | Nivel | Horas est. | Sprint | Estado | Resp. | Origen/Licencia |
 |---|---|---|---|---|---:|---|---|---|---|
-| ART-U00 | Malla base humana A/B + rig | Una malla, dos variantes (A comunero, B realista; proporciones de mujer para Micaela y Tomasa); rig ≤ 20 huesos con socket `hand_R` (o Mixamo) | P0 | 🟢 | 10 | S2 | ⬜ | — | Propio / Mixamo |
-| ART-U01 | Comunero | Poncho, chullo, faja neutra; sin arma fija (el arma es prop) | P0 | 🟢 | 2 | S2 | ⬜ | — | Propio |
+| ART-U00 | Malla base humana A/B + rig | Una malla, dos variantes (A comunero, B realista; proporciones de mujer para Micaela y Tomasa); rig ≤ 20 huesos con socket `hand_R` (o Mixamo). **Hecho (21-10):** 3 FBX (A, B y mujer), auto-rig de Mixamo de 22 huesos, `07` §5.1 | P0 | 🟢 | 10 | S2 | ✅ | — | Propio / Mixamo |
+| ART-U01 | Comunero | Poncho y chullo como **carcasa** sobre la malla base (decisión 18-10), con prenda neutra (adobe); sin arma fija (el arma es prop) | P0 | 🟢 | 2 | S2 | ⬜ | — | Propio |
 | ~~ART-U02~~ | ~~Jinete~~ | **Obsoleto:** el jinete es comunero + caballo ensillado (ART-U12 + ART-U14 + ANI-H09) | — | — | — | — | — | — | — |
 | ~~ART-U03~~ | ~~Explorador~~ | **Obsoleto:** ya no hay tipos fijos de unidad; el explorador es comunero + equipo de explorador (ART-U27, P-03) | — | — | — | — | — | — | — |
 | ART-U04 | Milicia realista | Humano B, chaqueta; mosquete o lanza como prop | P0 | 🟢 | 2 | S4 | ⬜ | — | Propio |
@@ -91,7 +91,7 @@
 | ART-U12 | Caballo + rig | Malla y rig propios (el rig lo reutiliza ART-U16); variante sin ensillar | P0 | 🟢 | 8 | S4 | ⬜ | — | Propio |
 | ART-U13 | Props de herramientas | Taclla, lazo, martillo, pico, hacha (+ alforjas) | P0 | 🟢 | 2.5 | S3 | ⬜ | — | Propio |
 | ART-U14 | Montura + marcador de caballo suelto | Prop de montura (caballo ensillado); icono de herradura del color del dueño, ámbar si hay riesgo de captura; icono de reata ×1/×2 | P0 | 🟢 | 1.5 | S4 | ⬜ | — | Propio |
-| ART-U15 | Distintivos de profesión | Faja/chullo por celda de paleta + icono (mazorca, llama, yunque, pico) (`07` §6.3.2) | P0 | 🟢 | 1.5 | S3 | ⬜ | — | Propio |
+| ART-U15 | Distintivos de profesión | Una **prenda distintiva** por profesión (chaleco, faja, chullo, espuelas…; se elige al modelar cada unidad, decisión 18-10), color por celda de paleta + icono (mazorca, llama, yunque, pico) (`07` §6.3.2) | P0 | 🟢 | 1.5 | S3 | ⬜ | — | Propio |
 | ART-U16 | Burro/mula con alforjas | Una malla, dos texturas de paleta; rig del caballo | P0 | 🟢 | 4 | S4 | ⬜ | — | Propio |
 | ART-U17 | Líder: Túpac Amaru II | Variante de Humano A + prenda distintiva (`DA-10`) + estandarte de líder | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
 | ART-U18 | Líder: Micaela Bastidas | Variante de Humano A (mujer) + prenda distintiva; icono de modo | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
