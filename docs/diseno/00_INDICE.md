@@ -26,6 +26,7 @@
 | 10 | `10_Plan_de_Produccion.md` | Sprints, pista de arte, GitHub Projects, hitos, Gantt, riesgos, recortes | ✅ v2.1 (30-09, plazo 30 nov) |
 | 11 | `11_Arquitectura_Tecnica_TDD.md` | Módulos, datos, sistemas, ocultación, panel de órdenes, invariantes I1–I22 | 🟡 v2.1 |
 | 12 | `12_Plan_de_Pruebas_y_QA.md` | Casos por módulo y por sprint, simulaciones, playtests, checklist histórico | 🟡 v2.1 |
+| 13 | `13_Wireframes_UI.md` | Wireframes en ASCII del HUD, panel de selección, panel de órdenes, paneles de Depósito y producción, menús y final (D-02, decisión 22-10) | 🟡 borrador v0.4 |
 
 **Propuestas (registro de decisiones, `docs/diseno/propuestas/`):** `P-01_Logistica_Profesiones_Equipamiento.md` (✅ cerrada, DA-21…37) · `P-02_Estructura_Partida_Turno_Economia.md` (✅ cerrada, DA-38…55) · `P-03_Ocultacion_Camara_Ordenes_Plazo.md` (✅ aceptada, DA-08 y DA-59…61). Su contenido ya está en 01–12; se conservan como historia de las decisiones. Una idea nueva de diseño se escribe primero como `P-0X` y, al cerrarse, pasa a los documentos.
 
@@ -61,7 +62,7 @@
 | **DA-14** | Contacto institucional y revisión histórica externa | Correo antes de publicar | 01, 04, 12 | Media |
 | **DA-15** | Guardado de partida | Fuera del MVP (🔵 Futuro) | 01, 10, 11 | Baja |
 | **DA-16** | Niveles de dificultad | Uno solo en el MVP | 01, 03 | Baja |
-| **DA-17** | Versión exacta de Unity y UI | Unity 6 LTS (versión = `ProjectVersion.txt`) + uGUI | 11 | Media |
+| **DA-17** | Versión exacta de Unity y UI | Unity 6 LTS (versión = `ProjectVersion.txt`) + uGUI + TextMeshPro ✅ **cerrada (decisión 22-10)** | 11 | Media |
 | **DA-18** | Cancelación de órdenes en curso | Sin reembolso (coherente con `ProductionOrder`) | 01, 11 | Baja |
 | **DA-19** | ¿Un objetivo cumplido por adelantado cuenta? | Sí, se completa al activarse | 12 | Media |
 | **DA-20** | Alcance de las cinemáticas | Todas P2; los finales salen con ilustración | 04, 07, 09, 10 | Media |
@@ -86,14 +87,14 @@
 | DA-38 … DA-55 | Tomar el Cusco, finales, turno, producción, economía, combate, trabajo en bucle, tala, casilla por capas, fortificaciones, Tomasa, fauna, animaciones, escala del mapa, colores de control, refuerzos realistas | `propuestas/P-02` §9 → 01, 02, 03, 07, 11, 12 |
 | DA-59 | Explorador y ocultación (habilidad *Ocultarse*, bosque que oculta, IA con visibilidad propia) | `propuestas/P-03` §2 → 01 §7.5, 03 §6.4, 11 §5.8; detalles 🔶 en playtest (vigía a 2) |
 | DA-60 | Cámara | Perspectiva fija ~55°, FOV 30–35°, rotación 60° (P-03 §3 → 01 §18.6) |
-| DA-61 | Panel de órdenes y clic derecho contextual | Atajos 1–9 en casillas fijas (P-03 §4 → 01 §18.7, 11 §6.22) |
+| DA-61 | Panel de órdenes y clic derecho contextual | **12 casillas fijas + 3 de líder**, atajos `1`–`9`, `0`, `-`, `=` y `F1`–`F3` leídos de `InputAction`s; reasignación al backlog post-curso (P-03 §4 → 01 §18.7, 11 §6.22; **decisión 22-10**) |
 
 ## 4. Documentos que faltan (pendientes de generar)
 
 | Documento | Para qué sirve | Prioridad | Relación |
 |---|---|---|---|
 | **SRS — Especificación de Requisitos** (RF/RNF, trazabilidad) | Formaliza requisitos a partir del GDD; base para pruebas | Alta | 01, 12 |
-| **Wireframes y flujos de UI/UX** (pantallas, prototipo) | Diseña HUD, modales y cierre antes de programar | Alta | 01, 07 |
+| **Wireframes y flujos de UI/UX** (pantallas, prototipo) | Diseña HUD, modales y cierre antes de programar. **En curso:** borrador en `13_Wireframes_UI.md` (D-02, #16, decisión 22-10) | Alta | 01, 07 |
 | **Diseño de la IA realista** (árbol de decisiones, parámetros) | Detalla patrullas, detección y refuerzos | Alta | 02, 03, 11 |
 | **Registro de verificación histórica** (fuentes por dato [B]) | Cierra las verificaciones de `DA-10` | Alta | 05 |
 | **Plan de evaluación educativa** (cuestionario y protocolo) | Da forma a `DA-13` | Media | 12 |

@@ -217,7 +217,7 @@ Filtro que se evalúa **después** de la visión: una unidad oculta dentro del r
 | Carga máxima por unidad | **8** | `rationCapacity` |
 | Consumo *Abastecido* (zona de ciudad o *Maestra de suministros*), de la **reserva** | **0,5**/turno | `suppliedConsumption` |
 | Consumo *Desplegado*, de **su carga** | **1**/turno | `deployedConsumption` |
-| Recarga en el Depósito | a ≤ 1 casilla, hasta 8, de la reserva | `resupplyRange = 1` |
+| Recarga en el Depósito | a ≤ 1 casilla, hasta 8, de la reserva. **Es la acción *Abastecerse* de la unidad (decisión 22-10):** sin costo de movimiento, **1 vez por turno**, no termina el turno de la unidad; reinicia el abandono (§7.2) | `resupplyRange = 1` |
 
 ### 7.2 Abandono
 | Regla | Valor | Campo |
@@ -238,6 +238,8 @@ Filtro que se evalúa **después** de la visión: una unidad oculta dentro del r
 | **Montaña** (relieve) | **0** | **0** |
 | Laguna | intransitable | — |
 Forrajear **siempre** suma +1 al abandono. `armedForageFactor = 0.5`.
+
+**Dónde no se forrajea (decisión 22-10):** **no se forrajea en terreno Ciudad/pueblo ni dentro de una zona de ciudad (Tinta, Cusco)**: ahí la unidad está *Abastecida* y come de la reserva (la tabla de §6.1 ya da «—» a Ciudad/pueblo). La orden *Forrajear* queda **deshabilitada con la razón «En la ciudad se come de la reserva»** (`01` §18.7).
 
 ### 7.4 Reserva inicial (Tinta) y topes
 | Comida | Madera | Metal | Pólvora | Textiles |

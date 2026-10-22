@@ -369,7 +369,7 @@ Reglas de UI: un objetivo principal y, como máximo, uno secundario visibles; lo
 ### 18.1 Controles (PC) 🔶 a validar en pruebas
 | Acción | Entrada |
 |---|---|
-| Seleccionar unidad / casilla | Clic izquierdo |
+| Seleccionar unidad · edificio · casilla con recurso extraíble (**decisión 22-10**) | Clic izquierdo. Solo se seleccionan **unidades, edificios y casillas exploradas con un recurso extraíble** (el bosque cuenta por la madera); el resto de casillas **se consulta con el cursor encima** (tooltip: costo de movimiento y recurso; «No explorado» si no se ha explorado). El picking de la cámara (`HexClicked`) no cambia: solo deja de seleccionar casillas sin nada seleccionable |
 | Acción por defecto (mover / atacar / interactuar / montar) | **Clic derecho contextual** (§18.7); ruta, costo o combate previsualizados antes de confirmar |
 | Orden explícita | Botón del **panel de órdenes** (o su atajo) y luego clic izquierdo en el objetivo (§18.7) |
 | Cancelar orden | `Esc` |
@@ -380,7 +380,7 @@ Reglas de UI: un objetivo principal y, como máximo, uno secundario visibles; lo
 | Objetivos · Correspondencia/diario | `O` · `C` |
 | Pausa / menú · Saltar cinemática | `Esc` |
 
-**Atajos de órdenes (DA-61):** números **1–9** = casillas fijas del panel de órdenes (§18.7). Así no chocan con la cámara (`WASD`, `Q`/`E`) ni con `O` (Objetivos), y cada orden está siempre en el mismo lugar.
+**Atajos de órdenes (DA-61, decisión 22-10):** cada una de las **12 casillas fijas** del panel de órdenes (§18.7) tiene su atajo: **`1` `2` `3` `4` `5` `6` `7` `8` `9` `0` `-` `=`** (teclas físicas, en orden de fila), y las 3 de líder **`F1` `F2` `F3`**. No chocan con la cámara (`WASD`, `Q`/`E`) ni con `G`, `O`, `C`, `Tab`, `Espacio` ni `Esc`, y cada orden está siempre en el mismo lugar. Los atajos se leen de *InputActions* (nunca de teclas fijas en el código). La **pantalla de reasignación de atajos** queda en el backlog post-curso (`10` §11).
 
 **Cámara:** ver §18.6. Sin animaciones distintas por terreno (DA-52): la diferencia se comunica con velocidad, altura del modelo y efectos.
 
@@ -395,18 +395,23 @@ Reglas de UI: un objetivo principal y, como máximo, uno secundario visibles; lo
 | **Créditos** | Equipo, curso, fuentes históricas y recursos de terceros (`09_Lista_de_Recursos`) | 🟢 |
 
 ### 18.3 HUD
+**HUD (decisión 22-10; wireframes en `13_Wireframes_UI.md`):**
 ```text
 ┌──────────────────────────────────────────────────────────────────────┐
-│ Comida ▮ Madera ▮ Metal ▮ Pólvora ▮ Textiles ▮   Fase 1 · T 12/60  [Menú]│
-├──────────────┬───────────────────────────────┬───────────────────────┤
-│ OBJETIVO     │                               │ Panel de selección    │
-│ de la fase   │          MAPA 3D HEX          │ (unidad / casilla /   │
-│ (+ secund.)  │                               │  edificio + acciones) │
-├──────────────┴───────────────────────────────┴───────────────────────┤
-│ Mensajes / avisos / rumores         [Próximo hito: T20]  [Terminar turno]│
+│ Comida ▮ Madera ▮ Metal ▮ Pólvora ▮ Textiles ▮        Turno 12/60 [Menú]│
+│ ┌────────────┐                                          ┌─────────┐  │
+│ │▼ OBJETIVOS │                                          │ ▤ ◁     │  │
+│ │ (fase,     │               MAPA 3D HEX                │mensajes │  │
+│ │  secund.)  │                                          └─────────┘  │
+│ └────────────┘                                                       │
+│        ESTADOS ▢▢▢▢▢                                                 │
+│        [ Panel de selección (unidad / edificio) ][ Órdenes ] [Terminar turno]│
 └──────────────────────────────────────────────────────────────────────┘
 ```
-El **panel de órdenes** (§18.7) ocupa la parte inferior del panel de selección (abajo a la derecha, estilo StarCraft).
+- **Barra superior:** los 5 recursos (la cifra es la **reserva general**) y **`Turno n/60`**, sin la fase. **La fase aparece al pasar el cursor por el turno (tooltip) y al pulsarlo** (calendario con el próximo hito): es un dato educativo y no debe quedar escondido.
+- **Objetivos:** panel **desplegable** a la izquierda. **Mensajes, avisos y rumores:** icono de pergamino desplegable arriba a la derecha.
+- **Panel de selección y panel de órdenes (§18.7):** **abajo en el centro**, estilo StarCraft; **Terminar turno**, abajo a la derecha.
+- **Minimapa:** **no entra ahora** (decisión 22-10): P2 en el Sprint 5 solo si M4 (22 nov) llega a tiempo; si no, al backlog post-curso (`10` §11). Su espacio queda libre o para los objetivos.
 
 ### 18.4 Paneles nuevos requeridos (wireframes, prioridad alta)
 | Panel | Contenido | Nivel |
@@ -414,12 +419,12 @@ El **panel de órdenes** (§18.7) ocupa la parte inferior del panel de selecció
 | **Calendario T/60** | Turno actual, fase, próximo hito y avisos | 🟢 |
 | **Equipamiento de la unidad** | Ranura de equipo, montura, profesión (talento 🟡); equipar/desequipar junto al Depósito | 🟢 |
 | **Inventario del Depósito** | Objetos disponibles y reservados | 🟢 |
-| **Estado de ración y abandono** | Estado (Abastecido/Desplegado/Sin víveres), carga, abandono con aviso antes del límite | 🟢 |
+| **Estado de ración y abandono** | Estado (Abastecido/Desplegado/Sin víveres), carga, abandono con aviso antes del límite. **Decisión 22-10:** barra de **carga** con color por **turnos restantes** (**> 4** amarillo, **3–4** naranja, **1–2** rojo; turnos = carga ÷ consumo actual), acompañada del **número** («3 t») y de un **icono** (accesibilidad, §18.5); el **abandono** se dibuja como **marcas 0–4 pegadas a la barra**, no dentro de ella (son dos magnitudes distintas). Los umbrales son valores de presentación (asset de UI), no de `03` | 🟢 |
 | **Modos de Micaela** | Modo activo, alcance resaltado en el mapa, cambio de modo | 🟢 |
 | **Encargos del Tambo** | Encargo en curso, turnos restantes, retraso por alerta | 🟢 |
 | **Caballos sueltos** | Indicador en el mapa + lista (ubicación, riesgo de captura) | 🟢 |
 | **Cola de producción** | Órdenes por edificio y ranura, "Listo en N turnos"; trabajos en bucle con progreso del ciclo | 🟢 |
-| **Panel de órdenes** | Un botón por acción disponible de la unidad seleccionada, con atajo; deshabilitado con la razón (§18.7) | 🟢 |
+| **Panel de órdenes** | Un botón por acción de la unidad seleccionada en **12 casillas fijas + 3 de líder**, con atajo; deshabilitado con la razón (§18.7, decisión 22-10) | 🟢 |
 
 ### 18.5 Principios de UX
 - **Previsualizar antes de confirmar:** ruta y costo, duración y costo de producción, rendimiento del ciclo, resultado esperado de un combate.
@@ -442,17 +447,19 @@ StarCraft 1 y Age of Empires II son 2D isométricos (sprites); en 3D el mismo as
 | Alternativa | **Ortográfica**: un solo ajuste de la cámara (Cinemachine 3); se compara en T-01. Desventaja: el relieve se ve plano | 🔶 DA-60 |
 
 ### 18.7 Panel de órdenes y clic derecho contextual — 🔶 DA-61
-**Panel de órdenes** (abajo a la derecha, estilo StarCraft): un botón por cada acción **disponible** de la unidad seleccionada, con atajo de teclado:
+**Panel de órdenes** (abajo en el centro, junto al panel de selección, estilo StarCraft; **decisión 22-10**): **12 casillas fijas + 3 de líder**, agrupadas por tipo de acción, cada una con su atajo de teclado. Cada orden va **siempre en el mismo lugar**:
 
-| Atajo | Orden | Atajo | Orden |
-|---|---|---|---|
-| `1` | Mover | `6` | Equipar |
-| `2` | Atacar | `7` | Montar / Desmontar |
-| `3` | Fortificar | `8` | Ocultarse (explorador) · Repartir (arriero) |
-| `4` | Forrajear | `9` | Habilidad de líder |
-| `5` | Trabajar | | |
+| Fila | Casillas (atajo) |
+|---|---|
+| **1 · Movimiento y ataque** | `1` Mover · `2` Atacar (icono distinto si es a distancia o cuerpo a cuerpo) · `3` Fortificar · `4` *Patrullar* (**reservada**, ver abajo) |
+| **2 · Acciones de toda unidad** | `5` Forrajear ⇄ **Abastecerse** · `6` Montar / Desmontar · `7` Equipar material (submenú) · `8` libre (reservada) |
+| **3 · Acciones condicionadas** | `9` Ocultarse (explorador) · `0` Repartir carga (arriero) · `-` Trabajar (el **icono cambia según el trabajo**, solo por variedad visual; la regla es la misma) · `=` *Construir* (**reservada**, 🟡) |
+| **Líder** (solo los líderes la tienen) | `F1` `F2` `F3`: habilidades activables; si no se activan, el slot cambia de icono según su estado y efectos |
 
-- Un botón **deshabilitado** muestra un **tooltip con la razón** (regla de justicia de §11.1).
+- **Casillas reservadas y ocultas** (decisión 22-10): **Patrullar** (4) y **Construir** (`=`) **no se dibujan mientras no existan**. *Patrullar* del jugador **no entra en el MVP** (🟡 Extensión, backlog post-curso en `10` §11): traería reglas nuevas de ración, abandono e interrupción. *Construir* sigue siendo 🟡 (Constructor, §10).
+- **Forrajear ⇄ Abastecerse** (decisión 22-10): **Forrajear** se **deshabilita con la razón «En la ciudad se come de la reserva»** en terreno Ciudad/pueblo y en la zona de ciudad (Tinta, Cusco; regla en `03` §7.3). Cuando la unidad está a **≤ 1 casilla de un Depósito propio** (`resupplyRange`), el slot pasa a ser **Abastecerse** (`UnitActionId.Resupply`): llena la carga hasta 8 desde la **reserva general** y **reinicia el abandono a 0**; **sin costo de movimiento, 1 vez por turno y no termina el turno de la unidad** (`03` §7.1 y §7.2, `11` §6.22).
+- **Equipar material** solo está disponible si la unidad está en rango del Depósito; el submenú agrupa Armas, Trabajo y Formas (`13_Wireframes_UI.md`).
+- Un botón **deshabilitado** muestra un **tooltip con la razón** (regla de justicia de §11.1). Las acciones de la fila 3 se muestran deshabilitadas con su razón cuando la unidad no cumple la condición.
 - **Clic derecho = acción por defecto:** casilla libre → mover; enemigo visible → atacar (si está en rango; si no, acercarse y atacar si alcanza el movimiento, con previsualización); edificio propio → su interacción; caballo suelto → montar. `Esc` cancela.
 - **Orden explícita:** clic en un botón y luego clic izquierdo en el objetivo; enseña las mecánicas y sirve para el tutorial.
 - **Arquitectura:** el Dominio expone `GetAvailableActions(unit)` con un `ValidationResult` por acción; el panel se construye desde esa lista, y el clic derecho y la IA usan la misma validación: una sola fuente de reglas (`11_TDD`).

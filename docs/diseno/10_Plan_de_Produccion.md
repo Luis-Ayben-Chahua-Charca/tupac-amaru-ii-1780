@@ -246,4 +246,7 @@ Ideas registradas para seguir el proyecto después del 30 nov (p. ej. para publi
 | Malla procedural `TerrainDrape` para ríos y caminos adaptados al relieve (curvas, ríos dentro de casillas) | 15-10 (`07` §6.1.8) | Compartida con los caminos de ART-T06 |
 | Escenarios adicionales con el mismo motor de reglas | 15-10 | `ReliefRules.allowsRiver` y el resto de reglas ya son datos |
 | Caminos por patrón de máscara: piezas de curva 60°/120°, recta de 180° y cruces (13 clases por rotación) en lugar de centro + rayo (opción B) | US-02, 19-10 | Arte: más piezas; código: tabla máscara → pieza. La cinta `TerrainDrape` (opción C) es la fila de arriba |
-
+| *Patrullar* del jugador: la unidad camina en bucle entre dos casillas | D-02, decisión 22-10 | 🟡 Extensión. Traería reglas nuevas de ración, abandono e interrupción; casilla reservada y oculta en el panel de órdenes (`01` §18.7) |
+| Pantalla de reasignación de atajos de teclado | D-02, decisión 22-10 | `PerformInteractiveRebinding` + JSON. El panel ya lee `InputAction`s, así que no hay deuda al añadirla (`11` §6.22) |
+| Minimapa del HUD (si no entra en el Sprint 5) | D-02, decisión 22-10 | Solo entra como P2 en S5 si M4 (22 nov) llega a tiempo (`01` §18.3). Requiere cámara o textura extra y lectura de la niebla |
+| Velocidades separadas de movimiento y de combate del turno realista | D-02, decisión 22-10 | Hoy hay una sola opción (normal / rápida / saltar) en Opciones (`01` §18.2) |
