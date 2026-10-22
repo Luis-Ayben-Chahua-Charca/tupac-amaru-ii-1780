@@ -88,9 +88,12 @@ namespace TupacAmaru.Domain.Pathfinding
         /// <summary>
         /// Casillas a las que se llega con un costo total de hasta <paramref name="budget"/> (inclusive), cada una con
         /// su costo mínimo. Excluye el origen, las casillas en las que no se puede terminar y todo lo que queda fuera
-        /// del presupuesto: no hay movimiento parcial. El resultado se reutiliza en la siguiente consulta.
+        /// del presupuesto: no hay movimiento parcial. Con <paramref name="hasFullMovement"/> y la regla
+        /// <c>minOneTileMove</c>, añade además las vecinas transitables que cuestan más que el presupuesto: la unidad
+        /// entra y gasta todo (su costo en la lista es el presupuesto). El resultado se reutiliza en la siguiente consulta.
         /// </summary>
-        public ReachableSet Reachable(HexCoord from, Fixed4 budget, IPathConstraints constraints = null)
+        public ReachableSet Reachable(
+            HexCoord from, Fixed4 budget, IPathConstraints constraints = null, bool hasFullMovement = false)
         {
             if (budget.IsNegative)
                 throw new ArgumentException("El presupuesto de movimiento no puede ser negativo.", nameof(budget));
@@ -114,7 +117,25 @@ namespace TupacAmaru.Domain.Pathfinding
 
                 Expand(node, constraints, default, 0, budget.Quarters);
             }
+
+            if (hasFullMovement && _cost.MinOneTileMove && budget > Fixed4.Zero)
+                AddOverBudgetNeighbors(from, start, budget, constraints);
             return _reachable;
+        }
+
+        // minOneTileMove: con el movimiento completo se puede entrar a una vecina transitable aunque cueste más.
+        private void AddOverBudgetNeighbors(HexCoord from, int start, Fixed4 budget, IPathConstraints constraints)
+        {
+            Tile origin = _grid.Tiles[start];
+            for (int direction = 0; direction < HexDirections.Count; direction++)
+            {
+                HexCoord neighborCoord = from.Neighbor(direction);
+                if (!_grid.TryGetIndex(neighborCoord, out int neighbor) || _reachable.Contains(neighborCoord)) continue;
+                if (!constraints.CanEnter(neighborCoord) || !constraints.CanEndAt(neighborCoord)) continue;
+                if (!_cost.TryGetEnterCost(origin, direction, _grid.Tiles[neighbor], out _)) continue;
+
+                _reachable.Add(neighborCoord, budget);
+            }
         }
 
         // Relaja los vecinos de un nodo. Con goalStep > 0 usa la heurística hacia el destino (A*); con 0, Dijkstra.

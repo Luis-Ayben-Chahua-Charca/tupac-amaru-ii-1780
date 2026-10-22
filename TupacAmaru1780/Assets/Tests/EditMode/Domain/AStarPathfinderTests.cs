@@ -364,6 +364,99 @@ namespace TupacAmaru.Tests.EditMode
             }
         }
 
+        [Test]
+        public void Reachable_MovimientoCompletoJuntoAMontana_PuedeEntrarYQuedaEnCero() // TC-MOV-15
+        {
+            // Movimiento 2 y montaña de costo 3 (03_Balance §6.1): sin la regla nunca podría entrar.
+            MapGrid grid = NewGrid();
+            HexCoord mountain = EastOf(1);
+            grid.Get(mountain).Relief = Relief.Mountain;
+
+            ReachableSet reachable = NewPathfinder(grid).Reachable(
+                Origin, Fixed4.FromUnits(2), hasFullMovement: true);
+
+            Assert.IsTrue(reachable.TryGetCost(mountain, out Fixed4 spent));
+            Assert.AreEqual(Fixed4.FromUnits(2), spent); // gasta todo el movimiento
+        }
+
+        [Test]
+        public void Reachable_MovimientoYaGastado_LaMontanaNoAparece() // TC-MOV-15
+        {
+            MapGrid grid = NewGrid();
+            HexCoord mountain = EastOf(1);
+            grid.Get(mountain).Relief = Relief.Mountain;
+
+            ReachableSet reachable = NewPathfinder(grid).Reachable(
+                Origin, Fixed4.FromUnits(2), hasFullMovement: false);
+
+            Assert.IsFalse(reachable.Contains(mountain));
+        }
+
+        [Test]
+        public void Reachable_ConLaReglaApagada_LaMontanaNoAparece() // minOneTileMove = false
+        {
+            MapGrid grid = NewGrid();
+            HexCoord mountain = EastOf(1);
+            grid.Get(mountain).Relief = Relief.Mountain;
+            var pathfinder = new AStarPathfinder(grid, TestConfigBuilder.NewMovementCost(minOneTileMove: false));
+
+            Assert.IsFalse(pathfinder.Reachable(Origin, Fixed4.FromUnits(2), hasFullMovement: true).Contains(mountain));
+        }
+
+        [Test]
+        public void Reachable_MontanaDeCostoTresConMovimientoTres_EntraNormalmente() // costo dentro del presupuesto: sin regla especial
+        {
+            MapGrid grid = NewGrid();
+            HexCoord mountain = EastOf(1);
+            grid.Get(mountain).Relief = Relief.Mountain;
+
+            ReachableSet reachable = NewPathfinder(grid).Reachable(
+                Origin, Fixed4.FromUnits(3), hasFullMovement: true);
+
+            Assert.IsTrue(reachable.TryGetCost(mountain, out Fixed4 cost));
+            Assert.AreEqual(Fixed4.FromUnits(3), cost);
+        }
+
+        [Test]
+        public void Reachable_MovimientoCompleto_NoSeSaltaLoIntransitableNiLasRestricciones() // TC-MOV-15
+        {
+            MapGrid grid = NewGrid();
+            grid.Get(EastOf(1)).Terrain = TerrainIds.Laguna;
+            HexCoord enemy = Walk(Origin, NorthEast);
+            HexCoord ally = Walk(Origin, SouthEast);
+            grid.Get(enemy).Relief = Relief.Mountain;
+            grid.Get(ally).Relief = Relief.Mountain;
+            var constraints = new TestConstraints();
+            constraints.Blocked.Add(enemy);
+            constraints.CannotEnd.Add(ally);
+
+            ReachableSet reachable = NewPathfinder(grid).Reachable(
+                Origin, Fixed4.FromUnits(2), constraints, hasFullMovement: true);
+
+            Assert.IsFalse(reachable.Contains(EastOf(1))); // laguna
+            Assert.IsFalse(reachable.Contains(enemy));     // enemigo visible
+            Assert.IsFalse(reachable.Contains(ally));      // aliado: no se termina ahí
+        }
+
+        [Test]
+        public void Reachable_MovimientoCompleto_NoLlegaMasAllaDeLaVecinaCara() // gasta todo al entrar
+        {
+            MapGrid grid = NewGrid();
+            HexCoord mountain = EastOf(1);
+            grid.Get(mountain).Relief = Relief.Mountain;
+            // Rodea la montaña de lagunas para que solo se pueda seguir a través de ella.
+            for (int d = 0; d < HexDirections.Count; d++)
+            {
+                HexCoord around = mountain.Neighbor(d);
+                if (around != Origin) grid.Get(around).Terrain = TerrainIds.Laguna;
+            }
+
+            ReachableSet reachable = NewPathfinder(grid).Reachable(
+                Origin, Fixed4.FromUnits(2), hasFullMovement: true);
+
+            Assert.IsFalse(reachable.Contains(EastOf(2)));
+        }
+
         // ---------- ayudas ----------
 
         private static HexCoord[] Copy(IReadOnlyList<HexCoord> steps)

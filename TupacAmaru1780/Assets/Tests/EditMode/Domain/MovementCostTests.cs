@@ -213,8 +213,8 @@ namespace TupacAmaru.Tests.EditMode
             Assert.Throws<ArgumentException>(() => new TerrainRules("x", false, Fixed4.FromQuarters(-1)));
             Assert.Throws<ArgumentOutOfRangeException>(() => new RoadRules(0, 75));
             Assert.Throws<ArgumentOutOfRangeException>(() => new RoadRules(50, 101));
-            Assert.Throws<ArgumentOutOfRangeException>(() => new MovementRules(Fixed4.Zero, Fixed4.One));
-            Assert.Throws<ArgumentException>(() => new MovementRules(Fixed4.Half, Fixed4.FromQuarters(-1)));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new MovementRules(Fixed4.Zero, Fixed4.One, true));
+            Assert.Throws<ArgumentException>(() => new MovementRules(Fixed4.Half, Fixed4.FromQuarters(-1), true));
         }
     }
 }

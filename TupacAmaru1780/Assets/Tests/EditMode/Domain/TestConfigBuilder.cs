@@ -52,16 +52,33 @@ namespace TupacAmaru.Tests.EditMode
         /// <summary>Caminos como porcentaje entero (03_Balance §6.1): real 50, sendero 75.</summary>
         public static RoadRules Roads() => new RoadRules(50, 75);
 
-        /// <summary>Mínimo por casilla 0,5 y recargo de río +1 (03_Balance §6.1).</summary>
-        public static MovementRules Movement() => new MovementRules(Fixed4.Half, Fixed4.One);
+        /// <summary>Mínimo por casilla 0,5 y recargo de río +1 (03_Balance §6.1); minOneTileMove = true (03_Balance §6.2).</summary>
+        public static MovementRules Movement(bool minOneTileMove = true) =>
+            new MovementRules(Fixed4.Half, Fixed4.One, minOneTileMove);
 
         /// <summary>Costo de movimiento con la configuración de 03_Balance §6.1; <paramref name="extraTerrain"/> agrega un terreno de prueba.</summary>
-        public static MovementCost NewMovementCost(TerrainRules extraTerrain = null)
+        public static MovementCost NewMovementCost(TerrainRules extraTerrain = null, bool minOneTileMove = true)
         {
             var terrains = new System.Collections.Generic.List<TerrainRules>(Terrains());
             if (extraTerrain != null) terrains.Add(extraTerrain);
-            return new MovementCost(terrains, Reliefs(), Covers(), Roads(), Movement());
+            return new MovementCost(terrains, Reliefs(), Covers(), Roads(), Movement(minOneTileMove));
         }
+
+        /// <summary>Chacra, Corral y Tambo con su colocación de 03_Balance §7.8.</summary>
+        public static BuildingRules[] Buildings() => new[]
+        {
+            new BuildingRules("chacra",
+                new[] { TerrainIds.Valle },                                                            // 03_Balance §7.8
+                new[] { Relief.Flat },                                                                 // 03_Balance §7.8
+                WorkKind.Harvest),                                                                     // 03_Balance §7.8: maíz = Cosecha
+            new BuildingRules("corral",
+                new[] { TerrainIds.Valle, TerrainIds.Pradera, TerrainIds.Puna, TerrainIds.Ciudad },    // 03_Balance §7.8
+                new[] { Relief.Flat, Relief.Hill },                                                    // 03_Balance §7.8
+                WorkKind.Herd),                                                                        // 03_Balance §7.8: rebaño
+            new BuildingRules("tambo",
+                new[] { TerrainIds.Valle, TerrainIds.Pradera, TerrainIds.Puna, TerrainIds.Ciudad },    // 03_Balance §7.8
+                new[] { Relief.Flat, Relief.Hill })                                                    // 03_Balance §7.8
+        };
 
         /// <summary>Crea el nodo de recurso de una casilla igual que lo haría <c>MapLoader</c>.</summary>
         public static ResourceNode NodeOf(string resourceId) =>

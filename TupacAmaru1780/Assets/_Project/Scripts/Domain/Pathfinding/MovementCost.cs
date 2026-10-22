@@ -28,6 +28,9 @@ namespace TupacAmaru.Domain.Pathfinding
         /// <summary>Costo mínimo de cualquier paso: base de la heurística admisible del A*.</summary>
         public Fixed4 MinMoveCost => _movement.MinMoveCost;
 
+        /// <summary>Si, con el movimiento completo, se puede entrar a una vecina que cuesta más que el movimiento.</summary>
+        public bool MinOneTileMove => _movement.MinOneTileMove;
+
         public MovementCost(
             IEnumerable<TerrainRules> terrains,
             IEnumerable<ReliefRules> reliefs,
