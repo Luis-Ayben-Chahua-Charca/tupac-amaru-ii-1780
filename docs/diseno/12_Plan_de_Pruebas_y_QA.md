@@ -89,7 +89,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-MOV-01 | Mover comunero (mov. 3) por valle plano (costo 1) 3 casillas | Llega; consume 3 | P0 | S2 |
 | TC-MOV-02 | Mover por valle con camino real | Consume 0,5 por casilla | P0 | S2 |
 | TC-MOV-03 | Intentar entrar a laguna | Rechazado con razón | P0 | S2 |
-| TC-MOV-04 | Destino con costo > movimiento restante | Rechazado (o se detiene al límite, según GDD); nunca se supera el presupuesto | P0 | S2 |
+| TC-MOV-04 | Destino con costo > movimiento restante | No aparece en `Reachable` y la orden se rechaza con razón; sin movimiento parcial ni rutas de varios turnos (decisión 21-10); nunca se supera el presupuesto | P0 | S2 |
 | TC-MOV-05 | Montaña + camino real | Costo 1,5 (3 × 0,5) | P1 | S2 |
 | TC-MOV-06 | Valle + colina, sin camino | Costo 2 (1 + 1) | P0 | S2 |
 | TC-MOV-07 | Valle + sendero | Costo 0,75 (−25 %) | P1 | S2 |

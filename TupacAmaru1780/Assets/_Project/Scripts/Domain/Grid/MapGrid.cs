@@ -37,6 +37,9 @@ namespace TupacAmaru.Domain.Grid
 
         public bool Contains(HexCoord coord) => TryIndex(coord, out _);
 
+        /// <summary>Índice de la casilla en <see cref="Tiles"/>; falso si está fuera del rectángulo. Para algoritmos sin asignaciones (A*).</summary>
+        public bool TryGetIndex(HexCoord coord, out int index) => TryIndex(coord, out index);
+
         public bool TryGet(HexCoord coord, out Tile tile)
         {
             if (TryIndex(coord, out int index))
