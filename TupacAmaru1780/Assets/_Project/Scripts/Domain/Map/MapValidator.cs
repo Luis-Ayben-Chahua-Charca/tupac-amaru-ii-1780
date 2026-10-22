@@ -1,0 +1,180 @@
+using System;
+using System.Collections.Generic;
+using TupacAmaru.Domain.Buildings;
+using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Config;
+using TupacAmaru.Domain.Grid;
+
+namespace TupacAmaru.Domain.Map
+{
+    /// <summary>
+    /// Comprueba un mapa cargado y devuelve todos sus errores a la vez, cada uno con su casilla (TC-MAP-11).
+    /// Lo usa el editor de mapa. Comprueba: que exista la Plaza de Armas y esté dentro de la zona del Cusco, camino transitable entre dos
+    /// pueblos, edificios que pasan <see cref="PlacementValidator"/>, <c>RiverMask</c> simétrica y sin aristas hacia
+    /// fuera del mapa (TC-MAP-15) y concordancia entre pueblo y tipo de zona. Ver 11_TDD §5.4.
+    /// </summary>
+    public sealed class MapValidator
+    {
+        private readonly PlacementValidator _placement;
+        private readonly Dictionary<string, BuildingRules> _buildings = new Dictionary<string, BuildingRules>();
+        private readonly Dictionary<string, TerrainRules> _terrains = new Dictionary<string, TerrainRules>();
+
+        public MapValidator(
+            PlacementValidator placement, IEnumerable<BuildingRules> buildings, IEnumerable<TerrainRules> terrains)
+        {
+            _placement = placement ?? throw new ArgumentNullException(nameof(placement));
+            foreach (BuildingRules rules in buildings ?? throw new ArgumentNullException(nameof(buildings)))
+                _buildings[rules.Id] = rules;
+            foreach (TerrainRules rules in terrains ?? throw new ArgumentNullException(nameof(terrains)))
+                _terrains[rules.Id] = rules;
+        }
+
+        /// <param name="routeFrom">Pueblo de origen de la ruta de prueba (Tungasuca).</param>
+        /// <param name="routeTo">Pueblo de destino de la ruta de prueba (el Cusco).</param>
+        /// <param name="plazaSettlement">Pueblo donde debe estar la Plaza de Armas (el Cusco): es un dato distinto de la ruta.</param>
+        public IReadOnlyList<MapIssue> Validate(
+            MapData map, SettlementId routeFrom, SettlementId routeTo, SettlementId plazaSettlement)
+        {
+            if (map == null) throw new ArgumentNullException(nameof(map));
+
+            var issues = new List<MapIssue>();
+            CheckPlaza(map, plazaSettlement, issues);
+            CheckRoute(map, routeFrom, routeTo, issues);
+            for (int i = 0; i < map.Grid.Count; i++)
+            {
+                Tile tile = map.Grid.Tiles[i];
+                CheckZone(tile, issues);
+                CheckBuilding(tile, issues);
+                CheckRiver(map.Grid, tile, issues);
+            }
+            return issues;
+        }
+
+        private static void CheckPlaza(MapData map, SettlementId plazaSettlement, List<MapIssue> issues)
+        {
+            if (!map.PlazaDeArmas.HasValue)
+            {
+                issues.Add(new MapIssue(MapIssueKind.PlazaMissing, null, null, "El mapa no tiene Plaza de Armas."));
+                return;
+            }
+            if (!map.TryGetSettlement(plazaSettlement, out _))
+            {
+                issues.Add(new MapIssue(MapIssueKind.SettlementMissing, null, null,
+                    $"No existe el pueblo '{plazaSettlement}' donde debe estar la Plaza de Armas."));
+                return;
+            }
+
+            HexCoord plaza = map.PlazaDeArmas.Value;
+            if (map.IsInZone(plaza, plazaSettlement)) return;
+            issues.Add(new MapIssue(MapIssueKind.PlazaOutsideCuscoZone, plaza, null,
+                $"La Plaza de Armas {Format(plaza)} debe estar dentro de la zona de '{plazaSettlement}'."));
+        }
+
+        private void CheckRoute(MapData map, SettlementId from, SettlementId to, List<MapIssue> issues)
+        {
+            bool missing = false;
+            foreach (SettlementId id in new[] { from, to })
+            {
+                if (map.TryGetSettlement(id, out _)) continue;
+                issues.Add(new MapIssue(MapIssueKind.SettlementMissing, null, null, $"No existe el pueblo '{id}' en el mapa."));
+                missing = true;
+            }
+            if (missing || HasPassableRoute(map, map.GetSettlement(from), map.GetSettlement(to))) return;
+
+            issues.Add(new MapIssue(MapIssueKind.NoRoute, null, null,
+                $"No hay camino transitable de '{from}' a '{to}': las lagunas lo cortan."));
+        }
+
+        // Búsqueda en anchura sobre las casillas de terreno transitable, desde todas las del pueblo de origen.
+        private bool HasPassableRoute(MapData map, Settlement from, Settlement to)
+        {
+            MapGrid grid = map.Grid;
+            var visited = new bool[grid.Count];
+            var queue = new Queue<int>();
+            foreach (HexCoord coord in from.Zone)
+            {
+                grid.TryGetIndex(coord, out int index);
+                if (!IsPassable(grid.Tiles[index]) || visited[index]) continue;
+                visited[index] = true;
+                queue.Enqueue(index);
+            }
+
+            var target = new HashSet<HexCoord>(to.Zone);
+            while (queue.Count > 0)
+            {
+                Tile tile = grid.Tiles[queue.Dequeue()];
+                if (target.Contains(tile.Coord)) return true;
+                for (int direction = 0; direction < HexDirections.Count; direction++)
+                {
+                    if (!grid.TryGetIndex(tile.Coord.Neighbor(direction), out int neighbor) || visited[neighbor]) continue;
+                    if (!IsPassable(grid.Tiles[neighbor])) continue;
+                    visited[neighbor] = true;
+                    queue.Enqueue(neighbor);
+                }
+            }
+            return false;
+        }
+
+        private bool IsPassable(Tile tile)
+        {
+            if (!_terrains.TryGetValue(tile.Terrain, out TerrainRules rules))
+                throw new ArgumentException($"No hay reglas para el terreno '{tile.Terrain}'.");
+            return !rules.IsImpassable;
+        }
+
+        private static void CheckZone(Tile tile, List<MapIssue> issues)
+        {
+            bool hasSettlement = tile.SettlementId.HasValue;
+            bool hasZone = tile.Zone != ZoneKind.None;
+            if (hasSettlement == hasZone) return;
+
+            string detail = hasSettlement
+                ? $"pertenece al pueblo '{tile.SettlementId.Value}' pero no tiene tipo de zona"
+                : $"tiene zona {tile.Zone} pero no pertenece a ningún pueblo";
+            issues.Add(new MapIssue(MapIssueKind.ZoneInconsistent, tile.Coord, null, $"La casilla {Format(tile.Coord)} {detail}."));
+        }
+
+        private void CheckBuilding(Tile tile, List<MapIssue> issues)
+        {
+            if (tile.Building == null) return;
+
+            string id = tile.Building.DefinitionId;
+            if (!_buildings.TryGetValue(id, out BuildingRules rules))
+            {
+                issues.Add(new MapIssue(MapIssueKind.BuildingWithoutDefinition, tile.Coord, null,
+                    $"El edificio '{id}' de la casilla {Format(tile.Coord)} no tiene definición."));
+                return;
+            }
+
+            // La colocación se valida sobre una copia sin el edificio: si no, siempre saldría "casilla ocupada".
+            var bare = new Tile(tile.Coord, tile.Terrain) { Relief = tile.Relief, Cover = tile.Cover, Resource = tile.Resource };
+            ValidationResult result = _placement.CanPlace(rules, bare);
+            if (result.IsValid) return;
+
+            issues.Add(new MapIssue(MapIssueKind.BuildingNotAllowed, tile.Coord, null,
+                $"El edificio '{id}' no se puede colocar en {Format(tile.Coord)}: {result.ReasonKey}."));
+        }
+
+        private static void CheckRiver(MapGrid grid, Tile tile, List<MapIssue> issues)
+        {
+            for (int direction = 0; direction < HexDirections.Count; direction++)
+            {
+                if (!tile.RiverMask.Has(direction)) continue;
+
+                HexCoord neighbor = tile.Coord.Neighbor(direction);
+                if (!grid.TryGet(neighbor, out Tile other))
+                {
+                    issues.Add(new MapIssue(MapIssueKind.RiverOutsideMap, tile.Coord, null,
+                        $"El río de {Format(tile.Coord)} (arista {direction}) da hacia fuera del mapa."));
+                }
+                else if (!other.RiverMask.Has(HexDirections.Opposite(direction)))
+                {
+                    issues.Add(new MapIssue(MapIssueKind.RiverAsymmetric, tile.Coord, neighbor,
+                        $"El río entre {Format(tile.Coord)} y {Format(neighbor)} no es simétrico: falta el bit en la segunda casilla."));
+                }
+            }
+        }
+
+        private static string Format(HexCoord coord) => OffsetCoord.FromHex(coord).ToString();
+    }
+}

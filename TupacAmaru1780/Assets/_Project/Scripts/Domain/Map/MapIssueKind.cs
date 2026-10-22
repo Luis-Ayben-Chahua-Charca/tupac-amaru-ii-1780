@@ -1,0 +1,33 @@
+namespace TupacAmaru.Domain.Map
+{
+    /// <summary>Tipo de error que informa <see cref="MapValidator"/>.</summary>
+    public enum MapIssueKind
+    {
+        /// <summary>El mapa no tiene Plaza de Armas.</summary>
+        PlazaMissing,
+
+        /// <summary>La Plaza de Armas no está dentro de la zona de ciudad del Cusco.</summary>
+        PlazaOutsideCuscoZone,
+
+        /// <summary>El pueblo de origen o de destino de la ruta no existe en el mapa.</summary>
+        SettlementMissing,
+
+        /// <summary>No hay camino transitable entre los dos pueblos.</summary>
+        NoRoute,
+
+        /// <summary>La casilla tiene un edificio sin definición de reglas.</summary>
+        BuildingWithoutDefinition,
+
+        /// <summary>El edificio no pasa la validación de colocación.</summary>
+        BuildingNotAllowed,
+
+        /// <summary>Una arista con río tiene el bit en una casilla pero no en su vecina.</summary>
+        RiverAsymmetric,
+
+        /// <summary>Una arista con río da hacia fuera del mapa.</summary>
+        RiverOutsideMap,
+
+        /// <summary>El pueblo y el tipo de zona de la casilla no concuerdan.</summary>
+        ZoneInconsistent
+    }
+}
