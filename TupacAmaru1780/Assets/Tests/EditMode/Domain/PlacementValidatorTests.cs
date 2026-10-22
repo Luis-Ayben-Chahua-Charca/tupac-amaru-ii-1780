@@ -38,21 +38,9 @@ namespace TupacAmaru.Tests.EditMode
             new[] { Ciudad, Valle },                         // 03_Balance §7.8
             new[] { Relief.Flat, Relief.Hill });             // 03_Balance §7.8
 
-        private static PlacementValidator NewValidator() => new PlacementValidator(
-            new[]
-            {
-                new TerrainRules(Valle, false),
-                new TerrainRules(Pradera, false),
-                new TerrainRules(Puna, false),
-                new TerrainRules(Laguna, true),          // 03_Balance §7.8: nada en laguna (intransitable)
-                new TerrainRules(Ciudad, false)
-            },
-            new[]
-            {
-                new ReliefRules(Relief.Flat, true),      // 11_TDD §4.1
-                new ReliefRules(Relief.Hill, true),      // 11_TDD §4.1
-                new ReliefRules(Relief.Mountain, false)  // 03_Balance §7.8 / I16: nada en montaña
-            });
+        // Terrenos y relieves de 03_Balance §6.1 y §7.8 (laguna intransitable; montaña sin construcción, I16).
+        private static PlacementValidator NewValidator() =>
+            new PlacementValidator(TestConfigBuilder.Terrains(), TestConfigBuilder.Reliefs());
 
         private static Tile NewTile(string terrain, Relief relief = Relief.Flat) =>
             new Tile(HexCoord.Zero, terrain) { Relief = relief };
