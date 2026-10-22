@@ -22,6 +22,8 @@ namespace TupacAmaru.Data.Map
         [Tooltip("Casillas fila por fila: índice = fila × ancho + columna.")]
         [SerializeField] private TileSpec[] _tiles = new TileSpec[0];
 
+        [Tooltip("Plaza de Armas: una sola casilla, opcional. Sin marcar = el mapa no tiene plaza.")]
+        [SerializeField] private bool _hasPlaza;
         [SerializeField] private int _plazaCol;
         [SerializeField] private int _plazaRow;
 
@@ -33,7 +35,7 @@ namespace TupacAmaru.Data.Map
         public SettlementSpec[] Settlements => _settlements;
 
         public MapSpec ToSpec() =>
-            new MapSpec(_width, _height, _tiles, new OffsetCoord(_plazaCol, _plazaRow), _settlements);
+            new MapSpec(_width, _height, _tiles, _hasPlaza ? new OffsetCoord(_plazaCol, _plazaRow) : (OffsetCoord?)null, _settlements);
 
         /// <param name="resourceRules">Reglas de recurso (de <c>ResourceNodeDefinition.ToRules()</c>).</param>
         public MapData ToMapData(IEnumerable<ResourceRules> resourceRules) => MapLoader.Load(ToSpec(), resourceRules);

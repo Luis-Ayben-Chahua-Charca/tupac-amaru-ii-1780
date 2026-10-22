@@ -11,10 +11,11 @@ namespace TupacAmaru.Domain.Map
         public int Width { get; }
         public int Height { get; }
         public TileSpec[] Tiles { get; }
-        public OffsetCoord PlazaDeArmas { get; }
+        /// <summary>Plaza de Armas: una sola casilla, opcional (<c>null</c> = sin plaza; decisión 22-10).</summary>
+        public OffsetCoord? PlazaDeArmas { get; }
         public SettlementSpec[] Settlements { get; }
 
-        public MapSpec(int width, int height, TileSpec[] tiles, OffsetCoord plazaDeArmas, SettlementSpec[] settlements)
+        public MapSpec(int width, int height, TileSpec[] tiles, OffsetCoord? plazaDeArmas, SettlementSpec[] settlements)
         {
             Width = width;
             Height = height;

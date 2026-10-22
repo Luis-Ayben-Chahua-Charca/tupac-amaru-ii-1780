@@ -186,6 +186,7 @@ Costo de entrar = **terreno base** (si el relieve es plano) + **relieve** + **co
 |---|---|---|
 | Marcha forzada | cuesta **2 raciones** de la carga → **+50 %** de movimiento ese turno (redondeo abajo) | `forcedMarchCost = 2`, `forcedMarchBonus = 0.5` |
 | Sin víveres | **1 casilla** por turno, cualquiera sea su costo (si es transitable) | `starvingMoveTiles = 1` |
+| Movimiento mínimo | con el movimiento completo puede entrar a 1 casilla vecina transitable aunque cueste más; gasta todo (decisión 22-10) | `minOneTileMove = true` |
 | Reclutados en marcha | **+2** de movimiento hacia Tinta (IA) | `recruitMarchBonus = 2` |
 | Reata del Arriero | −1 movimiento | `reataMovePenalty = 1` |
 | Ocupado (trabajo en bucle) | no se mueve ni combate | — |
