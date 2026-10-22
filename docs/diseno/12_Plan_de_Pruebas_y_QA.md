@@ -75,7 +75,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-MAP-08 | Colocar Corral sin rebaño en la casilla | Rechazado con razón (falta recurso requerido) | P0 | S2 |
 | TC-MAP-09 | Colocar un edificio en casilla con edificio u obra | Rechazado con razón | P1 | S2 |
 | TC-MAP-10 | Zonas del mapa | `IsInZone(Cusco)` correcto; hay **una** Plaza de Armas y está dentro de la zona del Cusco | P0 | S2 |
-| TC-MAP-11 | `MapValidator` sobre mapas con errores (sin plaza, dos plazas, edificio inválido, sin ruta Tungasuca → Cusco) | Informa cada error con su casilla; el mapa del escenario pasa sin errores | P0 | S2 |
+| TC-MAP-11 | `MapValidator` sobre mapas con errores (sin plaza, plaza fuera del Cusco, edificio inválido, sin ruta Tungasuca → Cusco; dos plazas es imposible por modelo, decisión 22-10) | Informa cada error con su casilla; el mapa del escenario pasa sin errores | P0 | S2 |
 | TC-MAP-12 | Datos de casilla desde el mapa | Stock de madera (ej. 30) y `DefenseBonus` (Cusco +2, Sacsayhuamán +3) se cargan como se pintaron | P1 | S2 |
 | TC-MAP-13 | Editor de mapa (manual): pintar cada capa con su pincel y deshacer | Solo cambia la capa elegida; `Undo` revierte; los caminos se redibujan al pintar | P1 | S2 |
 | TC-MAP-14 | **Prueba de recorrido** Tungasuca → Cusco con movimiento 2 y 3 (greybox) | Entre **7 y 10 turnos** de marcha por el camino real; si no, se ajusta mapa o movimiento **antes** de meter arte | P0 | S2 |
