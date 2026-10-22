@@ -18,16 +18,19 @@ namespace TupacAmaru.Domain.Map
 
         public MapGrid Grid { get; }
 
-        /// <summary>Casilla de la Plaza de Armas; que esté dentro de la zona del Cusco lo valida <c>MapValidator</c>.</summary>
-        public HexCoord PlazaDeArmas { get; }
+        /// <summary>
+        /// Casilla de la Plaza de Armas: una sola y opcional (<c>null</c> = sin plaza, decisión 22-10). Que exista y que
+        /// esté dentro de la zona del Cusco lo valida <c>MapValidator</c>.
+        /// </summary>
+        public HexCoord? PlazaDeArmas { get; }
 
         public IReadOnlyList<Settlement> Settlements => _settlements;
 
-        public MapData(MapGrid grid, HexCoord plazaDeArmas, IEnumerable<Settlement> settlements)
+        public MapData(MapGrid grid, HexCoord? plazaDeArmas, IEnumerable<Settlement> settlements)
         {
             Grid = grid ?? throw new ArgumentNullException(nameof(grid));
-            if (!grid.Contains(plazaDeArmas))
-                throw new ArgumentException($"La Plaza de Armas {plazaDeArmas} está fuera del mapa.", nameof(plazaDeArmas));
+            if (plazaDeArmas.HasValue && !grid.Contains(plazaDeArmas.Value))
+                throw new ArgumentException($"La Plaza de Armas {plazaDeArmas.Value} está fuera del mapa.", nameof(plazaDeArmas));
             PlazaDeArmas = plazaDeArmas;
 
             foreach (Settlement settlement in settlements ?? throw new ArgumentNullException(nameof(settlements)))

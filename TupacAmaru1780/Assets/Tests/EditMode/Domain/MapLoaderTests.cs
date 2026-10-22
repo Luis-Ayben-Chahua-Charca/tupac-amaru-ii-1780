@@ -68,7 +68,16 @@ namespace TupacAmaru.Tests.EditMode
             MapData map = MapLoader.Load(spec, TestConfigBuilder.Resources());
 
             Assert.AreEqual(Hex(2, 1), map.PlazaDeArmas);
-            Assert.IsTrue(map.IsInZone(map.PlazaDeArmas, new SettlementId(Cusco)));
+            Assert.IsTrue(map.IsInZone(map.PlazaDeArmas.Value, new SettlementId(Cusco)));
+        }
+
+        [Test]
+        public void Load_SinPlazaDeArmas_ElMapaCargaConPlazaNula() // decisión 22-10: la plaza es opcional
+        {
+            MapSpec spec = NewSpec(out TileSpec[] tiles);
+            var withoutPlaza = new MapSpec(Width, Height, tiles, null, spec.Settlements);
+
+            Assert.IsNull(MapLoader.Load(withoutPlaza, TestConfigBuilder.Resources()).PlazaDeArmas);
         }
 
         [Test]

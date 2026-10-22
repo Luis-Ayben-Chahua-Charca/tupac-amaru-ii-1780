@@ -31,7 +31,10 @@ namespace TupacAmaru.Domain.Map
                 Apply(grid.Tiles[i], spec.Tiles[i], resources);
             RoadNetwork.RecomputeAll(grid);
 
-            return new MapData(grid, spec.PlazaDeArmas.ToHex(), BuildSettlements(spec.Settlements));
+            HexCoord? plaza = spec.PlazaDeArmas.HasValue ? spec.PlazaDeArmas.Value.ToHex() : (HexCoord?)null;
+            if (plaza.HasValue && !grid.Contains(plaza.Value))
+                throw new ArgumentException($"La Plaza de Armas {spec.PlazaDeArmas.Value} está fuera del mapa.", nameof(spec));
+            return new MapData(grid, plaza, BuildSettlements(spec.Settlements));
         }
 
         private static Dictionary<string, ResourceRules> IndexResources(IEnumerable<ResourceRules> resourceRules)
