@@ -39,10 +39,11 @@ namespace TupacAmaru.Presentation.EditorTools
             int height,
             OffsetCoord? plaza,
             IReadOnlyDictionary<string, Color> palette,
-            IReadOnlyList<int> hover)
+            IReadOnlyList<int> hover,
+            float fillAlpha)
         {
             for (int i = 0; i < tiles.Length; i++)
-                DrawTile(layout, tiles, width, height, i, palette);
+                DrawTile(layout, tiles, width, height, i, palette, fillAlpha);
             for (int i = 0; i < tiles.Length; i++)
                 DrawLines(layout, tiles, width, height, i);
 
@@ -53,13 +54,15 @@ namespace TupacAmaru.Presentation.EditorTools
         }
 
         private static void DrawTile(
-            HexLayout layout, TileSpec[] tiles, int width, int height, int index, IReadOnlyDictionary<string, Color> palette)
+            HexLayout layout, TileSpec[] tiles, int width, int height, int index, IReadOnlyDictionary<string, Color> palette,
+            float fillAlpha)
         {
             TileSpec tile = tiles[index];
             HexCoord coord = CoordOf(width, index);
             Vector3 center = Center(layout, coord);
 
             Color fill = palette.TryGetValue(tile.Terrain ?? string.Empty, out Color color) ? color : Missing;
+            fill.a = fillAlpha; // translúcido si hay imagen de referencia debajo
             FillHex(layout, coord, center, 1f, fill);
             Outline(layout, coord, 1f, OutlineColor, 1f);
 

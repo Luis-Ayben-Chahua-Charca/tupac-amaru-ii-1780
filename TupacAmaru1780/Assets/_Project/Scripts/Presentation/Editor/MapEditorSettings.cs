@@ -43,7 +43,24 @@ namespace TupacAmaru.Presentation.EditorTools
         [Tooltip("Movimientos con los que se mide la prueba de recorrido, p. ej. 2 y 3.")]
         [SerializeField] private int[] _probeMovements = new int[0];
 
+        [Header("Imagen de referencia (solo editor)")]
+        [Tooltip("Imagen de fondo para calcar el corredor (un mapa histórico o un boceto). No entra al build.")]
+        [SerializeField] private Texture2D _referenceImage;
+
+        [Range(0f, 1f)]
+        [SerializeField] private float _referenceOpacity = 0.5f;
+
+        [Tooltip("Ancho de la imagen en unidades del mundo. 0 = el ancho del mapa.")]
+        [SerializeField] private float _referenceWidth;
+
+        [Tooltip("Desplazamiento (x, z) de la imagen respecto del centro del mapa.")]
+        [SerializeField] private Vector2 _referenceOffset;
+
         public GridVisualSettings GridSettings => _gridSettings;
+        public Texture2D ReferenceImage => _referenceImage;
+        public float ReferenceOpacity => _referenceOpacity;
+        public float ReferenceWidth => _referenceWidth;
+        public Vector2 ReferenceOffset => _referenceOffset;
         public TerrainDefinition[] Terrains => _terrains;
         public ResourceNodeDefinition[] Resources => _resources;
         public BuildingDefinition[] Buildings => _buildings;

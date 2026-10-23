@@ -70,6 +70,7 @@ namespace TupacAmaru.Presentation.EditorTools
         {
             SceneView.duringSceneGui -= OnSceneGui;
             Undo.undoRedoPerformed -= Reload;
+            _referenceDrawer.Dispose();
         }
 
         // ---------- carga ----------
@@ -130,6 +131,7 @@ namespace TupacAmaru.Presentation.EditorTools
                 return;
             }
 
+            DrawScaleNotice();
             _scroll = EditorGUILayout.BeginScrollView(_scroll);
             DrawSize();
             if (!_consistent)
@@ -137,6 +139,8 @@ namespace TupacAmaru.Presentation.EditorTools
                 EditorGUILayout.EndScrollView();
                 return;
             }
+            EditorGUILayout.Space();
+            DrawReferenceSettings();
             EditorGUILayout.Space();
             DrawTools();
             EditorGUILayout.Space();
@@ -333,8 +337,9 @@ namespace TupacAmaru.Presentation.EditorTools
 
             var layout = new HexLayout(_settings.GridSettings.HexRadius);
             HandleInput(layout, view);
-            MapSceneDrawer.Draw(layout, _tiles, _spawns, _spec.Width, _spec.Height, _plaza, _palette, _hover);
-            DrawOverlay($"Editor de mapa: {_spec.Width} × {_spec.Height} casillas · pincel {_tool}");
+            DrawReferenceImage(layout, view);
+            MapSceneDrawer.Draw(layout, _tiles, _spawns, _spec.Width, _spec.Height, _plaza, _palette, _hover, FillAlpha());
+            DrawOverlay($"Mapa a escala libre · {_spec.Width} × {_spec.Height} casillas · pincel {_tool}");
         }
 
         // Por qué no se dibuja el mapa; así la Scene view lo dice en vez de quedarse en blanco.
@@ -363,11 +368,8 @@ namespace TupacAmaru.Presentation.EditorTools
             if (view == null || _spec == null || _spec.Width == 0 || _settings == null || _settings.GridSettings == null) return;
 
             var layout = new HexLayout(_settings.GridSettings.HexRadius);
-            PlanePoint first = layout.ToWorld(new OffsetCoord(0, 0).ToHex());
-            PlanePoint last = layout.ToWorld(new OffsetCoord(_spec.Width - 1, _spec.Height - 1).ToHex());
-            var center = new Vector3((first.X + last.X) / 2f, 0f, (first.Z + last.Z) / 2f);
-            float size = Mathf.Max(Mathf.Abs(last.X - first.X), Mathf.Abs(last.Z - first.Z)) + layout.Radius * 2f;
-            view.LookAt(center, Quaternion.Euler(90f, 0f, 0f), size);
+            Vector2 world = MapWorldSize(layout);
+            view.LookAt(MapCenter(layout), Quaternion.Euler(90f, 0f, 0f), Mathf.Max(world.x, world.y));
         }
 
         private void HandleInput(HexLayout layout, SceneView view)
