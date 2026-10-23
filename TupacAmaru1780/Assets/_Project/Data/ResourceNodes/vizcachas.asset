@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: vizcachas
   m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Map.ResourceNodeDefinition
   _id: vizcachas
+  _nameKey: res.vizcachas
   _workKind: 2
   _stock: 0

@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: maiz
   m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Map.ResourceNodeDefinition
   _id: maiz
+  _nameKey: res.maiz
   _workKind: 0
   _stock: 0

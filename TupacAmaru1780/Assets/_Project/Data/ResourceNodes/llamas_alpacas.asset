@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: llamas_alpacas
   m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Map.ResourceNodeDefinition
   _id: llamas_alpacas
+  _nameKey: res.llamas_alpacas
   _workKind: 1
   _stock: 0

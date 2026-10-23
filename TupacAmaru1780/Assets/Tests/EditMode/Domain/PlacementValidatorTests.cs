@@ -18,7 +18,7 @@ namespace TupacAmaru.Tests.EditMode
 
         private static readonly BuildingRules Chacra = new BuildingRules(
             "chacra",
-            new[] { Valle },                     // 03_Balance §7.8
+            new[] { Valle, Pradera },            // 03_Balance §7.8 (decisión 22-10)
             new[] { Relief.Flat },               // 03_Balance §7.8
             WorkKind.Harvest);                   // 03_Balance §7.8
 
@@ -86,6 +86,36 @@ namespace TupacAmaru.Tests.EditMode
             Tile valle = NewTile(Valle);
             valle.Resource = TestConfigBuilder.NodeOf("maiz");
             Assert.IsTrue(NewValidator().CanPlace(Chacra, valle).IsValid);
+        }
+
+        [Test]
+        public void CanPlace_ChacraEnPraderaConMaiz_EsPermitida() // decisión 22-10: papa y quinua en valles altos y praderas
+        {
+            Tile pradera = NewTile(Pradera);
+            pradera.Resource = TestConfigBuilder.NodeOf("maiz");
+            Assert.IsTrue(NewValidator().CanPlace(Chacra, pradera).IsValid);
+        }
+
+        [TestCase("maiz")]
+        [TestCase("papa")]
+        [TestCase("quinua")]
+        [TestCase("trigo")]
+        public void CanPlace_ChacraConCualquierCultivo_EsPermitida(string crop) // la Chacra pide Cosecha, no un id
+        {
+            Tile valle = NewTile(Valle);
+            valle.Resource = TestConfigBuilder.NodeOf(crop);
+            Assert.IsTrue(NewValidator().CanPlace(Chacra, valle).IsValid, crop);
+        }
+
+        [TestCase("papa")]
+        [TestCase("quinua")]
+        [TestCase("trigo")]
+        public void CanPlace_ChacraEnPunaConCultivo_SigueRechazada(string crop) // TC-MAP-07 no cambia
+        {
+            Tile puna = NewTile(Puna);
+            puna.Resource = TestConfigBuilder.NodeOf(crop);
+            ValidationResult result = NewValidator().CanPlace(Chacra, puna);
+            Assert.AreEqual(PlacementValidator.TerrainNotAllowed, result.ReasonKey);
         }
 
         [Test]

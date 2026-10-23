@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: frutales
   m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Map.ResourceNodeDefinition
   _id: frutales
+  _nameKey: res.frutales
   _workKind: 4
   _stock: 12

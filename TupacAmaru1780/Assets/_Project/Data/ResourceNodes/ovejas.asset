@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: ovejas
   m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Map.ResourceNodeDefinition
   _id: ovejas
+  _nameKey: res.ovejas
   _workKind: 1
   _stock: 0

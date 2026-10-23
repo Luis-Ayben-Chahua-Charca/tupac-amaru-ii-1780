@@ -18,6 +18,9 @@ namespace TupacAmaru.Tests.EditMode
         public static ResourceRules[] Resources() => new[]
         {
             new ResourceRules("maiz", WorkKind.Harvest, Fixed4.Zero),                   // 11_TDD §4.1
+            new ResourceRules("papa", WorkKind.Harvest, Fixed4.Zero),                   // 11_TDD §4.1 (decisión 22-10)
+            new ResourceRules("quinua", WorkKind.Harvest, Fixed4.Zero),                 // 11_TDD §4.1 (decisión 22-10)
+            new ResourceRules("trigo", WorkKind.Harvest, Fixed4.Zero),                  // 11_TDD §4.1 (decisión 22-10)
             new ResourceRules("ovejas", WorkKind.Herd, Fixed4.Zero),                    // 11_TDD §4.1
             new ResourceRules("vacas", WorkKind.Herd, Fixed4.Zero),                     // 11_TDD §4.1
             new ResourceRules("llamas_alpacas", WorkKind.Herd, Fixed4.Zero),            // 11_TDD §4.1
@@ -72,7 +75,7 @@ namespace TupacAmaru.Tests.EditMode
         public static BuildingRules[] Buildings() => new[]
         {
             new BuildingRules("chacra",
-                new[] { TerrainIds.Valle },                                                            // 03_Balance §7.8
+                new[] { TerrainIds.Valle, TerrainIds.Pradera },                                        // 03_Balance §7.8 (decisión 22-10)
                 new[] { Relief.Flat },                                                                 // 03_Balance §7.8
                 WorkKind.Harvest),                                                                     // 03_Balance §7.8: maíz = Cosecha
             new BuildingRules("corral",
