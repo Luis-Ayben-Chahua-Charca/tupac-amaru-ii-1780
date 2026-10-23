@@ -8,7 +8,7 @@ namespace TupacAmaru.Domain.Map
     /// <summary>
     /// Qué capas admite una casilla según su terreno, guiado por datos (decisión 22-10): un terreno con
     /// <c>IsWater</c> solo admite la capa de terreno (relieve plano; sin camino, recurso, cobertura, edificio u obra,
-    /// pueblo o zona, Plaza de Armas ni río en sus aristas). La usan los pinceles del editor y
+    /// pueblo o zona, Plaza de Armas, fortificación ni río en sus aristas). La usan los pinceles del editor y
     /// <see cref="MapValidator"/>. Ver 11_TDD §5.2.
     /// </summary>
     public sealed class TerrainLayerRules
@@ -46,6 +46,7 @@ namespace TupacAmaru.Domain.Map
                 case MapLayer.Building: return "edificio u obra";
                 case MapLayer.Settlement: return "pueblo o zona";
                 case MapLayer.Plaza: return "Plaza de Armas";
+                case MapLayer.Defense: return "fortificación";
                 default: throw new ArgumentOutOfRangeException(nameof(layer), layer, "Capa desconocida.");
             }
         }

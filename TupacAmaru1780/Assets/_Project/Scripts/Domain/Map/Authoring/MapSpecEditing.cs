@@ -81,6 +81,7 @@ namespace TupacAmaru.Domain.Map.Authoring
                 case BrushLayer.Cover: layer = MapLayer.Cover; return brush.Cover != CoverType.None;
                 case BrushLayer.Resource: layer = MapLayer.Resource; return !string.IsNullOrEmpty(brush.ResourceId);
                 case BrushLayer.Road: layer = MapLayer.Road; return brush.Road != RoadLevel.None;
+                case BrushLayer.Defense: layer = MapLayer.Defense; return brush.DefenseBonus != 0;
                 default: layer = default; return false;
             }
         }
@@ -96,6 +97,7 @@ namespace TupacAmaru.Domain.Map.Authoring
                     break;
                 case BrushLayer.Resource: tiles[index].ResourceId = brush.ResourceId; break;
                 case BrushLayer.Road: tiles[index].Road = brush.Road; break;
+                case BrushLayer.Defense: tiles[index].DefenseBonus = brush.DefenseBonus; break;
                 default: throw new ArgumentOutOfRangeException(nameof(brush), "Capa de pincel desconocida.");
             }
         }
@@ -137,6 +139,7 @@ namespace TupacAmaru.Domain.Map.Authoring
                 tiles[index].Zone = ZoneKind.None;
                 result.RemovedSettlements++;
             }
+            if (tiles[index].DefenseBonus != 0) { tiles[index].DefenseBonus = 0; result.RemovedDefenses++; }
             if (plaza.HasValue && plaza.Value.Equals(coord))
             {
                 plaza = null;
