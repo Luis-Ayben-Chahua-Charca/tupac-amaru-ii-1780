@@ -27,14 +27,6 @@ namespace TupacAmaru.Domain.Map
         public const string Horse = "caballo";
         public const string PackAnimal = "animal_carga";
 
-        /// <summary>Todos los ids, en el orden de arriba: unidades, líderes y marcadores. El editor de mapa los ofrece en una lista.</summary>
-        public static readonly string[] All =
-        {
-            Comunero, LineSoldier, Dragoon, SpearAuxiliary, Militia, Lookout,
-            TupacAmaru, Micaela, Tomasa, Pumacahua, Aviles,
-            Horse, PackAnimal
-        };
-
         /// <summary>Verdadero si el id es un marcador (caballo o animal de carga) y no una unidad.</summary>
         public static bool IsMarker(string unitId) => unitId == Horse || unitId == PackAnimal;
     }

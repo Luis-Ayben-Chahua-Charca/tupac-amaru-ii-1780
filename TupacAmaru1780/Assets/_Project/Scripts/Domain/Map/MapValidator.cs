@@ -13,7 +13,7 @@ namespace TupacAmaru.Domain.Map
     /// pueblos, edificios que pasan <see cref="PlacementValidator"/>, <c>RiverMask</c> simétrica y sin aristas hacia
     /// fuera del mapa (TC-MAP-15), ríos solo donde lo permiten el terreno y el relieve (TC-MAP-17) y concordancia entre
     /// pueblo y tipo de zona, cupos no negativos y posiciones iniciales (con id, dentro del mapa, fuera del agua y una
-    /// sola unidad por casilla, I23). Ver 11_TDD §5.4.
+    /// sola unidad por casilla, I23; y, si se da la tabla de bandos, un id que su bando pueda tener). Ver 11_TDD §5.4.
     /// </summary>
     public sealed class MapValidator
     {
@@ -22,13 +22,17 @@ namespace TupacAmaru.Domain.Map
         private readonly Dictionary<string, TerrainRules> _terrains = new Dictionary<string, TerrainRules>();
         private readonly RiverRules _rivers;
         private readonly TerrainLayerRules _layers;
+        private readonly SpawnSideRules _spawnSides;
 
+        /// <param name="spawnSides">Tabla de bando por id; si es <c>null</c> no se comprueba el bando de las posiciones.</param>
         public MapValidator(
             PlacementValidator placement,
             IEnumerable<BuildingRules> buildings,
             IEnumerable<TerrainRules> terrains,
-            RiverRules rivers)
+            RiverRules rivers,
+            SpawnSideRules spawnSides = null)
         {
+            _spawnSides = spawnSides;
             _placement = placement ?? throw new ArgumentNullException(nameof(placement));
             _rivers = rivers ?? throw new ArgumentNullException(nameof(rivers));
             foreach (BuildingRules rules in buildings ?? throw new ArgumentNullException(nameof(buildings)))
@@ -159,6 +163,7 @@ namespace TupacAmaru.Domain.Map
                         $"La posición inicial de la casilla {Format(coord)} no dice qué unidad es."));
                     continue;
                 }
+                if (_spawnSides != null) CheckSpawnSide(spawn, coord, issues);
                 if (!map.Grid.TryGet(coord, out Tile tile))
                 {
                     issues.Add(new MapIssue(MapIssueKind.SpawnOutsideMap, coord, null,
@@ -177,6 +182,22 @@ namespace TupacAmaru.Domain.Map
                 issues.Add(new MapIssue(MapIssueKind.SpawnOverlap, coord, null,
                     $"Hay {unitsAt[coord]} unidades en la casilla {Format(coord)}: solo cabe una por casilla."));
             }
+        }
+
+        private void CheckSpawnSide(SpawnSpec spawn, HexCoord coord, List<MapIssue> issues)
+        {
+            ValidationResult result = _spawnSides.CanSpawn(spawn.Side, spawn.UnitId);
+            if (result.IsValid) return;
+
+            string detail;
+            switch (result.ReasonKey)
+            {
+                case SpawnSideRules.WrongSide: detail = $"no es del bando {(spawn.Side == SpawnSide.Rebel ? "rebelde" : "realista")}"; break;
+                case SpawnSideRules.NotAllowed: detail = "no se coloca como posición inicial (llega por evento)"; break;
+                default: detail = "no está en la tabla de unidades"; break;
+            }
+            issues.Add(new MapIssue(MapIssueKind.SpawnNotAllowed, coord, null,
+                $"La posición inicial '{spawn.UnitId}' {Format(coord)} {detail}."));
         }
 
         private static void CheckZone(Tile tile, List<MapIssue> issues)

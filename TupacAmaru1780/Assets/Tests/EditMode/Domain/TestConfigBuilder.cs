@@ -87,6 +87,27 @@ namespace TupacAmaru.Tests.EditMode
                 new[] { Relief.Flat, Relief.Hill })                                                    // 03_Balance §7.8
         };
 
+        /// <summary>
+        /// Tabla provisional de bando por id de posición inicial (decisión 23-10, hasta US-04): comunero y líderes rebeldes,
+        /// caballo y animal_carga solo rebeldes, tipos de 03_Balance §4.6 y Pumacahua realistas, Avilés sin posición inicial.
+        /// </summary>
+        public static SpawnSideRules SpawnSides() => new SpawnSideRules(new[]
+        {
+            new SpawnUnitRule(UnitIds.Comunero, SpawnSide.Rebel),
+            new SpawnUnitRule(UnitIds.TupacAmaru, SpawnSide.Rebel),
+            new SpawnUnitRule(UnitIds.Micaela, SpawnSide.Rebel),
+            new SpawnUnitRule(UnitIds.Tomasa, SpawnSide.Rebel),
+            new SpawnUnitRule(UnitIds.Horse, SpawnSide.Rebel),
+            new SpawnUnitRule(UnitIds.PackAnimal, SpawnSide.Rebel),
+            new SpawnUnitRule(UnitIds.LineSoldier, SpawnSide.Realist),
+            new SpawnUnitRule(UnitIds.Dragoon, SpawnSide.Realist),
+            new SpawnUnitRule(UnitIds.SpearAuxiliary, SpawnSide.Realist),
+            new SpawnUnitRule(UnitIds.Militia, SpawnSide.Realist),
+            new SpawnUnitRule(UnitIds.Lookout, SpawnSide.Realist),
+            new SpawnUnitRule(UnitIds.Pumacahua, SpawnSide.Realist),
+            new SpawnUnitRule(UnitIds.Aviles, SpawnSide.Realist, false)
+        });
+
         /// <summary>Crea el nodo de recurso de una casilla igual que lo haría <c>MapLoader</c>.</summary>
         public static ResourceNode NodeOf(string resourceId) =>
             Resources().First(rules => rules.Id == resourceId).CreateNode();

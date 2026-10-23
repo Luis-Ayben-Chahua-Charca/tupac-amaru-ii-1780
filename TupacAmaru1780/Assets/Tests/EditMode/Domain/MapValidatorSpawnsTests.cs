@@ -60,7 +60,8 @@ namespace TupacAmaru.Tests.EditMode
                 new PlacementValidator(TestConfigBuilder.Terrains(), TestConfigBuilder.Reliefs()),
                 TestConfigBuilder.Buildings(),
                 TestConfigBuilder.Terrains(),
-                TestConfigBuilder.NewRiverRules());
+                TestConfigBuilder.NewRiverRules(),
+                TestConfigBuilder.SpawnSides());
             MapData map = MapLoader.Load(spec, TestConfigBuilder.Resources());
             return validator.Validate(map, new SettlementId(Tungasuca), new SettlementId(Cusco), new SettlementId(Cusco));
         }
@@ -145,6 +146,56 @@ namespace TupacAmaru.Tests.EditMode
 
             MapIssue issue = Single(issues, MapIssueKind.SpawnOutsideMap);
             Assert.AreEqual(Hex(40, 40), issue.Coord);
+        }
+
+        [Test]
+        public void Validate_DragonRebelde_InformaLaCasillaYElBando() // decisión 23-10
+        {
+            IReadOnlyList<MapIssue> issues = Validate(Rebel(UnitIds.Dragoon, 7, 3));
+
+            MapIssue issue = Single(issues, MapIssueKind.SpawnNotAllowed);
+            Assert.AreEqual(Hex(7, 3), issue.Coord);
+            StringAssert.Contains("rebelde", issue.Message);
+        }
+
+        [Test]
+        public void Validate_ComuneroRealista_Informa()
+        {
+            Single(Validate(Realist(UnitIds.Comunero, 7, 3)), MapIssueKind.SpawnNotAllowed);
+        }
+
+        [Test]
+        public void Validate_CaballoRealista_Informa() // caballo y animal_carga: solo rebeldes
+        {
+            Single(Validate(Realist(UnitIds.Horse, 7, 3)), MapIssueKind.SpawnNotAllowed);
+        }
+
+        [Test]
+        public void Validate_AvilesComoPosicionInicial_Informa() // llega por evento, 03_Balance §10.4
+        {
+            MapIssue issue = Single(Validate(Realist(UnitIds.Aviles, 2, 2)), MapIssueKind.SpawnNotAllowed);
+
+            StringAssert.Contains("evento", issue.Message);
+        }
+
+        [Test]
+        public void Validate_IdFueraDeLaTabla_Informa()
+        {
+            Single(Validate(Rebel("castillo", 7, 3)), MapIssueKind.SpawnNotAllowed);
+        }
+
+        [Test]
+        public void Validate_SinTablaDeBandos_NoComprueba() // el validador acepta no recibir la tabla
+        {
+            var spec = new MapSpec(Width, Height, NewTiles(), new OffsetCoord(2, 2), Towns(), new[] { Rebel(UnitIds.Dragoon, 7, 3) });
+            var validator = new MapValidator(
+                new PlacementValidator(TestConfigBuilder.Terrains(), TestConfigBuilder.Reliefs()),
+                TestConfigBuilder.Buildings(), TestConfigBuilder.Terrains(), TestConfigBuilder.NewRiverRules());
+            MapData map = MapLoader.Load(spec, TestConfigBuilder.Resources());
+
+            IReadOnlyList<MapIssue> issues = validator.Validate(map, new SettlementId(Tungasuca), new SettlementId(Cusco), new SettlementId(Cusco));
+
+            Assert.AreEqual(0, issues.Count);
         }
 
         [Test]

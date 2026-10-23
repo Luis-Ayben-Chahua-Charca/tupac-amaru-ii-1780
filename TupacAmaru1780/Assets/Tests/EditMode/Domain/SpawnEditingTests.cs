@@ -17,6 +17,7 @@ namespace TupacAmaru.Tests.EditMode
         private const int Height = 6;
 
         private static readonly TerrainLayerRules Rules = TestLayerRules.New();
+        private static readonly SpawnSideRules Sides = TestConfigBuilder.SpawnSides();
 
         private static TileSpec[] NewTiles()
         {
@@ -30,7 +31,7 @@ namespace TupacAmaru.Tests.EditMode
         private static SpawnSpec Realist(string unitId, int col, int row) => new SpawnSpec(SpawnSide.Realist, unitId, col, row);
 
         private static ValidationResult Place(SpawnSpec[] spawns, SpawnSpec spawn, out SpawnSpec[] result, TileSpec[] tiles = null) =>
-            SpawnEditing.TryPlace(spawns, tiles ?? NewTiles(), Width, Height, spawn, Rules, out result);
+            SpawnEditing.TryPlace(spawns, tiles ?? NewTiles(), Width, Height, spawn, Rules, Sides, out result);
 
         [Test]
         public void TryPlace_UnidadEnCasillaLibre_LaAgregaAlFinal()
@@ -194,12 +195,24 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         [Test]
-        public void UnitIds_All_TieneLosTrece_IdsFijosSinRepetir() // decisión 23-10 (P1): 6 unidades, 5 líderes, 2 marcadores
+        public void TryPlace_DragonRebelde_EsRechazadoPorBando() // decisión 23-10: un dragón no es rebelde
         {
-            Assert.AreEqual(13, UnitIds.All.Length);
-            CollectionAssert.AllItemsAreUnique(UnitIds.All);
-            CollectionAssert.Contains(UnitIds.All, UnitIds.Horse);
-            CollectionAssert.Contains(UnitIds.All, UnitIds.PackAnimal);
+            ValidationResult result = Place(new SpawnSpec[0], Rebel(UnitIds.Dragoon, 1, 1), out SpawnSpec[] list);
+
+            Assert.AreEqual(SpawnSideRules.WrongSide, result.ReasonKey);
+            Assert.AreEqual(0, list.Length);
+        }
+
+        [Test]
+        public void TryPlace_CaballoRealista_EsRechazadoPorBando() // caballo y animal_carga: solo rebeldes
+        {
+            Assert.AreEqual(SpawnSideRules.WrongSide, Place(new SpawnSpec[0], Realist(UnitIds.Horse, 1, 1), out _).ReasonKey);
+        }
+
+        [Test]
+        public void TryPlace_Aviles_NoEsPosicionInicial() // llega por evento, 03_Balance §10.4
+        {
+            Assert.AreEqual(SpawnSideRules.NotAllowed, Place(new SpawnSpec[0], Realist(UnitIds.Aviles, 1, 1), out _).ReasonKey);
         }
 
         [Test]

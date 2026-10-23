@@ -19,10 +19,11 @@ namespace TupacAmaru.Presentation.EditorTools
         public IReadOnlyList<ResourceRules> ResourceRules { get; }
         public IReadOnlyList<BuildingRules> Buildings { get; }
         public PlacementValidator Placement { get; }
+        public SpawnSideRules SpawnSides { get; }
 
         public MapEditorContext(
             MapValidator validator, RiverRules rivers, TerrainLayerRules layers, IReadOnlyList<ResourceRules> resourceRules,
-            IReadOnlyList<BuildingRules> buildings, PlacementValidator placement)
+            IReadOnlyList<BuildingRules> buildings, PlacementValidator placement, SpawnSideRules spawnSides)
         {
             Validator = validator;
             Rivers = rivers;
@@ -30,6 +31,7 @@ namespace TupacAmaru.Presentation.EditorTools
             ResourceRules = resourceRules;
             Buildings = buildings;
             Placement = placement;
+            SpawnSides = spawnSides;
         }
     }
 }

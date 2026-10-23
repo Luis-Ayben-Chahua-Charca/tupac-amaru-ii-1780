@@ -103,11 +103,14 @@ namespace TupacAmaru.Presentation.EditorTools
         private void DrawSpawnTool()
         {
             _spawnSide = (SpawnSide)EditorGUILayout.EnumPopup("Bando", _spawnSide);
-            _unitIndex = Mathf.Clamp(EditorGUILayout.Popup("Unidad, líder o marcador", _unitIndex, UnitIds.All), 0, UnitIds.All.Length - 1);
+            string[] ids = SpawnUnitIds();
+            using (new EditorGUI.DisabledScope(ids.Length == 0))
+                _unitIndex = Mathf.Clamp(EditorGUILayout.Popup("Unidad, líder o marcador", _unitIndex, ids), 0, Mathf.Max(0, ids.Length - 1));
             _eraseSpawn = EditorGUILayout.Toggle("Borrar posiciones de la casilla", _eraseSpawn);
             EditorGUILayout.HelpBox(
                 $"{_spawns.Length} posición(es) inicial(es). Una unidad por casilla; el caballo y el animal de carga pueden " +
-                "compartirla. El agua no admite posiciones. La guarnición de un pueblo se deriva de las realistas en su zona.",
+                "compartirla. El agua no admite posiciones. Cada bando ve solo sus ids (tabla provisional en MapEditorSettings). " +
+                "La guarnición de un pueblo se deriva de las realistas en su zona.",
                 MessageType.None);
         }
 
@@ -208,6 +211,10 @@ namespace TupacAmaru.Presentation.EditorTools
             return result.IsValid;
         }
 
+        // Ids que el bando elegido puede colocar, según la tabla provisional de MapEditorSettings.
+        private string[] SpawnUnitIds() =>
+            EnsureContext() ? _context.SpawnSides.AllowedIds(_spawnSide).ToArray() : new string[0];
+
         private void PaintSpawn(OffsetCoord offset)
         {
             if (!EnsureContext()) return;
@@ -219,8 +226,15 @@ namespace TupacAmaru.Presentation.EditorTools
                 return;
             }
 
-            var spawn = new SpawnSpec(_spawnSide, UnitIds.All[_unitIndex], offset.Col, offset.Row);
-            ValidationResult result = SpawnEditing.TryPlace(_spawns, _tiles, _spec.Width, _spec.Height, spawn, _context.Layers, out list);
+            string[] ids = SpawnUnitIds();
+            if (ids.Length == 0)
+            {
+                SetStatus("Ese bando no tiene ids que colocar: revisa la tabla de MapEditorSettings.", MessageType.Warning);
+                return;
+            }
+            var spawn = new SpawnSpec(_spawnSide, ids[Mathf.Clamp(_unitIndex, 0, ids.Length - 1)], offset.Col, offset.Row);
+            ValidationResult result = SpawnEditing.TryPlace(
+                _spawns, _tiles, _spec.Width, _spec.Height, spawn, _context.Layers, _context.SpawnSides, out list);
             if (result.IsValid) WriteSpawns(list);
             else SetStatus($"No se puede colocar '{spawn.UnitId}': {Describe(result.ReasonKey)}", MessageType.Warning);
         }

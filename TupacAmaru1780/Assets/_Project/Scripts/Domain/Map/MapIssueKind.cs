@@ -42,6 +42,8 @@ namespace TupacAmaru.Domain.Map
         /// <summary>Una posición inicial cae fuera del mapa.</summary>
         SpawnOutsideMap,
         /// <summary>Dos o más unidades empiezan en la misma casilla (I23); los marcadores no cuentan.</summary>
-        SpawnOverlap
+        SpawnOverlap,
+        /// <summary>Una posición inicial usa un id que su bando no puede tener o que no se coloca al inicio.</summary>
+        SpawnNotAllowed
     }
 }

@@ -591,6 +591,9 @@ namespace TupacAmaru.Presentation.EditorTools
                 case SettlementEditing.Overlap: return "esa casilla ya es zona de otro pueblo: borra su zona antes.";
                 case SpawnEditing.IdEmpty: return "falta elegir la unidad.";
                 case SpawnEditing.OutsideMap: return "esa casilla está fuera del mapa.";
+                case SpawnSideRules.WrongSide: return "ese id es del otro bando.";
+                case SpawnSideRules.NotAllowed: return "ese id no se coloca como posición inicial (llega por evento).";
+                case SpawnSideRules.UnknownUnit: return "ese id no está en la tabla de unidades.";
                 case SpawnEditing.Occupied: return "ya hay una unidad en esa casilla (solo caben junto a ella el caballo y el animal de carga).";
                 case BuildingEditing.Unknown: return "ese edificio no tiene definición.";
                 case PlacementValidator.TileOccupied: return "la casilla ya tiene un edificio u obra: bórralo antes.";

@@ -9,7 +9,8 @@ namespace TupacAmaru.Domain.Map.Authoring
     /// Funciones puras del editor de mapa para las posiciones iniciales (<see cref="SpawnSpec"/>): colocar y quitar.
     /// Una casilla admite una sola unidad (invariante I23, sin distinguir bando); los marcadores (caballo y
     /// animal de carga, <see cref="UnitIds.IsMarker"/>) no cuentan y pueden compartir casilla con una unidad o entre
-    /// sí (decisión 23-10). No se coloca nada fuera del mapa ni sobre agua. La ventana solo las llama.
+    /// sí (decisión 23-10). No se coloca nada fuera del mapa ni sobre agua, ni un id que el bando no puede tener
+    /// (<see cref="SpawnSideRules"/>). La ventana solo las llama.
     /// </summary>
     public static class SpawnEditing
     {
@@ -25,12 +26,15 @@ namespace TupacAmaru.Domain.Map.Authoring
         /// </summary>
         public static ValidationResult TryPlace(
             SpawnSpec[] spawns, TileSpec[] tiles, int width, int height, SpawnSpec spawn, TerrainLayerRules rules,
-            out SpawnSpec[] result)
+            SpawnSideRules sides, out SpawnSpec[] result)
         {
             result = spawns;
             if (string.IsNullOrEmpty(spawn.UnitId)) return ValidationResult.Fail(IdEmpty);
             if (spawn.Col < 0 || spawn.Col >= width || spawn.Row < 0 || spawn.Row >= height)
                 return ValidationResult.Fail(OutsideMap);
+
+            ValidationResult side = sides.CanSpawn(spawn.Side, spawn.UnitId);
+            if (!side.IsValid) return side;
 
             ValidationResult allowed = rules.CanHold(tiles[spawn.Row * width + spawn.Col].Terrain, MapLayer.Spawn);
             if (!allowed.IsValid) return allowed;
