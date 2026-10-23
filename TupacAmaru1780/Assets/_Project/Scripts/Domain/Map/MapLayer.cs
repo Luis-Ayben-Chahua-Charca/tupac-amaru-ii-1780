@@ -13,6 +13,7 @@ namespace TupacAmaru.Domain.Map
         Building,
         Settlement,
         Plaza,
-        Defense
+        Defense,
+        Spawn
     }
 }

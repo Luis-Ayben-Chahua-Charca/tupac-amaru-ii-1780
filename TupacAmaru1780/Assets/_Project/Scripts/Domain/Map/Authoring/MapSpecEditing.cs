@@ -187,7 +187,8 @@ namespace TupacAmaru.Domain.Map.Authoring
 
         /// <summary>
         /// Cambia el tamaño del mapa conservando las casillas por columna y fila; las nuevas se rellenan con
-        /// <paramref name="fillTerrain"/>. La Plaza de Armas se conserva si sigue dentro; si no, se quita.
+        /// <paramref name="fillTerrain"/>. La Plaza de Armas y las posiciones iniciales se conservan si siguen dentro;
+        /// si no, se quitan.
         /// </summary>
         public static MapSpec Resize(MapSpec spec, int newWidth, int newHeight, string fillTerrain)
         {
@@ -212,7 +213,11 @@ namespace TupacAmaru.Domain.Map.Authoring
 
             OffsetCoord? plaza = spec.PlazaDeArmas;
             if (plaza.HasValue && !TryIndex(newWidth, newHeight, plaza.Value, out _)) plaza = null;
-            return new MapSpec(newWidth, newHeight, tiles, plaza, spec.Settlements);
+            var spawns = new List<SpawnSpec>(spec.Spawns.Length);
+            foreach (SpawnSpec spawn in spec.Spawns)
+                if (TryIndex(newWidth, newHeight, spawn.Position, out _)) spawns.Add(spawn);
+
+            return new MapSpec(newWidth, newHeight, tiles, plaza, spec.Settlements, spawns.ToArray());
         }
 
         private static bool TryIndex(int width, int height, OffsetCoord coord, out int index)
