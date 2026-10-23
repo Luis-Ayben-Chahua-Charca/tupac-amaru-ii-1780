@@ -34,7 +34,7 @@ namespace TupacAmaru.Domain.Map
             HexCoord? plaza = spec.PlazaDeArmas.HasValue ? spec.PlazaDeArmas.Value.ToHex() : (HexCoord?)null;
             if (plaza.HasValue && !grid.Contains(plaza.Value))
                 throw new ArgumentException($"La Plaza de Armas {spec.PlazaDeArmas.Value} está fuera del mapa.", nameof(spec));
-            return new MapData(grid, plaza, BuildSettlements(spec.Settlements));
+            return new MapData(grid, plaza, BuildSettlements(spec.Settlements), spec.Spawns);
         }
 
         private static Dictionary<string, ResourceRules> IndexResources(IEnumerable<ResourceRules> resourceRules)
@@ -49,7 +49,8 @@ namespace TupacAmaru.Domain.Map
         {
             var settlements = new List<Settlement>(specs.Length);
             foreach (SettlementSpec data in specs)
-                settlements.Add(new Settlement(new SettlementId(data.Id), data.NameKey, data.IsIndestructible));
+                settlements.Add(new Settlement(
+                    new SettlementId(data.Id), data.NameKey, data.IsIndestructible, data.NeutralQuota, data.InitialControl));
             return settlements;
         }
 
