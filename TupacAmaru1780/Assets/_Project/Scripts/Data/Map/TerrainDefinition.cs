@@ -1,13 +1,14 @@
+using TupacAmaru.Data.Common;
+using TupacAmaru.Domain.Config;
 using UnityEngine;
 
 namespace TupacAmaru.Data.Map
 {
     /// <summary>
-    /// Terreno base como ScriptableObject. Por ahora solo la parte visual (US-02): el id fijo
-    /// (<c>valle</c>, <c>pradera</c>, <c>puna</c>, <c>laguna</c>, <c>ciudad</c>; ver <c>TerrainIds</c>), el
-    /// tinte de la tapa, los detalles y el prefab propio de laguna y ciudad. Los campos de juego llegan con
-    /// <c>moveCost</c>, <c>impassable</c> e <c>isWater</c> (US-03), <c>forageWorker</c> y <c>forageArmed</c>
-    /// (US-13) y <c>canHostSettlement</c> (US-12). Sin Río: es una máscara de aristas.
+    /// Terreno base como ScriptableObject: la parte visual (US-02) y las reglas de juego que ya usa el Dominio
+    /// (<c>moveCost</c>, <c>impassable</c> e <c>isWater</c>, US-12). El id es fijo (<c>valle</c>, <c>pradera</c>,
+    /// <c>puna</c>, <c>laguna</c>, <c>ciudad</c>; ver <c>TerrainIds</c>). <c>forageWorker</c> y <c>forageArmed</c> llegan
+    /// con US-13 y <c>canHostSettlement</c> con su historia. Sin Río: es una máscara de aristas.
     /// Ver 11_Arquitectura_Tecnica_TDD §4.1 y §6.20, y 07_Biblia_de_Arte §6.1.1.
     /// </summary>
     [CreateAssetMenu(fileName = "TerrainDefinition", menuName = "Tupac Amaru/Terrain Definition")]
@@ -30,11 +31,25 @@ namespace TupacAmaru.Data.Map
         [Tooltip("Solo laguna y ciudad: pieza propia que reemplaza la forma de relieve y no se tiñe.")]
         [SerializeField] private GameObject _visualPrefab;
 
+        [Header("Reglas de juego (03_Balance §6.1)")]
+        [Tooltip("Costo de entrar con relieve plano. Múltiplo de 0,25. Valle 1, pradera 1, puna 2, ciudad 1; en la laguna no se usa.")]
+        [SerializeField] private float _moveCost;
+
+        [Tooltip("No se puede cruzar ni construir en él. Solo la laguna.")]
+        [SerializeField] private bool _impassable;
+
+        [Tooltip("Es agua: no admite ríos en sus aristas (07 §6.1.8). Solo la laguna.")]
+        [SerializeField] private bool _isWater;
+
         public string Id => _id;
         public Color PaletteColor => _paletteColor;
         public GameObject[] DetailProps => _detailProps;
         public int DetailAnchorCount => Mathf.Clamp(_detailAnchorCount, 0, MaxDetailAnchors);
         public GameObject VisualPrefab => _visualPrefab;
+
+        /// <summary>Reglas inmutables del Dominio; falla si el costo no es múltiplo de 0,25.</summary>
+        public TerrainRules ToRules() =>
+            new TerrainRules(_id, _impassable, _isWater, FixedConversion.FromFloat(_moveCost, name + ".moveCost"));
 
         private void OnValidate()
         {

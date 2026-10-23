@@ -17,3 +17,6 @@ MonoBehaviour:
   _detailProps: []
   _detailAnchorCount: 0
   _visualPrefab: {fileID: 2270788593219051763, guid: 685c1341ee8450444a00fb761e189f03, type: 3}
+  _moveCost: 0
+  _impassable: 1
+  _isWater: 1
