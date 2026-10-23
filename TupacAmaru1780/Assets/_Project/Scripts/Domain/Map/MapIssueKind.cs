@@ -34,6 +34,14 @@ namespace TupacAmaru.Domain.Map
         ZoneInconsistent,
 
         /// <summary>Una casilla de agua tiene una capa que no admite (camino, recurso, bosque, relieve, edificio…).</summary>
-        LayerNotAllowedOnWater
+        LayerNotAllowedOnWater,
+        /// <summary>Un pueblo tiene cupo neutral negativo.</summary>
+        NegativeQuota,
+        /// <summary>Una posición inicial no dice qué unidad, líder o marcador es.</summary>
+        SpawnWithoutId,
+        /// <summary>Una posición inicial cae fuera del mapa.</summary>
+        SpawnOutsideMap,
+        /// <summary>Dos o más unidades empiezan en la misma casilla (I23); los marcadores no cuentan.</summary>
+        SpawnOverlap
     }
 }
