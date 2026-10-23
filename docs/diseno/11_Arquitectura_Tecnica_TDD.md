@@ -55,7 +55,7 @@ Raíz: `Assets/_Project/Scripts/Domain/` · namespace `TupacAmaru.Domain.<Módul
 
 | Módulo (carpeta) | Tipos principales | Responsabilidad | Sprint |
 |---|---|---|:-:|
-| `Common` | `Fixed4`, `UnitId`, `SettlementId`, `HorseId`, `BuildingId`, `Faction`, `ValidationResult`, `IRandomSource`, `SplitMix64Random` | Tipos base, identificadores, punto fijo, RNG con semilla | S2 |
+| `Common` | `Fixed4`, `UnitId`, `SettlementId`, `HorseId`, `BuildingId`, `Faction`, `ValidationResult`, `IRandomSource`, `SplitMix64Random` | Tipos base, identificadores, punto fijo, RNG con semilla. **`Faction`** (`Rebel`, `Realist`) es el bando del Dominio y **reemplaza a `SpawnSide`**, el nombre provisional del editor de mapa (decisión 23-10, US-04) | S2 |
 | `Config` | `BalanceConfig`, `TerrainRules`, `ReliefRules`, `CoverRules`, **`ResourceRules`**, `RoadRules`, `ItemRules`, `ProfessionRules`, `BuildingRules`, `CalendarRules`, `CombatModifierRule`… | Configuración **inmutable** que el Dominio recibe desde Data | S2 |
 | `Grid` | `HexCoord`, `HexLine`, `OffsetCoord`, `Tile`, `Relief`, `CoverType`, `ResourceNode`, `RoadLevel`, `RoadMask`, `RiverMask`, `MapGrid` | Rejilla y casilla por capas (§5) | S2 |
 | `Map` | `MapData`, `Settlement`, `Zone`, `ZoneKind`, `PatrolRoute`, `SpawnPoint`, `MapValidator` | Mapa del escenario, pueblos, zonas, Plaza de Armas (§5.4) | S2 |
@@ -65,7 +65,7 @@ Raíz: `Assets/_Project/Scripts/Domain/` · namespace `TupacAmaru.Domain.<Módul
 | `Turns` | `TurnPipeline`, `TurnStep`, `Calendar`, `MilestoneScheduler` | Turno en 5 pasos y calendario de 3 fases (§6.1, §6.2) | S2 (efectos S5) |
 | `Commands` | `ICommand`, `MoveCommand`, `AttackCommand`, `EquipCommand`… `CommandValidator`, `CommandLog` | Órdenes del jugador validadas y registrables (repetición) | S2–S4 |
 | `Actions` | `IUnitAction`, `UnitActionId`, `AvailableAction`, `ActionCatalog`, `DefaultActionResolver` | Acciones disponibles por unidad con `ValidationResult`; fuente única para panel de órdenes, clic derecho e IA (§6.22) | S2 (acciones de S3–S4 se agregan a la lista) |
-| `Units` | `Unit`, `UnitActivity`, `SupplyState`, `UnitStats`, `UnitStatsCalculator` | Unidad = comunero + equipamiento + montura + profesión + talento (§6.3) | S2 (datos) / S3 |
+| `Units` | `Unit`, `UnitActivity`, `SupplyState`, `UnitStats`, `UnitStatsCalculator` | Unidad = comunero + equipamiento + montura + profesión + talento (§6.3). **US-04 (decisión 23-10):** `Unit` mínima (id, definición, bando, casilla, composición, PV y «tiene órdenes») y `UnitRoster` (índice por casilla que hace cumplir I23); el estado completo de §6.3 llega con US-05 y US-08 | S2 (datos) / S3 |
 | `Logistics` | `RationSystem`, `AbandonmentSystem`, `ForageSystem`, `ForcedMarchRule` | Raciones, abandono, forrajeo, marcha forzada (§6.4) | S3 |
 | `Economy` | `ResourceType`, `ResourcePool`, `ResourceCost`, `Depot`, `ProductionOrder`, `ProductionSystem`, `TileWork`, `WorkSystem` | 5 recursos, Depósito, fabricación y trabajo en bucle (§6.5–§6.7) | S3 |
 | `Buildings` | `Building`, `BuildingAbility`, `Construction`, `PlacementValidator`, `ConstructionSystem` | Edificios por datos, validación de colocación, obras (§6.8) | S2 (validador) / S3 |
@@ -107,7 +107,7 @@ Carpeta `Scripts/Data/<Área>/`. Los `.asset` viven en `Assets/_Project/Data/` y
 | `CoverDefinition` | `Data.Map` | `id` (Ninguna / Bosque), `defense`, `moveCostAdd`, `concealment` (bosque oculta a ambos bandos, §5.8) | `blocksLineOfSight` 🟡 retirado: lo sustituye `concealment` (P-03 §2.3) |
 | `ResourceDefinition` | `Data.Economy` | `type` (Comida, Madera, Metal, Pólvora, Textiles), `nameKey`, `icon`, `cap` | 5 assets |
 | `ResourceNodeDefinition` | `Data.Map` | `id` (**ids fijos, decisión 17-10 y 22-10:** `maiz`, `papa`, `quinua`, `trigo`, `ovejas`, `vacas`, `llamas_alpacas`, `vizcachas`, `frutales`), `nameKey` (`res.<id>` en toda definición; decisión 22-10), `workKind` (Cosecha: maiz, papa, quinua, trigo · Rebaño: ovejas, vacas, llamas_alpacas · Caza: vizcachas · **Recolección**: frutales), **`stock`** (0 = sin límite; frutales 12). En la casilla, `RemainingStock` es `Fixed4?`: **`null` = sin límite** y `0` = agotado (nunca 0 = sin límite en el estado), `icon`, `visualPrefab` | Fauna andina (DA-51) · **frutales** (capulí y molle, decisión 14-10) |
-| `ItemDefinition` / `EquipmentDefinition` | `Data.Items` | costo (recursos), `baseTurns`, `producedAt` (Herrería / Obraje), `slot` (Equipamiento / Montura / Animal), `grantsWork`, `grantsActions` (p. ej. Ocultarse del Equipo de explorador), `attack`, `defense`, `range`, `reloadTurns`, `movementMod`, `carryCapacity` | `EquipmentDefinition : ItemDefinition` |
+| `ItemDefinition` / `EquipmentDefinition` | `Data.Items` | costo (recursos), `baseTurns`, `producedAt` (Herrería / Obraje), `slot` (Equipamiento / Montura / Animal), `grantsWork`, `grantsActions` (p. ej. Ocultarse del Equipo de explorador), `attack`, `defense`, `range`, `reloadTurns`, `movementMod`, `carryCapacity` | `EquipmentDefinition : ItemDefinition`. **Decisión 23-10 (US-04):** por ahora solo `EquipmentDefinition`, sin la base `ItemDefinition` (costo y fabricación llegan en S3); sus campos llevan los nombres de `03_Balance` §4 (`attackBonus`, `defenseBonus`, `range`, `moveBonus`, `fixedMovement`, `visionBonus`, `fixedVision`, `canHide`…) |
 | `ProfessionDefinition` | `Data.Units` | `id`, `associatedTool`, bonos (% de rendimiento, −turnos de fabricación/extracción, +mov.), `factionOnly` | Agricultor, Pastor, Artesano, Constructor, Formación militar |
 | `TalentDefinition` 🟡 | `Data.Units` | `id`, bonos | Estructura en el Núcleo, contenido 🟡 |
 | `UnitDefinition` | `Data.Units` | base del comunero (o de la tropa realista): `hp`, `attack`, `defense`, `movement`, `vision`, `faction`, `visualPrefab` | Ya no hay "tipos" fijos: la unidad se compone (§6.3) |
@@ -309,7 +309,8 @@ Unit
 ├── Hide: HideActive (Ocultarse), RangedRevealUntil (turno; bosque)          ← §5.8
 └── Flags del turno: moved, attacked, foragedThisTurn, movedTilesBeforeAttack, foragedLastTurn, starvedLastTurn, didNotMovePrevTurn
 ```
-- `UnitStatsCalculator.Compute(unit, config, auras)` = base + equipamiento + montura + profesión + talento + auras. Único lugar donde se suman.
+- `UnitStatsCalculator.Compute(unit, config, auras)` = base + equipamiento + montura + profesión + talento + auras. Único lugar donde se suman. Cada estadística es `(valor fijo ?? base) + suma de bonos` (el Equipo de explorador *fija* la visión en 5 y el caballo suma 1); el rango es el mayor entre el de la base y el del equipamiento (decisión 23-10).
+- **US-04 (decisión 23-10):** `Unit` mínima (`UnitId`, definición, `Faction`, casilla, composición, PV y «tiene órdenes») y `UnitRoster` con índice por casilla: rechaza dos unidades en la misma casilla con una clave de razón (I23). El resto de §6.3 (actividad, suministro, ocultación, banderas del turno) llega con US-05 y US-08. La selección (`SelectionState`, `Core/Selection`) es estado de interfaz, no de partida.
 - No existe estado "muerto": a 0 PV la unidad **se retira** (§6.11). Los líderes se retiran a Tinta y **vuelven** tras `returnTurns` (3, `03_Balance` §5).
 - Equipar / desequipar: solo en el Depósito o a 1 casilla; el objeto vuelve al inventario.
 - 🟢 Profesiones fijas en las unidades iniciales; 🟡 adquiridas tras 5 turnos acumulados en el mismo trabajo.

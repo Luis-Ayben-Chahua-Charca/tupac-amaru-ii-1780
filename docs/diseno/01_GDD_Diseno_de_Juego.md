@@ -369,7 +369,7 @@ Reglas de UI: un objetivo principal y, como máximo, uno secundario visibles; lo
 ### 18.1 Controles (PC) 🔶 a validar en pruebas
 | Acción | Entrada |
 |---|---|
-| Seleccionar unidad · edificio · casilla con recurso extraíble (**decisión 22-10**) | Clic izquierdo. Solo se seleccionan **unidades, edificios y casillas exploradas con un recurso extraíble** (el bosque cuenta por la madera); el resto de casillas **se consulta con el cursor encima** (tooltip: costo de movimiento y recurso; «No explorado» si no se ha explorado). El picking de la cámara (`HexClicked`) no cambia: solo deja de seleccionar casillas sin nada seleccionable |
+| Seleccionar unidad · edificio · casilla con recurso extraíble (**decisión 22-10**) | Clic izquierdo. Solo se seleccionan **unidades, edificios y casillas exploradas con un recurso extraíble** (el bosque cuenta por la madera); el resto de casillas **se consulta con el cursor encima** (tooltip: costo de movimiento y recurso; «No explorado» si no se ha explorado). El picking de la cámara (`HexClicked`) no cambia: solo deja de seleccionar casillas sin nada seleccionable. **Clic izquierdo en algo no seleccionable deselecciona; con una orden pendiente, el clic es su objetivo. `Esc` cancela la orden y, si no hay ninguna, deselecciona (decisión 23-10)** |
 | Acción por defecto (mover / atacar / interactuar / montar) | **Clic derecho contextual** (§18.7); ruta, costo o combate previsualizados antes de confirmar |
 | Orden explícita | Botón del **panel de órdenes** (o su atajo) y luego clic izquierdo en el objetivo (§18.7) |
 | Cancelar orden | `Esc` |
