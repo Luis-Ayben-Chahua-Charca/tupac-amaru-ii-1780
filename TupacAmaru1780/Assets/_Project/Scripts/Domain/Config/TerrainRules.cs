@@ -4,20 +4,23 @@ using TupacAmaru.Domain.Common;
 namespace TupacAmaru.Domain.Config
 {
     /// <summary>
-    /// Reglas inmutables de un terreno, tomadas de <c>TerrainDefinition</c>: si es intransitable y su costo
-    /// base de movimiento (03_Balance §6.1). Los demás campos (forrajeo, etc.) llegan con su historia.
+    /// Reglas inmutables de un terreno, tomadas de <c>TerrainDefinition</c>: si es intransitable, si es agua y su
+    /// costo base de movimiento (03_Balance §6.1). Los demás campos (forrajeo, etc.) llegan con su historia.
     /// </summary>
     public sealed class TerrainRules
     {
         public string Id { get; }
 
-        /// <summary>Laguna y agua: no se puede construir ni cruzar.</summary>
+        /// <summary>No se puede cruzar ni construir en él (la laguna hoy).</summary>
         public bool IsImpassable { get; }
+
+        /// <summary>Es agua: no admite ríos en sus aristas (07_Biblia_de_Arte §6.1.8). No es lo mismo que intransitable.</summary>
+        public bool IsWater { get; }
 
         /// <summary>Costo de entrar con relieve plano; no se usa si el terreno es intransitable.</summary>
         public Fixed4 MoveCost { get; }
 
-        public TerrainRules(string id, bool isImpassable, Fixed4 moveCost)
+        public TerrainRules(string id, bool isImpassable, bool isWater, Fixed4 moveCost)
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentException("El terreno necesita un id.", nameof(id));
@@ -25,6 +28,7 @@ namespace TupacAmaru.Domain.Config
                 throw new ArgumentException("El costo de movimiento no puede ser negativo.", nameof(moveCost));
             Id = id;
             IsImpassable = isImpassable;
+            IsWater = isWater;
             MoveCost = moveCost;
         }
     }

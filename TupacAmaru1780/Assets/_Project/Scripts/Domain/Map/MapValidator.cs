@@ -11,18 +11,24 @@ namespace TupacAmaru.Domain.Map
     /// Comprueba un mapa cargado y devuelve todos sus errores a la vez, cada uno con su casilla (TC-MAP-11).
     /// Lo usa el editor de mapa. Comprueba: que exista la Plaza de Armas y esté dentro de la zona del Cusco, camino transitable entre dos
     /// pueblos, edificios que pasan <see cref="PlacementValidator"/>, <c>RiverMask</c> simétrica y sin aristas hacia
-    /// fuera del mapa (TC-MAP-15) y concordancia entre pueblo y tipo de zona. Ver 11_TDD §5.4.
+    /// fuera del mapa (TC-MAP-15), ríos solo donde lo permiten el terreno y el relieve (TC-MAP-17) y concordancia entre
+    /// pueblo y tipo de zona. Ver 11_TDD §5.4.
     /// </summary>
     public sealed class MapValidator
     {
         private readonly PlacementValidator _placement;
         private readonly Dictionary<string, BuildingRules> _buildings = new Dictionary<string, BuildingRules>();
         private readonly Dictionary<string, TerrainRules> _terrains = new Dictionary<string, TerrainRules>();
+        private readonly RiverRules _rivers;
 
         public MapValidator(
-            PlacementValidator placement, IEnumerable<BuildingRules> buildings, IEnumerable<TerrainRules> terrains)
+            PlacementValidator placement,
+            IEnumerable<BuildingRules> buildings,
+            IEnumerable<TerrainRules> terrains,
+            RiverRules rivers)
         {
             _placement = placement ?? throw new ArgumentNullException(nameof(placement));
+            _rivers = rivers ?? throw new ArgumentNullException(nameof(rivers));
             foreach (BuildingRules rules in buildings ?? throw new ArgumentNullException(nameof(buildings)))
                 _buildings[rules.Id] = rules;
             foreach (TerrainRules rules in terrains ?? throw new ArgumentNullException(nameof(terrains)))
@@ -155,7 +161,7 @@ namespace TupacAmaru.Domain.Map
                 $"El edificio '{id}' no se puede colocar en {Format(tile.Coord)}: {result.ReasonKey}."));
         }
 
-        private static void CheckRiver(MapGrid grid, Tile tile, List<MapIssue> issues)
+        private void CheckRiver(MapGrid grid, Tile tile, List<MapIssue> issues)
         {
             for (int direction = 0; direction < HexDirections.Count; direction++)
             {
@@ -167,12 +173,30 @@ namespace TupacAmaru.Domain.Map
                     issues.Add(new MapIssue(MapIssueKind.RiverOutsideMap, tile.Coord, null,
                         $"El río de {Format(tile.Coord)} (arista {direction}) da hacia fuera del mapa."));
                 }
-                else if (!other.RiverMask.Has(HexDirections.Opposite(direction)))
+                else
                 {
-                    issues.Add(new MapIssue(MapIssueKind.RiverAsymmetric, tile.Coord, neighbor,
-                        $"El río entre {Format(tile.Coord)} y {Format(neighbor)} no es simétrico: falta el bit en la segunda casilla."));
+                    bool symmetric = other.RiverMask.Has(HexDirections.Opposite(direction));
+                    if (!symmetric)
+                    {
+                        issues.Add(new MapIssue(MapIssueKind.RiverAsymmetric, tile.Coord, neighbor,
+                            $"El río entre {Format(tile.Coord)} y {Format(neighbor)} no es simétrico: falta el bit en la segunda casilla."));
+                    }
+
+                    // Una arista simétrica se revisa una sola vez (desde la casilla de menor índice).
+                    grid.TryGetIndex(tile.Coord, out int tileIndex);
+                    grid.TryGetIndex(neighbor, out int neighborIndex);
+                    if (!symmetric || tileIndex < neighborIndex) CheckRiverAllowed(tile, other, issues);
                 }
             }
+        }
+
+        private void CheckRiverAllowed(Tile tile, Tile other, List<MapIssue> issues)
+        {
+            ValidationResult result = _rivers.CanHaveRiver(tile.Terrain, tile.Relief, other.Terrain, other.Relief);
+            if (result.IsValid) return;
+
+            issues.Add(new MapIssue(MapIssueKind.RiverNotAllowed, tile.Coord, other.Coord,
+                $"El río entre {Format(tile.Coord)} y {Format(other.Coord)} no está permitido: {result.ReasonKey}."));
         }
 
         private static string Format(HexCoord coord) => OffsetCoord.FromHex(coord).ToString();

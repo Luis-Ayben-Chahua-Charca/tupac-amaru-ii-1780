@@ -24,6 +24,9 @@ namespace TupacAmaru.Domain.Map
         /// <summary>Una arista con río tiene el bit en una casilla pero no en su vecina.</summary>
         RiverAsymmetric,
 
+        /// <summary>Una arista con río no cumple la regla de ríos (agua o relieve sin allowsRiver).</summary>
+        RiverNotAllowed,
+
         /// <summary>Una arista con río da hacia fuera del mapa.</summary>
         RiverOutsideMap,
 

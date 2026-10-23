@@ -3,6 +3,7 @@ using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Economy;
 using TupacAmaru.Domain.Grid;
+using TupacAmaru.Domain.Map;
 using TupacAmaru.Domain.Pathfinding;
 
 namespace TupacAmaru.Tests.EditMode
@@ -27,19 +28,19 @@ namespace TupacAmaru.Tests.EditMode
         /// <summary>Los 5 terrenos con su costo de movimiento (03_Balance §6.1). La laguna es intransitable.</summary>
         public static TerrainRules[] Terrains() => new[]
         {
-            new TerrainRules(TerrainIds.Valle, false, Fixed4.One),                 // 03_Balance §6.1
-            new TerrainRules(TerrainIds.Pradera, false, Fixed4.One),               // 03_Balance §6.1
-            new TerrainRules(TerrainIds.Puna, false, Fixed4.FromUnits(2)),         // 03_Balance §6.1
-            new TerrainRules(TerrainIds.Laguna, true, Fixed4.Zero),                // 03_Balance §6.1: intransitable
-            new TerrainRules(TerrainIds.Ciudad, false, Fixed4.One)                 // 03_Balance §6.1
+            new TerrainRules(TerrainIds.Valle, false, false, Fixed4.One),            // 03_Balance §6.1
+            new TerrainRules(TerrainIds.Pradera, false, false, Fixed4.One),          // 03_Balance §6.1
+            new TerrainRules(TerrainIds.Puna, false, false, Fixed4.FromUnits(2)),    // 03_Balance §6.1
+            new TerrainRules(TerrainIds.Laguna, true, true, Fixed4.Zero),            // 03_Balance §6.1: intransitable; 07 §6.1.8: agua
+            new TerrainRules(TerrainIds.Ciudad, false, false, Fixed4.One)            // 03_Balance §6.1
         };
 
         /// <summary>Los 3 relieves: movimiento (03_Balance §6.1) y si admiten construir (03_Balance §7.8, I16).</summary>
         public static ReliefRules[] Reliefs() => new[]
         {
-            new ReliefRules(Relief.Flat, true, MoveMode.Add, Fixed4.Zero),             // plano: según terreno
-            new ReliefRules(Relief.Hill, true, MoveMode.Add, Fixed4.One),              // colina: +1
-            new ReliefRules(Relief.Mountain, false, MoveMode.Fixed, Fixed4.FromUnits(3)) // montaña: 3 fijo
+            new ReliefRules(Relief.Flat, true, true, MoveMode.Add, Fixed4.Zero),               // plano: según terreno; ríos sí (07 §6.1.8)
+            new ReliefRules(Relief.Hill, true, false, MoveMode.Add, Fixed4.One),               // colina: +1; ríos no hasta ART-T20
+            new ReliefRules(Relief.Mountain, false, false, MoveMode.Fixed, Fixed4.FromUnits(3)) // montaña: 3 fijo; ríos no
         };
 
         /// <summary>Coberturas: el bosque suma 1 al movimiento (03_Balance §6.1).</summary>
@@ -48,6 +49,9 @@ namespace TupacAmaru.Tests.EditMode
             new CoverRules(CoverType.None, Fixed4.Zero),    // 03_Balance §6.1
             new CoverRules(CoverType.Forest, Fixed4.One)    // 03_Balance §6.1: bosque +1
         };
+
+        /// <summary>Regla de ríos con los terrenos y relieves de 07_Biblia_de_Arte §6.1.8.</summary>
+        public static RiverRules NewRiverRules() => new RiverRules(Terrains(), Reliefs());
 
         /// <summary>Caminos como porcentaje entero (03_Balance §6.1): real 50, sendero 75.</summary>
         public static RoadRules Roads() => new RoadRules(50, 75);
