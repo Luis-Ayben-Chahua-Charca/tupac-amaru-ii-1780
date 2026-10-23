@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8301e54d2e073b43b6181158dcd1040, type: 3}
+  m_Name: MapEditorSettings
+  m_EditorClassIdentifier: TupacAmaru.Presentation.Editor::TupacAmaru.Presentation.EditorTools.MapEditorSettings
+  _gridSettings: {fileID: 11400000, guid: 5fa093327c7a7714bbb6b4fbccb9311c, type: 2}
+  _balanceConfig: {fileID: 11400000, guid: 71686dc206fb87d4ca0d2db9abbc00bd, type: 2}
+  _terrains:
+  - {fileID: 11400000, guid: e51837afbf0f7964fa736d9d8d23b3d9, type: 2}
+  - {fileID: 11400000, guid: 17a8e275e384b8743bd256afe2f2d934, type: 2}
+  - {fileID: 11400000, guid: 3661adfb9a79a3b4393111e86bdfe99e, type: 2}
+  - {fileID: 11400000, guid: bb08185242c811f4bb46c3bf039186cf, type: 2}
+  - {fileID: 11400000, guid: 668d7e16687abe5498c405dc0396e4a1, type: 2}
+  _resources:
+  - {fileID: 11400000, guid: 309368e2f98473d439224b73ae05f3cf, type: 2}
+  - {fileID: 11400000, guid: 5ef8fcb2a75469d4da2f73542c0e8b23, type: 2}
+  - {fileID: 11400000, guid: 0c84ee705ae75104c98f00669e86215b, type: 2}
+  - {fileID: 11400000, guid: 64c5c645b9e1c1b4c84cb37b42f2bcb5, type: 2}
+  - {fileID: 11400000, guid: 9224fdbd1de70d447a067238d9723e01, type: 2}
+  - {fileID: 11400000, guid: 0d29077e6f5c8794eb294f452937abdd, type: 2}
+  - {fileID: 11400000, guid: 6739ba6c065056e47a34f0bb03e2facb, type: 2}
+  - {fileID: 11400000, guid: 5a656f40cfc23ca438f818d75b7a2869, type: 2}
+  - {fileID: 11400000, guid: 98a74b2009541544786fd8e880e4ae2e, type: 2}
+  _buildings:
+  - {fileID: 11400000, guid: f3af4814cade0fd4caa20fde31c77e14, type: 2}
+  - {fileID: 11400000, guid: 810b7fb5c8e6a574c898162a8e997b28, type: 2}
+  - {fileID: 11400000, guid: b8d6f579c6ba3df43b18c18554d58ebc, type: 2}
+  _probeFrom: tungasuca
+  _probeTo: cusco
+  _plazaSettlement: cusco
+  _probeMovements: 0200000003000000i

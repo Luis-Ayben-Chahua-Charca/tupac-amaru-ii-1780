@@ -20,3 +20,6 @@ MonoBehaviour:
   - {fileID: 8118200533460733651, guid: f1782283f1d328e4a9e77e7ded376aac, type: 3}
   _detailAnchorCount: 2
   _visualPrefab: {fileID: 0}
+  _moveCost: 1
+  _impassable: 0
+  _isWater: 0

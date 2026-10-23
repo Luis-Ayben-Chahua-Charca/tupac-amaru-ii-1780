@@ -1,0 +1,28 @@
+using System.Collections.Generic;
+using TupacAmaru.Domain.Config;
+using TupacAmaru.Domain.Map;
+
+namespace TupacAmaru.Presentation.EditorTools
+{
+    /// <summary>
+    /// Reglas del Dominio ya construidas a partir de las definiciones de Data, listas para el editor de mapa:
+    /// el validador, la regla de ríos del pincel de aristas, la regla de capas por terreno (el agua solo admite terreno)
+    /// y las reglas de recurso que necesita <c>MapLoader</c>. Se arma con <see cref="MapEditorSettings.BuildContext"/>.
+    /// </summary>
+    public sealed class MapEditorContext
+    {
+        public MapValidator Validator { get; }
+        public RiverRules Rivers { get; }
+        public TerrainLayerRules Layers { get; }
+        public IReadOnlyList<ResourceRules> ResourceRules { get; }
+
+        public MapEditorContext(
+            MapValidator validator, RiverRules rivers, TerrainLayerRules layers, IReadOnlyList<ResourceRules> resourceRules)
+        {
+            Validator = validator;
+            Rivers = rivers;
+            Layers = layers;
+            ResourceRules = resourceRules;
+        }
+    }
+}

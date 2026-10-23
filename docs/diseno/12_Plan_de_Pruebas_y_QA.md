@@ -82,6 +82,8 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-MAP-15 | `RiverMask` (ríos en aristas; escritura simétrica en US-01, validador en US-12): pintar río en la arista A→B; `MapValidator` sobre un mapa con una máscara asimétrica a propósito | Se enciende el bit en **A y en B** (simétrica); quitar el río apaga ambos; el validador informa la arista asimétrica con sus dos casillas; las casillas conservan su terreno | P0 | S2 |
 | TC-MAP-16 | Editor de mapa (manual): pincel de aristas | Pinta y borra el río sobre la arista elegida (ambas casillas), `Undo` revierte, la vista dibuja un segmento por arista, sin piezas de unión | P1 | S2 |
 | TC-MAP-17 | Río junto a relieve: con colina y montaña en `allowsRiver = false`, pintar río en aristas plano–colina, plano–montaña y plano–laguna; `MapValidator` sobre un mapa con esas aristas; luego `allowsRiver = true` en colina | El pincel no pinta y muestra la razón; el validador informa cada arista inválida con sus dos casillas; plano–plano sí se pinta; con el dato cambiado, plano–colina pasa **sin tocar código**; laguna nunca | P1 | S3 |
+| TC-MAP-18 | Pintar camino, recurso, bosque, colina o edificio en una laguna; `MapValidator` sobre un mapa editado a mano con esas capas en agua | El pincel rechaza con razón; el validador informa cada casilla y capa | P1 | S3 |
+| TC-MAP-19 | Pintar laguna sobre una casilla con camino, bosque, recurso, colina y ríos en dos aristas; Undo | Quedan solo el terreno y el relieve plano; las RoadMask de las vecinas y los bits de río de ambas casillas se actualizan; un solo Undo restaura todo | P1 | S3 |
 
 ### 4.2 Movimiento y pathfinding (TC-MOV)
 | ID | Caso | Esperado | Prio | Sprint |
@@ -382,7 +384,7 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 | Sprint | Casos |
 |---|---|
 | **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-16 · TC-MOV-01 … TC-MOV-13, TC-MOV-15 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-BUS-01 … TC-BUS-03 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11, TC-3D-12, TC-3D-13, TC-3D-14 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-CAM-01 … TC-CAM-06 |
-| **S3 — Economía y logística** (15 – 28 oct) | TC-MAP-17 · TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-14 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
+| **S3 — Economía y logística** (15 – 28 oct) | TC-MAP-17 … TC-MAP-19 · TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-14 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
 | **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-MOV-14 · TC-COMB-01 … TC-COMB-18 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-12 · TC-REC-05 · TC-AI-10 · TC-3D-02, TC-3D-03 |
 | **S5 — Campaña, finales y entrega** (12 – 30 nov) | TC-3D-15, TC-3D-16 · TC-TURN-09 … TC-TURN-14 · TC-END-01 … TC-END-11 · TC-CTRL-03 · TC-OBJ-01 … TC-OBJ-04 · TC-PROD-06 🟡 · TC-3D-06, TC-3D-07 · TC-INV-04 · SIM-01 … SIM-13 |
 

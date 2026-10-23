@@ -131,7 +131,7 @@ namespace TupacAmaru.Tests.EditMode
         public void EnterCost_CaminoQueBajariaDelMinimo_CuestaElMinimo() // TC-MOV-08
         {
             // Terreno de prueba con costo 0,5: con camino real quedaría 0,25, por debajo del mínimo de 03_Balance §6.1 (0,5).
-            MovementCost cost = TestConfigBuilder.NewMovementCost(extraTerrain: new TerrainRules("rapido", false, Fixed4.Half));
+            MovementCost cost = TestConfigBuilder.NewMovementCost(extraTerrain: new TerrainRules("rapido", false, false, Fixed4.Half));
             MapGrid grid = NewGrid();
             Target(grid).Terrain = "rapido";
             RoadNetwork.SetRoad(grid, Origin.Neighbor(East), RoadLevel.RoyalRoad);
@@ -210,7 +210,7 @@ namespace TupacAmaru.Tests.EditMode
         [Test]
         public void Rules_CostosInvalidos_LanzanExcepcion()
         {
-            Assert.Throws<ArgumentException>(() => new TerrainRules("x", false, Fixed4.FromQuarters(-1)));
+            Assert.Throws<ArgumentException>(() => new TerrainRules("x", false, false, Fixed4.FromQuarters(-1)));
             Assert.Throws<ArgumentOutOfRangeException>(() => new RoadRules(0, 75));
             Assert.Throws<ArgumentOutOfRangeException>(() => new RoadRules(50, 101));
             Assert.Throws<ArgumentOutOfRangeException>(() => new MovementRules(Fixed4.Zero, Fixed4.One, true));

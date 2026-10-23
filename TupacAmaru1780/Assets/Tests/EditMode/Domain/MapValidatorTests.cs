@@ -53,7 +53,8 @@ namespace TupacAmaru.Tests.EditMode
         private static MapValidator NewValidator() => new MapValidator(
             new PlacementValidator(TestConfigBuilder.Terrains(), TestConfigBuilder.Reliefs()),
             TestConfigBuilder.Buildings(),
-            TestConfigBuilder.Terrains());
+            TestConfigBuilder.Terrains(),
+            TestConfigBuilder.NewRiverRules());
 
         // Ruta de prueba Tungasuca → Cusco; la plaza debe estar en el Cusco (dato aparte de la ruta).
         private static IReadOnlyList<MapIssue> Validate(MapSpec spec) =>
@@ -215,6 +216,58 @@ namespace TupacAmaru.Tests.EditMode
             tiles[Index(5, 4)].RiverBits = 1 << 3;            // bit 3 (W): el par de la casilla vecina
 
             Assert.AreEqual(0, Validate(spec).Count);
+        }
+
+        [Test]
+        public void Validate_RioEntrePlanos_NoInforma() // TC-MAP-17: plano–plano sí
+        {
+            MapSpec spec = NewSpec(out TileSpec[] tiles);
+            tiles[Index(4, 4)].RiverBits = 1;
+            tiles[Index(5, 4)].RiverBits = 1 << 3;
+
+            Assert.AreEqual(0, Validate(spec).Count(issue => issue.Kind == MapIssueKind.RiverNotAllowed));
+        }
+
+        [TestCase(Relief.Hill)]
+        [TestCase(Relief.Mountain)]
+        public void Validate_RioJuntoAColinaOMontana_InformaConLasDosCasillas(Relief relief) // TC-MAP-17
+        {
+            MapSpec spec = NewSpec(out TileSpec[] tiles);
+            tiles[Index(5, 4)].Relief = relief;
+            tiles[Index(4, 4)].RiverBits = 1;           // E
+            tiles[Index(5, 4)].RiverBits = 1 << 3;      // W: arista simétrica
+
+            MapIssue issue = Single(Validate(spec), MapIssueKind.RiverNotAllowed); // una sola vez, no una por cada lado
+
+            Assert.AreEqual(Hex(4, 4), issue.Coord);
+            Assert.AreEqual(Hex(5, 4), issue.OtherCoord);
+            StringAssert.Contains(RiverRules.ReliefNotAllowed, issue.Message);
+        }
+
+        [Test]
+        public void Validate_RioJuntoALaguna_Informa() // TC-MAP-17: la laguna nunca
+        {
+            MapSpec spec = NewSpec(out TileSpec[] tiles);
+            tiles[Index(5, 4)].Terrain = TerrainIds.Laguna;
+            tiles[Index(4, 4)].RiverBits = 1;
+            tiles[Index(5, 4)].RiverBits = 1 << 3;
+
+            MapIssue issue = Single(Validate(spec), MapIssueKind.RiverNotAllowed);
+
+            StringAssert.Contains(RiverRules.Water, issue.Message);
+        }
+
+        [Test]
+        public void Validate_RioAsimetricoJuntoAColina_InformaAsimetriaYTambienNoPermitido() // TC-MAP-15 y TC-MAP-17
+        {
+            MapSpec spec = NewSpec(out TileSpec[] tiles);
+            tiles[Index(5, 4)].Relief = Relief.Hill;
+            tiles[Index(4, 4)].RiverBits = 1; // sin su par
+
+            IReadOnlyList<MapIssue> issues = Validate(spec);
+
+            Single(issues, MapIssueKind.RiverAsymmetric);
+            Single(issues, MapIssueKind.RiverNotAllowed);
         }
 
         [Test]

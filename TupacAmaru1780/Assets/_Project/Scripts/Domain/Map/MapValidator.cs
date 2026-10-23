@@ -11,22 +11,31 @@ namespace TupacAmaru.Domain.Map
     /// Comprueba un mapa cargado y devuelve todos sus errores a la vez, cada uno con su casilla (TC-MAP-11).
     /// Lo usa el editor de mapa. Comprueba: que exista la Plaza de Armas y esté dentro de la zona del Cusco, camino transitable entre dos
     /// pueblos, edificios que pasan <see cref="PlacementValidator"/>, <c>RiverMask</c> simétrica y sin aristas hacia
-    /// fuera del mapa (TC-MAP-15) y concordancia entre pueblo y tipo de zona. Ver 11_TDD §5.4.
+    /// fuera del mapa (TC-MAP-15), ríos solo donde lo permiten el terreno y el relieve (TC-MAP-17) y concordancia entre
+    /// pueblo y tipo de zona. Ver 11_TDD §5.4.
     /// </summary>
     public sealed class MapValidator
     {
         private readonly PlacementValidator _placement;
         private readonly Dictionary<string, BuildingRules> _buildings = new Dictionary<string, BuildingRules>();
         private readonly Dictionary<string, TerrainRules> _terrains = new Dictionary<string, TerrainRules>();
+        private readonly RiverRules _rivers;
+        private readonly TerrainLayerRules _layers;
 
         public MapValidator(
-            PlacementValidator placement, IEnumerable<BuildingRules> buildings, IEnumerable<TerrainRules> terrains)
+            PlacementValidator placement,
+            IEnumerable<BuildingRules> buildings,
+            IEnumerable<TerrainRules> terrains,
+            RiverRules rivers)
         {
             _placement = placement ?? throw new ArgumentNullException(nameof(placement));
+            _rivers = rivers ?? throw new ArgumentNullException(nameof(rivers));
             foreach (BuildingRules rules in buildings ?? throw new ArgumentNullException(nameof(buildings)))
                 _buildings[rules.Id] = rules;
-            foreach (TerrainRules rules in terrains ?? throw new ArgumentNullException(nameof(terrains)))
+            var terrainList = new List<TerrainRules>(terrains ?? throw new ArgumentNullException(nameof(terrains)));
+            foreach (TerrainRules rules in terrainList)
                 _terrains[rules.Id] = rules;
+            _layers = new TerrainLayerRules(terrainList);
         }
 
         /// <param name="routeFrom">Pueblo de origen de la ruta de prueba (Tungasuca).</param>
@@ -44,6 +53,7 @@ namespace TupacAmaru.Domain.Map
             {
                 Tile tile = map.Grid.Tiles[i];
                 CheckZone(tile, issues);
+                CheckWaterLayers(map, tile, issues);
                 CheckBuilding(tile, issues);
                 CheckRiver(map.Grid, tile, issues);
             }
@@ -134,9 +144,29 @@ namespace TupacAmaru.Domain.Map
             issues.Add(new MapIssue(MapIssueKind.ZoneInconsistent, tile.Coord, null, $"La casilla {Format(tile.Coord)} {detail}."));
         }
 
+        // Una casilla de agua solo admite terreno (decisión 22-10); los ríos los revisa CheckRiver.
+        private void CheckWaterLayers(MapData map, Tile tile, List<MapIssue> issues)
+        {
+            if (!_layers.IsWater(tile.Terrain)) return;
+
+            if (tile.Relief != Relief.Flat) AddLayerIssue(tile, MapLayer.Relief, issues);
+            if (tile.Road != RoadLevel.None) AddLayerIssue(tile, MapLayer.Road, issues);
+            if (tile.Resource != null) AddLayerIssue(tile, MapLayer.Resource, issues);
+            if (tile.Cover != CoverType.None || tile.WoodStock != Fixed4.Zero) AddLayerIssue(tile, MapLayer.Cover, issues);
+            if (tile.Building != null || tile.Construction != null) AddLayerIssue(tile, MapLayer.Building, issues);
+            if (tile.SettlementId.HasValue || tile.Zone != ZoneKind.None) AddLayerIssue(tile, MapLayer.Settlement, issues);
+            if (map.PlazaDeArmas.HasValue && map.PlazaDeArmas.Value == tile.Coord) AddLayerIssue(tile, MapLayer.Plaza, issues);
+        }
+
+        private static void AddLayerIssue(Tile tile, MapLayer layer, List<MapIssue> issues)
+        {
+            issues.Add(new MapIssue(MapIssueKind.LayerNotAllowedOnWater, tile.Coord, null,
+                $"La casilla {Format(tile.Coord)} es agua y no admite {TerrainLayerRules.Describe(layer)}.", layer));
+        }
+
         private void CheckBuilding(Tile tile, List<MapIssue> issues)
         {
-            if (tile.Building == null) return;
+            if (tile.Building == null || _layers.IsWater(tile.Terrain)) return; // en el agua ya lo informa CheckWaterLayers
 
             string id = tile.Building.DefinitionId;
             if (!_buildings.TryGetValue(id, out BuildingRules rules))
@@ -155,7 +185,7 @@ namespace TupacAmaru.Domain.Map
                 $"El edificio '{id}' no se puede colocar en {Format(tile.Coord)}: {result.ReasonKey}."));
         }
 
-        private static void CheckRiver(MapGrid grid, Tile tile, List<MapIssue> issues)
+        private void CheckRiver(MapGrid grid, Tile tile, List<MapIssue> issues)
         {
             for (int direction = 0; direction < HexDirections.Count; direction++)
             {
@@ -167,12 +197,30 @@ namespace TupacAmaru.Domain.Map
                     issues.Add(new MapIssue(MapIssueKind.RiverOutsideMap, tile.Coord, null,
                         $"El río de {Format(tile.Coord)} (arista {direction}) da hacia fuera del mapa."));
                 }
-                else if (!other.RiverMask.Has(HexDirections.Opposite(direction)))
+                else
                 {
-                    issues.Add(new MapIssue(MapIssueKind.RiverAsymmetric, tile.Coord, neighbor,
-                        $"El río entre {Format(tile.Coord)} y {Format(neighbor)} no es simétrico: falta el bit en la segunda casilla."));
+                    bool symmetric = other.RiverMask.Has(HexDirections.Opposite(direction));
+                    if (!symmetric)
+                    {
+                        issues.Add(new MapIssue(MapIssueKind.RiverAsymmetric, tile.Coord, neighbor,
+                            $"El río entre {Format(tile.Coord)} y {Format(neighbor)} no es simétrico: falta el bit en la segunda casilla."));
+                    }
+
+                    // Una arista simétrica se revisa una sola vez (desde la casilla de menor índice).
+                    grid.TryGetIndex(tile.Coord, out int tileIndex);
+                    grid.TryGetIndex(neighbor, out int neighborIndex);
+                    if (!symmetric || tileIndex < neighborIndex) CheckRiverAllowed(tile, other, issues);
                 }
             }
+        }
+
+        private void CheckRiverAllowed(Tile tile, Tile other, List<MapIssue> issues)
+        {
+            ValidationResult result = _rivers.CanHaveRiver(tile.Terrain, tile.Relief, other.Terrain, other.Relief);
+            if (result.IsValid) return;
+
+            issues.Add(new MapIssue(MapIssueKind.RiverNotAllowed, tile.Coord, other.Coord,
+                $"El río entre {Format(tile.Coord)} y {Format(other.Coord)} no está permitido: {result.ReasonKey}."));
         }
 
         private static string Format(HexCoord coord) => OffsetCoord.FromHex(coord).ToString();

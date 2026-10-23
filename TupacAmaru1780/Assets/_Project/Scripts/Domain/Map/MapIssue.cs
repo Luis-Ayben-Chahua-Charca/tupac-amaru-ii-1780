@@ -19,7 +19,15 @@ namespace TupacAmaru.Domain.Map
 
         public string Message { get; }
 
+        /// <summary>Capa afectada, cuando el error es de una capa concreta (agua con camino, recurso…).</summary>
+        public MapLayer? Layer { get; }
+
         public MapIssue(MapIssueKind kind, HexCoord? coord, HexCoord? otherCoord, string message)
+            : this(kind, coord, otherCoord, message, null)
+        {
+        }
+
+        public MapIssue(MapIssueKind kind, HexCoord? coord, HexCoord? otherCoord, string message, MapLayer? layer)
         {
             if (string.IsNullOrEmpty(message))
                 throw new ArgumentException("Un error del mapa necesita un mensaje.", nameof(message));
@@ -27,6 +35,7 @@ namespace TupacAmaru.Domain.Map
             Coord = coord;
             OtherCoord = otherCoord;
             Message = message;
+            Layer = layer;
         }
 
         public override string ToString() => $"{Kind}: {Message}";

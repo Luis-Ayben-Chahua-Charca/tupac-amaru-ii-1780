@@ -51,6 +51,7 @@
 | ART-T20 | Faja plana para ríos en colina y montaña | Rehacer `rel_colina_01` y `rel_montana_01` con una **faja plana de ~0,2 m** en el borde antes de la loma o la masa rocosa (contrato de `07` §6.1.2, punto 6), para que el río pase por colinas y montañas; las variantes de ART-T16/T17 ya nacen con ella. Después: `allowsRiver = true` en sus reglas (dato) | P1 | 🟢 | 1.5 | S5 | ⬜ | — | Propio |
 | ART-T21 | Shader de niebla por posición (opción B) | Shader Graph (URP) para terreno, props, ríos y laguna que lee una textura global de niebla por posición XZ: desaturación real, oscurecido, bordes suaves, sin costuras en ríos y sin MPB de niebla (decisión 16-10, `07` §5.4). Código asociado: `FogTextureWriter` (agente de código). Punto de control **mié 18 nov**; si no, opción A en ART-T09. TC-3D-16 | P1 | 🟢 | 6 | S5 | ⬜ | — | Propio |
 | ART-T22 | Variantes de piezas de camino | 2–3 variantes de centro y de rayo por nivel (sendero, camino real) que `RoadView` elige por coordenada (opción A, decisión 19-10, `07` §6.1.4); sin cambio de código (lista en `GridVisualSettings`) | P1 | 🟢 | 1.5 | S5 | ⬜ | — | Propio |
+| ART-T23 | Props por cultivo (papa, quinua, trigo) | Variantes de los surcos de la chacra; en el MVP se distinguen por el icono | P2 | 🔵 | 1.5 | S5 | ⬜ | — | Propio |
 
 ## 2. Arte 3D — Casillas-edificio
 

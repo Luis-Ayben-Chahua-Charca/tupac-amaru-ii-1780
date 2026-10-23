@@ -146,7 +146,7 @@ Capas según `01_GDD` §7.2. Costos (`03_Balance` §6), defensa (§9) y forrajeo
 ### 4.1 Recursos (capa recurso)
 | Recurso | Dónde | Cant. |
 |---|---|---:|
-| **Maíz (chacra)** | Valle: Tinta 2, Pampamarca 1, Combapata 1, Checacupe 1, Cusipata 2, Huaro 1, San Jerónimo 1, Acomayo 2 | 11 |
+| **Cultivos (chacra: maíz, papa, quinua, trigo)** | Valle: Tinta 2, Pampamarca 1, Combapata 1, Checacupe 1, Cusipata 2, Huaro 1, San Jerónimo 1, Acomayo 2 | 11 |
 | **Corral** | Tinta (zona de ciudad: da comida + textil) | 1 |
 | **Ovejas** | Acopía, Sangarará, Marcaconga, Surimana | 4 |
 | **Vacas** | Combapata, Andahuaylillas | 2 |

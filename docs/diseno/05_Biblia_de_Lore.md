@@ -97,6 +97,7 @@ Orden aproximado de sur a norte. El nombre y la existencia actual de los pueblos
 - Los bosques de la sierra eran **pequeños**: queñuales y alisos **[B]**. En los valles interandinos también es característico el **molle** **[B]**.
 - **Roble:** no hay robles (*Quercus*) nativos en los Andes peruanos (llegan de forma natural solo hasta Colombia) **[B]**; en el juego no se usa. **Capulí** (*Prunus serotina* subsp. *capuli*): originario de México y Centroamérica, **introducido en los Andes en la Colonia** y naturalizado en valles y huertas **[B]**; plausible en 1780 cerca de pueblos, no como bosque. Fructifica en la temporada de lluvias, hacia **enero–marzo** **[B]**: en la campaña (dic 1780 – ene 1781) estaría sobre todo en flor o con fruto verde.
 - **Frutales en el juego (licencia creativa [D], decisión 14-10):** las casillas de *frutales* (capulí y molle) dan Comida aunque en dic–ene el capulí no tendría fruto maduro, y el fruto del molle se usaba sobre todo para chicha y como condimento **[B]**, no como alimento principal. Es una **abstracción** de la recolección en valles y huertas. **Ningún texto del juego** afirma que hubiera fruta en esa temporada ni presenta la recolección como dato histórico.
+- **Cultivos en el juego:** maíz, papa y quinua, andinos de origen prehispánico **[A]**; trigo, introducido en el siglo XVI y cultivado en los valles del Cusco en el XVIII **[B]** (decisión 22-10). Ningún texto de jugador afirma lo [B] sin verificar.
 - **No había eucaliptos en 1780**: se introdujeron en el siglo XIX **[B]**.
 - Que el bosque oculte unidades es una **abstracción de la cobertura** (bosquecillos, quebradas, matorrales) **[D]**, no la afirmación de que se combatiera en bosques.
 
@@ -211,6 +212,7 @@ Orden aproximado de sur a norte. El nombre y la existencia actual de los pueblos
 | Avilés: grado y fecha de llegada | [B] | Campbell, Walker |
 | Origen de los auxiliares de Pumacahua (Chinchero) | [B] | Walker, Campbell |
 | Orden y posición de las localidades del mapa (§3.1) | [B] | Mapa actual |
+| Trigo cultivado en los valles del Cusco en el siglo XVIII (introducido en el XVI) | [B] | Fuente regional antes de mostrar texto con esa afirmación |
 | Uso de llamas, alpacas, vizcachas, ovejas y vacas en la zona en 1780 | [B] | Fuente de historia agraria |
 | Ningún combate en bosque registrado en la campaña del cerco (§3.3) | [B] | Walker, Campbell, Vega (2017) |
 | Bosques de la sierra: queñua y aliso; eucalipto introducido en el siglo XIX (§3.3) | [B] | Fuente de historia ambiental / botánica |
