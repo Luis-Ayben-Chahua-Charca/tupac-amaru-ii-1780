@@ -73,7 +73,7 @@ namespace TupacAmaru.Presentation.EditorTools
             ReliefRules[] reliefs = _balanceConfig.ToReliefRules();
             var rivers = new RiverRules(terrains, reliefs);
             var validator = new MapValidator(new PlacementValidator(terrains, reliefs), buildings, terrains, rivers);
-            return new MapEditorContext(validator, rivers, resources);
+            return new MapEditorContext(validator, rivers, new TerrainLayerRules(terrains), resources);
         }
 
         private static T Required<T>(T definition, string kind) where T : UnityEngine.Object

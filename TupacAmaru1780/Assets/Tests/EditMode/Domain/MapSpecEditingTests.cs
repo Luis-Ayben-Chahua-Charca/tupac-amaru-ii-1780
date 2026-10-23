@@ -23,6 +23,13 @@ namespace TupacAmaru.Tests.EditMode
 
         private static int Index(int col, int row) => row * Width + col;
 
+        // Las capas se pintan con las reglas de agua de 07 §6.1.8: la laguna solo admite terreno.
+        private static BrushResult Paint(TileSpec[] tiles, IReadOnlyList<int> indices, TileBrush brush)
+        {
+            OffsetCoord? plaza = null;
+            return MapSpecEditing.Apply(tiles, Width, Height, indices, brush, TestLayerRules.New(), ref plaza);
+        }
+
         private static List<int> Brush(int col, int row, int radius)
         {
             var result = new List<int>();
@@ -77,7 +84,7 @@ namespace TupacAmaru.Tests.EditMode
                 ResourceId = "maiz", Road = RoadLevel.Trail, RiverBits = 3, DefenseBonus = 2, BuildingId = "tambo"
             };
 
-            MapSpecEditing.Apply(tiles, new[] { Index(2, 2) }, TileBrush.ForTerrain(TerrainIds.Puna));
+            Paint(tiles, new[] { Index(2, 2) }, TileBrush.ForTerrain(TerrainIds.Puna));
 
             TileSpec after = tiles[Index(2, 2)];
             Assert.AreEqual(TerrainIds.Puna, after.Terrain);
@@ -97,7 +104,7 @@ namespace TupacAmaru.Tests.EditMode
             TileSpec[] tiles = NewTiles();
             tiles[Index(1, 1)].Cover = CoverType.Forest;
 
-            MapSpecEditing.Apply(tiles, new[] { Index(1, 1) }, TileBrush.ForRelief(Relief.Mountain));
+            Paint(tiles, new[] { Index(1, 1) }, TileBrush.ForRelief(Relief.Mountain));
 
             Assert.AreEqual(Relief.Mountain, tiles[Index(1, 1)].Relief);
             Assert.AreEqual(TerrainIds.Valle, tiles[Index(1, 1)].Terrain);
@@ -110,7 +117,7 @@ namespace TupacAmaru.Tests.EditMode
             TileSpec[] tiles = NewTiles();
             int stock = Fixed4.FromUnits(30).Quarters; // 03_Balance §6.1: stock de madera 30
 
-            MapSpecEditing.Apply(tiles, new[] { Index(4, 1) }, TileBrush.ForCover(CoverType.Forest, stock));
+            Paint(tiles, new[] { Index(4, 1) }, TileBrush.ForCover(CoverType.Forest, stock));
 
             Assert.AreEqual(CoverType.Forest, tiles[Index(4, 1)].Cover);
             Assert.AreEqual(stock, tiles[Index(4, 1)].WoodStockQuarters);
@@ -123,7 +130,7 @@ namespace TupacAmaru.Tests.EditMode
             tiles[Index(4, 1)].Cover = CoverType.Forest;
             tiles[Index(4, 1)].WoodStockQuarters = 120;
 
-            MapSpecEditing.Apply(tiles, new[] { Index(4, 1) }, TileBrush.ForCover(CoverType.None, 120));
+            Paint(tiles, new[] { Index(4, 1) }, TileBrush.ForCover(CoverType.None, 120));
 
             Assert.AreEqual(0, tiles[Index(4, 1)].WoodStockQuarters);
         }
@@ -132,10 +139,10 @@ namespace TupacAmaru.Tests.EditMode
         public void Apply_RecursoVacio_BorraElRecurso()
         {
             TileSpec[] tiles = NewTiles();
-            MapSpecEditing.Apply(tiles, new[] { Index(0, 0) }, TileBrush.ForResource("maiz"));
+            Paint(tiles, new[] { Index(0, 0) }, TileBrush.ForResource("maiz"));
             Assert.AreEqual("maiz", tiles[Index(0, 0)].ResourceId);
 
-            MapSpecEditing.Apply(tiles, new[] { Index(0, 0) }, TileBrush.ForResource(null));
+            Paint(tiles, new[] { Index(0, 0) }, TileBrush.ForResource(null));
             Assert.IsEmpty(tiles[Index(0, 0)].ResourceId);
         }
 
@@ -143,10 +150,10 @@ namespace TupacAmaru.Tests.EditMode
         public void Apply_Camino_PintaYBorra()
         {
             TileSpec[] tiles = NewTiles();
-            MapSpecEditing.Apply(tiles, new[] { Index(5, 5) }, TileBrush.ForRoad(RoadLevel.RoyalRoad));
+            Paint(tiles, new[] { Index(5, 5) }, TileBrush.ForRoad(RoadLevel.RoyalRoad));
             Assert.AreEqual(RoadLevel.RoyalRoad, tiles[Index(5, 5)].Road);
 
-            MapSpecEditing.Apply(tiles, new[] { Index(5, 5) }, TileBrush.ForRoad(RoadLevel.None));
+            Paint(tiles, new[] { Index(5, 5) }, TileBrush.ForRoad(RoadLevel.None));
             Assert.AreEqual(RoadLevel.None, tiles[Index(5, 5)].Road);
         }
 
@@ -156,7 +163,7 @@ namespace TupacAmaru.Tests.EditMode
             TileSpec[] tiles = NewTiles();
             List<int> indices = Brush(3, 3, 1);
 
-            MapSpecEditing.Apply(tiles, indices, TileBrush.ForTerrain(TerrainIds.Puna));
+            Paint(tiles, indices, TileBrush.ForTerrain(TerrainIds.Puna));
 
             Assert.AreEqual(7, tiles.Count(tile => tile.Terrain == TerrainIds.Puna));
         }
@@ -291,7 +298,7 @@ namespace TupacAmaru.Tests.EditMode
         [Test]
         public void TryPlacePlaza_DentroDelMapa_EsValido()
         {
-            Assert.IsTrue(MapSpecEditing.TryPlacePlaza(Width, Height, new OffsetCoord(7, 5)).IsValid);
+            Assert.IsTrue(MapSpecEditing.TryPlacePlaza(NewTiles(), Width, Height, new OffsetCoord(7, 5), TestLayerRules.New()).IsValid);
         }
 
         [TestCase(-1, 0)]
@@ -299,7 +306,7 @@ namespace TupacAmaru.Tests.EditMode
         [TestCase(0, 6)]
         public void TryPlacePlaza_FueraDelMapa_EsRechazado(int col, int row)
         {
-            ValidationResult result = MapSpecEditing.TryPlacePlaza(Width, Height, new OffsetCoord(col, row));
+            ValidationResult result = MapSpecEditing.TryPlacePlaza(NewTiles(), Width, Height, new OffsetCoord(col, row), TestLayerRules.New());
             Assert.AreEqual(MapSpecEditing.PlazaOutsideMap, result.ReasonKey);
         }
 

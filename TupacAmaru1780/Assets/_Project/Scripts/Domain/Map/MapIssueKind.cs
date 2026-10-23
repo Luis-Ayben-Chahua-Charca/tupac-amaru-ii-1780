@@ -31,6 +31,9 @@ namespace TupacAmaru.Domain.Map
         RiverOutsideMap,
 
         /// <summary>El pueblo y el tipo de zona de la casilla no concuerdan.</summary>
-        ZoneInconsistent
+        ZoneInconsistent,
+
+        /// <summary>Una casilla de agua tiene una capa que no admite (camino, recurso, bosque, relieve, edificio…).</summary>
+        LayerNotAllowedOnWater
     }
 }

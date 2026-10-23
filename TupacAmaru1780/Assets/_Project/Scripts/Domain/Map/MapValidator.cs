@@ -20,6 +20,7 @@ namespace TupacAmaru.Domain.Map
         private readonly Dictionary<string, BuildingRules> _buildings = new Dictionary<string, BuildingRules>();
         private readonly Dictionary<string, TerrainRules> _terrains = new Dictionary<string, TerrainRules>();
         private readonly RiverRules _rivers;
+        private readonly TerrainLayerRules _layers;
 
         public MapValidator(
             PlacementValidator placement,
@@ -31,8 +32,10 @@ namespace TupacAmaru.Domain.Map
             _rivers = rivers ?? throw new ArgumentNullException(nameof(rivers));
             foreach (BuildingRules rules in buildings ?? throw new ArgumentNullException(nameof(buildings)))
                 _buildings[rules.Id] = rules;
-            foreach (TerrainRules rules in terrains ?? throw new ArgumentNullException(nameof(terrains)))
+            var terrainList = new List<TerrainRules>(terrains ?? throw new ArgumentNullException(nameof(terrains)));
+            foreach (TerrainRules rules in terrainList)
                 _terrains[rules.Id] = rules;
+            _layers = new TerrainLayerRules(terrainList);
         }
 
         /// <param name="routeFrom">Pueblo de origen de la ruta de prueba (Tungasuca).</param>
@@ -50,6 +53,7 @@ namespace TupacAmaru.Domain.Map
             {
                 Tile tile = map.Grid.Tiles[i];
                 CheckZone(tile, issues);
+                CheckWaterLayers(map, tile, issues);
                 CheckBuilding(tile, issues);
                 CheckRiver(map.Grid, tile, issues);
             }
@@ -140,9 +144,29 @@ namespace TupacAmaru.Domain.Map
             issues.Add(new MapIssue(MapIssueKind.ZoneInconsistent, tile.Coord, null, $"La casilla {Format(tile.Coord)} {detail}."));
         }
 
+        // Una casilla de agua solo admite terreno (decisión 22-10); los ríos los revisa CheckRiver.
+        private void CheckWaterLayers(MapData map, Tile tile, List<MapIssue> issues)
+        {
+            if (!_layers.IsWater(tile.Terrain)) return;
+
+            if (tile.Relief != Relief.Flat) AddLayerIssue(tile, MapLayer.Relief, issues);
+            if (tile.Road != RoadLevel.None) AddLayerIssue(tile, MapLayer.Road, issues);
+            if (tile.Resource != null) AddLayerIssue(tile, MapLayer.Resource, issues);
+            if (tile.Cover != CoverType.None || tile.WoodStock != Fixed4.Zero) AddLayerIssue(tile, MapLayer.Cover, issues);
+            if (tile.Building != null || tile.Construction != null) AddLayerIssue(tile, MapLayer.Building, issues);
+            if (tile.SettlementId.HasValue || tile.Zone != ZoneKind.None) AddLayerIssue(tile, MapLayer.Settlement, issues);
+            if (map.PlazaDeArmas.HasValue && map.PlazaDeArmas.Value == tile.Coord) AddLayerIssue(tile, MapLayer.Plaza, issues);
+        }
+
+        private static void AddLayerIssue(Tile tile, MapLayer layer, List<MapIssue> issues)
+        {
+            issues.Add(new MapIssue(MapIssueKind.LayerNotAllowedOnWater, tile.Coord, null,
+                $"La casilla {Format(tile.Coord)} es agua y no admite {TerrainLayerRules.Describe(layer)}.", layer));
+        }
+
         private void CheckBuilding(Tile tile, List<MapIssue> issues)
         {
-            if (tile.Building == null) return;
+            if (tile.Building == null || _layers.IsWater(tile.Terrain)) return; // en el agua ya lo informa CheckWaterLayers
 
             string id = tile.Building.DefinitionId;
             if (!_buildings.TryGetValue(id, out BuildingRules rules))

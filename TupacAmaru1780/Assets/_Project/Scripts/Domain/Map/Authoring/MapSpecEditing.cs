@@ -31,24 +31,116 @@ namespace TupacAmaru.Domain.Map.Authoring
             }
         }
 
-        /// <summary>Aplica el pincel a las casillas indicadas cambiando solo su capa.</summary>
-        public static void Apply(TileSpec[] tiles, IReadOnlyList<int> indices, TileBrush brush)
+        /// <summary>
+        /// Aplica el pincel a las casillas indicadas cambiando solo su capa. Una casilla de agua solo admite la capa de
+        /// terreno (<see cref="TerrainLayerRules"/>): las otras capas se rechazan con razón, y pintar un terreno de agua
+        /// limpia las capas incompatibles de la casilla (camino, recurso, bosque, relieve, edificio, pueblo, ríos de sus
+        /// aristas en las dos casillas y la Plaza de Armas), todo en una sola llamada. Borrar una capa siempre se puede.
+        /// </summary>
+        public static BrushResult Apply(
+            TileSpec[] tiles,
+            int width,
+            int height,
+            IReadOnlyList<int> indices,
+            TileBrush brush,
+            TerrainLayerRules rules,
+            ref OffsetCoord? plaza)
         {
+            var result = new BrushResult();
             for (int i = 0; i < indices.Count; i++)
             {
                 int index = indices[i];
-                switch (brush.Layer)
+                if (brush.Layer == BrushLayer.Terrain)
                 {
-                    case BrushLayer.Terrain: tiles[index].Terrain = brush.TerrainId; break;
-                    case BrushLayer.Relief: tiles[index].Relief = brush.Relief; break;
-                    case BrushLayer.Cover:
-                        tiles[index].Cover = brush.Cover;
-                        tiles[index].WoodStockQuarters = brush.WoodStockQuarters;
-                        break;
-                    case BrushLayer.Resource: tiles[index].ResourceId = brush.ResourceId; break;
-                    case BrushLayer.Road: tiles[index].Road = brush.Road; break;
-                    default: throw new ArgumentOutOfRangeException(nameof(brush), "Capa de pincel desconocida.");
+                    PaintTerrain(tiles, width, height, index, brush.TerrainId, rules, ref plaza, result);
                 }
+                else
+                {
+                    if (PaintsLayer(brush, out MapLayer layer))
+                    {
+                        ValidationResult allowed = rules.CanHold(tiles[index].Terrain, layer);
+                        if (!allowed.IsValid)
+                        {
+                            result.Reject(allowed.ReasonKey);
+                            continue;
+                        }
+                    }
+                    WriteLayer(tiles, index, brush);
+                }
+                result.Painted++;
+            }
+            return result;
+        }
+
+        // El pincel pone una capa (no la borra): relieve distinto de plano, cobertura, recurso o camino.
+        private static bool PaintsLayer(TileBrush brush, out MapLayer layer)
+        {
+            switch (brush.Layer)
+            {
+                case BrushLayer.Relief: layer = MapLayer.Relief; return brush.Relief != Relief.Flat;
+                case BrushLayer.Cover: layer = MapLayer.Cover; return brush.Cover != CoverType.None;
+                case BrushLayer.Resource: layer = MapLayer.Resource; return !string.IsNullOrEmpty(brush.ResourceId);
+                case BrushLayer.Road: layer = MapLayer.Road; return brush.Road != RoadLevel.None;
+                default: layer = default; return false;
+            }
+        }
+
+        private static void WriteLayer(TileSpec[] tiles, int index, TileBrush brush)
+        {
+            switch (brush.Layer)
+            {
+                case BrushLayer.Relief: tiles[index].Relief = brush.Relief; break;
+                case BrushLayer.Cover:
+                    tiles[index].Cover = brush.Cover;
+                    tiles[index].WoodStockQuarters = brush.WoodStockQuarters;
+                    break;
+                case BrushLayer.Resource: tiles[index].ResourceId = brush.ResourceId; break;
+                case BrushLayer.Road: tiles[index].Road = brush.Road; break;
+                default: throw new ArgumentOutOfRangeException(nameof(brush), "Capa de pincel desconocida.");
+            }
+        }
+
+        private static void PaintTerrain(
+            TileSpec[] tiles, int width, int height, int index, string terrainId, TerrainLayerRules rules,
+            ref OffsetCoord? plaza, BrushResult result)
+        {
+            if (rules.IsWater(terrainId)) CleanForWater(tiles, width, height, index, ref plaza, result);
+            tiles[index].Terrain = terrainId;
+        }
+
+        // Quita lo que una casilla de agua no admite. Los ríos se apagan con TrySetRiver (los dos bits) y los caminos
+        // solo guardan su nivel: la RoadMask de las vecinas se recalcula al cargar con RoadNetwork.
+        private static void CleanForWater(
+            TileSpec[] tiles, int width, int height, int index, ref OffsetCoord? plaza, BrushResult result)
+        {
+            var coord = new OffsetCoord(index % width, index / width);
+            for (int direction = 0; direction < HexDirections.Count; direction++)
+            {
+                if ((tiles[index].RiverBits & (1 << direction)) == 0) continue;
+                TrySetRiver(tiles, width, height, coord, direction, false, null);
+                result.RemovedRivers++;
+            }
+
+            if (tiles[index].Road != RoadLevel.None) { tiles[index].Road = RoadLevel.None; result.RemovedRoads++; }
+            if (!string.IsNullOrEmpty(tiles[index].ResourceId)) { tiles[index].ResourceId = string.Empty; result.RemovedResources++; }
+            if (tiles[index].Cover != CoverType.None || tiles[index].WoodStockQuarters != 0)
+            {
+                tiles[index].Cover = CoverType.None;
+                tiles[index].WoodStockQuarters = 0;
+                result.RemovedCovers++;
+            }
+            if (tiles[index].Relief != Relief.Flat) { tiles[index].Relief = Relief.Flat; result.RemovedReliefs++; }
+            if (!string.IsNullOrEmpty(tiles[index].BuildingId)) { tiles[index].BuildingId = string.Empty; result.RemovedBuildings++; }
+            if (!string.IsNullOrEmpty(tiles[index].SettlementId) || tiles[index].Zone != ZoneKind.None)
+            {
+                tiles[index].SettlementId = string.Empty;
+                tiles[index].Zone = ZoneKind.None;
+                result.RemovedSettlements++;
+            }
+            if (plaza.HasValue && plaza.Value.Equals(coord))
+            {
+                plaza = null;
+                result.RemovedPlaza = true;
             }
         }
 
@@ -79,9 +171,16 @@ namespace TupacAmaru.Domain.Map.Authoring
             return ValidationResult.Ok;
         }
 
-        /// <summary>Comprueba que la Plaza de Armas se pueda colocar en la casilla (dentro del mapa). El editor la mueve, no crea otra.</summary>
-        public static ValidationResult TryPlacePlaza(int width, int height, OffsetCoord target) =>
-            TryIndex(width, height, target, out _) ? ValidationResult.Ok : ValidationResult.Fail(PlazaOutsideMap);
+        /// <summary>
+        /// Comprueba que la Plaza de Armas se pueda colocar en la casilla: dentro del mapa y fuera del agua. El editor
+        /// la mueve, no crea otra.
+        /// </summary>
+        public static ValidationResult TryPlacePlaza(
+            TileSpec[] tiles, int width, int height, OffsetCoord target, TerrainLayerRules rules)
+        {
+            if (!TryIndex(width, height, target, out int index)) return ValidationResult.Fail(PlazaOutsideMap);
+            return rules.CanHold(tiles[index].Terrain, MapLayer.Plaza);
+        }
 
         /// <summary>
         /// Cambia el tamaño del mapa conservando las casillas por columna y fila; las nuevas se rellenan con

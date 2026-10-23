@@ -423,6 +423,7 @@ namespace TupacAmaru.Presentation.EditorTools
         private void PaintAt(HexLayout layout, HexCoord hex, OffsetCoord offset, float x, float z)
         {
             TileSpec[] before = (TileSpec[])_tiles.Clone();
+            OffsetCoord? plazaBefore = _plaza;
             switch (_tool)
             {
                 case BrushTool.Rio:
@@ -432,11 +433,39 @@ namespace TupacAmaru.Presentation.EditorTools
                     PlacePlaza(offset);
                     return;
                 default:
-                    MapSpecEditing.BrushIndices(_spec.Width, _spec.Height, offset, _radius, _brush);
-                    MapSpecEditing.Apply(_tiles, _brush, CurrentBrush());
+                    if (!PaintLayer(offset)) return;
                     break;
             }
-            WriteChanges(before);
+            WriteChanges(before, plazaBefore);
+        }
+
+        // Una casilla de agua solo admite terreno: las demás capas se rechazan, y pintar agua limpia lo incompatible.
+        private bool PaintLayer(OffsetCoord offset)
+        {
+            if (!EnsureContext()) return false;
+
+            MapSpecEditing.BrushIndices(_spec.Width, _spec.Height, offset, _radius, _brush);
+            BrushResult result = MapSpecEditing.Apply(
+                _tiles, _spec.Width, _spec.Height, _brush, CurrentBrush(), _context.Layers, ref _plaza);
+            ReportBrush(result, offset);
+            return true;
+        }
+
+        private void ReportBrush(BrushResult result, OffsetCoord center)
+        {
+            if (result.Rejected > 0)
+            {
+                SetStatus($"{result.Rejected} casilla(s) no admiten esa capa: {Describe(result.RejectedReason)}", MessageType.Warning);
+            }
+            else if (result.HasCleanup)
+            {
+                string terrain = TerrainIds()[_terrainIndex];
+                string label = char.ToUpperInvariant(terrain[0]) + terrain.Substring(1);
+                string where = _radius == 0
+                    ? $"({center.Col}, {center.Row})"
+                    : $"{result.Painted} casillas (centro ({center.Col}, {center.Row}))";
+                SetStatus($"{label} en {where}: se quitaron {result.DescribeCleanup()}.", MessageType.Info);
+            }
         }
 
         private bool PaintRiver(HexLayout layout, HexCoord hex, OffsetCoord offset, float x, float z)
@@ -452,7 +481,8 @@ namespace TupacAmaru.Presentation.EditorTools
 
         private void PlacePlaza(OffsetCoord offset)
         {
-            ValidationResult result = MapSpecEditing.TryPlacePlaza(_spec.Width, _spec.Height, offset);
+            if (!EnsureContext()) return;
+            ValidationResult result = MapSpecEditing.TryPlacePlaza(_tiles, _spec.Width, _spec.Height, offset, _context.Layers);
             if (result.IsValid) SetPlaza(offset);
             else SetStatus(Describe(result.ReasonKey), MessageType.Warning);
         }
@@ -483,13 +513,14 @@ namespace TupacAmaru.Presentation.EditorTools
             }
             catch (Exception exception) when (exception is ArgumentException || exception is InvalidOperationException)
             {
-                SetStatus("No se puede pintar el río: " + exception.Message, MessageType.Error);
+                SetStatus("No se puede pintar: " + exception.Message, MessageType.Error);
                 return false;
             }
         }
 
-        // Escribe en el asset solo las casillas que cambiaron; SerializedObject registra el Undo.
-        private void WriteChanges(TileSpec[] before)
+        // Escribe en el asset solo lo que cambió (casillas y, si pintar agua la quitó, la Plaza de Armas) en un solo
+        // ApplyModifiedProperties: SerializedObject registra el Undo y un trazo entero se deshace de una vez.
+        private void WriteChanges(TileSpec[] before, OffsetCoord? plazaBefore)
         {
             var serialized = new SerializedObject(_map);
             SerializedProperty tiles = serialized.FindProperty("_tiles");
@@ -498,6 +529,11 @@ namespace TupacAmaru.Presentation.EditorTools
             {
                 if (SerializedTileWriter.Same(before[i], _tiles[i])) continue;
                 SerializedTileWriter.Write(tiles.GetArrayElementAtIndex(i), _tiles[i]);
+                changed = true;
+            }
+            if (!Nullable.Equals(plazaBefore, _plaza))
+            {
+                WritePlaza(serialized, _plaza);
                 changed = true;
             }
             if (changed) serialized.ApplyModifiedProperties();
@@ -512,6 +548,7 @@ namespace TupacAmaru.Presentation.EditorTools
                 case RiverRules.ReliefNotAllowed: return "El relieve de una de las dos casillas no admite río (allowsRiver).";
                 case RiverRules.OutsideMap: return "Esa arista da hacia fuera del mapa.";
                 case MapSpecEditing.PlazaOutsideMap: return "La Plaza de Armas debe estar dentro del mapa.";
+                case TerrainLayerRules.Water: return "esa casilla es agua y solo admite terreno.";
                 default: return reasonKey;
             }
         }
