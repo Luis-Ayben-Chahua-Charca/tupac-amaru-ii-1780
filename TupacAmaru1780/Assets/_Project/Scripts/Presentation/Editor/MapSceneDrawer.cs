@@ -10,7 +10,8 @@ namespace TupacAmaru.Presentation.EditorTools
     /// <summary>
     /// Dibuja el mapa en la Scene view con <c>Handles</c> (decisión 22-10): hexágonos planos con el color de su terreno,
     /// un marcador por relieve y cobertura, líneas para caminos y ríos, un anillo en la Plaza de Armas y el contorno de
-    /// las casillas bajo el pincel. No usa <c>MapView</c>: es una vista de edición, sin el aspecto final del juego.
+    /// las casillas bajo el pincel; además, el contorno y la etiqueta de la zona de cada pueblo, la fortificación y las
+    /// posiciones iniciales (rebeldes en rojo, realistas en azul, marcadores en círculo hueco). No usa <c>MapView</c>: es una vista de edición, sin el aspecto final del juego.
     /// </summary>
     internal static class MapSceneDrawer
     {
@@ -23,12 +24,17 @@ namespace TupacAmaru.Presentation.EditorTools
         private static readonly Color River = new Color(0.25f, 0.55f, 0.95f);
         private static readonly Color Hover = new Color(1f, 0.92f, 0.2f);
 
+        private static readonly Color RebelColor = new Color(0.85f, 0.2f, 0.2f);
+        private static readonly Color RealistColor = new Color(0.2f, 0.35f, 0.9f);
+        private static readonly HashSet<string> LabeledZones = new HashSet<string>();
+
         private static readonly Vector3[] Corners = new Vector3[6];
         private static readonly Vector3[] Closed = new Vector3[7];
 
         public static void Draw(
             HexLayout layout,
             TileSpec[] tiles,
+            SpawnSpec[] spawns,
             int width,
             int height,
             OffsetCoord? plaza,
@@ -40,6 +46,8 @@ namespace TupacAmaru.Presentation.EditorTools
             for (int i = 0; i < tiles.Length; i++)
                 DrawLines(layout, tiles, width, height, i);
 
+            DrawZones(layout, tiles, width);
+            DrawSpawns(layout, spawns, width, height);
             if (plaza.HasValue) DrawPlaza(layout, plaza.Value);
             for (int i = 0; i < hover.Count; i++) DrawHover(layout, width, hover[i]);
         }
@@ -107,6 +115,53 @@ namespace TupacAmaru.Presentation.EditorTools
                 PlanePoint b = layout.Corner(coord, direction);
                 Handles.DrawAAPolyLine(5f, new Vector3(a.X, 0.03f, a.Z), new Vector3(b.X, 0.03f, b.Z));
             }
+        }
+
+        // Contorno del color del pueblo (más grueso en zona de ciudad), su id en la primera casilla y la fortificación.
+        private static void DrawZones(HexLayout layout, TileSpec[] tiles, int width)
+        {
+            LabeledZones.Clear();
+            for (int i = 0; i < tiles.Length; i++)
+            {
+                HexCoord coord = CoordOf(width, i);
+                Vector3 center = Center(layout, coord);
+                string id = tiles[i].SettlementId;
+                if (!string.IsNullOrEmpty(id))
+                {
+                    Outline(layout, coord, 0.82f, ColorOf(id), tiles[i].Zone == ZoneKind.City ? 4f : 2.5f);
+                    if (LabeledZones.Add(id)) Handles.Label(center + Vector3.forward * layout.Radius * 0.35f, id);
+                }
+                if (tiles[i].DefenseBonus != 0)
+                    Handles.Label(center + Vector3.back * layout.Radius * 0.45f, "+" + tiles[i].DefenseBonus);
+            }
+        }
+
+        private static void DrawSpawns(HexLayout layout, SpawnSpec[] spawns, int width, int height)
+        {
+            foreach (SpawnSpec spawn in spawns)
+            {
+                if (spawn.Col < 0 || spawn.Col >= width || spawn.Row < 0 || spawn.Row >= height) continue;
+
+                Vector3 center = Center(layout, spawn.Position.ToHex()) + Vector3.up * 0.05f;
+                Handles.color = spawn.Side == SpawnSide.Rebel ? RebelColor : RealistColor;
+                if (UnitIds.IsMarker(spawn.UnitId))
+                {
+                    Handles.DrawWireDisc(center + Vector3.right * layout.Radius * 0.3f, Vector3.up, layout.Radius * 0.14f);
+                }
+                else
+                {
+                    Handles.DrawSolidDisc(center, Vector3.up, layout.Radius * 0.22f);
+                    Handles.Label(center + Vector3.right * layout.Radius * 0.1f, spawn.UnitId);
+                }
+            }
+        }
+
+        // Color estable por pueblo: el mismo id da siempre el mismo matiz.
+        private static Color ColorOf(string id)
+        {
+            int hash = 17;
+            foreach (char c in id) hash = hash * 31 + c;
+            return Color.HSVToRGB((hash & 0xFF) / 255f, 0.7f, 0.95f);
         }
 
         private static void DrawPlaza(HexLayout layout, OffsetCoord plaza)

@@ -194,6 +194,15 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         [Test]
+        public void UnitIds_All_TieneLosTrece_IdsFijosSinRepetir() // decisión 23-10 (P1): 6 unidades, 5 líderes, 2 marcadores
+        {
+            Assert.AreEqual(13, UnitIds.All.Length);
+            CollectionAssert.AllItemsAreUnique(UnitIds.All);
+            CollectionAssert.Contains(UnitIds.All, UnitIds.Horse);
+            CollectionAssert.Contains(UnitIds.All, UnitIds.PackAnimal);
+        }
+
+        [Test]
         public void Describe_PosicionInicial_TieneNombreEnEspanol()
         {
             Assert.AreEqual("posición inicial", TerrainLayerRules.Describe(MapLayer.Spawn));
