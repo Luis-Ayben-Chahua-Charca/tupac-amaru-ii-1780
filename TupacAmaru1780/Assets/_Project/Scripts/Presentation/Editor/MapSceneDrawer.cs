@@ -10,8 +10,8 @@ namespace TupacAmaru.Presentation.EditorTools
     /// <summary>
     /// Dibuja el mapa en la Scene view con <c>Handles</c> (decisión 22-10): hexágonos planos con el color de su terreno,
     /// un marcador por relieve y cobertura, líneas para caminos y ríos, un anillo en la Plaza de Armas y el contorno de
-    /// las casillas bajo el pincel; además, el contorno y la etiqueta de la zona de cada pueblo, la fortificación y las
-    /// posiciones iniciales (rebeldes en rojo, realistas en azul, marcadores en círculo hueco). No usa <c>MapView</c>: es una vista de edición, sin el aspecto final del juego.
+    /// las casillas bajo el pincel; además, el id del recurso, un cuadrado con el id del edificio (chacra, corral, tambo),
+    /// el contorno y la etiqueta de la zona de cada pueblo, la fortificación y las posiciones iniciales (rebeldes en rojo, realistas en azul, marcadores en círculo hueco). No usa <c>MapView</c>: es una vista de edición, sin el aspecto final del juego.
     /// </summary>
     internal static class MapSceneDrawer
     {
@@ -24,6 +24,7 @@ namespace TupacAmaru.Presentation.EditorTools
         private static readonly Color River = new Color(0.25f, 0.55f, 0.95f);
         private static readonly Color Hover = new Color(1f, 0.92f, 0.2f);
 
+        private static readonly Color BuildingColor = new Color(0.55f, 0.27f, 0.07f);
         private static readonly Color RebelColor = new Color(0.85f, 0.2f, 0.2f);
         private static readonly Color RealistColor = new Color(0.2f, 0.35f, 0.9f);
         private static readonly HashSet<string> LabeledZones = new HashSet<string>();
@@ -83,8 +84,26 @@ namespace TupacAmaru.Presentation.EditorTools
             if (!string.IsNullOrEmpty(tile.ResourceId))
             {
                 Handles.color = Resource;
-                Handles.DrawSolidDisc(center + up + Vector3.right * layout.Radius * 0.35f, Vector3.up, dot);
+                Vector3 at = center + up + Vector3.right * layout.Radius * 0.35f;
+                Handles.DrawSolidDisc(at, Vector3.up, dot);
+                Handles.Label(at + Vector3.forward * layout.Radius * 0.2f, tile.ResourceId);
             }
+            if (!string.IsNullOrEmpty(tile.BuildingId)) DrawBuilding(layout, center, tile.BuildingId);
+        }
+
+        // Un cuadrado pardo con borde blanco en el centro y el id del edificio debajo: se ve de un vistazo qué casillas
+        // tienen chacra, corral o tambo, y sobre qué recurso están (el punto amarillo y su id, a la derecha).
+        private static void DrawBuilding(HexLayout layout, Vector3 center, string buildingId)
+        {
+            float half = layout.Radius * 0.2f;
+            Vector3 c = center + Vector3.up * 0.03f;
+            var square = new[]
+            {
+                c + new Vector3(-half, 0f, -half), c + new Vector3(-half, 0f, half),
+                c + new Vector3(half, 0f, half), c + new Vector3(half, 0f, -half)
+            };
+            Handles.DrawSolidRectangleWithOutline(square, BuildingColor, Color.white);
+            Handles.Label(c + Vector3.back * layout.Radius * 0.28f, buildingId);
         }
 
         // Caminos (centro a centro, una vez por pareja) y ríos (sobre las aristas con el bit encendido).
@@ -135,7 +154,7 @@ namespace TupacAmaru.Presentation.EditorTools
                     if (LabeledZones.Add(id)) Handles.Label(center + Vector3.forward * layout.Radius * 0.35f, id);
                 }
                 if (tiles[i].DefenseBonus != 0)
-                    Handles.Label(center + Vector3.back * layout.Radius * 0.45f, "+" + tiles[i].DefenseBonus);
+                    Handles.Label(center + Vector3.back * layout.Radius * 0.62f, "+" + tiles[i].DefenseBonus);
             }
         }
 
