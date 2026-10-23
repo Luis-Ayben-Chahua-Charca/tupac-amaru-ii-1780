@@ -12,7 +12,8 @@ namespace TupacAmaru.Domain.Map
     /// Lo usa el editor de mapa. Comprueba: que exista la Plaza de Armas y esté dentro de la zona del Cusco, camino transitable entre dos
     /// pueblos, edificios que pasan <see cref="PlacementValidator"/>, <c>RiverMask</c> simétrica y sin aristas hacia
     /// fuera del mapa (TC-MAP-15), ríos solo donde lo permiten el terreno y el relieve (TC-MAP-17) y concordancia entre
-    /// pueblo y tipo de zona. Ver 11_TDD §5.4.
+    /// pueblo y tipo de zona, cupos no negativos y posiciones iniciales (con id, dentro del mapa, fuera del agua y una
+    /// sola unidad por casilla, I23; y, si se da la tabla de bandos, un id que su bando pueda tener). Ver 11_TDD §5.4.
     /// </summary>
     public sealed class MapValidator
     {
@@ -21,13 +22,17 @@ namespace TupacAmaru.Domain.Map
         private readonly Dictionary<string, TerrainRules> _terrains = new Dictionary<string, TerrainRules>();
         private readonly RiverRules _rivers;
         private readonly TerrainLayerRules _layers;
+        private readonly SpawnSideRules _spawnSides;
 
+        /// <param name="spawnSides">Tabla de bando por id; si es <c>null</c> no se comprueba el bando de las posiciones.</param>
         public MapValidator(
             PlacementValidator placement,
             IEnumerable<BuildingRules> buildings,
             IEnumerable<TerrainRules> terrains,
-            RiverRules rivers)
+            RiverRules rivers,
+            SpawnSideRules spawnSides = null)
         {
+            _spawnSides = spawnSides;
             _placement = placement ?? throw new ArgumentNullException(nameof(placement));
             _rivers = rivers ?? throw new ArgumentNullException(nameof(rivers));
             foreach (BuildingRules rules in buildings ?? throw new ArgumentNullException(nameof(buildings)))
@@ -49,6 +54,8 @@ namespace TupacAmaru.Domain.Map
             var issues = new List<MapIssue>();
             CheckPlaza(map, plazaSettlement, issues);
             CheckRoute(map, routeFrom, routeTo, issues);
+            CheckSettlements(map, issues);
+            CheckSpawns(map, issues);
             for (int i = 0; i < map.Grid.Count; i++)
             {
                 Tile tile = map.Grid.Tiles[i];
@@ -132,6 +139,67 @@ namespace TupacAmaru.Domain.Map
             return !rules.IsImpassable;
         }
 
+        private static void CheckSettlements(MapData map, List<MapIssue> issues)
+        {
+            foreach (Settlement settlement in map.Settlements)
+            {
+                if (settlement.NeutralQuota >= 0) continue;
+                issues.Add(new MapIssue(MapIssueKind.NegativeQuota, null, null,
+                    $"El pueblo '{settlement.Id}' tiene cupo negativo ({settlement.NeutralQuota})."));
+            }
+        }
+
+        // Una unidad por casilla (I23); caballo y animal de carga son marcadores y no cuentan. Se informa una vez por casilla.
+        private void CheckSpawns(MapData map, List<MapIssue> issues)
+        {
+            var unitsAt = new Dictionary<HexCoord, int>();
+            var overlapped = new List<HexCoord>();
+            foreach (SpawnSpec spawn in map.Spawns)
+            {
+                HexCoord coord = spawn.Position.ToHex();
+                if (string.IsNullOrEmpty(spawn.UnitId))
+                {
+                    issues.Add(new MapIssue(MapIssueKind.SpawnWithoutId, coord, null,
+                        $"La posición inicial de la casilla {Format(coord)} no dice qué unidad es."));
+                    continue;
+                }
+                if (_spawnSides != null) CheckSpawnSide(spawn, coord, issues);
+                if (!map.Grid.TryGet(coord, out Tile tile))
+                {
+                    issues.Add(new MapIssue(MapIssueKind.SpawnOutsideMap, coord, null,
+                        $"La posición inicial '{spawn.UnitId}' {Format(coord)} está fuera del mapa."));
+                    continue;
+                }
+                if (_layers.IsWater(tile.Terrain)) AddLayerIssue(tile, MapLayer.Spawn, issues);
+                if (UnitIds.IsMarker(spawn.UnitId)) continue;
+
+                unitsAt.TryGetValue(coord, out int count);
+                unitsAt[coord] = count + 1;
+                if (count == 1) overlapped.Add(coord);
+            }
+            foreach (HexCoord coord in overlapped)
+            {
+                issues.Add(new MapIssue(MapIssueKind.SpawnOverlap, coord, null,
+                    $"Hay {unitsAt[coord]} unidades en la casilla {Format(coord)}: solo cabe una por casilla."));
+            }
+        }
+
+        private void CheckSpawnSide(SpawnSpec spawn, HexCoord coord, List<MapIssue> issues)
+        {
+            ValidationResult result = _spawnSides.CanSpawn(spawn.Side, spawn.UnitId);
+            if (result.IsValid) return;
+
+            string detail;
+            switch (result.ReasonKey)
+            {
+                case SpawnSideRules.WrongSide: detail = $"no es del bando {(spawn.Side == SpawnSide.Rebel ? "rebelde" : "realista")}"; break;
+                case SpawnSideRules.NotAllowed: detail = "no se coloca como posición inicial (llega por evento)"; break;
+                default: detail = "no está en la tabla de unidades"; break;
+            }
+            issues.Add(new MapIssue(MapIssueKind.SpawnNotAllowed, coord, null,
+                $"La posición inicial '{spawn.UnitId}' {Format(coord)} {detail}."));
+        }
+
         private static void CheckZone(Tile tile, List<MapIssue> issues)
         {
             bool hasSettlement = tile.SettlementId.HasValue;
@@ -156,6 +224,7 @@ namespace TupacAmaru.Domain.Map
             if (tile.Building != null || tile.Construction != null) AddLayerIssue(tile, MapLayer.Building, issues);
             if (tile.SettlementId.HasValue || tile.Zone != ZoneKind.None) AddLayerIssue(tile, MapLayer.Settlement, issues);
             if (map.PlazaDeArmas.HasValue && map.PlazaDeArmas.Value == tile.Coord) AddLayerIssue(tile, MapLayer.Plaza, issues);
+            if (tile.DefenseBonus != 0) AddLayerIssue(tile, MapLayer.Defense, issues);
         }
 
         private static void AddLayerIssue(Tile tile, MapLayer layer, List<MapIssue> issues)

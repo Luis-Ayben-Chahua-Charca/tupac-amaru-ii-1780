@@ -23,13 +23,16 @@ namespace TupacAmaru.Domain.Map.Authoring
         public int RemovedBuildings { get; internal set; }
         public int RemovedSettlements { get; internal set; }
 
+        public int RemovedDefenses { get; internal set; }
+
         /// <summary>Aristas con río que se apagaron (cada una en las dos casillas).</summary>
         public int RemovedRivers { get; internal set; }
 
         public bool RemovedPlaza { get; internal set; }
 
         public bool HasCleanup =>
-            RemovedRoads + RemovedResources + RemovedCovers + RemovedReliefs + RemovedBuildings + RemovedSettlements + RemovedRivers > 0
+            RemovedRoads + RemovedResources + RemovedCovers + RemovedReliefs + RemovedBuildings + RemovedSettlements
+            + RemovedDefenses + RemovedRivers > 0
             || RemovedPlaza;
 
         /// <summary>Lista en español de lo que se quitó, p. ej. "camino, bosque y 2 ríos"; vacía si no se quitó nada.</summary>
@@ -42,6 +45,7 @@ namespace TupacAmaru.Domain.Map.Authoring
             Add(parts, RemovedReliefs, "relieve", "relieves");
             Add(parts, RemovedBuildings, "edificio", "edificios");
             Add(parts, RemovedSettlements, "pueblo o zona", "pueblos o zonas");
+            Add(parts, RemovedDefenses, "fortificación", "fortificaciones");
             Add(parts, RemovedRivers, "río", "ríos");
             if (RemovedPlaza) parts.Add("la Plaza de Armas");
 

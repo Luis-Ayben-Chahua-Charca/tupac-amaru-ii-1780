@@ -16,9 +16,11 @@ namespace TupacAmaru.Domain.Map.Authoring
         public int WoodStockQuarters { get; }
         public string ResourceId { get; }
         public RoadLevel Road { get; }
+        public int DefenseBonus { get; }
 
         private TileBrush(
-            BrushLayer layer, string terrainId, Relief relief, CoverType cover, int woodStockQuarters, string resourceId, RoadLevel road)
+            BrushLayer layer, string terrainId, Relief relief, CoverType cover, int woodStockQuarters, string resourceId, RoadLevel road,
+            int defenseBonus = 0)
         {
             Layer = layer;
             TerrainId = terrainId;
@@ -27,6 +29,7 @@ namespace TupacAmaru.Domain.Map.Authoring
             WoodStockQuarters = woodStockQuarters;
             ResourceId = resourceId;
             Road = road;
+            DefenseBonus = defenseBonus;
         }
 
         public static TileBrush ForTerrain(string terrainId)
@@ -54,5 +57,16 @@ namespace TupacAmaru.Domain.Map.Authoring
         /// <summary>Nivel de camino; <see cref="RoadLevel.None"/> borra el camino.</summary>
         public static TileBrush ForRoad(RoadLevel road) =>
             new TileBrush(BrushLayer.Road, null, default, default, 0, null, road);
+
+        /// <summary>
+        /// Fortificación de la casilla (<c>Tile.DefenseBonus</c>); 0 la borra. El valor lo elige quien pinta
+        /// (Cusco +2, Sacsayhuamán +3, 03_Balance §9): el pincel no pone ninguno por su cuenta.
+        /// </summary>
+        public static TileBrush ForDefenseBonus(int defenseBonus)
+        {
+            if (defenseBonus < 0)
+                throw new ArgumentOutOfRangeException(nameof(defenseBonus), "La fortificación no puede ser negativa.");
+            return new TileBrush(BrushLayer.Defense, null, default, default, 0, null, default, defenseBonus);
+        }
     }
 }

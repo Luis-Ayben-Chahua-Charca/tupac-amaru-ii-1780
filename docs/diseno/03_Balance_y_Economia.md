@@ -380,7 +380,7 @@ Daño = max(1, Ataque + bonos_atacante − Defensa − bonos_defensor − bono_t
 - Con Avilés (+3), el soldado de línea hace 10−1 = **9** a un comunero: tras T50 el asalto casi se cierra, coherente con la historia.
 
 ## 10. Fuerzas realistas
-### 10.1 Guarniciones iniciales (`MapDefinition.initialUnits`) [D] · pueblos realistas 🔶 DA-57 [B]
+### 10.1 Guarniciones iniciales (`MapDefinition.spawns`) [D] · pueblos realistas 🔶 DA-57 [B]
 Lista única: `02_LDD` §5.2 da las posiciones (P1–P6 y comportamiento) y cita esta tabla para la composición. Tipos de §4.6.
 
 | Pos. (`02_LDD`) | Lugar | Unidades | Papel |

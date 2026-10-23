@@ -81,6 +81,7 @@ namespace TupacAmaru.Domain.Map.Authoring
                 case BrushLayer.Cover: layer = MapLayer.Cover; return brush.Cover != CoverType.None;
                 case BrushLayer.Resource: layer = MapLayer.Resource; return !string.IsNullOrEmpty(brush.ResourceId);
                 case BrushLayer.Road: layer = MapLayer.Road; return brush.Road != RoadLevel.None;
+                case BrushLayer.Defense: layer = MapLayer.Defense; return brush.DefenseBonus != 0;
                 default: layer = default; return false;
             }
         }
@@ -96,6 +97,7 @@ namespace TupacAmaru.Domain.Map.Authoring
                     break;
                 case BrushLayer.Resource: tiles[index].ResourceId = brush.ResourceId; break;
                 case BrushLayer.Road: tiles[index].Road = brush.Road; break;
+                case BrushLayer.Defense: tiles[index].DefenseBonus = brush.DefenseBonus; break;
                 default: throw new ArgumentOutOfRangeException(nameof(brush), "Capa de pincel desconocida.");
             }
         }
@@ -137,6 +139,7 @@ namespace TupacAmaru.Domain.Map.Authoring
                 tiles[index].Zone = ZoneKind.None;
                 result.RemovedSettlements++;
             }
+            if (tiles[index].DefenseBonus != 0) { tiles[index].DefenseBonus = 0; result.RemovedDefenses++; }
             if (plaza.HasValue && plaza.Value.Equals(coord))
             {
                 plaza = null;
@@ -184,7 +187,8 @@ namespace TupacAmaru.Domain.Map.Authoring
 
         /// <summary>
         /// Cambia el tamaño del mapa conservando las casillas por columna y fila; las nuevas se rellenan con
-        /// <paramref name="fillTerrain"/>. La Plaza de Armas se conserva si sigue dentro; si no, se quita.
+        /// <paramref name="fillTerrain"/>. La Plaza de Armas y las posiciones iniciales se conservan si siguen dentro;
+        /// si no, se quitan.
         /// </summary>
         public static MapSpec Resize(MapSpec spec, int newWidth, int newHeight, string fillTerrain)
         {
@@ -209,7 +213,11 @@ namespace TupacAmaru.Domain.Map.Authoring
 
             OffsetCoord? plaza = spec.PlazaDeArmas;
             if (plaza.HasValue && !TryIndex(newWidth, newHeight, plaza.Value, out _)) plaza = null;
-            return new MapSpec(newWidth, newHeight, tiles, plaza, spec.Settlements);
+            var spawns = new List<SpawnSpec>(spec.Spawns.Length);
+            foreach (SpawnSpec spawn in spec.Spawns)
+                if (TryIndex(newWidth, newHeight, spawn.Position, out _)) spawns.Add(spawn);
+
+            return new MapSpec(newWidth, newHeight, tiles, plaza, spec.Settlements, spawns.ToArray());
         }
 
         private static bool TryIndex(int width, int height, OffsetCoord coord, out int index)

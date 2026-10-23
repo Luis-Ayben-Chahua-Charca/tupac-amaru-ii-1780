@@ -30,6 +30,12 @@ namespace TupacAmaru.Presentation.EditorTools
         [SerializeField] private ResourceNodeDefinition[] _resources = new ResourceNodeDefinition[0];
         [SerializeField] private BuildingDefinition[] _buildings = new BuildingDefinition[0];
 
+        [Header("Posiciones iniciales")]
+        [Tooltip(
+            "Tabla PROVISIONAL de bando por id (decisión 23-10): qué bando puede colocar cada unidad, líder o marcador. " +
+            "Se reemplaza en US-04 por UnitDefinition.faction. 'Allowed As Spawn' apagado = no se coloca al inicio (Avilés llega por evento).")]
+        [SerializeField] private SpawnUnitRule[] _spawnUnits = DefaultSpawnUnits();
+
         [Header("Escenario")]
         [Tooltip("Id del pueblo de origen de la ruta de prueba, p. ej. tungasuca.")]
         [SerializeField] private string _probeFrom;
@@ -43,7 +49,24 @@ namespace TupacAmaru.Presentation.EditorTools
         [Tooltip("Movimientos con los que se mide la prueba de recorrido, p. ej. 2 y 3.")]
         [SerializeField] private int[] _probeMovements = new int[0];
 
+        [Header("Imagen de referencia (solo editor)")]
+        [Tooltip("Imagen de fondo para calcar el corredor (un mapa histórico o un boceto). No entra al build.")]
+        [SerializeField] private Texture2D _referenceImage;
+
+        [Range(0f, 1f)]
+        [SerializeField] private float _referenceOpacity = 0.5f;
+
+        [Tooltip("Ancho de la imagen en unidades del mundo. 0 = el ancho del mapa.")]
+        [SerializeField] private float _referenceWidth;
+
+        [Tooltip("Desplazamiento (x, z) de la imagen respecto del centro del mapa.")]
+        [SerializeField] private Vector2 _referenceOffset;
+
         public GridVisualSettings GridSettings => _gridSettings;
+        public Texture2D ReferenceImage => _referenceImage;
+        public float ReferenceOpacity => _referenceOpacity;
+        public float ReferenceWidth => _referenceWidth;
+        public Vector2 ReferenceOffset => _referenceOffset;
         public TerrainDefinition[] Terrains => _terrains;
         public ResourceNodeDefinition[] Resources => _resources;
         public BuildingDefinition[] Buildings => _buildings;
@@ -51,6 +74,7 @@ namespace TupacAmaru.Presentation.EditorTools
         public string ProbeTo => _probeTo;
         public string PlazaSettlement => _plazaSettlement;
         public int[] ProbeMovements => _probeMovements;
+        public SpawnUnitRule[] SpawnUnits => _spawnUnits;
 
         /// <summary>
         /// Arma el validador y las reglas del Dominio con las definiciones asignadas. Falla con un mensaje claro si falta
@@ -72,9 +96,29 @@ namespace TupacAmaru.Presentation.EditorTools
 
             ReliefRules[] reliefs = _balanceConfig.ToReliefRules();
             var rivers = new RiverRules(terrains, reliefs);
-            var validator = new MapValidator(new PlacementValidator(terrains, reliefs), buildings, terrains, rivers);
-            return new MapEditorContext(validator, rivers, new TerrainLayerRules(terrains), resources);
+            var placement = new PlacementValidator(terrains, reliefs);
+            var spawnSides = new SpawnSideRules(_spawnUnits);
+            var validator = new MapValidator(placement, buildings, terrains, rivers, spawnSides);
+            return new MapEditorContext(validator, rivers, new TerrainLayerRules(terrains), resources, buildings, placement, spawnSides);
         }
+
+        // Contenido inicial de la tabla provisional (decisión 23-10): es dato del asset, editable en el Inspector.
+        private static SpawnUnitRule[] DefaultSpawnUnits() => new[]
+        {
+            new SpawnUnitRule(UnitIds.Comunero, SpawnSide.Rebel),
+            new SpawnUnitRule(UnitIds.TupacAmaru, SpawnSide.Rebel),
+            new SpawnUnitRule(UnitIds.Micaela, SpawnSide.Rebel),
+            new SpawnUnitRule(UnitIds.Tomasa, SpawnSide.Rebel),
+            new SpawnUnitRule(UnitIds.Horse, SpawnSide.Rebel),
+            new SpawnUnitRule(UnitIds.PackAnimal, SpawnSide.Rebel),
+            new SpawnUnitRule(UnitIds.LineSoldier, SpawnSide.Realist),
+            new SpawnUnitRule(UnitIds.Dragoon, SpawnSide.Realist),
+            new SpawnUnitRule(UnitIds.SpearAuxiliary, SpawnSide.Realist),
+            new SpawnUnitRule(UnitIds.Militia, SpawnSide.Realist),
+            new SpawnUnitRule(UnitIds.Lookout, SpawnSide.Realist),
+            new SpawnUnitRule(UnitIds.Pumacahua, SpawnSide.Realist),
+            new SpawnUnitRule(UnitIds.Aviles, SpawnSide.Realist, false)
+        };
 
         private static T Required<T>(T definition, string kind) where T : UnityEngine.Object
         {

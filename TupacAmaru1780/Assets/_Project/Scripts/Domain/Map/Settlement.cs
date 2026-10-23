@@ -2,18 +2,21 @@ using System;
 using System.Collections.Generic;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Grid;
+using TupacAmaru.Domain.Territory;
 
 namespace TupacAmaru.Domain.Map
 {
     /// <summary>
-    /// Pueblo o ciudad del mapa. Mínimo de US-01: id, clave de nombre e indestructibilidad.
-    /// Cupo, control inicial y guarnición llegan con US-12; refuerzos con US-20; pueblo aliado con US-19.
-    /// <see cref="Zone"/> no se guarda: <see cref="MapData"/> la deriva de las casillas al cargar.
+    /// Pueblo o ciudad del mapa: id, clave de nombre (<c>place.id</c>), indestructibilidad, cupo y control inicial.
+    /// Refuerzos pasivos llegan con US-20; pueblo aliado con US-19.
+    /// <see cref="Zone"/> y <see cref="Garrison"/> no se guardan: <see cref="MapData"/> las deriva al cargar
+    /// (la zona, de las casillas; la guarnición, de los spawns realistas dentro de la zona).
     /// Ver 11_Arquitectura_Tecnica_TDD §5.4.
     /// </summary>
     public sealed class Settlement
     {
         private readonly List<HexCoord> _zone = new List<HexCoord>();
+        private readonly List<SpawnSpec> _garrison = new List<SpawnSpec>();
 
         public SettlementId Id { get; }
 
@@ -23,18 +26,36 @@ namespace TupacAmaru.Domain.Map
         /// <summary>Solo el Cusco en este escenario: sus casillas nunca se destruyen (I1).</summary>
         public bool IsIndestructible { get; }
 
+        /// <summary>Reclutas neutrales disponibles (03_Balance §8.1). Se carga tal cual; <c>MapValidator</c> informa los negativos.</summary>
+        public int NeutralQuota { get; }
+
+        /// <summary>Control al empezar la partida.</summary>
+        public SettlementControl InitialControl { get; }
+
         /// <summary>Casillas del pueblo, en orden de índice del mapa.</summary>
         public IReadOnlyList<HexCoord> Zone => _zone;
 
-        public Settlement(SettlementId id, string nameKey, bool isIndestructible)
+        /// <summary>
+        /// Unidades realistas iniciales dentro de la zona, en el orden de los spawns. Sin marcadores
+        /// (caballo, animal de carga) ni unidades rebeldes.
+        /// </summary>
+        public IReadOnlyList<SpawnSpec> Garrison => _garrison;
+
+        public Settlement(
+            SettlementId id, string nameKey, bool isIndestructible,
+            int neutralQuota = 0, SettlementControl initialControl = SettlementControl.Neutral)
         {
             if (string.IsNullOrEmpty(nameKey))
                 throw new ArgumentException("El pueblo necesita la clave de su nombre.", nameof(nameKey));
             Id = id;
             NameKey = nameKey;
             IsIndestructible = isIndestructible;
+            NeutralQuota = neutralQuota;
+            InitialControl = initialControl;
         }
 
         internal void AddToZone(HexCoord coord) => _zone.Add(coord);
+
+        internal void AddToGarrison(SpawnSpec spawn) => _garrison.Add(spawn);
     }
 }

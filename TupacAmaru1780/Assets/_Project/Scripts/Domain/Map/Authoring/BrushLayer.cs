@@ -7,6 +7,7 @@ namespace TupacAmaru.Domain.Map.Authoring
         Relief,
         Cover,
         Resource,
-        Road
+        Road,
+        Defense
     }
 }

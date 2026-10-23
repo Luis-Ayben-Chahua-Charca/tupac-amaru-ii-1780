@@ -74,7 +74,7 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         [Test]
-        public void Validate_PlazaFueraDeLaZonaDelCusco_Informa() // TC-MAP-11
+        public void Validate_PlazaFueraDeLaZonaDelCusco_Informa() // TC-MAP-11 y TC-MAP-21 (b)
         {
             MapSpec spec = NewSpec(out _);
             var moved = new MapSpec(Width, Height, spec.Tiles, new OffsetCoord(5, 0), spec.Settlements);

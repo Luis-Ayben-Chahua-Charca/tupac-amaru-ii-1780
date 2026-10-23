@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TupacAmaru.Data.Map;
+using TupacAmaru.Domain.Buildings;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Map;
@@ -13,14 +14,15 @@ using UnityEngine;
 namespace TupacAmaru.Presentation.EditorTools
 {
     /// <summary>
-    /// Ventana del editor de mapa (US-12, entrega b): pinta un <see cref="MapDefinition"/> capa por capa con pinceles,
-    /// con <c>Undo</c> y un botón Validar. Toda la lógica de pintado está en <c>Domain/Map/Authoring</c> (pura y probada);
+    /// Ventana del editor de mapa (US-12): pinta un <see cref="MapDefinition"/> capa por capa con pinceles (terreno,
+    /// relieve, cobertura, recurso, camino, ríos, Plaza de Armas, fortificación, pueblo y zona, edificio inicial y
+    /// posiciones iniciales), con <c>Undo</c> y un botón Validar. Toda la lógica de pintado está en <c>Domain/Map/Authoring</c> (pura y probada);
     /// esta ventana solo lee el ratón, llama a esas funciones y escribe en el asset con <c>SerializedObject</c>.
     /// La prueba de recorrido sigue deshabilitada hasta US-05. Ver 11_TDD §6.21.
     /// </summary>
-    public sealed class MapEditorWindow : EditorWindow
+    public sealed partial class MapEditorWindow : EditorWindow
     {
-        private enum BrushTool { Terreno, Relieve, Cobertura, Recurso, Camino, Rio, Plaza }
+        private enum BrushTool { Terreno, Relieve, Cobertura, Recurso, Camino, Rio, Plaza, Fortificacion, Pueblo, Edificio, Posicion }
 
         private const int MaxRadius = 2;
 
@@ -68,6 +70,7 @@ namespace TupacAmaru.Presentation.EditorTools
         {
             SceneView.duringSceneGui -= OnSceneGui;
             Undo.undoRedoPerformed -= Reload;
+            _referenceDrawer.Dispose();
         }
 
         // ---------- carga ----------
@@ -87,6 +90,9 @@ namespace TupacAmaru.Presentation.EditorTools
             _tiles = (TileSpec[])_spec.Tiles.Clone();
             _consistent = _tiles.Length == _spec.Width * _spec.Height;
             _plaza = _spec.PlazaDeArmas;
+            _settlements = (SettlementSpec[])_spec.Settlements.Clone();
+            _spawns = (SpawnSpec[])_spec.Spawns.Clone();
+            _garrisonDirty = true;
             _newWidth = _spec.Width;
             _newHeight = _spec.Height;
             BuildPalette();
@@ -102,7 +108,7 @@ namespace TupacAmaru.Presentation.EditorTools
                 if (terrain != null) _palette[terrain.Id] = terrain.PaletteColor;
         }
 
-        private MapSpec CurrentSpec() => new MapSpec(_spec.Width, _spec.Height, _tiles, _plaza, _spec.Settlements);
+        private MapSpec CurrentSpec() => new MapSpec(_spec.Width, _spec.Height, _tiles, _plaza, _settlements, _spawns);
 
         private string[] TerrainIds() => _settings.Terrains.Where(t => t != null).Select(t => t.Id).ToArray();
 
@@ -125,6 +131,7 @@ namespace TupacAmaru.Presentation.EditorTools
                 return;
             }
 
+            DrawScaleNotice();
             _scroll = EditorGUILayout.BeginScrollView(_scroll);
             DrawSize();
             if (!_consistent)
@@ -132,6 +139,8 @@ namespace TupacAmaru.Presentation.EditorTools
                 EditorGUILayout.EndScrollView();
                 return;
             }
+            EditorGUILayout.Space();
+            DrawReferenceSettings();
             EditorGUILayout.Space();
             DrawTools();
             EditorGUILayout.Space();
@@ -178,7 +187,7 @@ namespace TupacAmaru.Presentation.EditorTools
         private void DrawTools()
         {
             EditorGUILayout.LabelField("Pincel", EditorStyles.boldLabel);
-            _tool = (BrushTool)GUILayout.Toolbar((int)_tool, Enum.GetNames(typeof(BrushTool)));
+            _tool = (BrushTool)GUILayout.SelectionGrid((int)_tool, Enum.GetNames(typeof(BrushTool)), 4);
 
             switch (_tool)
             {
@@ -209,9 +218,13 @@ namespace TupacAmaru.Presentation.EditorTools
                     EditorGUILayout.HelpBox("El clic mueve la Plaza de Armas: solo hay una.", MessageType.None);
                     if (GUILayout.Button("Quitar la plaza")) SetPlaza(null);
                     break;
+                case BrushTool.Fortificacion: DrawFortificationTool(); break;
+                case BrushTool.Pueblo: DrawSettlementTool(); break;
+                case BrushTool.Edificio: DrawBuildingTool(); break;
+                case BrushTool.Posicion: DrawSpawnTool(); break;
             }
 
-            bool usesRadius = _tool != BrushTool.Rio && _tool != BrushTool.Plaza;
+            bool usesRadius = !IsSingleTileTool();
             using (new EditorGUI.DisabledScope(!usesRadius))
                 _radius = EditorGUILayout.IntSlider("Radio del pincel", _radius, 0, MaxRadius);
         }
@@ -263,7 +276,7 @@ namespace TupacAmaru.Presentation.EditorTools
         private void ResizeMap(string fillTerrain)
         {
             // Un mapa inconsistente se trata como vacío: se crean todas las casillas con el relleno.
-            MapSpec source = _consistent ? CurrentSpec() : new MapSpec(0, 0, new TileSpec[0], null, _spec.Settlements);
+            MapSpec source = _consistent ? CurrentSpec() : new MapSpec(0, 0, new TileSpec[0], null, _settlements, _spawns);
             MapSpec resized = MapSpecEditing.Resize(source, _newWidth, _newHeight, fillTerrain);
 
             var serialized = new SerializedObject(_map);
@@ -274,6 +287,7 @@ namespace TupacAmaru.Presentation.EditorTools
             for (int i = 0; i < resized.Tiles.Length; i++)
                 SerializedTileWriter.Write(tiles.GetArrayElementAtIndex(i), resized.Tiles[i]);
             WritePlaza(serialized, resized.PlazaDeArmas);
+            SerializedListWriter.WriteSpawns(serialized, resized.Spawns);
             serialized.ApplyModifiedProperties();
             Reload();
             SetStatus($"Mapa de {resized.Width} × {resized.Height} casillas.", MessageType.Info);
@@ -323,8 +337,9 @@ namespace TupacAmaru.Presentation.EditorTools
 
             var layout = new HexLayout(_settings.GridSettings.HexRadius);
             HandleInput(layout, view);
-            MapSceneDrawer.Draw(layout, _tiles, _spec.Width, _spec.Height, _plaza, _palette, _hover);
-            DrawOverlay($"Editor de mapa: {_spec.Width} × {_spec.Height} casillas · pincel {_tool}");
+            DrawReferenceImage(layout, view);
+            MapSceneDrawer.Draw(layout, _tiles, _spawns, _spec.Width, _spec.Height, _plaza, _palette, _hover, FillAlpha());
+            DrawOverlay($"Mapa a escala libre · {_spec.Width} × {_spec.Height} casillas · pincel {_tool}");
         }
 
         // Por qué no se dibuja el mapa; así la Scene view lo dice en vez de quedarse en blanco.
@@ -353,11 +368,8 @@ namespace TupacAmaru.Presentation.EditorTools
             if (view == null || _spec == null || _spec.Width == 0 || _settings == null || _settings.GridSettings == null) return;
 
             var layout = new HexLayout(_settings.GridSettings.HexRadius);
-            PlanePoint first = layout.ToWorld(new OffsetCoord(0, 0).ToHex());
-            PlanePoint last = layout.ToWorld(new OffsetCoord(_spec.Width - 1, _spec.Height - 1).ToHex());
-            var center = new Vector3((first.X + last.X) / 2f, 0f, (first.Z + last.Z) / 2f);
-            float size = Mathf.Max(Mathf.Abs(last.X - first.X), Mathf.Abs(last.Z - first.Z)) + layout.Radius * 2f;
-            view.LookAt(center, Quaternion.Euler(90f, 0f, 0f), size);
+            Vector2 world = MapWorldSize(layout);
+            view.LookAt(MapCenter(layout), Quaternion.Euler(90f, 0f, 0f), Mathf.Max(world.x, world.y));
         }
 
         private void HandleInput(HexLayout layout, SceneView view)
@@ -385,7 +397,8 @@ namespace TupacAmaru.Presentation.EditorTools
                 Undo.SetCurrentGroupName("Pintar mapa");
                 _stroking = true;
             }
-            if ((current.type == EventType.MouseDown || current.type == EventType.MouseDrag) && _stroking)
+            bool paints = current.type == EventType.MouseDown || (current.type == EventType.MouseDrag && !IsClickTool());
+            if (paints && _stroking)
             {
                 PaintAt(layout, hex, offset, x, z);
                 current.Use();
@@ -401,9 +414,16 @@ namespace TupacAmaru.Presentation.EditorTools
         {
             _hover.Clear();
             if (!inside) return;
-            int radius = _tool == BrushTool.Rio || _tool == BrushTool.Plaza ? 0 : _radius;
+            int radius = IsSingleTileTool() ? 0 : _radius;
             MapSpecEditing.BrushIndices(_spec.Width, _spec.Height, offset, radius, _hover);
         }
+
+        // Río, Plaza, Edificio y Posición actúan sobre una sola casilla (o arista); el resto usa el radio del pincel.
+        private bool IsSingleTileTool() =>
+            _tool == BrushTool.Rio || _tool == BrushTool.Plaza || _tool == BrushTool.Edificio || _tool == BrushTool.Posicion;
+
+        // Edificio y Posición se aplican con el clic, no al arrastrar: arrastrar repetiría el rechazo por casilla ocupada.
+        private bool IsClickTool() => _tool == BrushTool.Edificio || _tool == BrushTool.Posicion;
 
         private static bool TryGetPoint(Vector2 mousePosition, out float x, out float z)
         {
@@ -432,6 +452,15 @@ namespace TupacAmaru.Presentation.EditorTools
                 case BrushTool.Plaza:
                     PlacePlaza(offset);
                     return;
+                case BrushTool.Posicion:
+                    PaintSpawn(offset);
+                    return;
+                case BrushTool.Pueblo:
+                    if (!PaintZone(offset)) return;
+                    break;
+                case BrushTool.Edificio:
+                    if (!PaintBuilding(offset)) return;
+                    break;
                 default:
                     if (!PaintLayer(offset)) return;
                     break;
@@ -496,6 +525,7 @@ namespace TupacAmaru.Presentation.EditorTools
                 case BrushTool.Cobertura: return TileBrush.ForCover(_cover, FixedQuarters(_woodStock));
                 case BrushTool.Recurso: return TileBrush.ForResource(_resourceIndex == 0 ? null : ResourceIds()[_resourceIndex]);
                 case BrushTool.Camino: return TileBrush.ForRoad(_road);
+                case BrushTool.Fortificacion: return TileBrush.ForDefenseBonus(_defense);
                 default: throw new InvalidOperationException("Este pincel no pinta una capa.");
             }
         }
@@ -520,7 +550,7 @@ namespace TupacAmaru.Presentation.EditorTools
 
         // Escribe en el asset solo lo que cambió (casillas y, si pintar agua la quitó, la Plaza de Armas) en un solo
         // ApplyModifiedProperties: SerializedObject registra el Undo y un trazo entero se deshace de una vez.
-        private void WriteChanges(TileSpec[] before, OffsetCoord? plazaBefore)
+        private void WriteChanges(TileSpec[] before, OffsetCoord? plazaBefore, Action<SerializedObject> alsoWrite = null)
         {
             var serialized = new SerializedObject(_map);
             SerializedProperty tiles = serialized.FindProperty("_tiles");
@@ -536,7 +566,13 @@ namespace TupacAmaru.Presentation.EditorTools
                 WritePlaza(serialized, _plaza);
                 changed = true;
             }
+            if (alsoWrite != null)
+            {
+                alsoWrite(serialized);
+                changed = true;
+            }
             if (changed) serialized.ApplyModifiedProperties();
+            _garrisonDirty = true;
             SceneView.RepaintAll();
         }
 
@@ -549,6 +585,23 @@ namespace TupacAmaru.Presentation.EditorTools
                 case RiverRules.OutsideMap: return "Esa arista da hacia fuera del mapa.";
                 case MapSpecEditing.PlazaOutsideMap: return "La Plaza de Armas debe estar dentro del mapa.";
                 case TerrainLayerRules.Water: return "esa casilla es agua y solo admite terreno.";
+                case SettlementEditing.IdEmpty: return "el pueblo necesita un id.";
+                case SettlementEditing.IdDuplicated: return "ya existe un pueblo con ese id.";
+                case SettlementEditing.Unknown: return "ese pueblo no existe.";
+                case SettlementEditing.Overlap: return "esa casilla ya es zona de otro pueblo: borra su zona antes.";
+                case SpawnEditing.IdEmpty: return "falta elegir la unidad.";
+                case SpawnEditing.OutsideMap: return "esa casilla está fuera del mapa.";
+                case SpawnSideRules.WrongSide: return "ese id es del otro bando.";
+                case SpawnSideRules.NotAllowed: return "ese id no se coloca como posición inicial (llega por evento).";
+                case SpawnSideRules.UnknownUnit: return "ese id no está en la tabla de unidades.";
+                case SpawnEditing.Occupied: return "ya hay una unidad en esa casilla (solo caben junto a ella el caballo y el animal de carga).";
+                case BuildingEditing.Unknown: return "ese edificio no tiene definición.";
+                case PlacementValidator.TileOccupied: return "la casilla ya tiene un edificio u obra: bórralo antes.";
+                case PlacementValidator.ImpassableTerrain: return "el terreno es intransitable.";
+                case PlacementValidator.ReliefForbidsBuilding: return "el relieve no admite edificios.";
+                case PlacementValidator.TerrainNotAllowed: return "este edificio no se puede construir en ese terreno.";
+                case PlacementValidator.ReliefNotAllowed: return "este edificio no se puede construir en ese relieve.";
+                case PlacementValidator.MissingResource: return "falta el recurso que pide el edificio en esa casilla.";
                 default: return reasonKey;
             }
         }
