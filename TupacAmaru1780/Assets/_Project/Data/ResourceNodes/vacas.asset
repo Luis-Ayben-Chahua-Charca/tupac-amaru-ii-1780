@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: vacas
   m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Map.ResourceNodeDefinition
   _id: vacas
-  _nameKey: res.vaca
+  _nameKey: res.vacas
   _workKind: 1
   _stock: 0
