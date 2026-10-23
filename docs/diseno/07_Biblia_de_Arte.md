@@ -235,7 +235,7 @@ La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: ter
 | Valle (cultivable) | Verde valle | Matorral **[D]** | Los **surcos de maíz pertenecen al recurso o a la chacra** (§6.1.5, §6.2), no al valle |
 | Pradera / pajonal | Verde puna (claro) | Mata de ichu | |
 | Puna | Verde puna | Mata de ichu + piedras | Más piedra que la pradera **[D]** |
-| Laguna (agua) | Azul laguna | — | **Casilla completa, pieza propia** (`terr_laguna_01`): **solo agua, sin orilla**, con la superficie ~0,05 m **por debajo de la tapa del plano** (~0,15 m); **intransitable**. La orilla la forman las **laderas** (ranura 1, gris piedra) de las casillas de tierra vecinas. Decisión de planificación 13-10 |
+| Laguna (agua) | Azul laguna | — | **Casilla completa, pieza propia** (`terr_laguna_01`): **solo agua, sin orilla**, con la superficie ~0,05 m **por debajo de la tapa del plano** (~0,15 m); **intransitable**. La orilla la forman las **laderas** (ranura 1, gris piedra) de las casillas de tierra vecinas. Solo terreno: sin relieve, camino, recurso, bosque ni edificio (decisión 22-10). Decisión de planificación 13-10 |
 | Ciudad | Ocre + adobe | — | Suelo de ciudad bajo el kit del Cusco o del pueblo |
 
 - Qué detalles usa cada terreno es un dato **[D]** (no código).

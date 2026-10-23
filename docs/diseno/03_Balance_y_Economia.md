@@ -259,7 +259,7 @@ Rendimiento fijado al iniciar cada ciclo (`yieldSnapshot`); si el trabajador se 
 
 | Fuente | Herramienta | Ciclo (`cycleTurns`) | Rinde (`yield`) | ≈ /turno | Bonus |
 |---|---|---:|---|---:|---|
-| Chacra (maíz) | Taclla | 3 | +8 Comida | 2,7 | Agricultor ×1,5 (12 → 4/turno) · Micaela +1 |
+| Chacra (maíz) | Taclla | 3 | +8 Comida | 2,7 | Agricultor ×1,5 (12 → 4/turno) · Micaela +1 · rinde igual cualquiera sea el cultivo (decisión 22-10) |
 | Corral (en ciudad) | Lazo | 2 | +4 Comida y +2 Textil | 2 / 1 | Pastor ×1,5 · Micaela +1 |
 | Rebaño fuera de la ciudad (ovejas, vacas, llamas/alpacas) | Lazo | 2 | +4 Comida (sin textil) | 2 | Pastor ×1,5 |
 | Vizcachas (caza) | cualquiera | 2 | +3 Comida **a su carga** | 1,5 | — |
@@ -301,7 +301,7 @@ La valida `PlacementValidator` (editor de mapa y `MapValidator`; construir en pa
 
 | Edificio | `allowedTerrains` | `allowedReliefs` | `requiredWorkKind` (recurso en la casilla) | Nota |
 |---|---|---|---|---|
-| **Chacra** | Valle | Plano | Cosecha (`maiz`) | "Valle admite chacra" (§6.1); TC-MAP-07 |
+| **Chacra** | Valle, Pradera/pajonal | Plano | Cosecha (`maiz`, `papa`, `quinua`, `trigo`) | "Valle admite chacra" (§6.1); la papa y la quinua van en valles altos y praderas (decisión 22-10); en Puna sigue rechazada; TC-MAP-07 |
 | **Corral** | Valle, Pradera/pajonal, Puna, Ciudad/pueblo | Plano, Colina | Rebaño (`ovejas`, `vacas` o `llamas_alpacas`) | En la zona de ciudad da Comida + Textil (§7.5); TC-MAP-08 |
 | **Tambo** | Valle, Pradera/pajonal, Puna, Ciudad/pueblo | Plano, Colina | — | En colina gana +1 de visión por la regla general (§6.1); TC-MAP-04, TC-MAP-05 |
 | Edificios de asentamiento (Base de mando, Depósito, Herrería, Establo, Obraje, Casa del corregidor, iglesia/capilla) | Ciudad/pueblo, Valle | Plano, Colina | — | Solo se colocan en el editor; se afinan si el mapa lo pide |
