@@ -8,10 +8,11 @@ namespace TupacAmaru.Data.Map
 {
     /// <summary>
     /// Mapa del escenario como ScriptableObject: ancho × alto, casillas por capas, Plaza de Armas y
-    /// pueblos (mínimo de US-01). Lo escribe el editor de mapa (US-12). Solo guarda datos; la conversión
+    /// pueblos (cupo y control inicial) y posiciones iniciales (<c>spawns[]</c>, lista única; la guarnición de cada
+    /// pueblo se deriva, decisión 23-10). Lo escribe el editor de mapa (US-12). Solo guarda datos; la conversión
     /// al Dominio la hace <see cref="MapLoader"/>. El tamaño real vive en el asset del escenario (D-04):
-    /// aquí nace en 0 × 0. <c>spawns[]</c> y <c>referenceImage</c> llegan con US-12 y <c>patrolRoutes[]</c>
-    /// con US-20. Ver 11_Arquitectura_Tecnica_TDD §4.1.
+    /// aquí nace en 0 × 0. <c>patrolRoutes[]</c> llega con US-20. La imagen de referencia no se guarda aquí: vive en
+    /// <c>MapEditorSettings</c> (solo editor). Ver 11_Arquitectura_Tecnica_TDD §4.1.
     /// </summary>
     [CreateAssetMenu(fileName = "MapDefinition", menuName = "Tupac Amaru/Map Definition")]
     public sealed class MapDefinition : ScriptableObject
@@ -29,13 +30,17 @@ namespace TupacAmaru.Data.Map
 
         [SerializeField] private SettlementSpec[] _settlements = new SettlementSpec[0];
 
+        [Tooltip("Posiciones iniciales de unidades, líderes y marcadores. La guarnición de cada pueblo se deriva de ellas.")]
+        [SerializeField] private SpawnSpec[] _spawns = new SpawnSpec[0];
+
         public int Width => _width;
         public int Height => _height;
         public TileSpec[] Tiles => _tiles;
         public SettlementSpec[] Settlements => _settlements;
+        public SpawnSpec[] Spawns => _spawns;
 
         public MapSpec ToSpec() =>
-            new MapSpec(_width, _height, _tiles, _hasPlaza ? new OffsetCoord(_plazaCol, _plazaRow) : (OffsetCoord?)null, _settlements);
+            new MapSpec(_width, _height, _tiles, _hasPlaza ? new OffsetCoord(_plazaCol, _plazaRow) : (OffsetCoord?)null, _settlements, _spawns);
 
         /// <param name="resourceRules">Reglas de recurso (de <c>ResourceNodeDefinition.ToRules()</c>).</param>
         public MapData ToMapData(IEnumerable<ResourceRules> resourceRules) => MapLoader.Load(ToSpec(), resourceRules);
