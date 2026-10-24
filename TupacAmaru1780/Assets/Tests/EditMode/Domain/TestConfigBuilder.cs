@@ -93,19 +93,19 @@ namespace TupacAmaru.Tests.EditMode
         /// </summary>
         public static SpawnSideRules SpawnSides() => new SpawnSideRules(new[]
         {
-            new SpawnUnitRule(UnitIds.Comunero, SpawnSide.Rebel),
-            new SpawnUnitRule(UnitIds.TupacAmaru, SpawnSide.Rebel),
-            new SpawnUnitRule(UnitIds.Micaela, SpawnSide.Rebel),
-            new SpawnUnitRule(UnitIds.Tomasa, SpawnSide.Rebel),
-            new SpawnUnitRule(UnitIds.Horse, SpawnSide.Rebel),
-            new SpawnUnitRule(UnitIds.PackAnimal, SpawnSide.Rebel),
-            new SpawnUnitRule(UnitIds.LineSoldier, SpawnSide.Realist),
-            new SpawnUnitRule(UnitIds.Dragoon, SpawnSide.Realist),
-            new SpawnUnitRule(UnitIds.SpearAuxiliary, SpawnSide.Realist),
-            new SpawnUnitRule(UnitIds.Militia, SpawnSide.Realist),
-            new SpawnUnitRule(UnitIds.Lookout, SpawnSide.Realist),
-            new SpawnUnitRule(UnitIds.Pumacahua, SpawnSide.Realist),
-            new SpawnUnitRule(UnitIds.Aviles, SpawnSide.Realist, false)
+            new SpawnUnitRule(UnitIds.Comunero, Faction.Rebel),
+            new SpawnUnitRule(UnitIds.TupacAmaru, Faction.Rebel),
+            new SpawnUnitRule(UnitIds.Micaela, Faction.Rebel),
+            new SpawnUnitRule(UnitIds.Tomasa, Faction.Rebel),
+            new SpawnUnitRule(UnitIds.Horse, Faction.Rebel),
+            new SpawnUnitRule(UnitIds.PackAnimal, Faction.Rebel),
+            new SpawnUnitRule(UnitIds.LineSoldier, Faction.Realist),
+            new SpawnUnitRule(UnitIds.Dragoon, Faction.Realist),
+            new SpawnUnitRule(UnitIds.SpearAuxiliary, Faction.Realist),
+            new SpawnUnitRule(UnitIds.Militia, Faction.Realist),
+            new SpawnUnitRule(UnitIds.Lookout, Faction.Realist),
+            new SpawnUnitRule(UnitIds.Pumacahua, Faction.Realist),
+            new SpawnUnitRule(UnitIds.Aviles, Faction.Realist, false)
         });
 
         /// <summary>Crea el nodo de recurso de una casilla igual que lo haría <c>MapLoader</c>.</summary>

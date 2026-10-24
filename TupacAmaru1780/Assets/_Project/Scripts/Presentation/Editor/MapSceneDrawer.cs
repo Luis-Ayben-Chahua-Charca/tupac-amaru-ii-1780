@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Map;
 using TupacAmaru.Presentation.Layout;
@@ -165,7 +166,7 @@ namespace TupacAmaru.Presentation.EditorTools
                 if (spawn.Col < 0 || spawn.Col >= width || spawn.Row < 0 || spawn.Row >= height) continue;
 
                 Vector3 center = Center(layout, spawn.Position.ToHex()) + Vector3.up * 0.05f;
-                Handles.color = spawn.Side == SpawnSide.Rebel ? RebelColor : RealistColor;
+                Handles.color = spawn.Side == Faction.Rebel ? RebelColor : RealistColor;
                 if (UnitIds.IsMarker(spawn.UnitId))
                 {
                     Handles.DrawWireDisc(center + Vector3.right * layout.Radius * 0.3f, Vector3.up, layout.Radius * 0.14f);

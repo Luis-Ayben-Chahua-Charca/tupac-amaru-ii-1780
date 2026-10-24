@@ -55,7 +55,7 @@ Raíz: `Assets/_Project/Scripts/Domain/` · namespace `TupacAmaru.Domain.<Módul
 
 | Módulo (carpeta) | Tipos principales | Responsabilidad | Sprint |
 |---|---|---|:-:|
-| `Common` | `Fixed4`, `UnitId`, `SettlementId`, `HorseId`, `BuildingId`, `Faction`, `ValidationResult`, `IRandomSource`, `SplitMix64Random` | Tipos base, identificadores, punto fijo, RNG con semilla | S2 |
+| `Common` | `Fixed4`, `UnitId`, `SettlementId`, `HorseId`, `BuildingId`, `Faction`, `ValidationResult`, `IRandomSource`, `SplitMix64Random` | Tipos base, identificadores, punto fijo, RNG con semilla. **`Faction`** (`Rebel`, `Realist`) es el bando del Dominio y **reemplaza a `SpawnSide`**, el nombre provisional del editor de mapa (decisión 23-10, US-04) | S2 |
 | `Config` | `BalanceConfig`, `TerrainRules`, `ReliefRules`, `CoverRules`, **`ResourceRules`**, `RoadRules`, `ItemRules`, `ProfessionRules`, `BuildingRules`, `CalendarRules`, `CombatModifierRule`… | Configuración **inmutable** que el Dominio recibe desde Data | S2 |
 | `Grid` | `HexCoord`, `HexLine`, `OffsetCoord`, `Tile`, `Relief`, `CoverType`, `ResourceNode`, `RoadLevel`, `RoadMask`, `RiverMask`, `MapGrid` | Rejilla y casilla por capas (§5) | S2 |
 | `Map` | `MapData`, `Settlement`, `Zone`, `ZoneKind`, `PatrolRoute`, `SpawnPoint`, `MapValidator` | Mapa del escenario, pueblos, zonas, Plaza de Armas (§5.4) | S2 |
@@ -65,7 +65,7 @@ Raíz: `Assets/_Project/Scripts/Domain/` · namespace `TupacAmaru.Domain.<Módul
 | `Turns` | `TurnPipeline`, `TurnStep`, `Calendar`, `MilestoneScheduler` | Turno en 5 pasos y calendario de 3 fases (§6.1, §6.2) | S2 (efectos S5) |
 | `Commands` | `ICommand`, `MoveCommand`, `AttackCommand`, `EquipCommand`… `CommandValidator`, `CommandLog` | Órdenes del jugador validadas y registrables (repetición) | S2–S4 |
 | `Actions` | `IUnitAction`, `UnitActionId`, `AvailableAction`, `ActionCatalog`, `DefaultActionResolver` | Acciones disponibles por unidad con `ValidationResult`; fuente única para panel de órdenes, clic derecho e IA (§6.22) | S2 (acciones de S3–S4 se agregan a la lista) |
-| `Units` | `Unit`, `UnitActivity`, `SupplyState`, `UnitStats`, `UnitStatsCalculator` | Unidad = comunero + equipamiento + montura + profesión + talento (§6.3) | S2 (datos) / S3 |
+| `Units` | `Unit`, `UnitActivity`, `SupplyState`, `UnitStats`, `UnitStatsCalculator` | Unidad = comunero + equipamiento + montura + profesión + talento (§6.3). **US-04 (decisión 23-10):** `Unit` mínima (id, definición, bando, casilla, composición, PV y «tiene órdenes») y `UnitRoster` (índice por casilla que hace cumplir I23); el estado completo de §6.3 llega con US-05 y US-08 | S2 (datos) / S3 |
 | `Logistics` | `RationSystem`, `AbandonmentSystem`, `ForageSystem`, `ForcedMarchRule` | Raciones, abandono, forrajeo, marcha forzada (§6.4) | S3 |
 | `Economy` | `ResourceType`, `ResourcePool`, `ResourceCost`, `Depot`, `ProductionOrder`, `ProductionSystem`, `TileWork`, `WorkSystem` | 5 recursos, Depósito, fabricación y trabajo en bucle (§6.5–§6.7) | S3 |
 | `Buildings` | `Building`, `BuildingAbility`, `Construction`, `PlacementValidator`, `ConstructionSystem` | Edificios por datos, validación de colocación, obras (§6.8) | S2 (validador) / S3 |
@@ -107,7 +107,7 @@ Carpeta `Scripts/Data/<Área>/`. Los `.asset` viven en `Assets/_Project/Data/` y
 | `CoverDefinition` | `Data.Map` | `id` (Ninguna / Bosque), `defense`, `moveCostAdd`, `concealment` (bosque oculta a ambos bandos, §5.8) | `blocksLineOfSight` 🟡 retirado: lo sustituye `concealment` (P-03 §2.3) |
 | `ResourceDefinition` | `Data.Economy` | `type` (Comida, Madera, Metal, Pólvora, Textiles), `nameKey`, `icon`, `cap` | 5 assets |
 | `ResourceNodeDefinition` | `Data.Map` | `id` (**ids fijos, decisión 17-10 y 22-10:** `maiz`, `papa`, `quinua`, `trigo`, `ovejas`, `vacas`, `llamas_alpacas`, `vizcachas`, `frutales`), `nameKey` (`res.<id>` en toda definición; decisión 22-10), `workKind` (Cosecha: maiz, papa, quinua, trigo · Rebaño: ovejas, vacas, llamas_alpacas · Caza: vizcachas · **Recolección**: frutales), **`stock`** (0 = sin límite; frutales 12). En la casilla, `RemainingStock` es `Fixed4?`: **`null` = sin límite** y `0` = agotado (nunca 0 = sin límite en el estado), `icon`, `visualPrefab` | Fauna andina (DA-51) · **frutales** (capulí y molle, decisión 14-10) |
-| `ItemDefinition` / `EquipmentDefinition` | `Data.Items` | costo (recursos), `baseTurns`, `producedAt` (Herrería / Obraje), `slot` (Equipamiento / Montura / Animal), `grantsWork`, `grantsActions` (p. ej. Ocultarse del Equipo de explorador), `attack`, `defense`, `range`, `reloadTurns`, `movementMod`, `carryCapacity` | `EquipmentDefinition : ItemDefinition` |
+| `ItemDefinition` / `EquipmentDefinition` | `Data.Items` | costo (recursos), `baseTurns`, `producedAt` (Herrería / Obraje), `slot` (Equipamiento / Montura / Animal), `grantsWork`, `grantsActions` (p. ej. Ocultarse del Equipo de explorador), `attack`, `defense`, `range`, `reloadTurns`, `movementMod`, `carryCapacity` | `EquipmentDefinition : ItemDefinition`. **Decisión 23-10 (US-04):** por ahora solo `EquipmentDefinition`, sin la base `ItemDefinition` (costo y fabricación llegan en S3); sus campos llevan los nombres de `03_Balance` §4 (`attackBonus`, `defenseBonus`, `range`, `moveBonus`, `fixedMovement`, `visionBonus`, `fixedVision`, `canHide`…) |
 | `ProfessionDefinition` | `Data.Units` | `id`, `associatedTool`, bonos (% de rendimiento, −turnos de fabricación/extracción, +mov.), `factionOnly` | Agricultor, Pastor, Artesano, Constructor, Formación militar |
 | `TalentDefinition` 🟡 | `Data.Units` | `id`, bonos | Estructura en el Núcleo, contenido 🟡 |
 | `UnitDefinition` | `Data.Units` | base del comunero (o de la tropa realista): `hp`, `attack`, `defense`, `movement`, `vision`, `faction`, `visualPrefab` | Ya no hay "tipos" fijos: la unidad se compone (§6.3) |
@@ -188,8 +188,8 @@ Tile (HexCoord)
 
 ### 5.4 Mapa del escenario (`MapData`)
 - **Fuente de verdad de las zonas (decisión 17-10):** cada casilla guarda su `SettlementId?` y `ZoneKind` (lo pinta el editor); `Settlement.zone` **no se guarda**: `MapData` la **deriva** al cargar (lista de casillas por pueblo, en orden de índice). Así el editor pinta por casilla y las consultas por pueblo siguen siendo O(1).
-- `Settlement`: `id`, `nameKey` (`place.<id>`, p. ej. `place.cusco`; decisión 23-10), `zone` (derivada), `neutralQuota`, `initialControl`, `garrison` (**derivada** de los spawns realistas dentro de la zona; decisión 23-10), `generatesReinforcements` (Oropesa y Paruro = `true`; Chinchero y Cusco = `false`, DA-55), `isAlliedSender`, **`isIndestructible`** (Cusco). Reparto por Issue (17-10): `id`, `nameKey`, `isIndestructible` en **US-01**; `neutralQuota`, `initialControl` y `garrison` en **US-12** (pincel Pueblo/zona); `generatesReinforcements` en **US-20**; `isAlliedSender` en **US-19**.
-- **Zonas de ciudad**: Tinta (raciones *Abastecido*) y Cusco (Lealtad a la corona, Comandante, Movilización, tomar el Cusco). Tamaños objetivo: Cusco 7–9 casillas, pueblos 3 (P-02 §17).
+- `Settlement`: `id`, `nameKey` (`place.<id>`, p. ej. `place.cusco`; decisión 23-10), `zone` (derivada), `neutralQuota`, `initialControl`, `garrison` (**derivada** de los spawns realistas dentro de la zona; decisión 23-10), `generatesReinforcements` (Oropesa y Paruro = `true`; Chinchero y Cusco = `false`, DA-55), `isAlliedSender`, **`isIndestructible`** (Cusco), **`isSupplyBase`** (Tinta = `true`; decisión 23-10: es el dato del que sale el estado *Abastecido*, §6.4). Reparto por Issue (17-10): `id`, `nameKey`, `isIndestructible` en **US-01**; `neutralQuota`, `initialControl` y `garrison` en **US-12** (pincel Pueblo/zona); `generatesReinforcements` en **US-20**; `isAlliedSender` en **US-19**; `isSupplyBase` en **US-13** (desde el inicio, como dato).
+- **Zonas de ciudad**: Tinta (pueblo con `isSupplyBase`: raciones *Abastecido*) y Cusco (Lealtad a la corona, Comandante, Movilización, tomar el Cusco). Tamaños objetivo: Cusco 7–9 casillas, pueblos 3 (P-02 §17).
 - **Plaza de Armas**: una sola casilla marcada, dentro de la zona del Cusco (vía A, §6.15).
 - `PatrolRoute` (casillas en orden) y `SpawnPoint` (posiciones iniciales de unidades, líderes y caballos). Bando por id provisional en `MapEditorSettings` hasta US-04 (`UnitDefinition.faction`); `caballo` y `animal_carga` solo rebeldes; `aviles` no es posición inicial (llega por evento) (decisión 23-10).
 - **`MapValidator`** (Dominio, lo usa el editor): una sola Plaza de Armas y dentro del Cusco; zonas sin solaparse; cada edificio pasa `PlacementValidator`; existe camino transitable Tungasuca → Cusco; **`RiverMask` simétrica entre casillas vecinas** (TC-MAP-15); **río solo en aristas cuyas dos casillas tienen `ReliefRules.allowsRiver` y no son laguna** (decisión 15-10, dato y no código; el pincel de aristas aplica la misma regla y muestra la razón, TC-MAP-17); cada pueblo realista con guarnición tiene casillas de aparición libres.
@@ -309,7 +309,8 @@ Unit
 ├── Hide: HideActive (Ocultarse), RangedRevealUntil (turno; bosque)          ← §5.8
 └── Flags del turno: moved, attacked, foragedThisTurn, movedTilesBeforeAttack, foragedLastTurn, starvedLastTurn, didNotMovePrevTurn
 ```
-- `UnitStatsCalculator.Compute(unit, config, auras)` = base + equipamiento + montura + profesión + talento + auras. Único lugar donde se suman.
+- `UnitStatsCalculator.Compute(unit, config, auras)` = base + equipamiento + montura + profesión + talento + auras. Único lugar donde se suman. Cada estadística es `(valor fijo ?? base) + suma de bonos` (el Equipo de explorador *fija* la visión en 5 y el caballo suma 1); el rango es el mayor entre el de la base y el del equipamiento (decisión 23-10).
+- **US-04 (decisión 23-10):** `Unit` mínima (`UnitId`, definición, `Faction`, casilla, composición, PV y «tiene órdenes») y `UnitRoster` con índice por casilla: rechaza dos unidades en la misma casilla con una clave de razón (I23). El resto de §6.3 (actividad, suministro, ocultación, banderas del turno) llega con US-05 y US-08. La selección (`SelectionState`, `Core/Selection`) es estado de interfaz, no de partida.
 - No existe estado "muerto": a 0 PV la unidad **se retira** (§6.11). Los líderes se retiran a Tinta y **vuelven** tras `returnTurns` (3, `03_Balance` §5).
 - Equipar / desequipar: solo en el Depósito o a 1 casilla; el objeto vuelve al inventario.
 - 🟢 Profesiones fijas en las unidades iniciales; 🟡 adquiridas tras 5 turnos acumulados en el mismo trabajo.
@@ -317,7 +318,7 @@ Unit
 ### 6.4 Logística: raciones, abandono, forrajeo, marcha forzada (DA-21)
 | Estado | Condición | Consumo (paso 1e) | Movimiento |
 |---|---|---|---|
-| Abastecido | En la zona de ciudad de Tinta (o bajo *Maestra de suministros*) | 0,5 de la reserva | Normal |
+| Abastecido | En la zona de ciudad de **un pueblo con `isSupplyBase` controlado por el bando de la unidad** (Tinta en este escenario; decisión 23-10) (o bajo *Maestra de suministros*) | 0,5 de la reserva | Normal |
 | Desplegado | Fuera, con carga > 0 | 1 de su carga | Normal |
 | Sin víveres | Carga = 0 fuera de la ciudad | — | **1 casilla por turno** |
 - **Carga máxima** 8 (arriero 20): ninguna operación la supera ni la deja negativa (I14).
@@ -326,7 +327,7 @@ Unit
 - **Marcha forzada:** cuesta 2 raciones de la carga → +50 % de movimiento ese turno; se rechaza si la carga < 2.
 
 ### 6.5 Economía: recursos y Depósito (DA-23, DA-45)
-- `ResourceType { Food, Wood, Metal, Powder, Textiles }`; `ResourcePool` en `Fixed4` con tope por `ResourceDefinition`.
+- `ResourceType { Food, Wood, Metal, Powder, Textiles }`; `ResourcePool` en `Fixed4` con tope por `ResourceDefinition`. **`ResourcePool` y Depósito son por facción, no una bolsa global** (indexados por `Faction`); en el MVP solo la rebelde tiene datos (decisión 24-10, base de DA-62).
 - `ResourceCost` multi-recurso: `TrySpend(cost)` es **atómico** (o descuenta todo o nada) y nunca deja negativos (I2).
 - `Depot`: inventario `ItemId → cantidad` (objetos: mosquetes, lanzas, huaracas, tacllas, lazos, martillos, monturas, alforjas…). Reserva inicial de Tinta: `03_Balance` §7.4 (ej.: 40 Comida, 10 Madera, 6 Metal, 12 Pólvora, 6 Textiles).
 - La pólvora **no se produce**: solo stock inicial y encargos (§6.10).
@@ -435,7 +436,7 @@ Determinista y sin trampas: procesa las unidades en orden de `UnitId`, solo cono
 - **Avilés** y su tropa aparecen por el calendario (T50), no por la IA.
 
 ### 6.15 Tomar el Cusco y finales (DA-38, 39, 41, 44)
-**`CuscoCaptureRule`** (paso 3):
+**`CuscoCaptureRule`** (paso 3; es la instancia de `SettlementCaptured { cusco, Plaza | NoDefenders }`, ver §6.17):
 - **Vía A — Proclamación en la plaza:** Túpac Amaru en la casilla Plaza de Armas, realistas en la zona del Cusco < 2 (config) y usó "Tomar la plaza" este turno.
 - **Vía B — Ciudad despejada:** 0 realistas en la zona del Cusco.
 Al cumplirse: `Cusco.TakenTurn = Turn`, `Cusco.Via = A|B`. La ciudad nunca se destruye (I1).
@@ -464,6 +465,7 @@ Al cumplirse: `Cusco.TakenTurn = Turn`, `Cusco.Via = A|B`. La ciudad nunca se de
 
 ### 6.17 Objetivos y eventos por condición
 - `ObjectiveSystem` (paso 3): lista ordenada `Hidden → Active → Completed`, contadores **monótonos**, nunca se completa dos veces (I3). Contenido por fase 🔶 `DA-56` (`02_LDD`).
+- **Condición de captura como dato (decisión 23-10):** `SettlementCaptured { settlementId, mode: Plaza | NoDefenders }`, en `Domain/Endings`. La usan `EndingDefinition` y `ObjectiveDefinition` (DA-56): ningún final ni objetivo compara con el id de un pueblo escrito en el código. En este escenario: `cusco` con `Plaza` (vía A) o `NoDefenders` (vía B). Las implementan US-24 y US-26.
 - `EventDefinition` para eventos no calendarizados (p. ej. ficha de la excomunión al visitar la iglesia): se disparan una vez y registran su causa.
 
 ### 6.18 Narrativa

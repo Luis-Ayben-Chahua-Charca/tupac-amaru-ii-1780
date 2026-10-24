@@ -23,7 +23,7 @@ namespace TupacAmaru.Presentation.EditorTools
         [SerializeField] private string _newSettlementId = string.Empty;
         [SerializeField] private int _buildingIndex;
         [SerializeField] private bool _eraseBuilding;
-        [SerializeField] private SpawnSide _spawnSide;
+        [SerializeField] private Faction _spawnSide;
         [SerializeField] private int _unitIndex;
         [SerializeField] private bool _eraseSpawn;
 
@@ -102,7 +102,7 @@ namespace TupacAmaru.Presentation.EditorTools
 
         private void DrawSpawnTool()
         {
-            _spawnSide = (SpawnSide)EditorGUILayout.EnumPopup("Bando", _spawnSide);
+            _spawnSide = (Faction)EditorGUILayout.EnumPopup("Bando", _spawnSide);
             string[] ids = SpawnUnitIds();
             using (new EditorGUI.DisabledScope(ids.Length == 0))
                 _unitIndex = Mathf.Clamp(EditorGUILayout.Popup("Unidad, líder o marcador", _unitIndex, ids), 0, Mathf.Max(0, ids.Length - 1));

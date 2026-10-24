@@ -14,40 +14,40 @@ namespace TupacAmaru.Tests.EditMode
     {
         private static readonly SpawnSideRules Rules = TestConfigBuilder.SpawnSides();
 
-        [TestCase(SpawnSide.Rebel, UnitIds.Comunero)]
-        [TestCase(SpawnSide.Rebel, UnitIds.TupacAmaru)]
-        [TestCase(SpawnSide.Rebel, UnitIds.Micaela)]
-        [TestCase(SpawnSide.Rebel, UnitIds.Tomasa)]
-        [TestCase(SpawnSide.Rebel, UnitIds.Horse)]           // Establo de Tinta, 02_LDD §5.1
-        [TestCase(SpawnSide.Rebel, UnitIds.PackAnimal)]      // Corral de Tinta, 02_LDD §5.1
-        [TestCase(SpawnSide.Realist, UnitIds.LineSoldier)]   // 03_Balance §4.6
-        [TestCase(SpawnSide.Realist, UnitIds.Dragoon)]
-        [TestCase(SpawnSide.Realist, UnitIds.SpearAuxiliary)]
-        [TestCase(SpawnSide.Realist, UnitIds.Militia)]
-        [TestCase(SpawnSide.Realist, UnitIds.Lookout)]
-        [TestCase(SpawnSide.Realist, UnitIds.Pumacahua)]
-        public void CanSpawn_IdDeSuBando_EsPermitido(SpawnSide side, string unitId)
+        [TestCase(Faction.Rebel, UnitIds.Comunero)]
+        [TestCase(Faction.Rebel, UnitIds.TupacAmaru)]
+        [TestCase(Faction.Rebel, UnitIds.Micaela)]
+        [TestCase(Faction.Rebel, UnitIds.Tomasa)]
+        [TestCase(Faction.Rebel, UnitIds.Horse)]           // Establo de Tinta, 02_LDD §5.1
+        [TestCase(Faction.Rebel, UnitIds.PackAnimal)]      // Corral de Tinta, 02_LDD §5.1
+        [TestCase(Faction.Realist, UnitIds.LineSoldier)]   // 03_Balance §4.6
+        [TestCase(Faction.Realist, UnitIds.Dragoon)]
+        [TestCase(Faction.Realist, UnitIds.SpearAuxiliary)]
+        [TestCase(Faction.Realist, UnitIds.Militia)]
+        [TestCase(Faction.Realist, UnitIds.Lookout)]
+        [TestCase(Faction.Realist, UnitIds.Pumacahua)]
+        public void CanSpawn_IdDeSuBando_EsPermitido(Faction side, string unitId)
         {
             Assert.IsTrue(Rules.CanSpawn(side, unitId).IsValid, unitId);
         }
 
-        [TestCase(SpawnSide.Rebel, UnitIds.Dragoon)]         // el caso que motivó la regla
-        [TestCase(SpawnSide.Rebel, UnitIds.LineSoldier)]
-        [TestCase(SpawnSide.Rebel, UnitIds.Pumacahua)]
-        [TestCase(SpawnSide.Realist, UnitIds.Comunero)]
-        [TestCase(SpawnSide.Realist, UnitIds.TupacAmaru)]
-        [TestCase(SpawnSide.Realist, UnitIds.Horse)]         // decisión 23-10 (P1): solo rebeldes
-        [TestCase(SpawnSide.Realist, UnitIds.PackAnimal)]
-        public void CanSpawn_IdDelOtroBando_EsRechazadoPorBando(SpawnSide side, string unitId)
+        [TestCase(Faction.Rebel, UnitIds.Dragoon)]         // el caso que motivó la regla
+        [TestCase(Faction.Rebel, UnitIds.LineSoldier)]
+        [TestCase(Faction.Rebel, UnitIds.Pumacahua)]
+        [TestCase(Faction.Realist, UnitIds.Comunero)]
+        [TestCase(Faction.Realist, UnitIds.TupacAmaru)]
+        [TestCase(Faction.Realist, UnitIds.Horse)]         // decisión 23-10 (P1): solo rebeldes
+        [TestCase(Faction.Realist, UnitIds.PackAnimal)]
+        public void CanSpawn_IdDelOtroBando_EsRechazadoPorBando(Faction side, string unitId)
         {
             ValidationResult result = Rules.CanSpawn(side, unitId);
 
             Assert.AreEqual(SpawnSideRules.WrongSide, result.ReasonKey, unitId);
         }
 
-        [TestCase(SpawnSide.Realist)]
-        [TestCase(SpawnSide.Rebel)]
-        public void CanSpawn_Aviles_NoEsPosicionInicialDeNingunBando(SpawnSide side) // decisión 23-10 (P2); 03_Balance §10.4
+        [TestCase(Faction.Realist)]
+        [TestCase(Faction.Rebel)]
+        public void CanSpawn_Aviles_NoEsPosicionInicialDeNingunBando(Faction side) // decisión 23-10 (P2); 03_Balance §10.4
         {
             Assert.AreEqual(SpawnSideRules.NotAllowed, Rules.CanSpawn(side, UnitIds.Aviles).ReasonKey);
         }
@@ -57,7 +57,7 @@ namespace TupacAmaru.Tests.EditMode
         [TestCase(null)]
         public void CanSpawn_IdFueraDeLaTabla_EsRechazado(string unitId)
         {
-            Assert.AreEqual(SpawnSideRules.UnknownUnit, Rules.CanSpawn(SpawnSide.Rebel, unitId).ReasonKey);
+            Assert.AreEqual(SpawnSideRules.UnknownUnit, Rules.CanSpawn(Faction.Rebel, unitId).ReasonKey);
         }
 
         [Test]
@@ -65,7 +65,7 @@ namespace TupacAmaru.Tests.EditMode
         {
             CollectionAssert.AreEqual(
                 new[] { UnitIds.Comunero, UnitIds.TupacAmaru, UnitIds.Micaela, UnitIds.Tomasa, UnitIds.Horse, UnitIds.PackAnimal },
-                Rules.AllowedIds(SpawnSide.Rebel).ToArray());
+                Rules.AllowedIds(Faction.Rebel).ToArray());
         }
 
         [Test]
@@ -73,7 +73,7 @@ namespace TupacAmaru.Tests.EditMode
         {
             CollectionAssert.AreEqual(
                 new[] { UnitIds.LineSoldier, UnitIds.Dragoon, UnitIds.SpearAuxiliary, UnitIds.Militia, UnitIds.Lookout, UnitIds.Pumacahua },
-                Rules.AllowedIds(SpawnSide.Realist).ToArray());
+                Rules.AllowedIds(Faction.Realist).ToArray());
         }
 
         [Test]
@@ -81,15 +81,15 @@ namespace TupacAmaru.Tests.EditMode
         {
             Assert.Throws<ArgumentException>(() => new SpawnSideRules(new[]
             {
-                new SpawnUnitRule(UnitIds.Comunero, SpawnSide.Rebel),
-                new SpawnUnitRule(UnitIds.Comunero, SpawnSide.Realist)
+                new SpawnUnitRule(UnitIds.Comunero, Faction.Rebel),
+                new SpawnUnitRule(UnitIds.Comunero, Faction.Realist)
             }));
         }
 
         [Test]
         public void Constructor_FilaSinId_LanzaExcepcion()
         {
-            Assert.Throws<ArgumentException>(() => new SpawnSideRules(new[] { new SpawnUnitRule(string.Empty, SpawnSide.Rebel) }));
+            Assert.Throws<ArgumentException>(() => new SpawnSideRules(new[] { new SpawnUnitRule(string.Empty, Faction.Rebel) }));
         }
     }
 }

@@ -1,0 +1,149 @@
+using System;
+using System.Collections.Generic;
+using TupacAmaru.Core.Selection;
+using TupacAmaru.Data.Items;
+using TupacAmaru.Data.Units;
+using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Config;
+using TupacAmaru.Domain.Grid;
+using TupacAmaru.Domain.Units;
+using TupacAmaru.Presentation.Controllers;
+using TupacAmaru.Presentation.Views;
+using UnityEngine;
+
+namespace TupacAmaru.Presentation.Sandbox
+{
+    /// <summary>
+    /// Solo Sandbox_Grid: arma un <see cref="UnitRoster"/> con unidades de prueba a partir de las definiciones asignadas y
+    /// se lo da al <see cref="SelectionController"/>, para comprobar TC-UNIT-04 sin vistas de unidad (el anillo y la vista
+    /// llegan con US-05 y US-11). Rotula cada unidad con una etiqueta de la ventana Game y ofrece botones para marcar
+    /// «tiene órdenes» y para simular una orden pendiente. No forma parte del juego; se retira con el mapa de D-04.
+    /// </summary>
+    public sealed class SelectionSandbox : MonoBehaviour
+    {
+        [Serializable]
+        private struct TestUnit
+        {
+            public UnitDefinition Definition;
+            public int Col;
+            public int Row;
+            [Tooltip("Empieza con órdenes este turno: Tab la salta.")]
+            public bool HasOrders;
+        }
+
+        [SerializeField] private MapView _mapView;
+        [SerializeField] private SelectionController _controller;
+
+        [Tooltip("Bando del jugador: Tab recorre solo sus unidades.")]
+        [SerializeField] private Faction _playerSide;
+
+        [Header("Definiciones (arrastra los .asset de Data)")]
+        [SerializeField] private UnitDefinition[] _units = new UnitDefinition[0];
+        [SerializeField] private EquipmentDefinition[] _equipment = new EquipmentDefinition[0];
+        [SerializeField] private ProfessionDefinition[] _professions = new ProfessionDefinition[0];
+
+        [Header("Unidades de prueba (columna y fila del mapa; los números salen con la tecla Y)")]
+        [SerializeField] private TestUnit[] _testUnits = new TestUnit[0];
+
+        [Tooltip("Cámara con la que se ubican las etiquetas; vacía = la de la etiqueta MainCamera.")]
+        [SerializeField] private Camera _camera;
+
+        private const string PendingActionId = "prueba";
+
+        private UnitRoster _roster;
+        private SelectionState _selection;
+        private GUIStyle _labelStyle;
+
+        private void Start()
+        {
+            var unitRules = new List<UnitRules>();
+            foreach (UnitDefinition unit in _units) unitRules.Add(unit.ToRules());
+            var equipmentRules = new List<EquipmentRules>();
+            foreach (EquipmentDefinition item in _equipment) equipmentRules.Add(item.ToRules());
+            var professionRules = new List<ProfessionRules>();
+            foreach (ProfessionDefinition profession in _professions) professionRules.Add(profession.ToRules());
+
+            _roster = new UnitRoster(new UnitCatalog(unitRules, equipmentRules, professionRules));
+            foreach (TestUnit test in _testUnits) AddTestUnit(test);
+
+            _selection = new SelectionState();
+            _controller.Configure(_roster, _selection, _playerSide);
+        }
+
+        private void AddTestUnit(TestUnit test)
+        {
+            var position = new OffsetCoord(test.Col, test.Row).ToHex();
+            ValidationResult result = _roster.TryAdd(test.Definition.Id, position, out Unit unit);
+            if (!result.IsValid)
+            {
+                Debug.LogWarning($"No se pudo colocar '{test.Definition.Id}' en {test.Col},{test.Row}: {result.ReasonKey}", this);
+                return;
+            }
+            unit.HasOrders = test.HasOrders;
+        }
+
+        private void OnGUI()
+        {
+            if (_roster == null) return;
+            if (Event.current.type == EventType.Repaint) DrawUnitLabels();
+
+            GUILayout.BeginArea(new Rect(Screen.width - 290f, 10f, 280f, 190f), GUI.skin.box);
+            GUILayout.Label(Describe());
+            Unit selected = SelectedUnit();
+            using (new GuiEnabled(selected != null))
+            {
+                if (GUILayout.Button("Alternar «tiene órdenes»") && selected != null) selected.HasOrders = !selected.HasOrders;
+                if (GUILayout.Button("Empezar orden pendiente") && selected != null) _selection.BeginOrder(PendingActionId);
+                if (GUILayout.Button("Terminar orden pendiente")) _selection.ClearPendingOrder();
+            }
+            GUILayout.EndArea();
+        }
+
+        private string Describe()
+        {
+            Unit selected = SelectedUnit();
+            if (selected == null) return "Sin unidad seleccionada";
+            return $"{selected.Id} · {selected.DefinitionId}\nÓrdenes: {(selected.HasOrders ? "sí" : "no")}"
+                   + $" · Pendiente: {(_selection.HasPendingOrder ? _selection.PendingOrder : "ninguna")}";
+        }
+
+        private Unit SelectedUnit() =>
+            _selection != null && _selection.Selected.HasValue && _roster.TryGet(_selection.Selected.Value, out Unit unit) ? unit : null;
+
+        private void DrawUnitLabels()
+        {
+            Camera view = _camera != null ? _camera : Camera.main;
+            if (view == null || _mapView == null) return;
+
+            if (_labelStyle == null)
+                _labelStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 12, fontStyle = FontStyle.Bold };
+
+            Color previous = GUI.color;
+            foreach (Unit unit in _roster.Units)
+            {
+                Vector3 screen = view.WorldToScreenPoint(_mapView.GetSurfacePoint(unit.Position));
+                if (screen.z <= 0f) continue;
+
+                bool isSelected = _selection.Selected.HasValue && _selection.Selected.Value == unit.Id;
+                GUI.color = isSelected ? Color.yellow : unit.Side == Faction.Rebel ? new Color(1f, 0.55f, 0.55f) : new Color(0.6f, 0.75f, 1f);
+                string text = unit.HasOrders ? $"{unit.Id} *" : unit.Id.ToString();
+                GUI.Label(new Rect(screen.x - 40f, Screen.height - screen.y - 32f, 80f, 22f), text, _labelStyle);
+            }
+            GUI.color = previous;
+        }
+
+        // Activa o desactiva los controles de IMGUI dentro de un bloque using.
+        private readonly struct GuiEnabled : IDisposable
+        {
+            private readonly bool _previous;
+
+            public GuiEnabled(bool enabled)
+            {
+                _previous = GUI.enabled;
+                GUI.enabled = enabled;
+            }
+
+            public void Dispose() => GUI.enabled = _previous;
+        }
+    }
+}

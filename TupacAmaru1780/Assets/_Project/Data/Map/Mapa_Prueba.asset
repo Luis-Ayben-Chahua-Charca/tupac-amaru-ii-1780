@@ -56,9 +56,9 @@ MonoBehaviour:
     Road: 0
     RiverBits: 0
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
-    BuildingId: 
+    SettlementId: tungasuca
+    Zone: 1
+    BuildingId: tambo
   - Terrain: ciudad
     Relief: 0
     Cover: 0
@@ -67,8 +67,8 @@ MonoBehaviour:
     Road: 1
     RiverBits: 0
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
+    SettlementId: tungasuca
+    Zone: 1
     BuildingId: 
   - Terrain: ciudad
     Relief: 0
@@ -78,8 +78,8 @@ MonoBehaviour:
     Road: 0
     RiverBits: 0
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
+    SettlementId: tungasuca
+    Zone: 1
     BuildingId: 
   - Terrain: pradera
     Relief: 0
@@ -144,8 +144,8 @@ MonoBehaviour:
     Road: 1
     RiverBits: 0
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
+    SettlementId: tungasuca
+    Zone: 1
     BuildingId: 
   - Terrain: ciudad
     Relief: 0
@@ -155,8 +155,8 @@ MonoBehaviour:
     Road: 0
     RiverBits: 0
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
+    SettlementId: tungasuca
+    Zone: 1
     BuildingId: 
   - Terrain: pradera
     Relief: 2
@@ -206,13 +206,13 @@ MonoBehaviour:
     Relief: 0
     Cover: 0
     WoodStockQuarters: 0
-    ResourceId: 
+    ResourceId: maiz
     Road: 2
     RiverBits: 0
     DefenseBonus: 0
     SettlementId: 
     Zone: 0
-    BuildingId: 
+    BuildingId: chacra
   - Terrain: pradera
     Relief: 0
     Cover: 1
@@ -267,7 +267,7 @@ MonoBehaviour:
     DefenseBonus: 0
     SettlementId: 
     Zone: 0
-    BuildingId: 
+    BuildingId: corral
   - Terrain: laguna
     Relief: 0
     Cover: 0
@@ -386,8 +386,8 @@ MonoBehaviour:
     Road: 2
     RiverBits: 33
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
+    SettlementId: cusco
+    Zone: 2
     BuildingId: 
   - Terrain: pradera
     Relief: 0
@@ -397,8 +397,8 @@ MonoBehaviour:
     Road: 0
     RiverBits: 63
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
+    SettlementId: cusco
+    Zone: 1
     BuildingId: 
   - Terrain: pradera
     Relief: 0
@@ -408,8 +408,8 @@ MonoBehaviour:
     Road: 0
     RiverBits: 60
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
+    SettlementId: cusco
+    Zone: 1
     BuildingId: 
   - Terrain: pradera
     Relief: 0
@@ -419,8 +419,8 @@ MonoBehaviour:
     Road: 2
     RiverBits: 4
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
+    SettlementId: cusco
+    Zone: 1
     BuildingId: 
   - Terrain: pradera
     Relief: 1
@@ -463,8 +463,8 @@ MonoBehaviour:
     Road: 2
     RiverBits: 0
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
+    SettlementId: cusco
+    Zone: 2
     BuildingId: 
   - Terrain: ciudad
     Relief: 0
@@ -474,8 +474,8 @@ MonoBehaviour:
     Road: 2
     RiverBits: 7
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
+    SettlementId: cusco
+    Zone: 2
     BuildingId: 
   - Terrain: ciudad
     Relief: 0
@@ -485,8 +485,8 @@ MonoBehaviour:
     Road: 2
     RiverBits: 14
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
+    SettlementId: cusco
+    Zone: 2
     BuildingId: 
   - Terrain: ciudad
     Relief: 0
@@ -496,8 +496,8 @@ MonoBehaviour:
     Road: 2
     RiverBits: 4
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
+    SettlementId: cusco
+    Zone: 2
     BuildingId: 
   - Terrain: ciudad
     Relief: 0
@@ -507,8 +507,8 @@ MonoBehaviour:
     Road: 1
     RiverBits: 0
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
+    SettlementId: cusco
+    Zone: 2
     BuildingId: 
   - Terrain: ciudad
     Relief: 0
@@ -518,8 +518,8 @@ MonoBehaviour:
     Road: 0
     RiverBits: 0
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
+    SettlementId: cusco
+    Zone: 2
     BuildingId: 
   - Terrain: pradera
     Relief: 2
@@ -546,4 +546,31 @@ MonoBehaviour:
   _hasPlaza: 1
   _plazaCol: 1
   _plazaRow: 4
-  _settlements: []
+  _settlements:
+  - Id: cusco
+    NameKey: place.cusco
+    IsIndestructible: 0
+    NeutralQuota: 0
+    InitialControl: 0
+  - Id: tungasuca
+    NameKey: place.tungasuca
+    IsIndestructible: 0
+    NeutralQuota: 0
+    InitialControl: 0
+  _spawns:
+  - Side: 0
+    UnitId: comunero
+    Col: 5
+    Row: 2
+  - Side: 0
+    UnitId: tupac_amaru
+    Col: 4
+    Row: 2
+  - Side: 1
+    UnitId: milicia
+    Col: 1
+    Row: 0
+  - Side: 1
+    UnitId: pumacahua
+    Col: 1
+    Row: 1

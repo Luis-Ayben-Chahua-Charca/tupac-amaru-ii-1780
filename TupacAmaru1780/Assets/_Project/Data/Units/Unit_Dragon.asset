@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abd77ee6a02d285429cecd22d8376f4d, type: 3}
+  m_Name: Unit_Dragon
+  m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Units.UnitDefinition
+  _id: dragon
+  _faction: 1
+  _hp: 10
+  _attack: 3
+  _defense: 1
+  _movement: 3
+  _vision: 2
+  _range: 1
+  _allowedAsSpawn: 1
+  _defaultEquipment: {fileID: 11400000, guid: 117203b6547fe82449a8da2e4b329d4c, type: 2}
+  _defaultMount: {fileID: 11400000, guid: 8c5c38375b1aa9040b77fb4f96b4c590, type: 2}
+  _defaultProfession: {fileID: 11400000, guid: cac6b403baee34c4a8c446316619f09f, type: 2}
+  _visualPrefab: {fileID: 0}

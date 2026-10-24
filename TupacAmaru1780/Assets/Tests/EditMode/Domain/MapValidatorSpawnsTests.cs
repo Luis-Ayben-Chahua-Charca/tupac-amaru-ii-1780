@@ -25,9 +25,9 @@ namespace TupacAmaru.Tests.EditMode
 
         private static HexCoord Hex(int col, int row) => new OffsetCoord(col, row).ToHex();
 
-        private static SpawnSpec Rebel(string unitId, int col, int row) => new SpawnSpec(SpawnSide.Rebel, unitId, col, row);
+        private static SpawnSpec Rebel(string unitId, int col, int row) => new SpawnSpec(Faction.Rebel, unitId, col, row);
 
-        private static SpawnSpec Realist(string unitId, int col, int row) => new SpawnSpec(SpawnSide.Realist, unitId, col, row);
+        private static SpawnSpec Realist(string unitId, int col, int row) => new SpawnSpec(Faction.Realist, unitId, col, row);
 
         // Mapa válido: Cusco al oeste con la Plaza, Tungasuca al este, todo valle llano.
         private static TileSpec[] NewTiles()

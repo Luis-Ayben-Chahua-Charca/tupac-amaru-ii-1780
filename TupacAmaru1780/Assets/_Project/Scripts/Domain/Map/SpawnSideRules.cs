@@ -38,7 +38,7 @@ namespace TupacAmaru.Domain.Map
         }
 
         /// <summary>Si el bando puede tener esa unidad al empezar; si no, la razón. Se comprueba en ese orden: tabla, permiso, bando.</summary>
-        public ValidationResult CanSpawn(SpawnSide side, string unitId)
+        public ValidationResult CanSpawn(Faction side, string unitId)
         {
             if (!_byId.TryGetValue(unitId ?? string.Empty, out SpawnUnitRule rule)) return ValidationResult.Fail(UnknownUnit);
             if (!rule.AllowedAsSpawn) return ValidationResult.Fail(NotAllowed);
@@ -46,7 +46,7 @@ namespace TupacAmaru.Domain.Map
         }
 
         /// <summary>Ids que el bando puede colocar, en el orden de la tabla (la lista que ofrece la ventana).</summary>
-        public IReadOnlyList<string> AllowedIds(SpawnSide side)
+        public IReadOnlyList<string> AllowedIds(Faction side)
         {
             var ids = new List<string>();
             foreach (SpawnUnitRule rule in _rules)
