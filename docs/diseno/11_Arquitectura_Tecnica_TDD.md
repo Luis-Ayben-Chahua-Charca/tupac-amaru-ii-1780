@@ -327,7 +327,7 @@ Unit
 - **Marcha forzada:** cuesta 2 raciones de la carga → +50 % de movimiento ese turno; se rechaza si la carga < 2.
 
 ### 6.5 Economía: recursos y Depósito (DA-23, DA-45)
-- `ResourceType { Food, Wood, Metal, Powder, Textiles }`; `ResourcePool` en `Fixed4` con tope por `ResourceDefinition`.
+- `ResourceType { Food, Wood, Metal, Powder, Textiles }`; `ResourcePool` en `Fixed4` con tope por `ResourceDefinition`. **`ResourcePool` y Depósito son por facción, no una bolsa global** (indexados por `Faction`); en el MVP solo la rebelde tiene datos (decisión 24-10, base de DA-62).
 - `ResourceCost` multi-recurso: `TrySpend(cost)` es **atómico** (o descuenta todo o nada) y nunca deja negativos (I2).
 - `Depot`: inventario `ItemId → cantidad` (objetos: mosquetes, lanzas, huaracas, tacllas, lazos, martillos, monturas, alforjas…). Reserva inicial de Tinta: `03_Balance` §7.4 (ej.: 40 Comida, 10 Madera, 6 Metal, 12 Pólvora, 6 Textiles).
 - La pólvora **no se produce**: solo stock inicial y encargos (§6.10).
