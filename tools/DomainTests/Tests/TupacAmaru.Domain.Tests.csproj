@@ -1,7 +1,7 @@
 <!--
   Ejecuta con `dotnet test` las pruebas EditMode que solo dependen del Dominio
   (carpeta Assets/Tests/EditMode/Domain) y de Core/Events, que es C# puro
-  (carpeta Assets/Tests/EditMode/Core/Events), y de Presentation/Layout, también C# puro
+  (carpetas Assets/Tests/EditMode/Core/Events y Core/Selection), y de Presentation/Layout, también C# puro
   (carpeta Assets/Tests/EditMode/Presentation/Layout). Son los MISMOS archivos que corre el
   Test Runner de Unity: no hay pruebas duplicadas.
   NUnit 3.x (no 4.x) para mantener compatibilidad con la API clásica que usa Unity.
@@ -18,6 +18,7 @@
   <ItemGroup>
     <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Domain/**/*.cs" />
     <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Core/Events/**/*.cs" />
+    <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Core/Selection/**/*.cs" />
     <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Presentation/Layout/**/*.cs" />
     <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Presentation/CameraRig/**/*.cs" />
     <!-- Geometría pura de la vista (sin UnityEngine): se compila junto a sus pruebas, como Core/Events. -->
