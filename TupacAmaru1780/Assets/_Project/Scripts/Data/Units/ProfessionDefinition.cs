@@ -1,0 +1,48 @@
+using TupacAmaru.Data.Common;
+using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Config;
+using UnityEngine;
+
+namespace TupacAmaru.Data.Units
+{
+    /// <summary>
+    /// Profesión como ScriptableObject. Por ahora solo lo que cambia las estadísticas y quién puede tenerla
+    /// (<c>03_Balance</c> §4.4); el rendimiento y los turnos de fabricación o construcción llegan en S3. Sin valores
+    /// por defecto: se escriben en el .asset. Ver 11_Arquitectura_Tecnica_TDD §4.1.
+    /// </summary>
+    [CreateAssetMenu(fileName = "ProfessionDefinition", menuName = "Tupac Amaru/Profession Definition")]
+    public sealed class ProfessionDefinition : ScriptableObject
+    {
+        [SerializeField] private string _id;
+
+        [Header("Estadísticas (03_Balance §4.4)")]
+        [Tooltip("Formación militar +1.")]
+        [SerializeField] private int _attackBonus;
+
+        [Tooltip("Formación militar +1.")]
+        [SerializeField] private int _defenseBonus;
+
+        [Tooltip("Múltiplo de 0,25 y no negativo.")]
+        [SerializeField] private float _moveBonus;
+
+        [Header("Quién puede tenerla")]
+        [Tooltip("Marcar para limitarla a un solo bando (Formación militar: solo realistas).")]
+        [SerializeField] private bool _restrictedToFaction;
+
+        [SerializeField] private Faction _factionOnly;
+
+        [Tooltip("La unidad no se queda recargando el mosquete (Formación militar).")]
+        [SerializeField] private bool _ignoresReload;
+
+        public string Id => _id;
+
+        /// <summary>Reglas inmutables del Dominio; falla si el bono de movimiento no es múltiplo de 0,25.</summary>
+        public ProfessionRules ToRules() => new ProfessionRules(
+            _id,
+            _attackBonus,
+            _defenseBonus,
+            FixedConversion.FromFloat(_moveBonus, name + ".moveBonus"),
+            _restrictedToFaction ? _factionOnly : (Faction?)null,
+            _ignoresReload);
+    }
+}
