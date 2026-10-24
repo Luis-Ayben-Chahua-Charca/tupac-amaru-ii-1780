@@ -26,9 +26,9 @@ namespace TupacAmaru.Tests.EditMode
             return tiles;
         }
 
-        private static SpawnSpec Rebel(string unitId, int col, int row) => new SpawnSpec(SpawnSide.Rebel, unitId, col, row);
+        private static SpawnSpec Rebel(string unitId, int col, int row) => new SpawnSpec(Faction.Rebel, unitId, col, row);
 
-        private static SpawnSpec Realist(string unitId, int col, int row) => new SpawnSpec(SpawnSide.Realist, unitId, col, row);
+        private static SpawnSpec Realist(string unitId, int col, int row) => new SpawnSpec(Faction.Realist, unitId, col, row);
 
         private static ValidationResult Place(SpawnSpec[] spawns, SpawnSpec spawn, out SpawnSpec[] result, TileSpec[] tiles = null) =>
             SpawnEditing.TryPlace(spawns, tiles ?? NewTiles(), Width, Height, spawn, Rules, Sides, out result);

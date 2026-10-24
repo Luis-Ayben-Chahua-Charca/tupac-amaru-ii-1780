@@ -84,7 +84,7 @@ namespace TupacAmaru.Domain.Map
         {
             foreach (SpawnSpec spawn in _spawns)
             {
-                if (spawn.Side != SpawnSide.Realist || UnitIds.IsMarker(spawn.UnitId)) continue;
+                if (spawn.Side != Faction.Realist || UnitIds.IsMarker(spawn.UnitId)) continue;
                 if (!Grid.TryGet(spawn.Position.ToHex(), out Tile tile) || !tile.SettlementId.HasValue) continue;
                 _byId[tile.SettlementId.Value].AddToGarrison(spawn);
             }

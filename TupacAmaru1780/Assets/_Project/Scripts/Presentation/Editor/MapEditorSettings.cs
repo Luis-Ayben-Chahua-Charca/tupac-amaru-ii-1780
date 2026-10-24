@@ -4,6 +4,7 @@ using TupacAmaru.Data.Buildings;
 using TupacAmaru.Data.Config;
 using TupacAmaru.Data.Map;
 using TupacAmaru.Domain.Buildings;
+using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Map;
 using TupacAmaru.Presentation.Config;
@@ -105,19 +106,19 @@ namespace TupacAmaru.Presentation.EditorTools
         // Contenido inicial de la tabla provisional (decisión 23-10): es dato del asset, editable en el Inspector.
         private static SpawnUnitRule[] DefaultSpawnUnits() => new[]
         {
-            new SpawnUnitRule(UnitIds.Comunero, SpawnSide.Rebel),
-            new SpawnUnitRule(UnitIds.TupacAmaru, SpawnSide.Rebel),
-            new SpawnUnitRule(UnitIds.Micaela, SpawnSide.Rebel),
-            new SpawnUnitRule(UnitIds.Tomasa, SpawnSide.Rebel),
-            new SpawnUnitRule(UnitIds.Horse, SpawnSide.Rebel),
-            new SpawnUnitRule(UnitIds.PackAnimal, SpawnSide.Rebel),
-            new SpawnUnitRule(UnitIds.LineSoldier, SpawnSide.Realist),
-            new SpawnUnitRule(UnitIds.Dragoon, SpawnSide.Realist),
-            new SpawnUnitRule(UnitIds.SpearAuxiliary, SpawnSide.Realist),
-            new SpawnUnitRule(UnitIds.Militia, SpawnSide.Realist),
-            new SpawnUnitRule(UnitIds.Lookout, SpawnSide.Realist),
-            new SpawnUnitRule(UnitIds.Pumacahua, SpawnSide.Realist),
-            new SpawnUnitRule(UnitIds.Aviles, SpawnSide.Realist, false)
+            new SpawnUnitRule(UnitIds.Comunero, Faction.Rebel),
+            new SpawnUnitRule(UnitIds.TupacAmaru, Faction.Rebel),
+            new SpawnUnitRule(UnitIds.Micaela, Faction.Rebel),
+            new SpawnUnitRule(UnitIds.Tomasa, Faction.Rebel),
+            new SpawnUnitRule(UnitIds.Horse, Faction.Rebel),
+            new SpawnUnitRule(UnitIds.PackAnimal, Faction.Rebel),
+            new SpawnUnitRule(UnitIds.LineSoldier, Faction.Realist),
+            new SpawnUnitRule(UnitIds.Dragoon, Faction.Realist),
+            new SpawnUnitRule(UnitIds.SpearAuxiliary, Faction.Realist),
+            new SpawnUnitRule(UnitIds.Militia, Faction.Realist),
+            new SpawnUnitRule(UnitIds.Lookout, Faction.Realist),
+            new SpawnUnitRule(UnitIds.Pumacahua, Faction.Realist),
+            new SpawnUnitRule(UnitIds.Aviles, Faction.Realist, false)
         };
 
         private static T Required<T>(T definition, string kind) where T : UnityEngine.Object

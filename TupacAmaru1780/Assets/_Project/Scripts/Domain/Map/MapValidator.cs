@@ -192,7 +192,7 @@ namespace TupacAmaru.Domain.Map
             string detail;
             switch (result.ReasonKey)
             {
-                case SpawnSideRules.WrongSide: detail = $"no es del bando {(spawn.Side == SpawnSide.Rebel ? "rebelde" : "realista")}"; break;
+                case SpawnSideRules.WrongSide: detail = $"no es del bando {(spawn.Side == Faction.Rebel ? "rebelde" : "realista")}"; break;
                 case SpawnSideRules.NotAllowed: detail = "no se coloca como posición inicial (llega por evento)"; break;
                 default: detail = "no está en la tabla de unidades"; break;
             }

@@ -1,4 +1,5 @@
 using System;
+using TupacAmaru.Domain.Common;
 
 namespace TupacAmaru.Domain.Map
 {
@@ -12,12 +13,12 @@ namespace TupacAmaru.Domain.Map
     public struct SpawnUnitRule
     {
         public string UnitId;
-        public SpawnSide Side;
+        public Faction Side;
 
         /// <summary>Falso si el id no se coloca como posición inicial (Avilés llega por evento, 03_Balance §10.4).</summary>
         public bool AllowedAsSpawn;
 
-        public SpawnUnitRule(string unitId, SpawnSide side, bool allowedAsSpawn = true)
+        public SpawnUnitRule(string unitId, Faction side, bool allowedAsSpawn = true)
         {
             UnitId = unitId;
             Side = side;

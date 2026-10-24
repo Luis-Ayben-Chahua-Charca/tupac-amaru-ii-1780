@@ -1,4 +1,5 @@
 using System;
+using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Grid;
 
 namespace TupacAmaru.Domain.Map
@@ -11,7 +12,7 @@ namespace TupacAmaru.Domain.Map
     [Serializable]
     public struct SpawnSpec
     {
-        public SpawnSide Side;
+        public Faction Side;
 
         /// <summary>Id de <see cref="UnitIds"/>: tipo de unidad, líder o marcador.</summary>
         public string UnitId;
@@ -19,7 +20,7 @@ namespace TupacAmaru.Domain.Map
         public int Col;
         public int Row;
 
-        public SpawnSpec(SpawnSide side, string unitId, int col, int row)
+        public SpawnSpec(Faction side, string unitId, int col, int row)
         {
             Side = side;
             UnitId = unitId;

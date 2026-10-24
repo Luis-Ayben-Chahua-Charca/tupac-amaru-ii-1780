@@ -41,9 +41,9 @@ namespace TupacAmaru.Tests.EditMode
         private static MapData Load(TileSpec[] tiles, SettlementSpec[] settlements, params SpawnSpec[] spawns) =>
             MapLoader.Load(new MapSpec(Width, Height, tiles, null, settlements, spawns), TestConfigBuilder.Resources());
 
-        private static SpawnSpec Realist(string unitId, int col, int row) => new SpawnSpec(SpawnSide.Realist, unitId, col, row);
+        private static SpawnSpec Realist(string unitId, int col, int row) => new SpawnSpec(Faction.Realist, unitId, col, row);
 
-        private static SpawnSpec Rebel(string unitId, int col, int row) => new SpawnSpec(SpawnSide.Rebel, unitId, col, row);
+        private static SpawnSpec Rebel(string unitId, int col, int row) => new SpawnSpec(Faction.Rebel, unitId, col, row);
 
         [Test]
         public void Load_CupoYControlInicial_SeCarganTalComoSePintaron() // 03_Balance §8.1
@@ -183,7 +183,7 @@ namespace TupacAmaru.Tests.EditMode
 
             Assert.AreEqual(3, map.Spawns.Count);
             Assert.AreEqual(UnitIds.TupacAmaru, map.Spawns[0].UnitId);
-            Assert.AreEqual(SpawnSide.Realist, map.Spawns[2].Side);
+            Assert.AreEqual(Faction.Realist, map.Spawns[2].Side);
             Assert.AreEqual(new OffsetCoord(2, 0), map.Spawns[2].Position);
         }
 
