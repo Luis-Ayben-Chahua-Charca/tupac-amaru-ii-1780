@@ -188,8 +188,8 @@ Tile (HexCoord)
 
 ### 5.4 Mapa del escenario (`MapData`)
 - **Fuente de verdad de las zonas (decisión 17-10):** cada casilla guarda su `SettlementId?` y `ZoneKind` (lo pinta el editor); `Settlement.zone` **no se guarda**: `MapData` la **deriva** al cargar (lista de casillas por pueblo, en orden de índice). Así el editor pinta por casilla y las consultas por pueblo siguen siendo O(1).
-- `Settlement`: `id`, `nameKey` (`place.<id>`, p. ej. `place.cusco`; decisión 23-10), `zone` (derivada), `neutralQuota`, `initialControl`, `garrison` (**derivada** de los spawns realistas dentro de la zona; decisión 23-10), `generatesReinforcements` (Oropesa y Paruro = `true`; Chinchero y Cusco = `false`, DA-55), `isAlliedSender`, **`isIndestructible`** (Cusco). Reparto por Issue (17-10): `id`, `nameKey`, `isIndestructible` en **US-01**; `neutralQuota`, `initialControl` y `garrison` en **US-12** (pincel Pueblo/zona); `generatesReinforcements` en **US-20**; `isAlliedSender` en **US-19**.
-- **Zonas de ciudad**: Tinta (raciones *Abastecido*) y Cusco (Lealtad a la corona, Comandante, Movilización, tomar el Cusco). Tamaños objetivo: Cusco 7–9 casillas, pueblos 3 (P-02 §17).
+- `Settlement`: `id`, `nameKey` (`place.<id>`, p. ej. `place.cusco`; decisión 23-10), `zone` (derivada), `neutralQuota`, `initialControl`, `garrison` (**derivada** de los spawns realistas dentro de la zona; decisión 23-10), `generatesReinforcements` (Oropesa y Paruro = `true`; Chinchero y Cusco = `false`, DA-55), `isAlliedSender`, **`isIndestructible`** (Cusco), **`isSupplyBase`** (Tinta = `true`; decisión 23-10: es el dato del que sale el estado *Abastecido*, §6.4). Reparto por Issue (17-10): `id`, `nameKey`, `isIndestructible` en **US-01**; `neutralQuota`, `initialControl` y `garrison` en **US-12** (pincel Pueblo/zona); `generatesReinforcements` en **US-20**; `isAlliedSender` en **US-19**; `isSupplyBase` en **US-13** (desde el inicio, como dato).
+- **Zonas de ciudad**: Tinta (pueblo con `isSupplyBase`: raciones *Abastecido*) y Cusco (Lealtad a la corona, Comandante, Movilización, tomar el Cusco). Tamaños objetivo: Cusco 7–9 casillas, pueblos 3 (P-02 §17).
 - **Plaza de Armas**: una sola casilla marcada, dentro de la zona del Cusco (vía A, §6.15).
 - `PatrolRoute` (casillas en orden) y `SpawnPoint` (posiciones iniciales de unidades, líderes y caballos). Bando por id provisional en `MapEditorSettings` hasta US-04 (`UnitDefinition.faction`); `caballo` y `animal_carga` solo rebeldes; `aviles` no es posición inicial (llega por evento) (decisión 23-10).
 - **`MapValidator`** (Dominio, lo usa el editor): una sola Plaza de Armas y dentro del Cusco; zonas sin solaparse; cada edificio pasa `PlacementValidator`; existe camino transitable Tungasuca → Cusco; **`RiverMask` simétrica entre casillas vecinas** (TC-MAP-15); **río solo en aristas cuyas dos casillas tienen `ReliefRules.allowsRiver` y no son laguna** (decisión 15-10, dato y no código; el pincel de aristas aplica la misma regla y muestra la razón, TC-MAP-17); cada pueblo realista con guarnición tiene casillas de aparición libres.
@@ -318,7 +318,7 @@ Unit
 ### 6.4 Logística: raciones, abandono, forrajeo, marcha forzada (DA-21)
 | Estado | Condición | Consumo (paso 1e) | Movimiento |
 |---|---|---|---|
-| Abastecido | En la zona de ciudad de Tinta (o bajo *Maestra de suministros*) | 0,5 de la reserva | Normal |
+| Abastecido | En la zona de ciudad de **un pueblo con `isSupplyBase` controlado por el bando de la unidad** (Tinta en este escenario; decisión 23-10) (o bajo *Maestra de suministros*) | 0,5 de la reserva | Normal |
 | Desplegado | Fuera, con carga > 0 | 1 de su carga | Normal |
 | Sin víveres | Carga = 0 fuera de la ciudad | — | **1 casilla por turno** |
 - **Carga máxima** 8 (arriero 20): ninguna operación la supera ni la deja negativa (I14).
@@ -436,7 +436,7 @@ Determinista y sin trampas: procesa las unidades en orden de `UnitId`, solo cono
 - **Avilés** y su tropa aparecen por el calendario (T50), no por la IA.
 
 ### 6.15 Tomar el Cusco y finales (DA-38, 39, 41, 44)
-**`CuscoCaptureRule`** (paso 3):
+**`CuscoCaptureRule`** (paso 3; es la instancia de `SettlementCaptured { cusco, Plaza | NoDefenders }`, ver §6.17):
 - **Vía A — Proclamación en la plaza:** Túpac Amaru en la casilla Plaza de Armas, realistas en la zona del Cusco < 2 (config) y usó "Tomar la plaza" este turno.
 - **Vía B — Ciudad despejada:** 0 realistas en la zona del Cusco.
 Al cumplirse: `Cusco.TakenTurn = Turn`, `Cusco.Via = A|B`. La ciudad nunca se destruye (I1).
@@ -465,6 +465,7 @@ Al cumplirse: `Cusco.TakenTurn = Turn`, `Cusco.Via = A|B`. La ciudad nunca se de
 
 ### 6.17 Objetivos y eventos por condición
 - `ObjectiveSystem` (paso 3): lista ordenada `Hidden → Active → Completed`, contadores **monótonos**, nunca se completa dos veces (I3). Contenido por fase 🔶 `DA-56` (`02_LDD`).
+- **Condición de captura como dato (decisión 23-10):** `SettlementCaptured { settlementId, mode: Plaza | NoDefenders }`, en `Domain/Endings`. La usan `EndingDefinition` y `ObjectiveDefinition` (DA-56): ningún final ni objetivo compara con el id de un pueblo escrito en el código. En este escenario: `cusco` con `Plaza` (vía A) o `NoDefenders` (vía B). Las implementan US-24 y US-26.
 - `EventDefinition` para eventos no calendarizados (p. ej. ficha de la excomunión al visitar la iglesia): se disparan una vez y registran su causa.
 
 ### 6.18 Narrativa

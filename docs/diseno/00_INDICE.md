@@ -69,6 +69,7 @@
 | **DA-56** | Objetivos v2 por fase (y condición de "tomar un pueblo", Tomasa desde T1) | Propuesta en `02_LDD` §7 | 01, 02, 04, 12 | **Alta** |
 | **DA-57** | Qué pueblos eran realistas en 1780 y sus guarniciones **[B]** | Mapa con Cusco, Oropesa, Paruro y Chinchero como realistas hasta verificar | 02, 03, 05 | Alta |
 | **DA-58** | Valores de combate v2 por equipamiento | Propuesta [D] en `03_Balance` §4 y §9, a validar en playtest | 03, 12 | Media |
+| **DA-62** | Escalabilidad a escenarios y campaña (otros mapas, líneas contrafactuales) | **Diferida (post-curso)**: `ScenarioDefinition` y `CampaignDefinition` en `10` §11. Antes del 30 nov, solo lo que evita deuda (decisión 23-10): ningún id de contenido en el código, `isSupplyBase`, `SettlementCaptured` y un validador por datos | 10, 11, 05 | Diferida |
 
 **Orden sugerido:** DA-56 → DA-10/DA-57 → DA-58 → resto.
 

@@ -69,7 +69,7 @@ Además del reporte en el chat, el agente deja su propuesta de commit en un arch
 | **Hechos históricos** | `docs/diseno/05_Biblia_de_Lore.md` | Nunca inventes un dato, nombre o cita |
 | Textos para el jugador | `docs/diseno/04_Guion_Narrativo.md` | Se copian por clave |
 | Arte | `docs/diseno/07_Biblia_de_Arte.md`, `09_Lista_de_Recursos.md` | |
-| Arquitectura | `docs/diseno/11_Arquitectura_Tecnica_TDD.md` | Capas, módulos, invariantes (§9) |
+| Arquitectura | `docs/diseno/11_Arquitectura_Tecnica_TDD.md` | Capas, módulos, invariantes (§9). Sin ids de pueblo, unidad o líder escritos en el código: llegan por datos (`CODING_AGENT` §4.11) |
 | Pruebas | `docs/diseno/12_Plan_de_Pruebas_y_QA.md` | IDs `TC-*`, `SIM-*` |
 | Plan y sprint actual | `10_Plan_de_Produccion.md`, `docs/sprints/sprint-0X.md` + el Issue | Alcance de la tarea |
 | Decisiones abiertas | `docs/diseno/00_INDICE.md` §3 (`DA-xx`) | Si tu tarea depende de una, **pregunta** |

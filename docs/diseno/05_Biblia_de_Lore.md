@@ -173,6 +173,7 @@ Orden aproximado de sur a norte. El nombre y la existencia actual de los pueblos
 
 **Prohibido en todo el juego:** "horda", "salvajes", "masa indígena", "primitivos", "la ola indígena", "el estallido incontenible", y cualquier formulación que trate al levantamiento como fenómeno natural. Fueron personas con objetivos declarados por escrito.
 **Preferido:** "comuneros", "curacas", "auxiliares indígenas", "el ejército rebelde", "las fuerzas realistas". Los realistas indígenas se muestran **por su curacazgo**, no como "enemigo genérico". Topónimos en forma normalizada y con glosa; **sin quechua decorativo mal escrito** (`DA-07`).
+**Líneas contrafactuales (decisión 23-10):** toda línea hipotética (p. ej. una toma de Lima por los rebeldes, o la derrota de Túpac Amaru en Puno en lugar de su captura) lleva el rótulo **"Alternativo (contrafactual)"**, necesita su propia revisión de lore antes de implementarse y nunca presenta como histórico un dato **[B]** o inventado.
 
 ## 10. Fuentes (jerarquía)
 

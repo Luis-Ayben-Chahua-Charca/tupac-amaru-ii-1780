@@ -52,6 +52,7 @@ dotnet test tools/DomainTests/Tests/TupacAmaru.Domain.Tests.csproj
 8. **Visibilidad por bando:** la IA realista solo lee las unidades de su conjunto visible (niebla + ocultación, I21).
 9. **Una sola validación de órdenes:** panel de órdenes, clic derecho e IA usan `GetAvailableActions` / `CommandValidator` (`11_TDD` §6.22).
 10. **Rendimiento:** sin asignaciones por frame en rutas calientes (A*, niebla): reutiliza colecciones.
+11. **Sin ids de contenido en el código:** los pueblos, las unidades y los líderes (`"tinta"`, `"cusco"`, `"tupac_amaru"`…) llegan por datos; ninguna regla del Dominio ni de Core los compara. Solo se permiten en las pruebas (citando su fuente) y en los `.asset`. Así el mismo motor sirve a otros escenarios y a una futura campaña (decisión 23-10, `00_INDICE` DA-62).
 
 ## 5. Estilo de código y pruebas
 
