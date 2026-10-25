@@ -47,6 +47,11 @@ namespace TupacAmaru.Presentation.Sandbox
             // Al desactivar el componente, la casilla vuelve a sus colores originales.
             foreach (Renderer meshRenderer in GetComponentsInChildren<Renderer>(true))
             {
+                if (meshRenderer is SkinnedMeshRenderer)
+                {
+                    continue;
+                }
+
                 int slots = meshRenderer.sharedMaterials.Length;
                 for (int i = 0; i < slots; i++)
                 {
@@ -76,6 +81,13 @@ namespace TupacAmaru.Presentation.Sandbox
 
             foreach (Renderer meshRenderer in GetComponentsInChildren<Renderer>(true))
             {
+                // Las unidades (SkinnedMeshRenderer) no heredan el tinte ni la niebla de la casilla:
+                // llevan su propio tinte de bando y de profesión (07 §6.3, decisión 24-10).
+                if (meshRenderer is SkinnedMeshRenderer)
+                {
+                    continue;
+                }
+
                 int slots = meshRenderer.sharedMaterials.Length;
                 for (int i = 0; i < slots; i++)
                 {
