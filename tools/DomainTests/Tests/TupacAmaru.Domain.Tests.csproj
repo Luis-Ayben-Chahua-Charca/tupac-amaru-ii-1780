@@ -22,9 +22,11 @@
     <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Core/Commands/**/*.cs" />
     <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Presentation/Layout/**/*.cs" />
     <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Presentation/CameraRig/**/*.cs" />
+    <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Presentation/Motion/**/*.cs" />
     <!-- Geometría pura de la vista (sin UnityEngine): se compila junto a sus pruebas, como Core/Events. -->
     <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Presentation/Layout/**/*.cs" />
     <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Presentation/CameraRig/**/*.cs" />
+    <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Presentation/Motion/**/*.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
