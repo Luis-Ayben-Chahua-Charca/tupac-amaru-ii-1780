@@ -87,13 +87,16 @@ El **borde de la zona de cada asentamiento** (las casillas marcadas como zona de
 Los distintivos (§6.3.2) usan celdas **que no sean** terracota ni índigo, para no confundirse con el bando. Reutilizan celdas que ya existen (Verde valle, Crema, Marrón tinta, Gris piedra y Adobe); `ART-P01` no añadió celdas para ellos.
 
 ### 3.3 Disposición de `tex_palette_256.png` (fijada en `ART-P01`) [D]
-Cuadrícula de **8 × 8 celdas de 32 px** (se usan 23 de 64; el resto queda libre y en blanco). Fila 0 = arriba. Para las UV, apuntar siempre al **centro** de la celda: `u = (col·32 + 16) / 256`, `v = 1 − (fila·32 + 16) / 256`.
+Cuadrícula de **8 × 8 celdas de 32 px** (se usan 26 de 64; el resto queda libre y en blanco). Fila 0 = arriba. Para las UV, apuntar siempre al **centro** de la celda: `u = (col·32 + 16) / 256`, `v = 1 − (fila·32 + 16) / 256`.
 
 | Fila \ Col | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
 | **0** | Ocre | Terracota | Verde valle | Verde puna | Azul laguna | Gris piedra | Índigo | Crema |
 | **1** | Marrón tinta | Ámbar | Carmín apagado | Adobe | Teja | Gris de borde | Terracota claro | Ocre dorado |
 | **2** | Piel 1 | Piel 2 | Piel 3 | **Tapa (blanco, tintable)** | Ichu semiseco `#93884D` [D] | Roca parda `#7A6652` [D] | Verde oscuro `#4B6340` [D] | Fruto oscuro `#5B2335` [D] |
+| **3** | Verde pradera `#8DB275` [D] | Negro `#000000` [D] | Gris oscuro `#4B4842` [D] | *(libre)* | *(libre)* | *(libre)* | *(libre)* | *(libre)* |
+
+**Celdas añadidas en `ART-U01` (24-10)**, sin cambiar ninguna de las 23 anteriores (se comprobó celda por celda contra la paleta de `ART-P01`): **Verde pradera** (fila 3, col 0: u 0,0625 · v 0,5625) es el verde del terreno *pradera*, que hasta ahora no tenía celda propia (había Verde valle y Verde puna); **Negro** (fila 3, col 1: u 0,1875 · v 0,5625) y **Gris oscuro** (fila 3, col 2: u 0,3125 · v 0,5625) los usa el comunero: **Negro** para las **ojotas** y **Gris oscuro** para el **pantalón** (reutilizables en otras unidades y elementos). Los nombres de las dos últimas son **[D]**. **Decisión 25-10:** **Verde pradera** es el `paletteColor` de la pradera, y **Negro** y **Gris oscuro** quedan aprobados.
 
 La celda "Ichu semiseco" (fila 2, col 4: u 0,5625 · v 0,6875) es la mezcla a partes iguales de Ocre y Verde puna; la usa la variante intermedia del ichu (§6.1.1b, T02).
 
@@ -137,7 +140,7 @@ Blender (modelado, UV a paleta, rig, animación)
 
 | Elemento | Triángulos | Huesos | Notas |
 |---|---:|---:|---|
-| Unidad humana | 400–1 000 | ≤ 20 | Una malla base + variantes de vestuario (carcasas, §6.3); props de mano aparte. **Excepciones [D] de `ART-U00` (21-10):** el auto-rig de Mixamo usa **22 huesos** y el cuerpo de la mujer tiene **~1 090 tris** sin prendas; la escena sigue muy por debajo de su tope (30 unidades × ~1,4 k tris ≈ 42 k) |
+| Unidad humana | 400–1 000 | ≤ 20 | Una malla base + variantes de vestuario (carcasas, §6.3); props de mano aparte. **Excepciones [D] de `ART-U00` (21-10):** el auto-rig de Mixamo usa **22 huesos** y el cuerpo de la mujer tiene **~1 090 tris** sin prendas. **Decisión 25-10:** las unidades humanas **con ropa** pueden llegar a **~2 300 tris [D]** (el comunero mide 1 940–2 008 + poncho de ~230), **sujeto a la medición de TC-3D-05**: ~40 unidades en el peor caso × 2 300 ≈ 92 k; si no se logran ≥ 60 FPS, recorte de ropa a ~1 500; un LOD de unidades queda para después del curso. **Medición parcial (25-10, Editor, i7 de 13.ª gen y RTX 4060, sin el mapa completo):** 30 unidades → ~500 FPS; 40 → ~480; 80 → ~390; 150 → ~400 de media y 90 de mínimo; en todas el mínimo queda entre 90 y 100 FPS. Falta la prueba formal de TC-3D-05 con el mapa completo (D-04) |
 | Prop de mano (herramienta, arma, alforjas) | 20–150 | — | Se engancha a un *socket* de la mano (hueso `hand_R`) o de la espalda |
 | Jinete (caballo + humano) | 1 200–2 000 | ≤ 35 | Caballo con rig propio; el humano va "montado" como hijo (pose `ride`) |
 | Burro/mula con alforjas | 600–1 000 | rig del caballo | Una malla, dos texturas de paleta |
@@ -147,7 +150,7 @@ Blender (modelado, UV a paleta, rig, animación)
 | Tile de terreno (hex) | 50–400 | — | Prisma hexagonal; altura según relieve |
 | Pieza de camino (centro o rayo) | 10–60 | — | Superpuesta o decal (§6.1.4) |
 | Prop (árbol, roca, cerca) | 20–200 | — | Para vestir el mapa |
-| **Escena completa** | ≤ 300 000 visibles | — | Mapa de **~450 casillas** (DA-53); la cámara ve ~80–120 a la vez. Terreno con *static batching* o *GPU instancing* |
+| **Escena completa** | ≤ 300 000 visibles | — | Mapa de **~450 casillas** (DA-53); la cámara ve ~80–120 a la vez. Terreno con *static batching* o *GPU instancing*. **Decisión 25-10:** el tope de escena es **≤ 300 k triángulos** (unificado con `12` TC-3D-05) y el criterio de verdad es **≥ 60 FPS en el PC de referencia** |
 
 | Aspecto | Especificación |
 |---|---|
@@ -233,13 +236,13 @@ La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: ter
 | Terreno base | Color de la tapa (`paletteColor`) | Detalles (props, §6.1.1b) | Nota |
 |---|---|---|---|
 | Valle (cultivable) | Verde valle | Matorral **[D]** | Los **surcos de maíz pertenecen al recurso o a la chacra** (§6.1.5, §6.2), no al valle |
-| Pradera / pajonal | Verde puna (claro) | Mata de ichu | |
+| Pradera / pajonal | **Verde pradera `#8DB275`** (decisión 25-10) | Mata de ichu | Condición: en la captura en grises, **Puna** debe distinguirse de pradera y valle (cuesta 2 de movimiento); valle y pradera pueden parecerse (reglas casi iguales). Comprobado con la luminancia (Rec. 601): pradera 160, valle 152, puna 125 → puna se separa 35 puntos de la pradera |
 | Puna | Verde puna | Mata de ichu + piedras | Más piedra que la pradera **[D]** |
 | Laguna (agua) | Azul laguna | — | **Casilla completa, pieza propia** (`terr_laguna_01`): **solo agua, sin orilla**, con la superficie ~0,05 m **por debajo de la tapa del plano** (~0,15 m); **intransitable**. La orilla la forman las **laderas** (ranura 1, gris piedra) de las casillas de tierra vecinas. Solo terreno: sin relieve, camino, recurso, bosque ni edificio (decisión 22-10). Decisión de planificación 13-10 |
 | Ciudad | Ocre + adobe | — | Suelo de ciudad bajo el kit del Cusco o del pueblo |
 
 - Qué detalles usa cada terreno es un dato **[D]** (no código).
-- **Cuántos `anchor_decor` se llenan por terreno** (`TerrainDefinition.detailAnchorCount`, decisión 19-10, valores iniciales [D] que se ajustan con TC-3D-05, ≤ 150 k triángulos): Valle **2** · Pradera/pajonal **2** · Puna **3** · Ciudad **0** · Laguna **0**. Con bosque, los árboles van en `anchor_tree` aparte (3–4).
+- **Cuántos `anchor_decor` se llenan por terreno** (`TerrainDefinition.detailAnchorCount`, decisión 19-10, valores iniciales [D] que se ajustan con TC-3D-05, ≤ 300 k triángulos, decisión 25-10): Valle **2** · Pradera/pajonal **2** · Puna **3** · Ciudad **0** · Laguna **0**. Con bosque, los árboles van en `anchor_tree` aparte (3–4).
 - **Ciudad sin prefab propio todavía:** la casilla de ciudad usa la forma de relieve con la tapa teñida **Ocre** hasta que exista el kit de pueblo/Cusco (ART-T07).
 - **Celda de la tapa [D, revisado por planificación 07-10]:** la tapa apunta a la celda **blanca "Tapa" (fila 2, col 3)**, que ya existe en blanco en la textura de `ART-P01` (§3.3), **no** a Crema: el tinte multiplica el color de la celda, y sobre Crema todos los terrenos saldrían más cálidos y apagados. Así el color final de la tapa es exactamente `TerrainDefinition.paletteColor`.
 - **Dos ranuras de material en cada forma de relieve:** ranura 0 = **tapa**, ranura 1 = **laderas** (ambas con `mat_palette`). `TileView` aplica el `MaterialPropertyBlock` **solo a la ranura 0** (`renderer.SetPropertyBlock(mpb, 0)`); las laderas en gris piedra no se tiñen. En Blender: dos *material slots* (`0_Tapa` y `1_Laderas`) y las caras de la tapa asignadas al primero. **Antes de exportar: `Edit Mode → Mesh → Sort Elements → Material`** (las caras de la tapa deben ir **primero** en la malla): Unity numera las ranuras en el orden en que aparecen las caras, no por el índice del material, y sin ordenar la tapa puede quedar como ranura 1 (hallazgo del 14-10 con `TerrainTintTest`). Esto **cierra la duda** del color de la tapa: una sola malla por relieve, tapa tintable.
@@ -372,8 +375,16 @@ Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesia
 | Prendas | Poncho, chullo, chaqueta, chaleco, sombrero… | **Carcasa** (decisión 18-10): malla aparte, algo mayor que el cuerpo, con los pesos del mismo rig, y **una celda de paleta por prenda** (UV colapsada). Lo pegado al cuerpo (pantalón, camisa) puede pintarse por UV en el propio cuerpo, sin tris extra [D]. Cuerpo + prendas ≤ 1 000 tris |
 | Equipamiento | **Prop en la mano**: taclla, lazo, martillo, pico, hacha, lanza, huaraca, mosquete, alforjas; o **equipo de explorador** (manta, soga, morral) | Socket `hand_R` (alforjas: al hombro o en el animal; equipo de explorador: sobre el cuerpo) |
 | Montura / animal | Caballo ensillado (jinete) · burro/mula con alforjas (arriero) | Humano en pose `ride` / animal al lado |
-| Profesión | **Distintivo**: color de **una prenda** (chaleco, faja, chullo, espuelas… según la unidad) + icono | Celda de paleta + icono sobre la unidad al seleccionar |
-| Bando | Estandarte, anillo (círculo / rombo), color | `ART-U09`, `ART-U10` |
+| Profesión | **Distintivo = prenda de cabeza (chullo o sombrero) tintada** (decisión 25-10); la **faja** es neutra + icono | Ranura 2 (celda blanca, tinte por `MaterialPropertyBlock`) + icono sobre la unidad al seleccionar |
+| Bando | Estandarte, anillo (círculo / rombo), **color en la camisa o el poncho** (decisión 24-10) | Ranura 1 (celda blanca, tinte por `MaterialPropertyBlock`); `ART-U09`, `ART-U10` |
+
+**Ropa del comunero y contrato de ranuras (decisión 24-10, `ART-U01`):**
+- **Cabeza → variantes:** **chullo** y **sombrero de ala ancha**. Cada unidad recibe **una variante fija según su `UnitId`** (hash determinista, igual que las variantes de relieve, §6.1.2; no es aleatorio en cada partida). Las dos son piezas del **mismo rig** dentro del presupuesto de 1 000 tris. Hasta que `DA-10` las verifique son **formas neutras**: el chullo es **[A]** (prenda andina de uso común) y el sombrero de ala ancha en 1780 es **[B]**; ningún texto del juego afirma nada sobre ellas (`05` §11).
+- **Poncho → lo activa el equipamiento, como dato:** `EquipmentDefinition.showsPoncho = true` para las **armas** (lanza, huaraca, mosquete), el **equipo de explorador** y las **alforjas** del arriero (criterio: sale del pueblo, va abrigado); `false` para taclla, lazo, martillo y sin equipo (trabajo en el pueblo o cerca: solo camisa). Al equipar se **activa o desactiva el hijo «poncho»**, sin animación (§5.3).
+- **Color de bando en la ropa (estilo «color de equipo»):** **con poncho**, el poncho lleva el color de bando y la **camisa pasa a blanca**; **sin poncho**, la camisa lleva el color de bando. **La forma sigue diciendo el bando sin depender del color** (anillo círculo o rombo y estandarte, daltonismo, §9). Los **auxiliares indígenas realistas** llevan además su distintivo de curacazgo (§8).
+- **Ranuras de material de las unidades humanas (contrato):** **0 estática** (UV a celdas de paleta) · **1 bando** (celda blanca «Tapa», tinte por `MaterialPropertyBlock`) · **2 profesión** (celda blanca, tinte por `MaterialPropertyBlock`). Las caras se ordenan por material (*Sort Elements*, §6.1.1). Un solo escritor de `MaterialPropertyBlock` por ranura combina tinte y niebla (§5.4).
+- **Poncho (decisión 25-10):** hijo `poncho` **dentro del mismo FBX** (comparte los 22 huesos), **desactivado por defecto**, con **una sola ranura** (bando, celda blanca «Tapa», tinte por `MaterialPropertyBlock`); el cuerpo conserva las 3 ranuras. El código escribe el bando en la **ranura 1 del cuerpo** y en la **ranura 0 del poncho**. La tela se acepta como está en el MVP (parte de sus pesos va a los brazos y se estira al levantarlos); su mejora queda para después del curso.
+- **`UnitVisualSet` (decisión 25-10):** lista de prefabs «Visual» por tipo de unidad, elegida con un hash del `UnitId` (como `ReliefVisualSet`, §6.1.2). Permite añadir variantes (por ejemplo, de mujer) sin tocar código.
 
 #### 6.3.1 Props de mano (equipamiento)
 | Prop | Silueta que debe leerse a 60 px | Nota |
@@ -401,7 +412,9 @@ Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesia
 
 Color **+** icono, nunca solo color. La profesión **no** es el equipamiento: un agricultor con lanza lleva lanza en la mano y su prenda distintiva verde.
 
-**Decisión 18-10:** el distintivo de profesión es el **color de una prenda** (por ejemplo un chaleco, una faja, el chullo o unas espuelas); **qué prenda** concreta se decide al modelar cada unidad (`ART-U01`, `ART-U15`). Lo fijo es el color por profesión de la tabla y el icono. **[D]** Cómo se aplica el color (una pieza por profesión con su celda fija, o una pieza con la celda blanca tintable por `MaterialPropertyBlock`) se resuelve en `ART-U15`.
+**Decisión 18-10:** el distintivo de profesión es el **color de una prenda** (por ejemplo un chaleco, una faja, el chullo o unas espuelas); **qué prenda** concreta se decide al modelar cada unidad (`ART-U01`, `ART-U15`). Lo fijo es el color por profesión de la tabla y el icono. **Decisión 24-10:** la pieza es **tintable** (ranura 2, celda blanca, `MaterialPropertyBlock`), **no una pieza por profesión**. El distintivo es **primero una faja o cinturón**. Si no se lee al zoom máximo (regla de 60 px, §1.1): **(a)** para el problema del pastor (Crema casi no contrasta con el blanco de la camisa), **se cambia su color a otra celda que contraste con el blanco** (§3.2), que es más barato que otra prenda; **(b)** el **chaleco solo si la faja falla para todas las profesiones**.
+
+**Decisión 25-10 (distintivo de profesión):** el distintivo pasa a ser la **prenda de cabeza (chullo o sombrero) tintada** (ranura 2, celda blanca, tinte por `MaterialPropertyBlock`); la **faja es neutra** (ranura 0, color estático). **Lectura:** el color de la cabeza a **zoom cercano y medio**; el **icono del panel de selección** y la **herramienta que porta** siempre. A **zoom máximo y en escala de grises no se exige leer la profesión** (§9: no depender solo del color). Si dos profesiones se confunden entre sí en la captura a zoom medio, se cambia una de las celdas de §3.2.
 
 #### 6.3.3 Caballos, monturas y animales de carga (DA-34)
 | Estado del caballo | Visual |
@@ -418,7 +431,7 @@ Color **+** icono, nunca solo color. La profesión **no** es el equipamiento: un
 #### 6.3.4 Unidades por bando
 | Unidad | Silueta clave | Base | Notas |
 |---|---|---|---|
-| Comunero (con cualquier equipamiento) | Poncho, chullo; prop de mano; **nombre del pueblo** visible al seleccionar | Humano A | Sin uniforme |
+| Comunero (con cualquier equipamiento) | Camisa (o **poncho** si el equipamiento lo activa, §6.3), **chullo o sombrero** según su `UnitId` **tintado por profesión** (decisión 25-10), faja neutra; prop de mano; **nombre del pueblo** visible al seleccionar | Humano A | Sin uniforme |
 | Comunero neutral (en su pueblo) | Igual, sin estandarte, anillo gris | Humano A | Se vuelve visible al explorar |
 | Milicia realista | Chaqueta, mosquete o lanza | Humano B | — |
 | Auxiliar indígena | Vestimenta andina con distintivo de **curacazgo** (Chinchero, Paruro…) | Humano A | Nunca "enemigo genérico" |
