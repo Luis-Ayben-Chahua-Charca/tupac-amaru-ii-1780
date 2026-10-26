@@ -9,7 +9,8 @@ namespace TupacAmaru.Presentation.Views
     /// <summary>
     /// Ruta previsualizada (US-05): una línea que sigue la superficie de cada casilla de la ruta y una etiqueta con el costo en
     /// el destino, o en rojo la razón del rechazo. Muestra exactamente el <see cref="MovePlan"/> que luego se ejecuta
-    /// (TC-MOV-09): no calcula nada. Solo lee datos. La etiqueta es IMGUI provisional hasta la UI de 13_Wireframes §5; los
+    /// (TC-MOV-09): no calcula nada. Solo lee datos. La etiqueta es IMGUI provisional hasta la UI de 13_Wireframes §5 y usa
+    /// los textos de 13 §6: el chip <c>Costo &lt;n&gt; / Mov &lt;n&gt;</c> y el mensaje «Elige el objetivo · Esc cancela». Los
     /// textos de rechazo (<c>move.*</c>) todavía no tienen texto en 04_Guion §12, así que se muestra la clave (TODO).
     /// </summary>
     public sealed class PathPreviewView : MonoBehaviour
@@ -21,6 +22,7 @@ namespace TupacAmaru.Presentation.Views
         private GUIStyle _style;
         private Vector3 _labelAnchor;
         private string _label;
+        private string _message;
         private bool _rejected;
 
         public bool IsShowing { get; private set; }
@@ -50,7 +52,7 @@ namespace TupacAmaru.Presentation.Views
             Paint(_settings.PathColor);
 
             _labelAnchor = _map.GetSurfacePoint(plan.Destination);
-            _label = $"Costo {plan.Spent} · queda {plan.MovementAfter}";
+            _label = $"Costo {plan.Spent} / Mov {plan.Spent + plan.MovementAfter}"; // 13 §6: chip junto al cursor
             _rejected = false;
             _line.enabled = true;
             IsShowing = true;
@@ -65,21 +67,28 @@ namespace TupacAmaru.Presentation.Views
             IsShowing = true;
         }
 
+        /// <summary>Mensaje fijo arriba de la pantalla mientras hay una orden pendiente (13 §6: «Elige el objetivo · Esc cancela»).</summary>
+        public void ShowMessage(string text) => _message = text;
+
         public void Hide()
         {
             if (_line != null) _line.enabled = false;
             IsShowing = false;
+            _message = null;
         }
 
         private void OnGUI()
         {
-            if (!IsShowing || Event.current.type != EventType.Repaint) return;
+            if (Event.current.type != EventType.Repaint) return;
+            if (_style == null)
+                _style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 13, fontStyle = FontStyle.Bold };
+
+            if (!string.IsNullOrEmpty(_message))
+                GUI.Label(new Rect(Screen.width * 0.5f - 200f, 12f, 400f, 26f), _message, _style);
+            if (!IsShowing) return;
 
             Vector3 screen = _camera.WorldToScreenPoint(_labelAnchor);
             if (screen.z <= 0f) return;
-
-            if (_style == null)
-                _style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 13, fontStyle = FontStyle.Bold };
 
             Color previous = GUI.color;
             GUI.color = _rejected ? _settings.PathRejectedColor : _settings.PathColor;

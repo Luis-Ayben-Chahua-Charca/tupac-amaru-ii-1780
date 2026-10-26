@@ -23,6 +23,9 @@ namespace TupacAmaru.Presentation.Controllers
     /// </summary>
     public sealed class MoveController : MonoBehaviour
     {
+        /// <summary>Mensaje de la orden pendiente (13_Wireframes §6, flujo de una orden explícita).</summary>
+        private const string PendingMessage = "Elige el objetivo · Esc cancela";
+
         /// <summary>Id de la acción «Mover» en <see cref="SelectionState.PendingOrder"/>; el panel de US-30 usa el mismo.</summary>
         public const string MoveActionId = "move";
 
@@ -106,6 +109,7 @@ namespace TupacAmaru.Presentation.Controllers
             _selection.BeginOrder(MoveActionId);
             _orderUnit = unit.Id;
             _target = null;
+            if (_preview != null) _preview.ShowMessage(PendingMessage);
             if (_gridOverlay != null)
             {
                 _gridWasVisible = _gridOverlay.IsVisible;
