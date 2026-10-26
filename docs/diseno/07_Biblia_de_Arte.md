@@ -156,7 +156,7 @@ Blender (modelado, UV a paleta, rig, animación)
 |---|---|
 | Textura | Una textura-paleta 256×256 compartida; sin mapas normales ni PBR complejo |
 | Material | 1 material URP *Lit* (o *Simple Lit*) compartido; variante con color de bando por *MaterialPropertyBlock* |
-| Escala | 1 unidad Unity = 1 m; humano ≈ 1,7 m **de alto y ~0,5 m de ancho** (hombros); hex ≈ 2 m de ancho (*pointy-top*). **Una unidad por casilla** (`01_GDD` §7.3). Se modela a escala real; si en el juego se ve grande, se ajusta un **`unitVisualScale`** en el prefab (escala del hijo `Visual`, probar 0,8–1,0 con T-01), **sin remodelar** (decisión 17-10). El anillo de selección (ART-U10) se dimensiona a la casilla (~1,2 m de diámetro), no a la unidad |
+| Escala | 1 unidad Unity = 1 m; humano ≈ 1,7 m **de alto y ~0,5 m de ancho** (hombros); hex ≈ 2 m de ancho (*pointy-top*). **Una unidad por casilla** (`01_GDD` §7.3). Se modela a escala real; si en el juego se ve grande, se ajusta un **`unitVisualScale`** en el prefab (escala del hijo `Visual`; **rango 0,5–1,0, provisional 0,5**, decisión 25-10, se confirma en `ART-B15`), **sin remodelar** (decisión 17-10). En `ART-B15` se comprueba además la **regla de 60 px a zoom máximo**: a 0,5 el humano mide ~0,85 m y puede dejar de leerse; si no se lee, se sube la escala dentro del rango. El anillo de selección (ART-U10) se dimensiona a la casilla (~1,2 m de diámetro), no a la unidad |
 | Pivote | En los pies (unidades) o en el centro de la base (hex/edificios) |
 | Orientación | Mirando a +Z en Unity |
 | Nombres | `categoria_nombre_variante` en minúsculas: `unit_comunero_a.fbx`, `prop_taclla.fbx`, `anim_humano_walk.fbx`, `bld_deposito_01.fbx`, `terr_valle_01.fbx`, `relief_colina_01.fbx`, `road_real_rayo.fbx`, `fauna_llama.fbx`, `ill_final_01.png` |
@@ -179,6 +179,8 @@ Se comparten entre todas las unidades humanas (mismo rig). Duración corta, en b
 | `gallop` | — | ✅ | Carga del jinete | P2 |
 | `lookout` | ✅ | — | Oteando (exploración) | P2 |
 
+- **`walkSpeed` de referencia = 1,6 m/s a escala 1,0** (decisión 25-10): `walk` de Mixamo *In Place*, ciclo de 1,03 s (32 fotogramas a 30 fps), zancada ~1,67 m. **Idles:** `idle` (8,3 s) e `idle_b` (9,9 s). Los clips están en `Art/Animations/Humanos/` y se usan con el avatar *Humanoid* del comunero.
+- **Ritmo de movimiento (decisión 25-10):** el ritmo del juego no depende de la animación. `unitMoveSpeed` (m/s en el mundo) es un **dato de Presentación** en un asset de unidades, con valor inicial **1,6 m/s** (~1 s por casilla; se afina en playtest). `Animator.speed = unitMoveSpeed ÷ (walkSpeed × unitVisualScale)`, con **tope de 2,0** (con 1,6 m/s y escala 0,5 da justo 2,0, sin patinaje). Si se supera el tope, se acepta un leve patinaje; un clip de carrera queda en el backlog post-curso. Lo implementa el agente de código en US-05.
 - **Montar / desmontar / equipar:** sin clip. Cambio instantáneo del hijo `Visual` (o del prop) con un breve fundido + sonido (`08_Identidad_Sonora`).
 - **Sin animaciones por terreno (DA-52)** ✅: ni para caminar ni para combatir. El terreno se comunica con **velocidad de desplazamiento**, **altura** del modelo sobre el relieve y **efectos** (salpicadura al cruzar el río, polvo en la puna, P1). En la ciudad se usan las mismas animaciones: la fortificación (+2/+3) es regla, no animación.
 - 🔵 Futuro: *IK de pies* para apoyar bien en pendientes y alguna variante de combate. Es pulido, no requisito.
@@ -528,7 +530,7 @@ Contraste AA en textos; iconos + forma; anillos de selección con forma por band
 ## 10. Licencias y origen
 Todo asset propio, libre (CC0/CC-BY con atribución) o con licencia verificada (incluye animaciones de Mixamo si se usan). Registrar en `09_Lista_de_Recursos.md` columna *Origen/Licencia*.
 
-**Créditos pendientes de la pantalla de créditos:** **Mixamo (Adobe)**: auto-rig de las mallas base humanas (`ART-U00`) y, si se usan, las animaciones de `ANI-H01/H02`.
+**Créditos pendientes de la pantalla de créditos:** **Mixamo (Adobe)**: auto-rig de las mallas base humanas (`ART-U00`) y las animaciones `idle`, `idle_b` y `walk` de `ANI-H01/H02`.
 
 ## 11. Decisiones abiertas
 ~~`DA-06` (estilo)~~ ✅ 3D low-poly · ✅ DA-52 (sin animaciones por terreno) · ✅ DA-54 (código de color territorial, §3.1) · `DA-07` (texto en quechua) · `DA-10` (referencias históricas de vestimenta, prendas de líderes, especies de árboles) · `DA-20` (alcance de cinemáticas: recomendado todas P2).

@@ -113,8 +113,8 @@ Sin animaciones por terreno (DA-52). 🔵 Futuro: IK de pies.
 
 | ID | Recurso | Descripción | Prio | Nivel | Horas est. | Sprint | Estado | Resp. | Origen/Licencia |
 |---|---|---|---|---|---:|---|---|---|---|
-| ANI-H01 | Humano `idle` | Bucle | P0 | 🟢 | 1.5 | S2 | ⬜ | — | Propio / Mixamo |
-| ANI-H02 | Humano `walk` | Bucle | P0 | 🟢 | 2 | S2 | ⬜ | — | Propio / Mixamo |
+| ANI-H01 | Humano `idle` | Bucle. Dos variantes: `idle` (8,3 s) e `idle_b` (9,9 s) | P0 | 🟢 | 1.5 | S2 | ✅ | — | Mixamo (Adobe), créditos |
+| ANI-H02 | Humano `walk` | Bucle *In Place*; ciclo de 1,03 s; walkSpeed de referencia 1,6 m/s a escala 1,0 (07 §5.3) | P0 | 🟢 | 2 | S2 | ✅ | — | Mixamo (Adobe), créditos |
 | ANI-H03 | Humano `work` | Un clip para todas las herramientas: cosechar, talar, forjar, desmantelar | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio / Mixamo |
 | ANI-H04 | Humano `attack_melee` | Lanza | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio / Mixamo |
 | ANI-H05 | Humano `retreat` | Se da la vuelta, se aleja y se desvanece (sin muerte) | P0 | 🟢 | 1.5 | S3 | ⬜ | — | Propio |
