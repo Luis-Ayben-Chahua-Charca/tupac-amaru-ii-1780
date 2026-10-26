@@ -18,7 +18,7 @@ namespace TupacAmaru.Presentation.EditorTools
     /// relieve, cobertura, recurso, camino, ríos, Plaza de Armas, fortificación, pueblo y zona, edificio inicial y
     /// posiciones iniciales), con <c>Undo</c> y un botón Validar. Toda la lógica de pintado está en <c>Domain/Map/Authoring</c> (pura y probada);
     /// esta ventana solo lee el ratón, llama a esas funciones y escribe en el asset con <c>SerializedObject</c>.
-    /// La prueba de recorrido sigue deshabilitada hasta US-05. Ver 11_TDD §6.21.
+    /// La prueba de recorrido (US-05) mide los turnos de marcha con el mismo costo de movimiento del juego. Ver 11_TDD §6.21.
     /// </summary>
     public sealed partial class MapEditorWindow : EditorWindow
     {
@@ -79,6 +79,7 @@ namespace TupacAmaru.Presentation.EditorTools
         {
             _context = null;
             _issues.Clear();
+            _probeLines.Clear();
             if (_map == null)
             {
                 _spec = null;
@@ -234,11 +235,7 @@ namespace TupacAmaru.Presentation.EditorTools
             EditorGUILayout.LabelField("Validación", EditorStyles.boldLabel);
             if (GUILayout.Button("Validar")) Validate();
 
-            using (new EditorGUI.DisabledScope(true))
-                GUILayout.Button("Prueba de recorrido");
-            EditorGUILayout.HelpBox(
-                "Disponible con US-05: faltan en Data los campos de movimiento de caminos, cobertura, mínimo por casilla y río.",
-                MessageType.None);
+            DrawRouteProbe();
 
             foreach (MapIssue issue in _issues)
             {

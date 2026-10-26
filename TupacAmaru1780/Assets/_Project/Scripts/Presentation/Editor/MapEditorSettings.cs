@@ -7,6 +7,7 @@ using TupacAmaru.Domain.Buildings;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Map;
+using TupacAmaru.Domain.Pathfinding;
 using TupacAmaru.Presentation.Config;
 using UnityEngine;
 
@@ -50,6 +51,12 @@ namespace TupacAmaru.Presentation.EditorTools
         [Tooltip("Movimientos con los que se mide la prueba de recorrido, p. ej. 2 y 3.")]
         [SerializeField] private int[] _probeMovements = new int[0];
 
+        [Tooltip("Objetivo de la prueba de recorrido: turnos mínimos (TC-MAP-14: 7). 0 = sin objetivo.")]
+        [SerializeField] private int _probeMinTurns;
+
+        [Tooltip("Objetivo de la prueba de recorrido: turnos máximos (TC-MAP-14: 10).")]
+        [SerializeField] private int _probeMaxTurns;
+
         [Header("Imagen de referencia (solo editor)")]
         [Tooltip("Imagen de fondo para calcar el corredor (un mapa histórico o un boceto). No entra al build.")]
         [SerializeField] private Texture2D _referenceImage;
@@ -75,6 +82,8 @@ namespace TupacAmaru.Presentation.EditorTools
         public string ProbeTo => _probeTo;
         public string PlazaSettlement => _plazaSettlement;
         public int[] ProbeMovements => _probeMovements;
+        public int ProbeMinTurns => _probeMinTurns;
+        public int ProbeMaxTurns => _probeMaxTurns;
         public SpawnUnitRule[] SpawnUnits => _spawnUnits;
 
         /// <summary>
@@ -120,6 +129,20 @@ namespace TupacAmaru.Presentation.EditorTools
             new SpawnUnitRule(UnitIds.Pumacahua, Faction.Realist),
             new SpawnUnitRule(UnitIds.Aviles, Faction.Realist, false)
         };
+
+        /// <summary>
+        /// La función de costo de movimiento del juego (terrenos de estos ajustes + <c>GameBalanceConfig</c>), para la prueba de
+        /// recorrido. Aparte de <see cref="BuildContext"/>: pintar y validar no necesitan los datos de movimiento.
+        /// </summary>
+        public MovementCost BuildMovementCost()
+        {
+            if (_balanceConfig == null)
+                throw new InvalidOperationException("Falta asignar el GameBalanceConfig en MapEditorSettings.");
+
+            var terrains = new List<TerrainRules>();
+            foreach (TerrainDefinition terrain in _terrains) terrains.Add(Required(terrain, "terreno").ToRules());
+            return _balanceConfig.ToMovementCost(terrains);
+        }
 
         private static T Required<T>(T definition, string kind) where T : UnityEngine.Object
         {
