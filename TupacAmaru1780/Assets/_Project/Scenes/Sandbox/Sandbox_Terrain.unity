@@ -2067,6 +2067,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 01c82e0fd4333e440be058a0fcfae759, type: 3}
   m_PrefabInstance: {fileID: 448219209}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &457005599 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5036766280742718934, guid: 028f323984334724eaf99b8225797b6f, type: 3}
+  m_PrefabInstance: {fileID: 538063980}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &458683833 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7266562289734709648, guid: be071bdb63036d348b2d7bd816b77737, type: 3}
@@ -2295,6 +2300,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 809394192}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 028f323984334724eaf99b8225797b6f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 028f323984334724eaf99b8225797b6f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 028f323984334724eaf99b8225797b6f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 028f323984334724eaf99b8225797b6f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -2346,6 +2363,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 028f323984334724eaf99b8225797b6f, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 82db8cca90673d342b4efa4fa0f97a15, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 028f323984334724eaf99b8225797b6f, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2353,6 +2378,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 028f323984334724eaf99b8225797b6f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2044031298}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 028f323984334724eaf99b8225797b6f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2044031300}
   m_SourcePrefab: {fileID: 100100000, guid: 028f323984334724eaf99b8225797b6f, type: 3}
 --- !u!1001 &598999919
 PrefabInstance:
@@ -7559,7 +7587,29 @@ MonoBehaviour:
   _bando: {r: 0.23137255, g: 0.16470589, b: 0.1254902, a: 1}
   _profesion: {r: 0.1764706, g: 0.2392157, b: 0.14509805, a: 1}
   _conPoncho: 1
-  _poncho: {fileID: 0}
+  _poncho: {fileID: 457005599}
+--- !u!95 &2044031299 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 028f323984334724eaf99b8225797b6f, type: 3}
+  m_PrefabInstance: {fileID: 538063980}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2044031300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044031296}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0cbca7bfd19a6049988bc34ad1f9954, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Sandbox.UnitAnimTest
+  _animator: {fileID: 2044031299}
+  _unitVisualScale: 0.5
+  _walkSpeed: 1.6
+  _unitMoveSpeed: 1.6
+  _idleVariant: 0
 --- !u!1001 &2047831218
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7707,7 +7757,7 @@ Transform:
   m_GameObject: {fileID: 2051245784}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.06, y: 0, z: -3.12}
+  m_LocalPosition: {x: 0.06, y: 7, z: -7.04}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
