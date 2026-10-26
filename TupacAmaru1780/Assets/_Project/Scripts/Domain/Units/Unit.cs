@@ -8,7 +8,7 @@ namespace TupacAmaru.Domain.Units
     /// <summary>
     /// Unidad mínima de la partida (US-04): quién es, de qué bando, dónde está, cómo está compuesta y si ya tiene
     /// órdenes este turno. El estado completo de 11_TDD §6.3 (actividad, suministro, ocultación, banderas del turno)
-    /// llega con US-05 y US-08. La casilla la cambia solo <see cref="UnitRoster"/>, que mantiene el índice por casilla
+    /// llega con US-05 (movimiento restante) y US-08. La casilla la cambia solo <see cref="UnitRoster"/>, que mantiene el índice por casilla
     /// (I23); la composición solo cambia por <see cref="TryEquip"/> y <see cref="TryAssignProfession"/>, que la validan.
     /// </summary>
     public sealed class Unit
@@ -31,6 +31,15 @@ namespace TupacAmaru.Domain.Units
         /// <summary>Ya recibió una orden este turno. Lo activa el sistema de órdenes (US-05) y se limpia al empezar el turno.</summary>
         public bool HasOrders { get; set; }
 
+        /// <summary>
+        /// Movimiento que le queda este turno (11_TDD §6.3). Lo gasta <c>CommandExecutor</c> al mover; se restaura con
+        /// <see cref="ResetTurnState"/>. Una unidad puede mover varias veces mientras le quede (decisión 25-10).
+        /// </summary>
+        public Fixed4 MovementLeft { get; internal set; }
+
+        /// <summary>Si conserva todo su movimiento: es la condición de <c>minOneTileMove</c> (decisión 22-10).</summary>
+        public bool HasFullMovement => MovementLeft == Stats.Movement;
+
         internal Unit(UnitId id, UnitRules rules, HexCoord position, UnitLoadout loadout, UnitCatalog catalog)
         {
             _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
@@ -40,6 +49,17 @@ namespace TupacAmaru.Domain.Units
             Position = position;
             Loadout = loadout;
             Hp = rules.Hp;
+            MovementLeft = Stats.Movement;
+        }
+
+        /// <summary>
+        /// Restaura el movimiento y limpia «tiene órdenes» para el turno que empieza. Lo llama el sistema de turnos (US-08);
+        /// la interfaz no.
+        /// </summary>
+        public void ResetTurnState()
+        {
+            MovementLeft = Stats.Movement;
+            HasOrders = false;
         }
 
         public UnitStats Stats => UnitStatsCalculator.Compute(_catalog.GetUnit(DefinitionId), Loadout, _catalog);

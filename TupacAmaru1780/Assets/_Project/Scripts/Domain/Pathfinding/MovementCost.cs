@@ -48,6 +48,9 @@ namespace TupacAmaru.Domain.Pathfinding
             _movement = movement ?? throw new ArgumentNullException(nameof(movement));
         }
 
+        /// <summary>Verdadero si el terreno de la casilla es intransitable (laguna): ninguna unidad entra.</summary>
+        public bool IsImpassable(Tile tile) => Terrain(tile).IsImpassable;
+
         /// <summary>
         /// Costo de pasar de <paramref name="from"/> a <paramref name="to"/>, vecina en la dirección
         /// <paramref name="direction"/> (0..5). Falso si el terreno de destino es intransitable.
