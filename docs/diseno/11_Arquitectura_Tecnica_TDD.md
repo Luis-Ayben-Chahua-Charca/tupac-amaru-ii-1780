@@ -524,6 +524,7 @@ IReadOnlyList<AvailableAction> ActionCatalog.GetAvailableActions(Unit unit, Game
 - **Casillas reservadas:** `Patrol` (Patrullar del jugador, fuera del MVP, `10` §11) y `Construct` (🟡) no se registran en el `ActionCatalog` mientras no existan, y la vista **no dibuja** su casilla.
 - **`DefaultActionResolver.Resolve(unit, target, state)`** (clic derecho) solo mira lo que el bando **ve**: casilla libre (o con enemigo no visto) → `Move` · enemigo visible → `Attack` si está en rango; si no, `MoveAndAttack` si alcanza el movimiento (con previsualización); si no, nada con razón · edificio propio → `Interact` (su habilidad) · caballo suelto ensillado → `Mount`. `Esc` cancela.
 - **IA:** `RealistAI` genera candidatos con `GetAvailableActions` y los filtra por `VisibleUnits(Realist)`; nunca crea un `ICommand` que el validador rechazaría.
+- **`MoveCommand` y `CommandValidator` mínimos desde US-05; `CommandLog` después** (decisión 25-10): el movimiento pasa por la misma validación que usarán el panel (US-30) y la IA; el `CommandLog` queda para el Issue de determinismo (I15).
 
 ## 7. Estructura de carpetas
 

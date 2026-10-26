@@ -1,12 +1,19 @@
 using System;
 using System.Collections.Generic;
+using TupacAmaru.Core.Commands;
+using TupacAmaru.Core.Events;
 using TupacAmaru.Core.Selection;
+using TupacAmaru.Data.Config;
 using TupacAmaru.Data.Items;
+using TupacAmaru.Data.Map;
 using TupacAmaru.Data.Units;
+using TupacAmaru.Domain.Commands;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Grid;
+using TupacAmaru.Domain.Pathfinding;
 using TupacAmaru.Domain.Units;
+using TupacAmaru.Presentation.Config;
 using TupacAmaru.Presentation.Controllers;
 using TupacAmaru.Presentation.Views;
 using UnityEngine;
@@ -15,9 +22,12 @@ namespace TupacAmaru.Presentation.Sandbox
 {
     /// <summary>
     /// Solo Sandbox_Grid: arma un <see cref="UnitRoster"/> con unidades de prueba a partir de las definiciones asignadas y
-    /// se lo da al <see cref="SelectionController"/>, para comprobar TC-UNIT-04 sin vistas de unidad (el anillo y la vista
-    /// llegan con US-05 y US-11). Rotula cada unidad con una etiqueta de la ventana Game y ofrece botones para marcar
-    /// «tiene órdenes» y para simular una orden pendiente. No forma parte del juego; se retira con el mapa de D-04.
+    /// se lo da al <see cref="SelectionController"/> (TC-UNIT-04). Con las referencias de movimiento asignadas (US-05) arma
+    /// también el planificador, el <see cref="CommandRunner"/> y las vistas (unidades, anillo, ruta) y conecta el
+    /// <see cref="MoveController"/> y el picking de unidades, para probar TC-MOV-09, TC-MOV-13, TC-MOV-16 y TC-MOV-17 a mano.
+    /// Si falta alguna referencia de movimiento, avisa y sigue como antes. Rotula cada unidad con una etiqueta de la ventana
+    /// Game y ofrece botones para marcar «tiene órdenes» y para simular una orden pendiente. No forma parte del juego; se
+    /// retira con el mapa de D-04.
     /// </summary>
     public sealed class SelectionSandbox : MonoBehaviour
     {
@@ -48,11 +58,24 @@ namespace TupacAmaru.Presentation.Sandbox
         [Tooltip("Cámara con la que se ubican las etiquetas; vacía = la de la etiqueta MainCamera.")]
         [SerializeField] private Camera _camera;
 
+        [Header("Movimiento (US-05); opcionales: sin ellas solo hay selección")]
+        [SerializeField] private GameBalanceConfig _balance;
+        [Tooltip("Los 5 terrenos: dan el costo de movimiento y la laguna intransitable.")]
+        [SerializeField] private TerrainDefinition[] _terrains = new TerrainDefinition[0];
+        [SerializeField] private UnitVisualSettings _visualSettings;
+        [SerializeField] private UnitViews _unitViews;
+        [SerializeField] private SelectionRingView _selectionRing;
+        [SerializeField] private PathPreviewView _pathPreview;
+        [SerializeField] private MoveController _moveController;
+        [SerializeField] private HexPointerInput _pointerInput;
+
         private const string PendingActionId = "prueba";
 
         private UnitRoster _roster;
         private SelectionState _selection;
         private GUIStyle _labelStyle;
+        private bool _movementWired;
+        private bool _movementWarned;
 
         private void Start()
         {
@@ -68,6 +91,42 @@ namespace TupacAmaru.Presentation.Sandbox
 
             _selection = new SelectionState();
             _controller.Configure(_roster, _selection, _playerSide);
+        }
+
+        // El mapa lo carga GridSandbox en su Start; este componente espera a que exista para armar el movimiento.
+        private void Update()
+        {
+            if (_movementWired || _roster == null || _mapView == null || _mapView.Map == null) return;
+            WireMovement();
+        }
+
+        private void WireMovement()
+        {
+            if (_balance == null || _terrains.Length == 0 || _visualSettings == null || _unitViews == null
+                || _selectionRing == null || _pathPreview == null || _moveController == null || _pointerInput == null)
+            {
+                if (!_movementWarned)
+                    Debug.LogWarning("SelectionSandbox: faltan referencias de movimiento (balance, terrenos, ajustes visuales, vistas, "
+                                     + "controlador o picking); solo funciona la selección.", this);
+                _movementWarned = true;
+                return;
+            }
+
+            var terrainRules = new List<TerrainRules>();
+            foreach (TerrainDefinition terrain in _terrains) terrainRules.Add(terrain.ToRules());
+
+            var bus = new EventBus();
+            MovementCost cost = _balance.ToMovementCost(terrainRules);
+            var planner = new MovePlanner(_mapView.Map.Grid, cost, _roster);
+            var runner = new CommandRunner(new CommandExecutor(_roster, new CommandValidator(_roster, planner)), bus);
+
+            _unitViews.Build(_roster, _mapView, bus, _visualSettings);
+            Camera view = _camera != null ? _camera : Camera.main;
+            _selectionRing.Configure(_selection, _unitViews, _visualSettings);
+            _pathPreview.Configure(_mapView, _visualSettings, view);
+            _pointerInput.UseUnitPicking(_unitViews);
+            _moveController.Configure(_roster, _selection, _playerSide, planner, runner);
+            _movementWired = true;
         }
 
         private void AddTestUnit(TestUnit test)

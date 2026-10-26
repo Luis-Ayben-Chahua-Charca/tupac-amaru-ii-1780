@@ -34,13 +34,14 @@ Fin de sprint: develop → main (PR de release) + tag vX.Y.Z + CHANGELOG
 | `main` | Solo versiones entregables (fin de sprint / hitos). Siempre compila. | ❌ Solo por PR desde `develop` |
 | `develop` | Integración del sprint en curso. | ❌ Solo por PR |
 | `feature/<issue>-<descripcion>` | Nueva funcionalidad | ✅ |
+| `art/<issue>-<descripcion>` | Arte: modelos, animaciones, materiales, UI gráfica (pista de arte) | ✅ |
 | `fix/<issue>-<descripcion>` | Corrección de bug | ✅ |
 | `docs/<descripcion>` | Cambios solo de documentación | ✅ |
 | `chore/<descripcion>` | Configuración, dependencias, mantenimiento | ✅ |
 | `hotfix/<descripcion>` | Arreglo urgente sobre `main` (ej. el día de la entrega) | ✅, luego se fusiona en `main` **y** `develop` |
 
 **Nombres:** minúsculas, guiones, sin tildes ni ñ, con el número de Issue cuando exista.
-Ejemplos: `feature/12-hex-grid`, `feature/15-astar-movement`, `fix/31-fog-not-updating`, `docs/actualiza-balance-t20`.
+Ejemplos: `feature/12-hex-grid`, `feature/15-astar-movement`, `fix/31-fog-not-updating`, `art/21-comunero-model`, `art/22-anim-idle-walk`, `docs/actualiza-balance-t20`.
 
 **Ramas cortas:** una rama = un Issue = 1–3 días de trabajo. Antes de abrir el PR, actualizar con `develop`:
 

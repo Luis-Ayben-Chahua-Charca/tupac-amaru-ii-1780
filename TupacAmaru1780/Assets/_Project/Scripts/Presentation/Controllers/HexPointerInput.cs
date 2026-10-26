@@ -16,6 +16,7 @@ namespace TupacAmaru.Presentation.Controllers
     /// </summary>
     public sealed class HexPointerInput : MonoBehaviour
     {
+        private IHexPicker _tilePicker;
         private IHexPicker _picker;
         private UnityEngine.Camera _camera;
         private HexCoord? _hovered;
@@ -38,8 +39,19 @@ namespace TupacAmaru.Presentation.Controllers
 
         public void Configure(IHexPicker picker, UnityEngine.Camera camera)
         {
-            _picker = picker ?? throw new ArgumentNullException(nameof(picker));
+            _tilePicker = picker ?? throw new ArgumentNullException(nameof(picker));
+            _picker = _tilePicker;
             _camera = camera != null ? camera : throw new ArgumentNullException(nameof(camera));
+        }
+
+        /// <summary>
+        /// Prueba primero los límites de las unidades y después la casilla (nota del 24-10, TC-MOV-16). Se puede llamar de nuevo
+        /// con otra fuente; siempre envuelve al picker de casillas configurado, no a sí mismo.
+        /// </summary>
+        public void UseUnitPicking(IUnitBoundsSource units)
+        {
+            if (_tilePicker == null) throw new InvalidOperationException("Configura el picking de casillas antes de agregar el de unidades.");
+            _picker = new UnitFirstHexPicker(_tilePicker, units ?? throw new ArgumentNullException(nameof(units)));
         }
 
         private void Update()

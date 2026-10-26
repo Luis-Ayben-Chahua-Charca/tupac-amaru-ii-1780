@@ -28,3 +28,13 @@ MonoBehaviour:
     AllowsRiver: 0
     MoveMode: 1
     MoveValue: 3
+  _covers:
+  - Cover: 0
+    MoveCostAdd: 0
+  - Cover: 1
+    MoveCostAdd: 1
+  _royalRoadPercent: 50
+  _trailPercent: 75
+  _minMoveCost: 0.5
+  _riverCrossCost: 1
+  _minOneTileMove: 1

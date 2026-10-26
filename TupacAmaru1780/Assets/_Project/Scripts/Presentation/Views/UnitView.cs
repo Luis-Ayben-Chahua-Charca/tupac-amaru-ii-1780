@@ -1,0 +1,144 @@
+using System;
+using System.Collections.Generic;
+using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Grid;
+using TupacAmaru.Presentation.Config;
+using TupacAmaru.Presentation.Layout;
+using TupacAmaru.Presentation.Motion;
+using UnityEngine;
+
+namespace TupacAmaru.Presentation.Views
+{
+    /// <summary>
+    /// Vista de una unidad (US-05): se apoya en la superficie de su casilla, camina por la ruta ejecutada a la velocidad visual
+    /// del asset y mueve el <c>Animator</c> (<c>Speed</c>, <c>IdleVariant</c>, <c>Animator.speed</c>) con la regla de 07 §5.3.
+    /// Solo lee el estado de juego: la lógica ya terminó cuando camina. No escribe el color (el escritor único de
+    /// <c>MaterialPropertyBlock</c> es de otra historia). Busca el <c>Animator</c> con <c>GetComponentInChildren</c> y
+    /// funciona sin él (placeholder). La escala sale del hijo <c>Visual</c> del prefab; el picking, del
+    /// <c>CapsuleCollider</c> de la raíz o, si no hay, del asset (decisión 25-10). Ver 11_TDD §6.20.
+    /// </summary>
+    public sealed class UnitView : MonoBehaviour
+    {
+        private const string VisualName = "Visual";
+        private static readonly int SpeedId = Animator.StringToHash("Speed");
+        private static readonly int IdleVariantId = Animator.StringToHash("IdleVariant");
+
+        private MapView _map;
+        private UnitVisualSettings _settings;
+        private Animator _animator;
+        private PathWalker _walker;
+        private float _visualScale;
+        private float _pickRadius;
+        private float _pickHeight;
+        private readonly List<WorldPoint> _points = new List<WorldPoint>();
+
+        public UnitId Id { get; private set; }
+
+        /// <summary>Casilla lógica de la unidad (su destino mientras camina).</summary>
+        public HexCoord Coord { get; private set; }
+
+        public bool IsWalking => _walker != null;
+
+        public void Initialize(UnitId id, HexCoord coord, MapView map, UnitVisualSettings settings)
+        {
+            Id = id;
+            Coord = coord;
+            _map = map != null ? map : throw new ArgumentNullException(nameof(map));
+            _settings = settings != null ? settings : throw new ArgumentNullException(nameof(settings));
+            gameObject.name = "Unit_" + id;
+
+            _animator = GetComponentInChildren<Animator>();
+            Transform visual = transform.Find(VisualName);
+            _visualScale = visual != null ? visual.localScale.x : settings.FallbackVisualScale;
+            ReadPickDimensions();
+            transform.position = _map.GetSurfacePoint(coord);
+            SetIdle();
+        }
+
+        /// <summary>Límites de picking en la posición actual (cilindro vertical con el pivote en los pies).</summary>
+        public UnitBounds Bounds
+        {
+            get
+            {
+                Vector3 feet = transform.position;
+                return new UnitBounds(Coord, feet.x, feet.y, feet.z, _pickRadius, _pickHeight);
+            }
+        }
+
+        /// <summary>Camina por la ruta (casillas del origen al destino) a la velocidad visual del asset.</summary>
+        public void WalkAlong(IReadOnlyList<HexCoord> path)
+        {
+            if (path == null || path.Count < 2) throw new ArgumentException("La ruta necesita al menos dos casillas.", nameof(path));
+
+            _points.Clear();
+            // Arranca donde la unidad está ahora (por si aún camina) y sigue las superficies de la ruta.
+            Vector3 start = transform.position;
+            _points.Add(new WorldPoint(start.x, start.y, start.z));
+            for (int i = 1; i < path.Count; i++)
+            {
+                Vector3 surface = _map.GetSurfacePoint(path[i]);
+                _points.Add(new WorldPoint(surface.x, surface.y, surface.z));
+            }
+
+            Coord = path[path.Count - 1];
+            _walker = new PathWalker(_points, _settings.UnitMoveSpeed);
+            ApplyWalkAnimation();
+        }
+
+        private void Update()
+        {
+            if (_walker == null) return;
+
+            _walker.Advance(Time.deltaTime);
+            transform.position = new Vector3(_walker.Position.X, _walker.Position.Y, _walker.Position.Z);
+            TurnTowards(_walker.HeadingX, _walker.HeadingZ);
+            if (!_walker.IsFinished) return;
+
+            _walker = null;
+            transform.position = _map.GetSurfacePoint(Coord);
+            SetIdle();
+        }
+
+        private void TurnTowards(float headingX, float headingZ)
+        {
+            if (Mathf.Abs(headingX) + Mathf.Abs(headingZ) < 1e-4f) return;
+
+            Quaternion target = Quaternion.LookRotation(new Vector3(headingX, 0f, headingZ), Vector3.up);
+            float step = _settings.TurnSpeed * Time.deltaTime;
+            transform.rotation = step > 0f ? Quaternion.RotateTowards(transform.rotation, target, step) : target;
+        }
+
+        private void ApplyWalkAnimation()
+        {
+            if (_animator == null) return;
+            float speed = _settings.UnitMoveSpeed;
+            _animator.SetFloat(SpeedId, speed);
+            _animator.SetInteger(IdleVariantId, 0);
+            _animator.speed = UnitMotion.AnimatorSpeed(speed, _settings.HumanWalkSpeed, _visualScale, _settings.MaxAnimatorSpeed);
+        }
+
+        // Parado: Speed = 0 y Animator.speed = 1 (07 §5.3).
+        private void SetIdle()
+        {
+            if (_animator == null) return;
+            _animator.SetFloat(SpeedId, 0f);
+            _animator.SetInteger(IdleVariantId, 0);
+            _animator.speed = UnitMotion.AnimatorSpeed(0f, _settings.HumanWalkSpeed, _visualScale, _settings.MaxAnimatorSpeed);
+        }
+
+        // Radio y altura del CapsuleCollider de la raíz (medidos desde los pies); si no hay, los del asset. La física no se usa.
+        private void ReadPickDimensions()
+        {
+            var capsule = GetComponent<CapsuleCollider>();
+            if (capsule == null)
+            {
+                _pickRadius = _settings.FallbackPickRadius;
+                _pickHeight = _settings.FallbackPickHeight;
+                return;
+            }
+
+            _pickRadius = Mathf.Max(0.01f, capsule.radius);
+            _pickHeight = Mathf.Max(0.01f, capsule.center.y + capsule.height * 0.5f);
+        }
+    }
+}

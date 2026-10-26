@@ -12,8 +12,10 @@ namespace TupacAmaru.Presentation.Controllers
     /// Conecta la entrada con la selección (TC-UNIT-04): el clic izquierdo sobre una casilla (<see cref="HexPointerInput"/>),
     /// <c>Tab</c> (siguiente unidad sin órdenes) y <c>Esc</c> (cancela la orden pendiente o deselecciona). Solo traduce la
     /// entrada: las reglas viven en <see cref="SelectionState"/>. Lee <see cref="InputAction"/>s, no <c>KeyCode</c>, para
-    /// poder reasignar las teclas más adelante. Por ahora no dibuja nada: cada cambio se escribe en la consola; el
-    /// anillo de selección y la vista de unidades llegan con US-05 y US-11. Ver 11_TDD §6.20 y 13_Wireframes §5.
+    /// poder reasignar las teclas más adelante. No dibuja nada: el anillo de selección y las vistas de unidad son
+    /// <c>SelectionRingView</c> y <c>UnitViews</c> (US-05); cada cambio se escribe también en la consola. Con una orden
+    /// pendiente, el clic izquierdo se entrega en <see cref="OrderTargetClicked"/> a quien la ejecuta (p. ej.
+    /// <c>MoveController</c>). Ver 11_TDD §6.20 y 13_Wireframes §5.
     /// </summary>
     public sealed class SelectionController : MonoBehaviour
     {
@@ -26,6 +28,12 @@ namespace TupacAmaru.Presentation.Controllers
         private InputAction _cancel;
 
         public SelectionState Selection => _selection;
+
+        /// <summary>
+        /// El clic izquierdo cayó en una casilla con una orden pendiente: entrega la casilla y el id de la acción. Quien ejecuta
+        /// la orden (US-05 mover, US-30 el resto) se suscribe; sin suscriptores solo se escribe en la consola.
+        /// </summary>
+        public event Action<HexCoord, string> OrderTargetClicked;
 
         /// <summary>Da al controlador las unidades, el estado de selección y el bando del jugador.</summary>
         public void Configure(UnitRoster roster, SelectionState selection, Faction playerSide)
@@ -75,8 +83,10 @@ namespace TupacAmaru.Presentation.Controllers
             if (button != PointerButton.Left) return;
 
             SelectionClickResult result = _selection.OnLeftClick(coord, _roster);
-            if (result == SelectionClickResult.OrderTarget)
-                Debug.Log($"El clic en {Describe(coord)} es el objetivo de la orden '{_selection.PendingOrder}' (la ejecuta US-30).", this);
+            if (result != SelectionClickResult.OrderTarget) return;
+
+            if (OrderTargetClicked != null) OrderTargetClicked(coord, _selection.PendingOrder);
+            else Debug.Log($"El clic en {Describe(coord)} es el objetivo de la orden '{_selection.PendingOrder}' (nadie la ejecuta).", this);
         }
 
         private void OnSelectNext(InputAction.CallbackContext context)
