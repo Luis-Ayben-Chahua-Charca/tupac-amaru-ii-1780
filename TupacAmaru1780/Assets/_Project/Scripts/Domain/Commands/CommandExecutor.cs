@@ -15,7 +15,8 @@ namespace TupacAmaru.Domain.Commands
     /// entre la validación y la ejecución, rechaza sin cambiar nada. <b>Parada por emboscada</b> (11_TDD §5.6, decisión 26-10):
     /// la validación solo usa lo que el bando ve, así que un enemigo no visto en la ruta no rechaza la orden; al ejecutar,
     /// la ruta se recorre casilla a casilla y, si la siguiente tiene un enemigo, la unidad se detiene en la última casilla libre
-    /// anterior (una casilla con aliado no sirve para terminar). No hay reembolso: se gasta lo que costaba la orden.
+    /// anterior (una casilla con aliado no sirve para terminar). La emboscada termina el movimiento del turno: la unidad
+    /// queda con <c>MovementLeft</c> = 0 y puede hacer las acciones que no cuestan movimiento (decisión 29-10).
     /// </summary>
     public sealed class CommandExecutor
     {
@@ -53,10 +54,12 @@ namespace TupacAmaru.Domain.Commands
                 if (!moved.IsValid) return CommandResult.Rejected(moved.ReasonKey);
             }
 
-            unit.MovementLeft = plan.MovementAfter;
+            Fixed4 spent = ambushed ? unit.MovementLeft : plan.Spent;
+            Fixed4 left = ambushed ? Fixed4.Zero : plan.MovementAfter;
+            unit.MovementLeft = left;
             unit.HasOrders = true;
             return CommandResult.Applied(new UnitMoved(
-                turn, ambushed ? AmbushCause : MoveCause, unit.Id, walked, plan.Spent, plan.MovementAfter, ambushed));
+                turn, ambushed ? AmbushCause : MoveCause, unit.Id, walked, spent, left, ambushed));
         }
 
         // Índice de la ruta donde termina la unidad: el último si nada la frena; si no, la última casilla libre antes del

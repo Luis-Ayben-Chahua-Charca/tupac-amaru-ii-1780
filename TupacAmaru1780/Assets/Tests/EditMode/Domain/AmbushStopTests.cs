@@ -94,7 +94,7 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         [Test]
-        public void Execute_Emboscada_NoHayReembolsoDeMovimiento()
+        public void Execute_Emboscada_TerminaElMovimientoDelTurno()
         {
             var f = new Fixture();
             Unit unit = f.Add(UnitIds.Comunero, Origin);
@@ -102,9 +102,25 @@ namespace TupacAmaru.Tests.EditMode
 
             UnitMoved moved = MovedOf(f.Executor.Execute(new MoveCommand(unit.Id, EastOf(3)), 1));
 
-            Assert.AreEqual(Fixed4.FromUnits(3), moved.Cost, "se gasta lo que costaba la orden");
+            Assert.AreEqual(Fixed4.FromUnits(3), moved.Cost, "se gasta todo el movimiento que le quedaba");
             Assert.AreEqual(Fixed4.Zero, unit.MovementLeft);
+            Assert.AreEqual(Fixed4.Zero, moved.MovementLeft);
             Assert.IsTrue(unit.HasOrders);
+        }
+
+        [Test]
+        public void Execute_EmboscadaConMovimientoSobrante_AunAsiQuedaEnCero() // decisión 29-10
+        {
+            var f = new Fixture();
+            Unit unit = f.Add(UnitIds.Comunero, Origin);
+            f.Add(UnitIds.LineSoldier, EastOf(2), unseen: true);
+
+            UnitMoved moved = MovedOf(f.Executor.Execute(new MoveCommand(unit.Id, EastOf(2)), 1));
+
+            Assert.IsTrue(moved.StoppedByAmbush);
+            Assert.AreEqual(EastOf(1), unit.Position);
+            Assert.AreEqual(Fixed4.Zero, unit.MovementLeft, "la orden costaba 2 de 3, pero la emboscada acaba el movimiento");
+            Assert.AreEqual(Fixed4.FromUnits(3), moved.Cost);
         }
 
         [Test]
