@@ -18,16 +18,25 @@ MonoBehaviour:
     AllowsRiver: 1
     MoveMode: 0
     MoveValue: 0
+    VisionBonus: 0
+    BlocksLineOfSight: 0
+    SeesOverBlockers: 0
   - Relief: 1
     AllowsBuilding: 1
     AllowsRiver: 0
     MoveMode: 0
     MoveValue: 1
+    VisionBonus: 1
+    BlocksLineOfSight: 0
+    SeesOverBlockers: 0
   - Relief: 2
     AllowsBuilding: 0
     AllowsRiver: 0
     MoveMode: 1
     MoveValue: 3
+    VisionBonus: 2
+    BlocksLineOfSight: 1
+    SeesOverBlockers: 1
   _covers:
   - Cover: 0
     MoveCostAdd: 0
