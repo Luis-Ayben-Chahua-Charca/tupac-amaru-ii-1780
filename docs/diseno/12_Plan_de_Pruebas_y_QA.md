@@ -355,7 +355,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-3D-08 | Caminos en el editor y en el juego | Centro + un rayo por conexión; 2 niveles distintos; se redibujan al cambiar una vecina | P0 | S2 |
 | TC-3D-09 | Relieve en greybox | Colina y montaña con su altura; las unidades se apoyan sobre la casilla | P0 | S2 |
 | TC-3D-10 | Reemplazar el hijo `Visual` de un prefab por otro modelo | Selección, movimiento y niebla siguen funcionando sin tocar código | P1 | S2 |
-| TC-3D-11 | Niebla visual | Tres estados distinguibles (MaterialPropertyBlock, valores del asset); se actualizan solo las casillas que cambian; en **no explorado** no se ven detalles, árboles, recursos ni edificios menores, sí relieve, río, camino y asentamientos; al explorar aparecen oscurecidos; los ríos no se tiñen (MVP) (`07` §5.4) | P0 | S2 |
+| TC-3D-11 | Niebla visual | Tres estados distinguibles (MaterialPropertyBlock, valores del asset); se actualizan solo las casillas que cambian; en **no explorado** no se ven detalles, árboles, recursos ni edificios menores, sí relieve, río, camino y asentamientos; al explorar aparecen oscurecidos; los ríos toman el estado más conocido de sus dos casillas, sin agua negra ni z-fighting (`07` §5.4) | P0 | S2 |
 | TC-3D-12 | Dos casillas de plano vecinas; rejilla oculta y luego con `G` / previsualización de movimiento | Sin rejilla se ven como un terreno continuo (sin bisel ni costura); con `G` o al previsualizar aparece la rejilla siguiendo la altura de cada casilla | P1 | S2 |
 | TC-3D-13 | `ReliefVisualSet` con 3 variantes de colina; mismo mapa cargado dos veces y en dos PCs | Cada casilla muestra la **misma** variante y rotación en cada carga; vecinas empalman sin costura en cualquier rotación; cambiar la lista a 1 elemento no requiere código | P1 | S2 |
 | TC-3D-14 | Río recto, con codo de 120° y confluencia de 3 aristas en un vértice | Cada arista con río tiene **una** instancia (E/NE/NW por casilla), giro 90°/30°/−30°; codos y confluencias continuos, sin huecos ni arcos sueltos; el agua no queda bajo la orilla vecina (`RiverLayout` en EditMode + revisión visual) | P0 | S2 |
@@ -423,7 +423,7 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 | TC-CMD-04 | Clic derecho en casilla libre alcanzable / inalcanzable | Alcanzable: *Mover* (ruta previsualizada = ejecutada) · inalcanzable: nada, con razón | P0 | S2 |
 | TC-CMD-05 | Clic derecho sobre enemigo visible en rango / fuera de rango pero alcanzable / inalcanzable | *Atacar* · *Mover y atacar* con previsualización · nada, con razón | P0 | S2 |
 | TC-CMD-06 | Clic derecho sobre edificio propio / caballo suelto ensillado | Interacción del edificio (su habilidad) / *Montar* | P1 | S2 |
-| TC-CMD-07 | Clic derecho sobre una casilla con enemigo **no visto** | Se resuelve como *Mover* (no revela información); al ejecutar, parada por emboscada | P0 | S2 |
+| TC-CMD-07 | Clic derecho sobre una casilla con enemigo **no visto** | Se resuelve como *Mover* (no revela información); al ejecutar, parada por emboscada y la unidad queda con movimiento 0 | P0 | S2 |
 | TC-CMD-08 | Botón y luego clic en el objetivo; `Esc` | Orden explícita sobre ese objetivo · `Esc` cancela el modo de objetivo sin cambiar el estado | P1 | S2 |
 | TC-CMD-09 | Mismo estado y misma acción/objetivo evaluados por el panel, `DefaultActionResolver`, la IA y `CommandValidator` | Mismo `ValidationResult` (mismo Ok o misma razón) en los cuatro | P0 | S2 |
 

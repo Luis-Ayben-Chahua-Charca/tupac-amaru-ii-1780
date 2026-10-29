@@ -31,23 +31,31 @@ namespace TupacAmaru.Presentation.Views
         private float _pickRadius;
         private float _pickHeight;
         private readonly List<WorldPoint> _points = new List<WorldPoint>();
+        private Renderer[] _renderers;
 
         public UnitId Id { get; private set; }
+
+        public Faction Side { get; private set; }
+
+        /// <summary>Oculta por la niebla (US-06): no se dibuja ni se puede elegir.</summary>
+        public bool IsHidden { get; private set; }
 
         /// <summary>Casilla lógica de la unidad (su destino mientras camina).</summary>
         public HexCoord Coord { get; private set; }
 
         public bool IsWalking => _walker != null;
 
-        public void Initialize(UnitId id, HexCoord coord, MapView map, UnitVisualSettings settings)
+        public void Initialize(UnitId id, Faction side, HexCoord coord, MapView map, UnitVisualSettings settings)
         {
             Id = id;
+            Side = side;
             Coord = coord;
             _map = map != null ? map : throw new ArgumentNullException(nameof(map));
             _settings = settings != null ? settings : throw new ArgumentNullException(nameof(settings));
             gameObject.name = "Unit_" + id;
 
             _animator = GetComponentInChildren<Animator>();
+            _renderers = GetComponentsInChildren<Renderer>(true);
             Transform visual = transform.Find(VisualName);
             _visualScale = visual != null ? visual.localScale.x : settings.FallbackVisualScale;
             ReadPickDimensions();
@@ -63,6 +71,14 @@ namespace TupacAmaru.Presentation.Views
                 Vector3 feet = transform.position;
                 return new UnitBounds(Coord, feet.x, feet.y, feet.z, _pickRadius, _pickHeight);
             }
+        }
+
+        /// <summary>Muestra u oculta la unidad según la niebla (TC-3D-04). Solo apaga los renderers: la unidad sigue existiendo.</summary>
+        public void SetHidden(bool hidden)
+        {
+            IsHidden = hidden;
+            foreach (Renderer unitRenderer in _renderers)
+                if (unitRenderer != null) unitRenderer.enabled = !hidden;
         }
 
         /// <summary>Camina por la ruta (casillas del origen al destino) a la velocidad visual del asset.</summary>

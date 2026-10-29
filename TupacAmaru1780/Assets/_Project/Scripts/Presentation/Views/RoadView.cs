@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Presentation.Config;
 using TupacAmaru.Presentation.Layout;
@@ -20,6 +21,10 @@ namespace TupacAmaru.Presentation.Views
         private ReliefHeights _heights;
         private GridVisualSettings _settings;
         private MaterialPropertyBlock _block;
+        private readonly List<Renderer> _pieces = new List<Renderer>();
+        private readonly List<Color> _pieceColors = new List<Color>();
+        private Color _fogFactor = Color.white;
+        private bool _hasFog;
 
         public void Initialize(HexLayout layout, ReliefHeights heights, GridVisualSettings settings)
         {
@@ -52,6 +57,28 @@ namespace TupacAmaru.Presentation.Views
                 GameObject ray = PickVariant(royal ? _settings.RoyalRoadRays : _settings.TrailRays, tile.Coord, TileVisualHash.StreamRoadRayBase + direction);
                 PlacePiece(ray, royal, centerPoint, rotation, false, length);
             }
+            ApplyFog();
+        }
+
+        /// <summary>Multiplicador de la niebla (US-06; los caminos sí se tiñen, 07 §5.4). Combina con el color de las piezas greybox.</summary>
+        public void SetFog(Color factor)
+        {
+            _fogFactor = factor;
+            _hasFog = true;
+            ApplyFog();
+        }
+
+        private void ApplyFog()
+        {
+            if (!_hasFog) return;
+            if (_block == null) _block = new MaterialPropertyBlock();
+            for (int i = 0; i < _pieces.Count; i++)
+            {
+                if (_pieces[i] == null) continue;
+                _pieces[i].GetPropertyBlock(_block);
+                _block.SetColor(BaseColorId, _pieceColors[i] * _fogFactor);
+                _pieces[i].SetPropertyBlock(_block);
+            }
         }
 
         // Variante determinista por coordenada (mismo mecanismo que ReliefVisualSet); null = greybox.
@@ -67,6 +94,11 @@ namespace TupacAmaru.Presentation.Views
             {
                 GameObject instance = Instantiate(prefab, transform);
                 instance.transform.SetLocalPositionAndRotation(position, rotation);
+                foreach (Renderer pieceRenderer in instance.GetComponentsInChildren<Renderer>())
+                {
+                    _pieces.Add(pieceRenderer);
+                    _pieceColors.Add(Color.white);
+                }
                 return;
             }
 
@@ -100,10 +132,14 @@ namespace TupacAmaru.Presentation.Views
             pieceRenderer.GetPropertyBlock(_block);
             _block.SetColor(BaseColorId, color);
             pieceRenderer.SetPropertyBlock(_block);
+            _pieces.Add(pieceRenderer);
+            _pieceColors.Add(color);
         }
 
         private void Clear()
         {
+            _pieces.Clear();
+            _pieceColors.Clear();
             for (int i = transform.childCount - 1; i >= 0; i--)
             {
                 // Destroy actúa al final del cuadro: se desprende ya para que no cuente como hijo.

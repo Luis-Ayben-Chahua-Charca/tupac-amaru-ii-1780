@@ -8,7 +8,8 @@ namespace TupacAmaru.Domain.Pathfinding
     /// <summary>
     /// La regla de una unidad por casilla (I23) para el buscador de rutas (11_TDD §5.6): un enemigo que el bando ve es
     /// intransitable, un aliado se atraviesa pero no se termina en su casilla. Un enemigo que el bando no ve cuenta como
-    /// casilla libre: la previsualización solo usa lo visible y no filtra información (la parada por emboscada llega con US-06).
+    /// casilla libre: la previsualización solo usa lo visible y no filtra información. Al ejecutar, <c>CommandExecutor</c>
+    /// detiene a la unidad antes de ese enemigo (parada por emboscada, decisión 26-10).
     /// </summary>
     public sealed class UnitPathConstraints : IPathConstraints
     {

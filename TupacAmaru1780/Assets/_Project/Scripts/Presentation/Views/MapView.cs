@@ -5,6 +5,7 @@ using TupacAmaru.Data.Map;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Map;
 using TupacAmaru.Domain.State;
+using TupacAmaru.Domain.Vision;
 using TupacAmaru.Presentation.Config;
 using TupacAmaru.Presentation.Layout;
 using UnityEngine;
@@ -75,6 +76,26 @@ namespace TupacAmaru.Presentation.Views
 
         /// <summary>Punto donde se apoya una unidad o edificio en la casilla.</summary>
         public Vector3 GetSurfacePoint(HexCoord coord) => _slots[coord].Tile.SurfacePoint;
+
+        /// <summary>
+        /// Aplica el estado de niebla a la casilla (US-06): tiñe la casilla y su camino y, si no está explorada, oculta detalles y
+        /// árboles. El río no se tiñe (MVP, 07 §5.4). Las casillas fuera del mapa se ignoran.
+        /// </summary>
+        public void SetFog(HexCoord coord, VisibilityState state, FogVisualSettings fog)
+        {
+            if (!_slots.TryGetValue(coord, out Slot slot)) return;
+            slot.Tile.SetFog(state, fog);
+            slot.Road.SetFog(fog.FactorOf(state));
+        }
+
+        /// <summary>
+        /// Aplica a un río el estado de su arista (decisión 29-10): <paramref name="owner"/> es la casilla que lo dibuja y
+        /// <paramref name="ownerDirection"/> su dirección propia (E, NE o NW); ver <c>RiverFog.OwnedEdge</c>. Fuera del mapa se ignora.
+        /// </summary>
+        public void SetRiverFog(HexCoord owner, int ownerDirection, VisibilityState state, FogVisualSettings fog)
+        {
+            if (_slots.TryGetValue(owner, out Slot slot)) slot.River.SetEdgeFog(ownerDirection, fog.FactorOf(state));
+        }
 
         private void OnDestroy() => _subscription?.Dispose();
 

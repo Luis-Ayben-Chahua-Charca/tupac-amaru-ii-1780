@@ -4,6 +4,7 @@ using TupacAmaru.Core.Events;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.State;
 using TupacAmaru.Domain.Units;
+using TupacAmaru.Domain.Vision;
 using TupacAmaru.Presentation.Config;
 using TupacAmaru.Presentation.Layout;
 using UnityEngine;
@@ -14,7 +15,8 @@ namespace TupacAmaru.Presentation.Views
     /// Crea una <see cref="UnitView"/> por cada unidad del <see cref="UnitRoster"/> y la hace caminar cuando el Dominio publica
     /// <see cref="UnitMoved"/>. Solo lee el estado y escucha eventos: nunca modifica la partida. Entrega los límites de las
     /// unidades al picking (<see cref="IUnitBoundsSource"/>). Si falta el prefab del bando, usa una cápsula greybox para que la
-    /// unidad se vea y se pueda seleccionar. Ver 11_TDD §6.20.
+    /// unidad se vea y se pueda seleccionar. Con la niebla configurada (US-06), oculta las unidades del otro bando que están en
+    /// casillas que el jugador no ve (TC-3D-04) y las saca del picking. Ver 11_TDD §6.20.
     /// </summary>
     public sealed class UnitViews : MonoBehaviour, IUnitBoundsSource
     {
@@ -23,6 +25,9 @@ namespace TupacAmaru.Presentation.Views
         private MapView _map;
         private UnitVisualSettings _settings;
         private IDisposable _subscription;
+        private IDisposable _fogSubscription;
+        private IVisibilityQuery _visibility;
+        private Faction _player;
 
         /// <summary>Límites actuales de todas las unidades, también mientras caminan.</summary>
         public IReadOnlyList<UnitBounds> Bounds
@@ -30,7 +35,8 @@ namespace TupacAmaru.Presentation.Views
             get
             {
                 _bounds.Clear();
-                foreach (UnitView view in _views.Values) _bounds.Add(view.Bounds);
+                foreach (UnitView view in _views.Values)
+                    if (!view.IsHidden) _bounds.Add(view.Bounds);
                 return _bounds;
             }
         }
@@ -50,6 +56,31 @@ namespace TupacAmaru.Presentation.Views
             _subscription = bus.Subscribe<UnitMoved>(OnUnitMoved);
         }
 
+        /// <summary>
+        /// Activa la niebla: oculta las unidades del otro bando en casillas que <paramref name="playerFaction"/> no ve y se
+        /// actualiza con <see cref="VisibilityChanged"/>. Hay que llamarlo después de <see cref="Build"/>.
+        /// </summary>
+        public void ConfigureFog(IVisibilityQuery visibility, Faction playerFaction, EventBus bus)
+        {
+            if (bus == null) throw new ArgumentNullException(nameof(bus));
+            _visibility = visibility ?? throw new ArgumentNullException(nameof(visibility));
+            _player = playerFaction;
+
+            _fogSubscription?.Dispose();
+            _fogSubscription = bus.Subscribe<VisibilityChanged>(changed =>
+            {
+                if (changed.Faction == _player) RefreshFog();
+            });
+            RefreshFog();
+        }
+
+        private void RefreshFog()
+        {
+            if (_visibility == null) return;
+            foreach (UnitView view in _views.Values)
+                view.SetHidden(view.Side != _player && !_visibility.IsVisibleTo(_player, view.Coord));
+        }
+
         private void CreateView(Unit unit)
         {
             GameObject prefab = _settings.PrefabFor(unit.Side);
@@ -58,7 +89,7 @@ namespace TupacAmaru.Presentation.Views
 
             UnitView view = instance.GetComponent<UnitView>();
             if (view == null) view = instance.AddComponent<UnitView>();
-            view.Initialize(unit.Id, unit.Position, _map, _settings);
+            view.Initialize(unit.Id, unit.Side, unit.Position, _map, _settings);
             _views.Add(unit.Id, view);
         }
 
@@ -80,15 +111,25 @@ namespace TupacAmaru.Presentation.Views
 
         private void OnUnitMoved(UnitMoved moved)
         {
-            if (_views.TryGetValue(moved.Unit, out UnitView view)) view.WalkAlong(moved.Path);
+            if (!_views.TryGetValue(moved.Unit, out UnitView view)) return;
+
+            // Una emboscada en la primera casilla deja la ruta en solo el origen: no hay nada que caminar.
+            if (moved.Path.Count >= 2) view.WalkAlong(moved.Path);
+            RefreshFog();
         }
 
-        private void OnDestroy() => _subscription?.Dispose();
+        private void OnDestroy()
+        {
+            _subscription?.Dispose();
+            _fogSubscription?.Dispose();
+        }
 
         private void Clear()
         {
             _subscription?.Dispose();
             _subscription = null;
+            _fogSubscription?.Dispose();
+            _fogSubscription = null;
             foreach (UnitView view in _views.Values)
                 if (view != null) Destroy(view.gameObject);
             _views.Clear();

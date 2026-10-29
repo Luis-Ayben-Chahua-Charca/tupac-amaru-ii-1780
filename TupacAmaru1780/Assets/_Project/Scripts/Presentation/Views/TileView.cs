@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TupacAmaru.Data.Map;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.State;
+using TupacAmaru.Domain.Vision;
 using TupacAmaru.Presentation.Config;
 using TupacAmaru.Presentation.Layout;
 using UnityEngine;
@@ -12,7 +13,8 @@ namespace TupacAmaru.Presentation.Views
     /// Vista de una casilla: la forma de relieve (hijo <c>Visual</c>), el tinte de la tapa, los detalles y los
     /// árboles en los anclajes del modelo. Solo lee datos; nunca modifica el estado de juego. La
     /// crea <see cref="MapView"/>. Reemplazar el contenido de <c>Visual</c> por otro modelo con los mismos
-    /// anclajes no requiere cambios de código (TC-3D-10). Ver 11_TDD §6.20 y 07 §6.1.
+    /// anclajes no requiere cambios de código (TC-3D-10). Es el único escritor del <c>MaterialPropertyBlock</c> de la casilla:
+    /// combina el tinte de la tapa con la niebla (US-06; 07 §5.4). En «no explorado» apaga detalles y árboles. Ver 11_TDD §6.20 y 07 §6.1.
     /// </summary>
     public sealed class TileView : MonoBehaviour
     {
@@ -27,6 +29,11 @@ namespace TupacAmaru.Presentation.Views
 
         private readonly Dictionary<string, Transform> _anchors = new Dictionary<string, Transform>();
         private readonly List<GameObject> _trees = new List<GameObject>();
+        private readonly List<GameObject> _details = new List<GameObject>();
+        private readonly List<Renderer> _shapeRenderers = new List<Renderer>();
+        private readonly List<Renderer> _detailRenderers = new List<Renderer>();
+        private readonly List<Renderer> _treeRenderers = new List<Renderer>();
+        private readonly List<Material> _materials = new List<Material>();
 
         private ReliefVisualSet _reliefSet;
         private ReliefHeights _heights;
@@ -34,6 +41,9 @@ namespace TupacAmaru.Presentation.Views
         private Transform _visual;
         private MaterialPropertyBlock _block;
         private float _surfaceHeight;
+        private Color _capTint = Color.white;
+        private VisibilityState _fogState = VisibilityState.Visible;
+        private FogVisualSettings _fog;
 
         public HexCoord Coord { get; private set; }
 
@@ -76,6 +86,16 @@ namespace TupacAmaru.Presentation.Views
             {
                 RebuildTrees(tile, terrain);
             }
+
+            ApplyFog();
+        }
+
+        /// <summary>Estado de niebla de la casilla (US-06): tiñe la forma, los detalles y los árboles y, si no está explorada, oculta los detalles y los árboles.</summary>
+        public void SetFog(VisibilityState state, FogVisualSettings fog)
+        {
+            _fogState = state;
+            _fog = fog;
+            ApplyFog();
         }
 
         private void RebuildShape(Tile tile, TerrainDefinition terrain)
@@ -83,6 +103,11 @@ namespace TupacAmaru.Presentation.Views
             ClearChildren(_visual);
             _anchors.Clear();
             _trees.Clear();
+            _details.Clear();
+            _shapeRenderers.Clear();
+            _detailRenderers.Clear();
+            _treeRenderers.Clear();
+            _capTint = Color.white;
             _surfaceHeight = _heights.TopOf(tile.Relief);
 
             if (terrain != null && terrain.VisualPrefab != null)
@@ -90,6 +115,7 @@ namespace TupacAmaru.Presentation.Views
                 // Laguna (y, más adelante, ciudad): pieza propia, sin tinte, detalles ni árboles.
                 GameObject piece = Instantiate(terrain.VisualPrefab, _visual);
                 CollectAnchors(piece.transform);
+                _shapeRenderers.AddRange(piece.GetComponentsInChildren<Renderer>());
                 return;
             }
 
@@ -115,6 +141,8 @@ namespace TupacAmaru.Presentation.Views
 
         private void TintCap(GameObject shape, Color color)
         {
+            _capTint = color;
+            _shapeRenderers.AddRange(shape.GetComponentsInChildren<Renderer>());
             if (_block == null) _block = new MaterialPropertyBlock();
             foreach (Renderer shapeRenderer in shape.GetComponentsInChildren<Renderer>())
             {
@@ -136,6 +164,8 @@ namespace TupacAmaru.Presentation.Views
                 if (prop == null) continue;
 
                 GameObject instance = Instantiate(prop, anchor);
+                _details.Add(instance);
+                _detailRenderers.AddRange(instance.GetComponentsInChildren<Renderer>());
                 int yawSteps = TileVisualHash.Pick(coord, HexDirections.Count, TileVisualHash.StreamDecorYawBase + i);
                 instance.transform.localRotation = Quaternion.Euler(0f, 60f * yawSteps, 0f);
             }
@@ -148,6 +178,7 @@ namespace TupacAmaru.Presentation.Views
                 if (tree != null) Destroy(tree);
             }
             _trees.Clear();
+            _treeRenderers.Clear();
 
             bool canHaveTrees = tile.Cover == CoverType.Forest
                                 && tile.Relief != Relief.Mountain
@@ -161,7 +192,47 @@ namespace TupacAmaru.Presentation.Views
             {
                 if (!_anchors.TryGetValue($"{TreeAnchorPrefix}{i:00}", out Transform anchor)) continue;
                 GameObject prefab = species[TileVisualHash.Pick(tile.Coord, species.Length, TileVisualHash.StreamTreeSpeciesBase + i)];
-                if (prefab != null) _trees.Add(Instantiate(prefab, anchor));
+                if (prefab == null) continue;
+                GameObject tree = Instantiate(prefab, anchor);
+                _trees.Add(tree);
+                _treeRenderers.AddRange(tree.GetComponentsInChildren<Renderer>());
+            }
+        }
+
+        // Escribe el color de la niebla (multiplicador) en cada ranura; la tapa de la forma conserva además su tinte. Sin ajustes de niebla no toca nada.
+        private void ApplyFog()
+        {
+            if (_fog == null) return;
+
+            Color factor = _fog.FactorOf(_fogState);
+            bool showDetail = _fogState != VisibilityState.Unexplored; // 07 §5.4: sin matorral, ichu, piedras ni árboles
+            SetActive(_details, showDetail);
+            SetActive(_trees, showDetail);
+
+            Paint(_shapeRenderers, factor, _capTint);
+            Paint(_detailRenderers, factor, Color.white);
+            Paint(_treeRenderers, factor, Color.white);
+        }
+
+        private static void SetActive(List<GameObject> objects, bool active)
+        {
+            foreach (GameObject item in objects)
+                if (item != null) item.SetActive(active);
+        }
+
+        private void Paint(List<Renderer> renderers, Color factor, Color capTint)
+        {
+            if (_block == null) _block = new MaterialPropertyBlock();
+            foreach (Renderer target in renderers)
+            {
+                if (target == null) continue;
+                target.GetSharedMaterials(_materials);
+                for (int slot = 0; slot < _materials.Count; slot++)
+                {
+                    target.GetPropertyBlock(_block, slot);
+                    _block.SetColor(BaseColorId, slot == CapSlot ? factor * capTint : factor);
+                    target.SetPropertyBlock(_block, slot);
+                }
             }
         }
 

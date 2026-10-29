@@ -18,6 +18,21 @@ namespace TupacAmaru.Presentation.Layout
 
         public static bool IsOwned(int direction) => direction >= 0 && direction < OwnedDirections;
 
+        /// <summary>Separación de altura entre las tres orientaciones de arista: 1 mm (decisión 29-10).</summary>
+        public const float HeightStep = 0.001f;
+
+        /// <summary>
+        /// Cuánto se sube la pieza de una arista propia para que dos segmentos solapados no compartan altura (z-fighting con la niebla,
+        /// 07 §5.4). En cada vértice de la rejilla se juntan tres aristas y las tres tienen orientación distinta (E, NE, NW): darle a cada
+        /// orientación su propio múltiplo de <see cref="HeightStep"/> basta para que nunca coincidan dos que se tocan.
+        /// </summary>
+        public static float HeightOffset(int direction)
+        {
+            if (!IsOwned(direction))
+                throw new ArgumentOutOfRangeException(nameof(direction), "Solo las direcciones E, NE y NW (0..2) dibujan el río.");
+            return HeightStep * direction;
+        }
+
         /// <summary>Giro Y de la pieza para una arista propia: 90° (E), 30° (NE) y −30° (NW).</summary>
         public static float YawDegrees(int direction)
         {

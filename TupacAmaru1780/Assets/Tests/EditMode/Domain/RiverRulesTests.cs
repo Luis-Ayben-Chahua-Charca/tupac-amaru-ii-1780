@@ -51,9 +51,9 @@ namespace TupacAmaru.Tests.EditMode
         {
             var reliefs = new[]
             {
-                new ReliefRules(Relief.Flat, true, true, MoveMode.Add, Fixed4.Zero),
-                new ReliefRules(Relief.Hill, true, true, MoveMode.Add, Fixed4.One),   // dato cambiado: allowsRiver = true
-                new ReliefRules(Relief.Mountain, false, false, MoveMode.Fixed, Fixed4.FromUnits(3))
+                new ReliefRules(Relief.Flat, true, true, MoveMode.Add, Fixed4.Zero, 0, false, false),
+                new ReliefRules(Relief.Hill, true, true, MoveMode.Add, Fixed4.One, 1, false, false),   // dato cambiado: allowsRiver = true
+                new ReliefRules(Relief.Mountain, false, false, MoveMode.Fixed, Fixed4.FromUnits(3), 2, true, true)
             };
             var rules = new RiverRules(TestConfigBuilder.Terrains(), reliefs);
 
