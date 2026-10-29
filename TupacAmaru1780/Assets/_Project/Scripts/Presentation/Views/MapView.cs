@@ -88,6 +88,15 @@ namespace TupacAmaru.Presentation.Views
             slot.Road.SetFog(fog.FactorOf(state));
         }
 
+        /// <summary>
+        /// Aplica a un río el estado de su arista (decisión 29-10): <paramref name="owner"/> es la casilla que lo dibuja y
+        /// <paramref name="ownerDirection"/> su dirección propia (E, NE o NW); ver <c>RiverFog.OwnedEdge</c>. Fuera del mapa se ignora.
+        /// </summary>
+        public void SetRiverFog(HexCoord owner, int ownerDirection, VisibilityState state, FogVisualSettings fog)
+        {
+            if (_slots.TryGetValue(owner, out Slot slot)) slot.River.SetEdgeFog(ownerDirection, fog.RiverFactorOf(state));
+        }
+
         private void OnDestroy() => _subscription?.Dispose();
 
         private Slot CreateSlot(Tile tile)
