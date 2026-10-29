@@ -3,16 +3,19 @@ using System.Collections.Generic;
 using TupacAmaru.Core.Commands;
 using TupacAmaru.Core.Events;
 using TupacAmaru.Core.Selection;
+using TupacAmaru.Core.Turns;
 using TupacAmaru.Core.Vision;
 using TupacAmaru.Data.Config;
 using TupacAmaru.Data.Items;
 using TupacAmaru.Data.Map;
+using TupacAmaru.Data.Narrative;
 using TupacAmaru.Data.Units;
 using TupacAmaru.Domain.Commands;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Pathfinding;
+using TupacAmaru.Domain.Turns;
 using TupacAmaru.Domain.Units;
 using TupacAmaru.Domain.Vision;
 using TupacAmaru.Presentation.Config;
@@ -75,6 +78,12 @@ namespace TupacAmaru.Presentation.Sandbox
         [SerializeField] private FogVisualSettings _fogSettings;
         [SerializeField] private FogView _fogView;
 
+        [Header("Turno (US-08); opcionales: sin ellos no hay «Terminar turno»")]
+        [Tooltip("Los hitos del calendario (03_Balance §3): se arrastran los CalendarEventDefinition.")]
+        [SerializeField] private CalendarEventDefinition[] _calendarEvents = new CalendarEventDefinition[0];
+        [SerializeField] private EndTurnController _endTurnController;
+        [SerializeField] private EndTurnView _endTurnView;
+
         private const string PendingActionId = "prueba";
 
         private UnitRoster _roster;
@@ -83,6 +92,7 @@ namespace TupacAmaru.Presentation.Sandbox
         private bool _movementWired;
         private bool _movementWarned;
         private VisionSystem _visionSystem;
+        private TurnRunner _turnRunner;
         private IVisibilityQuery _fogQuery;
 
         private void Start()
@@ -152,11 +162,32 @@ namespace TupacAmaru.Presentation.Sandbox
             _selectionRing.Configure(_selection, _unitViews, _visualSettings);
             _pathPreview.Configure(_mapView, _visualSettings, view);
             _pointerInput.UseUnitPicking(_unitViews);
-            _moveController.Configure(_roster, _selection, _playerSide, planner, runner);
+            _moveController.Configure(_roster, _selection, _playerSide, planner, runner, () => _turnRunner != null ? _turnRunner.Turn : 0);
+            WireTurn(bus);
             _movementWired = true;
         }
 
         private void OnDestroy() => _visionSystem?.Dispose();
+
+        // Turno (US-08): el calendario de los datos, el pipeline con los manejadores de 1h y «Terminar turno». Empieza la partida al final,
+        // cuando todas las vistas ya escuchan el bus.
+        private void WireTurn(EventBus bus)
+        {
+            if (_calendarEvents.Length == 0 || _endTurnController == null || _endTurnView == null)
+            {
+                Debug.LogWarning("SelectionSandbox: faltan los hitos del calendario, EndTurnController o EndTurnView; no hay «Terminar turno».", this);
+                return;
+            }
+
+            var pipeline = new TurnPipeline(new Calendar(_balance.ToCalendarRules(_calendarEvents)), new CalendarState());
+            pipeline.AddHandler(new UnitRefreshHandler(_roster));
+            if (_visionSystem != null) pipeline.AddHandler(new VisionRefreshHandler(_visionSystem));
+
+            _turnRunner = new TurnRunner(pipeline, _roster, bus);
+            _endTurnController.Configure(_turnRunner, _roster, _selection, _playerSide);
+            _endTurnView.Configure(_endTurnController);
+            _turnRunner.StartGame();
+        }
 
         private void AddTestUnit(TestUnit test)
         {
@@ -190,8 +221,9 @@ namespace TupacAmaru.Presentation.Sandbox
         private string Describe()
         {
             Unit selected = SelectedUnit();
-            if (selected == null) return "Sin unidad seleccionada";
-            return $"{selected.Id} · {selected.DefinitionId}\nÓrdenes: {(selected.HasOrders ? "sí" : "no")}"
+            string turn = _turnRunner != null ? $"Turno {_turnRunner.Turn}{(_turnRunner.IsFinished ? " · terminada" : string.Empty)}\n" : string.Empty;
+            if (selected == null) return turn + "Sin unidad seleccionada";
+            return $"{turn}{selected.Id} · {selected.DefinitionId}\nÓrdenes: {(selected.HasOrders ? "sí" : "no")}"
                    + $" · Pendiente: {(_selection.HasPendingOrder ? _selection.PendingOrder : "ninguna")}";
         }
 
