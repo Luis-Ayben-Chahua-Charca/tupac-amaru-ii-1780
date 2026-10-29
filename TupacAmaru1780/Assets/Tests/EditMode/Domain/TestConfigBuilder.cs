@@ -41,9 +41,9 @@ namespace TupacAmaru.Tests.EditMode
         /// <summary>Los 3 relieves: movimiento (03_Balance §6.1) y si admiten construir (03_Balance §7.8, I16).</summary>
         public static ReliefRules[] Reliefs() => new[]
         {
-            new ReliefRules(Relief.Flat, true, true, MoveMode.Add, Fixed4.Zero),               // plano: según terreno; ríos sí (07 §6.1.8)
-            new ReliefRules(Relief.Hill, true, false, MoveMode.Add, Fixed4.One),               // colina: +1; ríos no hasta ART-T20
-            new ReliefRules(Relief.Mountain, false, false, MoveMode.Fixed, Fixed4.FromUnits(3)) // montaña: 3 fijo; ríos no
+            new ReliefRules(Relief.Flat, true, true, MoveMode.Add, Fixed4.Zero, 0, false, false),               // plano: según terreno; ríos sí (07 §6.1.8); visión normal
+            new ReliefRules(Relief.Hill, true, false, MoveMode.Add, Fixed4.One, 1, false, false),               // colina: +1; ríos no hasta ART-T20; visión +1 (03_Balance §6.1)
+            new ReliefRules(Relief.Mountain, false, false, MoveMode.Fixed, Fixed4.FromUnits(3), 2, true, true) // montaña: 3 fijo; ríos no; visión +2, bloquea y ve por encima (03_Balance §6.1)
         };
 
         /// <summary>Coberturas: el bosque suma 1 al movimiento (03_Balance §6.1).</summary>

@@ -36,6 +36,15 @@ namespace TupacAmaru.Data.Config
 
             [Tooltip("Plano 0, colina 1 (suma) y montaña 3 (fijo). Múltiplo de 0,25.")]
             public float MoveValue;
+
+            [Tooltip("Radio extra de visión desde este relieve: plano 0, colina 1, montaña 2 (03_Balance §6.1).")]
+            public int VisionBonus;
+
+            [Tooltip("Tapa la línea de visión a quien está más abajo: solo la montaña (03_Balance §6.3).")]
+            public bool BlocksLineOfSight;
+
+            [Tooltip("Quien observa desde aquí ve por encima de lo que bloquea: solo la montaña (03_Balance §6.1).")]
+            public bool SeesOverBlockers;
         }
 
         /// <summary>Reglas de movimiento de una cobertura tal como se escriben en el Inspector.</summary>
@@ -135,7 +144,10 @@ namespace TupacAmaru.Data.Config
                     entry.AllowsBuilding,
                     entry.AllowsRiver,
                     entry.MoveMode,
-                    FixedConversion.FromFloat(entry.MoveValue, name + "." + entry.Relief + ".moveValue")));
+                    FixedConversion.FromFloat(entry.MoveValue, name + "." + entry.Relief + ".moveValue"),
+                    entry.VisionBonus,
+                    entry.BlocksLineOfSight,
+                    entry.SeesOverBlockers));
             }
 
             foreach (Relief relief in (Relief[])Enum.GetValues(typeof(Relief)))
