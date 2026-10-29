@@ -94,7 +94,7 @@ namespace TupacAmaru.Presentation.Views
         /// </summary>
         public void SetRiverFog(HexCoord owner, int ownerDirection, VisibilityState state, FogVisualSettings fog)
         {
-            if (_slots.TryGetValue(owner, out Slot slot)) slot.River.SetEdgeFog(ownerDirection, fog.RiverFactorOf(state));
+            if (_slots.TryGetValue(owner, out Slot slot)) slot.River.SetEdgeFog(ownerDirection, fog.FactorOf(state));
         }
 
         private void OnDestroy() => _subscription?.Dispose();
