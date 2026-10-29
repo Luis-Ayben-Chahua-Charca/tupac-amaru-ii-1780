@@ -423,7 +423,7 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 | TC-CMD-04 | Clic derecho en casilla libre alcanzable / inalcanzable | Alcanzable: *Mover* (ruta previsualizada = ejecutada) · inalcanzable: nada, con razón | P0 | S2 |
 | TC-CMD-05 | Clic derecho sobre enemigo visible en rango / fuera de rango pero alcanzable / inalcanzable | *Atacar* · *Mover y atacar* con previsualización · nada, con razón | P0 | S2 |
 | TC-CMD-06 | Clic derecho sobre edificio propio / caballo suelto ensillado | Interacción del edificio (su habilidad) / *Montar* | P1 | S2 |
-| TC-CMD-07 | Clic derecho sobre una casilla con enemigo **no visto** | Se resuelve como *Mover* (no revela información); al ejecutar, parada por emboscada | P0 | S2 |
+| TC-CMD-07 | Clic derecho sobre una casilla con enemigo **no visto** | Se resuelve como *Mover* (no revela información); al ejecutar, parada por emboscada y la unidad queda con movimiento 0 | P0 | S2 |
 | TC-CMD-08 | Botón y luego clic en el objetivo; `Esc` | Orden explícita sobre ese objetivo · `Esc` cancela el modo de objetivo sin cambiar el estado | P1 | S2 |
 | TC-CMD-09 | Mismo estado y misma acción/objetivo evaluados por el panel, `DefaultActionResolver`, la IA y `CommandValidator` | Mismo `ValidationResult` (mismo Ok o misma razón) en los cuatro | P0 | S2 |
 
