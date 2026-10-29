@@ -35,22 +35,33 @@ namespace TupacAmaru.Domain.Turns
         }
 
         /// <summary>
-        /// Turnos de los avisos del hito, en orden creciente. Con L pequeño el <c>floor</c> puede juntar dos avisos en el mismo turno o
-        /// llevar uno a T0 o al turno del propio hito: se descartan los repetidos y los que no caen antes del hito y después del inicio.
+        /// Turnos de los avisos del hito, en orden creciente (ver <see cref="Warnings"/>). Con L pequeño el <c>floor</c> puede juntar dos
+        /// avisos en el mismo turno o llevar uno a T0 o al turno del propio hito: se descartan.
         /// </summary>
         public IReadOnlyList<int> WarningTurns(CalendarEventRules milestone)
+        {
+            var turns = new List<int>();
+            foreach (CalendarWarning warning in Warnings(milestone)) turns.Add(warning.Turn);
+            return turns;
+        }
+
+        /// <summary>
+        /// Los avisos del hito ya resueltos: turno y clave de texto, en orden creciente. Cada clave viaja con su aviso aunque el
+        /// <c>floor</c> descarte otro (decisión 29-10). Descarta los repetidos y los que no caen antes del hito y después del inicio.
+        /// </summary>
+        public IReadOnlyList<CalendarWarning> Warnings(CalendarEventRules milestone)
         {
             if (milestone == null) throw new ArgumentNullException(nameof(milestone));
 
             int milestoneTurn = MilestoneTurn(milestone);
-            var turns = new List<int>();
-            foreach (int percent in milestone.WarningPercents)
+            var warnings = new List<CalendarWarning>();
+            for (int i = 0; i < milestone.WarningPercents.Count; i++)
             {
-                int turn = TurnOf(percent);
-                if (turn < 1 || turn >= milestoneTurn || turns.Contains(turn)) continue;
-                turns.Add(turn);
+                int turn = TurnOf(milestone.WarningPercents[i]);
+                if (turn < 1 || turn >= milestoneTurn || warnings.Exists(w => w.Turn == turn)) continue;
+                warnings.Add(new CalendarWarning(turn, milestone.WarningTextKeys[i]));
             }
-            return turns;
+            return warnings;
         }
 
         private int TurnOf(int percent) => (int)((long)percent * _rules.TurnsPerPhase / 100);

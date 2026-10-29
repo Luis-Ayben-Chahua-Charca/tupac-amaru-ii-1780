@@ -31,15 +31,17 @@ namespace TupacAmaru.Domain.Turns
             foreach (CalendarEventRules milestone in _calendar.Events)
             {
                 int milestoneTurn = _calendar.MilestoneTurn(milestone);
-                foreach (int warningTurn in _calendar.WarningTurns(milestone))
+                foreach (CalendarWarning warning in _calendar.Warnings(milestone))
                 {
-                    if (warningTurn != turn || !_state.TryMarkWarningShown(milestone.Id, turn)) continue;
+                    if (warning.Turn != turn || !_state.TryMarkWarningShown(milestone.Id, turn)) continue;
                     fired.Add(new MilestoneFired(
-                        turn, $"Se acerca un hito del calendario: faltan {milestoneTurn - turn} turnos", milestone.Id, true, milestoneTurn));
+                        turn, $"Se acerca un hito del calendario: faltan {milestoneTurn - turn} turnos", milestone.Id, true, milestoneTurn,
+                        warning.TextKey));
                 }
 
                 if (milestoneTurn != turn || !_state.TryMarkMilestoneFired(milestone.Id)) continue;
-                fired.Add(new MilestoneFired(turn, "Llegó el turno de un hito del calendario", milestone.Id, false, milestoneTurn));
+                fired.Add(new MilestoneFired(
+                    turn, "Llegó el turno de un hito del calendario", milestone.Id, false, milestoneTurn, milestone.TextKey));
             }
             return fired;
         }

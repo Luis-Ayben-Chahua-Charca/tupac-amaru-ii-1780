@@ -20,7 +20,10 @@ namespace TupacAmaru.Domain.State
         /// <summary>Turno del hito: el del propio hecho si no es un aviso; uno posterior si lo es.</summary>
         public int MilestoneTurn { get; }
 
-        public MilestoneFired(int turn, string cause, string milestoneId, bool isWarning, int milestoneTurn)
+        /// <summary>Clave del texto de 04_Guion que muestra la interfaz: la del hito, o la del aviso si <see cref="IsWarning"/>. Puede ser vacía.</summary>
+        public string TextKey { get; }
+
+        public MilestoneFired(int turn, string cause, string milestoneId, bool isWarning, int milestoneTurn, string textKey = null)
             : base(turn, TurnStep.Milestones, cause)
         {
             if (string.IsNullOrEmpty(milestoneId))
@@ -33,6 +36,7 @@ namespace TupacAmaru.Domain.State
             MilestoneId = milestoneId;
             IsWarning = isWarning;
             MilestoneTurn = milestoneTurn;
+            TextKey = textKey;
         }
     }
 }

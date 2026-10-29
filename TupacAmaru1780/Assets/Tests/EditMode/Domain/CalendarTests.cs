@@ -188,8 +188,8 @@ namespace TupacAmaru.Tests.EditMode
         {
             var rules = new CalendarRules(10, 3, new[]
             {
-                new CalendarEventRules("segundo", 100, new int[0], null),
-                new CalendarEventRules("primero", 100, new int[0], null)
+                new CalendarEventRules("segundo", 100, new int[0], new string[0], null),
+                new CalendarEventRules("primero", 100, new int[0], new string[0], null)
             });
             var scheduler = new MilestoneScheduler(new Calendar(rules), new CalendarState());
 
@@ -240,8 +240,8 @@ namespace TupacAmaru.Tests.EditMode
         {
             var events = new[]
             {
-                new CalendarEventRules("repetido", 0, new int[0], null),
-                new CalendarEventRules("repetido", 100, new int[0], null)
+                new CalendarEventRules("repetido", 0, new int[0], new string[0], null),
+                new CalendarEventRules("repetido", 100, new int[0], new string[0], null)
             };
 
             Assert.Throws<ArgumentException>(() => new CalendarRules(20, 3, events));
@@ -250,7 +250,7 @@ namespace TupacAmaru.Tests.EditMode
         [Test]
         public void CalendarRules_HitoDespuesDelFinDelCalendario_Lanza()
         {
-            var events = new[] { new CalendarEventRules("tarde", 301, new int[0], null) };
+            var events = new[] { new CalendarEventRules("tarde", 301, new int[0], new string[0], null) };
 
             Assert.Throws<ArgumentOutOfRangeException>(() => new CalendarRules(20, 3, events));
         }
@@ -266,28 +266,64 @@ namespace TupacAmaru.Tests.EditMode
         [TestCase("")]
         public void CalendarEventRules_SinId_Lanza(string id)
         {
-            Assert.Throws<ArgumentException>(() => new CalendarEventRules(id, 100, new int[0], null));
+            Assert.Throws<ArgumentException>(() => new CalendarEventRules(id, 100, new int[0], new string[0], null));
         }
 
         [Test]
         public void CalendarEventRules_FraccionNegativa_Lanza()
         {
-            Assert.Throws<ArgumentOutOfRangeException>(() => new CalendarEventRules("x", -1, new int[0], null));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new CalendarEventRules("x", -1, new int[0], new string[0], null));
         }
 
         [Test]
         public void CalendarEventRules_AvisoNoAnteriorAlHito_Lanza()
         {
-            Assert.Throws<ArgumentOutOfRangeException>(() => new CalendarEventRules("x", 100, new[] { 100 }, null));
-            Assert.Throws<ArgumentOutOfRangeException>(() => new CalendarEventRules("x", 100, new[] { 120 }, null));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new CalendarEventRules("x", 100, new[] { 100 }, new[] { "k" }, null));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new CalendarEventRules("x", 100, new[] { 120 }, new[] { "k" }, null));
         }
 
         [Test]
         public void CalendarEventRules_AvisosDesordenados_QuedanEnOrdenCreciente()
         {
-            var rules = new CalendarEventRules("x", 100, new[] { 90, 80 }, null);
+            var rules = new CalendarEventRules("x", 100, new[] { 90, 80 }, new[] { "de_90", "de_80" }, null);
 
             CollectionAssert.AreEqual(new[] { 80, 90 }, rules.WarningPercents);
+            CollectionAssert.AreEqual(new[] { "de_80", "de_90" }, rules.WarningTextKeys, "cada clave viaja con su aviso");
+        }
+
+        [Test]
+        public void CalendarEventRules_ClavesDeAvisoDeOtroLargo_Lanza() // decisión 29-10: warningTextKeys paralelo a warningFractions
+        {
+            Assert.Throws<ArgumentException>(() => new CalendarEventRules("x", 100, new[] { 80, 90 }, new[] { "solo_una" }, null));
+            Assert.Throws<ArgumentException>(() => new CalendarEventRules("x", 100, new int[0], new[] { "sobra" }, null));
+        }
+
+        [Test]
+        public void Fire_CadaAvisoLlevaSuPropiaClave() // decisión 29-10
+        {
+            List<MilestoneFired> warnings = FireWholeGame(20).Where(e => e.IsWarning).ToList();
+
+            CollectionAssert.AreEqual(
+                new[] { TestCalendarBuilder.AviseA, TestCalendarBuilder.AviseB }, warnings.Select(w => w.TextKey).ToArray());
+        }
+
+        [Test]
+        public void Fire_ElHitoLlevaLaClaveDeSuTexto()
+        {
+            MilestoneFired fired = new MilestoneScheduler(TestCalendarBuilder.Calendar(20), new CalendarState()).Fire(20).Single();
+
+            Assert.AreEqual("texto_cartas", fired.TextKey);
+        }
+
+        [Test]
+        public void Warnings_ConLCinco_LaClaveDelAvisoDescartadoNoSeMezclaConLaDelQueQueda()
+        {
+            Calendar calendar = TestCalendarBuilder.Calendar(5); // 0,8 y 0,9 × 5 caen ambos en T4: queda el primero
+
+            CalendarWarning only = calendar.Warnings(calendar.Events[1]).Single();
+
+            Assert.AreEqual(4, only.Turn);
+            Assert.AreEqual(TestCalendarBuilder.AviseA, only.TextKey);
         }
 
         [Test]

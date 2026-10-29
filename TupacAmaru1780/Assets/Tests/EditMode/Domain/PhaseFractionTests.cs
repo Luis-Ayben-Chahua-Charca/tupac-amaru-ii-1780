@@ -62,8 +62,8 @@ namespace TupacAmaru.Tests.EditMode
         {
             var cartas = new CalendarEventRules(
                 "x", PhaseFraction.ToPercent(1.0f, "f"),
-                new[] { PhaseFraction.ToPercent(0.8f, "w0"), PhaseFraction.ToPercent(0.9f, "w1") }, null);
-            var llegada = new CalendarEventRules("y", PhaseFraction.ToPercent(2.5f, "f"), new int[0], null);
+                new[] { PhaseFraction.ToPercent(0.8f, "w0"), PhaseFraction.ToPercent(0.9f, "w1") }, new[] { "a", "b" }, null);
+            var llegada = new CalendarEventRules("y", PhaseFraction.ToPercent(2.5f, "f"), new int[0], new string[0], null);
             var calendar15 = new Calendar(new CalendarRules(15, 3, new[] { cartas, llegada }));
             var calendar20 = new Calendar(new CalendarRules(20, 3, new[] { cartas, llegada }));
 
