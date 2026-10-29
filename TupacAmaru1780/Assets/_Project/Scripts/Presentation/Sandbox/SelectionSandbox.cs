@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TupacAmaru.Core.Commands;
 using TupacAmaru.Core.Events;
 using TupacAmaru.Core.Selection;
+using TupacAmaru.Core.Vision;
 using TupacAmaru.Data.Config;
 using TupacAmaru.Data.Items;
 using TupacAmaru.Data.Map;
@@ -13,6 +14,7 @@ using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Pathfinding;
 using TupacAmaru.Domain.Units;
+using TupacAmaru.Domain.Vision;
 using TupacAmaru.Presentation.Config;
 using TupacAmaru.Presentation.Controllers;
 using TupacAmaru.Presentation.Views;
@@ -69,6 +71,10 @@ namespace TupacAmaru.Presentation.Sandbox
         [SerializeField] private MoveController _moveController;
         [SerializeField] private HexPointerInput _pointerInput;
 
+        [Header("Niebla (US-06); opcionales: sin ellas todo se ve")]
+        [SerializeField] private FogVisualSettings _fogSettings;
+        [SerializeField] private FogView _fogView;
+
         private const string PendingActionId = "prueba";
 
         private UnitRoster _roster;
@@ -76,6 +82,8 @@ namespace TupacAmaru.Presentation.Sandbox
         private GUIStyle _labelStyle;
         private bool _movementWired;
         private bool _movementWarned;
+        private VisionSystem _visionSystem;
+        private IVisibilityQuery _fogQuery;
 
         private void Start()
         {
@@ -117,10 +125,29 @@ namespace TupacAmaru.Presentation.Sandbox
 
             var bus = new EventBus();
             MovementCost cost = _balance.ToMovementCost(terrainRules);
-            var planner = new MovePlanner(_mapView.Map.Grid, cost, _roster);
+            // Niebla (US-06): la visión real sustituye a «todo se ve» y alimenta al planificador, a las casillas y a las unidades.
+            FactionVision vision = null;
+            if (_fogSettings != null && _fogView != null)
+            {
+                vision = new FactionVision(_mapView.Map.Grid, new VisionRules(_balance.ToReliefRules()), _roster);
+                _visionSystem = new VisionSystem(vision, _roster, bus);
+                _fogQuery = vision;
+            }
+            else
+            {
+                Debug.LogWarning("SelectionSandbox: falta FogVisualSettings o FogView; sin niebla, todo se ve.", this);
+            }
+
+            var planner = new MovePlanner(_mapView.Map.Grid, cost, _roster, vision);
             var runner = new CommandRunner(new CommandExecutor(_roster, new CommandValidator(_roster, planner)), bus);
 
             _unitViews.Build(_roster, _mapView, bus, _visualSettings);
+            if (vision != null)
+            {
+                _fogView.Configure(_mapView, vision.MapOf(_playerSide), _playerSide, bus, _fogSettings);
+                _unitViews.ConfigureFog(vision, _playerSide, bus);
+                _visionSystem.Start(0); // publica la niebla inicial: las vistas ya escuchan
+            }
             Camera view = _camera != null ? _camera : Camera.main;
             _selectionRing.Configure(_selection, _unitViews, _visualSettings);
             _pathPreview.Configure(_mapView, _visualSettings, view);
@@ -128,6 +155,8 @@ namespace TupacAmaru.Presentation.Sandbox
             _moveController.Configure(_roster, _selection, _playerSide, planner, runner);
             _movementWired = true;
         }
+
+        private void OnDestroy() => _visionSystem?.Dispose();
 
         private void AddTestUnit(TestUnit test)
         {
@@ -182,6 +211,8 @@ namespace TupacAmaru.Presentation.Sandbox
             {
                 Vector3 screen = view.WorldToScreenPoint(_mapView.GetSurfacePoint(unit.Position));
                 if (screen.z <= 0f) continue;
+
+                if (_fogQuery != null && unit.Side != _playerSide && !_fogQuery.IsVisibleTo(_playerSide, unit.Position)) continue; // no rotular lo que no se ve
 
                 bool isSelected = _selection.Selected.HasValue && _selection.Selected.Value == unit.Id;
                 GUI.color = isSelected ? Color.yellow : unit.Side == Faction.Rebel ? new Color(1f, 0.55f, 0.55f) : new Color(0.6f, 0.75f, 1f);
