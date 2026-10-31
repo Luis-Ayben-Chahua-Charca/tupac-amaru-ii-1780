@@ -47,3 +47,5 @@ MonoBehaviour:
   _minMoveCost: 0.5
   _riverCrossCost: 1
   _minOneTileMove: 1
+  _turnsPerPhase: 20
+  _phaseCount: 3
