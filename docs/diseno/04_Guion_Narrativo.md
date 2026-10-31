@@ -86,7 +86,7 @@ Locación: Base de mando. Voz: Micaela Bastidas *(texto adaptado por los autores
 - **[E-01c-N] Variante "no preparado"** (condición sin cumplir).
 > *"Han pasado los días y no sabemos dónde están los realistas. La tropa no tiene mantenimiento y comienza a volver a sus pueblos. Esa es la verdad, y no puedo callarla."*
 
-  Efecto (valores en `03_Balance` §3): **+2 de abandono** a todas las unidades desplegadas; −1 cupo en 2 pueblos. Línea de efecto: *"Las unidades fuera de la ciudad suman abandono. {pueblo} y {pueblo} enviarán menos gente."*
+  Efecto (valores en `03_Balance` §3): **+2 de abandono** a todas las unidades desplegadas; −1 cupo en 2 pueblos. Línea de efecto: *"Las unidades fuera de la ciudad suman abandono. {pueblo1} y {pueblo2} enviarán menos gente."*
 
 Ficha: **Ficha 1** (en ambas variantes).
 Nota de fecha (visible en la ficha): *"En el juego estas noticias llegan en el turno 20; en la historia, Micaela escribió antes de este escenario."*
@@ -98,7 +98,7 @@ Reemplaza al evento genérico "comida < 45 %" (el abandono ahora es por unidad).
 
 ### E-03 — Más tropas se van y llegan rumores (T40)
 Disparo: T40, si el Cusco no fue tomado.
-Texto: *"Muchos llevan semanas lejos de sus chacras. Las unidades de {pueblo} y {pueblo} regresan a sus pueblos."*
+Texto: *"Muchos llevan semanas lejos de sus chacras. Las unidades de {pueblo1} y {pueblo2} regresan a sus pueblos."*
 Texto (mensajero): *"Dicen que llegan tropas desde Lima. No se sabe cuántas ni cuándo."*
 Efecto (`03_Balance` §3): se retiran las 2 unidades con más abandono; aparece el aviso de refuerzos en el HUD.
 
@@ -303,6 +303,7 @@ Fuente de autor de los textos que el catálogo `TextCatalog` (ScriptableObject e
 - **Formato:** nombre con puntos, p. ej. `res.maiz`, `placement.tileOccupied`, `tooltip.forest`. Los IDs del documento (`E-00`, `TT-01`…) siguen como referencia de lectura; la clave técnica es la de este apartado.
 - **Subclaves `base.variante`:** un hito o aviso con varios textos usa la clave base más una variante: `E-00.carta`, `E-01.preparado`, `E-01.noPreparado`, `E-03.rumor`… El asset guarda **solo la clave base** (`E-00`, `E-01`…); quien muestra el texto elige la variante.
 - **Parámetros:** entre llaves y en ASCII, sin tildes: `{lider}`, `{pueblo}`, `{n}`, `{comandante}`. Una clave faltante se muestra como `⟦clave⟧`, también en la build (decisión 31-10): la prueba de claves impide que llegue a la demo.
+- **Entidades del mismo tipo:** si un texto nombra dos o más entidades del mismo tipo, los parámetros se numeran (`{pueblo1}`, `{pueblo2}`). Si el texto repite la misma entidad, se usa el nombre sin número.
 
 ### 12.2 Nombres de recursos (`res.*`)
 
@@ -358,3 +359,11 @@ El texto de E-05 usa `{comandante}`. El código elige la clave según la condici
 |---|---|
 | `commander.aviles` | *"el coronel Gabriel de Avilés"* |
 | `commander.reinforcements` | *"el comandante de los refuerzos"* |
+
+### 12.7 Líneas de efecto con parámetros
+
+| Clave | Texto | Parámetros |
+|---|---|---|
+| `E-01.efecto` | *"Las unidades fuera de la ciudad suman abandono. {pueblo1} y {pueblo2} enviarán menos gente."* | `{pueblo1}`, `{pueblo2}` |
+
+Cuándo se muestra lo decide E-01 (§4); el catálogo solo guarda el texto.
