@@ -18,7 +18,7 @@
 | US-26 | `feat(endings): tomar el Cusco, finales y final anticipado` | Dominio + UI | M | P0 | Vías A y B; Final 1/2/3 por ventana de turnos; final anticipado; `EndingDefinition` con ilustración; pantalla "Lo que ocurrió" → **TC-END-01…11, TC-CTRL-03** | M4 |
 | US-27 | `feat(objectives): objetivos v2 por fase` | Dominio + UI | M | P0 | Cadena de `02_LDD` §7 (🔶 DA-56); la fase 1 es el tutorial; nunca bloquea → **TC-OBJ-01…04** | M4 |
 | US-28 | `feat(narrative): guion, cartas, fichas y tutoriales integrados` | Datos + UI | M | P0 | Textos por clave de `04_Guion` (incluidos TUT-11…14 de ocultación y panel de órdenes) | M4 |
-| US-32 | `feat(ui): menú principal, pausa, opciones y créditos` | UI | M | P0 | Volumen, velocidad del turno realista, créditos y Nota de los autores | M4 |
+| US-32 | `feat(ui): menú principal, pausa, opciones y créditos` | UI | M | P0 | Volumen, velocidad del turno realista, Mostrar ayudas / Volver a mostrar ayudas, créditos y Nota de los autores | M4 |
 | US-29 | `feat(audio): música por fase y efectos de sonido` | Audio | M | P1 | `08_Audio`: 3 fases, SFX con sus reemplazos (incl. S-34/S-35) | M4 |
 | QA-01 | `test(sim): simulaciones SIM-01…13 y partida determinista` | QA | M | P0 | Bots sin *soft-lock*; mismo hash con la misma semilla → **SIM-01…13, TC-INV-04** | M5 |
 | QA-02 | `test(playtest): playtests, ajuste de balance y reporte de pruebas` | QA | L | P0 | Playtests de `12_QA` §9; duración 40–60 min; daltonismo y escala de grises → **TC-3D-06, TC-3D-07** | M5 |

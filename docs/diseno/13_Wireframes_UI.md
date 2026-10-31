@@ -271,9 +271,12 @@ Menú principal ─► Nota de los autores ─► [Cinemática de prólogo 🟡]
  [ Nueva partida ]     [ Continuar ]       Volumen   ──●────
  [ Opciones ]          [ Opciones ]        Velocidad del turno realista
  [ Créditos ]          [ Volver al menú ]  ( ) normal  ( ) rápida  ( ) saltar
- [ Salir ]                                 [ Volver ]
+ [ Salir ]                                 [x] Mostrar ayudas
+                                           [ Volver a mostrar ayudas ]
+                                           [ Volver ]
 ```
 - **Opciones — decisión 22-10:** **una sola opción** de velocidad del turno realista (`normal / rápida / saltar`). Las velocidades **separadas** de movimiento y de combate **no entran** (backlog post-curso, `10` §11). **Las animaciones de unidades que el jugador no ve no se dibujan** (TC-3D-04: no se renderizan) y además **no consumen tiempo de espera**; es una regla dentro de US-20. La pantalla de **reasignación de atajos** tampoco entra en el MVP (§6).
+- Decisión 31-10: ayudas desactivables y reiniciables (`04` §6).
 - **Créditos:** equipo, curso, fuentes históricas y recursos de terceros (`09`), con **Mixamo (Adobe)** (`07` §10).
 - **Nota de los autores:** pantalla de texto antes del briefing; la redacta el equipo.
 
