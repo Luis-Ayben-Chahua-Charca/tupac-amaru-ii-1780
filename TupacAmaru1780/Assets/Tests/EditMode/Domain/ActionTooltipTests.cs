@@ -88,6 +88,7 @@ namespace TupacAmaru.Tests.EditMode
             Assert.AreEqual("ui.action.tooltip", ActionTextKeys.Tooltip);
             Assert.AreEqual("ui.action.tooltipEnabled", ActionTextKeys.TooltipEnabled);
             Assert.AreEqual("ui.order.pickTarget", ActionTextKeys.PickTarget);
+            Assert.AreEqual("ui.order.confirmTarget", ActionTextKeys.ConfirmTarget);
         }
     }
 }

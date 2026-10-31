@@ -95,3 +95,13 @@ MonoBehaviour:
     _text: "Falta lo que este edificio necesita en la casilla: ma\xEDz para la chacra, un reba\xF1o para el corral."
   - _key: E-01.efecto
     _text: "Las unidades fuera de la ciudad suman abandono. {pueblo1} y {pueblo2} enviar\xE1n menos gente."
+  - _key: action.move
+    _text: Mover
+  - _key: ui.action.tooltip
+    _text: "{accion} \xB7 {atajo} \xB7 {razon}"
+  - _key: ui.action.tooltipEnabled
+    _text: "{accion} \xB7 {atajo}"
+  - _key: ui.order.pickTarget
+    _text: "Elige el objetivo \xB7 Esc cancela"
+  - _key: ui.order.confirmTarget
+    _text: "Clic derecho otra vez para confirmar \xB7 Esc cancela"

@@ -1,36 +1,32 @@
 using System;
 using TupacAmaru.Core.Commands;
 using TupacAmaru.Core.Selection;
+using TupacAmaru.Domain.Actions;
 using TupacAmaru.Domain.Commands;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Pathfinding;
+using TupacAmaru.Domain.Text;
 using TupacAmaru.Domain.Units;
 using TupacAmaru.Presentation.Views;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace TupacAmaru.Presentation.Controllers
 {
     /// <summary>
-    /// Orden de mover (US-05, decisión 25-10): la tecla de la casilla «Mover» inicia la orden pendiente; el primer clic izquierdo
+    /// Orden de mover (US-05, decisión 25-10): la casilla «Mover» del panel inicia la orden pendiente (el botón y la tecla los atiende
+    /// <see cref="CommandPanelController"/>, US-30, que llama a <see cref="BeginMove"/>); el primer clic izquierdo
     /// elige el destino y muestra la ruta y el costo; un segundo clic en la MISMA casilla confirma; un clic en otra casilla
-    /// cambia el destino; <c>Esc</c> cancela (01 §18.1). La tecla es un <see cref="InputAction"/> (no un <c>KeyCode</c>), así
-    /// reasignarla o añadirle otra es cambiar un solo <see cref="BeginMoveBinding"/>. <see cref="BeginMove"/> y
-    /// <see cref="ChooseTarget"/> son públicos para que el botón del panel y el clic derecho de US-30 reutilicen el mismo flujo.
+    /// cambia el destino; <c>Esc</c> cancela (01 §18.1). El mensaje de la orden pendiente sale del catálogo de textos
+    /// (<c>ui.order.pickTarget</c>). <see cref="BeginMove"/> y <see cref="ChooseTarget"/> son públicos para que el panel reutilice
+    /// el mismo flujo.
     /// Solo traduce la entrada: planifica con <see cref="MovePlanner"/> (la misma función que la ejecución) y manda el
     /// <see cref="MoveCommand"/> por <see cref="CommandRunner"/>. Muestra la rejilla mientras la orden está pendiente.
     /// </summary>
     public sealed class MoveController : MonoBehaviour
     {
-        /// <summary>Mensaje de la orden pendiente (13_Wireframes §6, flujo de una orden explícita).</summary>
-        private const string PendingMessage = "Elige el objetivo · Esc cancela";
-
         /// <summary>Id de la acción «Mover» en <see cref="SelectionState.PendingOrder"/>; el panel de US-30 usa el mismo.</summary>
         public const string MoveActionId = "move";
-
-        /// <summary>Tecla de la casilla 1 del panel de órdenes (Mover), decisión 22-10. Cambiarla es cambiar esta ruta.</summary>
-        public const string BeginMoveBinding = "<Keyboard>/1";
 
         [SerializeField] private SelectionController _selectionController;
         [SerializeField] private PathPreviewView _preview;
@@ -43,7 +39,7 @@ namespace TupacAmaru.Presentation.Controllers
         private MovePlanner _planner;
         private CommandRunner _runner;
         private Func<int> _currentTurn = () => 0;
-        private InputAction _beginMove;
+        private ITextProvider _texts;
         private UnitId? _orderUnit;
         private HexCoord? _target;
         private bool _gridWasVisible;
@@ -54,7 +50,7 @@ namespace TupacAmaru.Presentation.Controllers
         /// <param name="currentTurn">Turno actual para los hechos que se publican; por defecto 0 hasta US-08.</param>
         public void Configure(
             UnitRoster roster, SelectionState selection, Faction playerSide, MovePlanner planner, CommandRunner runner,
-            Func<int> currentTurn = null)
+            Func<int> currentTurn = null, ITextProvider texts = null)
         {
             _roster = roster ?? throw new ArgumentNullException(nameof(roster));
             _selection = selection ?? throw new ArgumentNullException(nameof(selection));
@@ -62,21 +58,17 @@ namespace TupacAmaru.Presentation.Controllers
             _runner = runner ?? throw new ArgumentNullException(nameof(runner));
             _playerSide = playerSide;
             if (currentTurn != null) _currentTurn = currentTurn;
+            _texts = texts;
         }
 
         private void OnEnable()
         {
-            _beginMove = new InputAction("BeginMove", InputActionType.Button, BeginMoveBinding);
-            _beginMove.performed += OnBeginMovePressed;
-            _beginMove.Enable();
             if (_selectionController != null) _selectionController.OrderTargetClicked += OnOrderTargetClicked;
         }
 
         private void OnDisable()
         {
             if (_selectionController != null) _selectionController.OrderTargetClicked -= OnOrderTargetClicked;
-            _beginMove.performed -= OnBeginMovePressed;
-            _beginMove.Dispose();
             if (IsActive) EndOrder();
         }
 
@@ -109,7 +101,7 @@ namespace TupacAmaru.Presentation.Controllers
             _selection.BeginOrder(MoveActionId);
             _orderUnit = unit.Id;
             _target = null;
-            if (_preview != null) _preview.ShowMessage(PendingMessage);
+            if (_preview != null) _preview.ShowMessage(PickTargetText());
             if (_gridOverlay != null)
             {
                 _gridWasVisible = _gridOverlay.IsVisible;
@@ -163,6 +155,9 @@ namespace TupacAmaru.Presentation.Controllers
             EndOrder();
         }
 
+        private string PickTargetText() =>
+            _texts != null ? _texts.Resolve(ActionTextKeys.PickTarget) : TextTemplate.Missing(ActionTextKeys.PickTarget);
+
         private void EndOrder()
         {
             _orderUnit = null;
@@ -170,8 +165,6 @@ namespace TupacAmaru.Presentation.Controllers
             if (_preview != null) _preview.Hide();
             if (_gridOverlay != null) _gridOverlay.SetVisible(_gridWasVisible);
         }
-
-        private void OnBeginMovePressed(InputAction.CallbackContext context) => BeginMove();
 
         private void OnOrderTargetClicked(HexCoord coord, string actionId)
         {

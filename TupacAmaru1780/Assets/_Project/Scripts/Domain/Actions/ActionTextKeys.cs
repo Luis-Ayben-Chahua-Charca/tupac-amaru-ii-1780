@@ -15,6 +15,9 @@ namespace TupacAmaru.Domain.Actions
         /// <summary>Mensaje de una orden que espera objetivo: «Elige el objetivo · Esc cancela».</summary>
         public const string PickTarget = "ui.order.pickTarget";
 
+        /// <summary>Pista del clic derecho con una previsualización activa: «Clic derecho otra vez para confirmar · Esc cancela». Reemplaza a <see cref="PickTarget"/>.</summary>
+        public const string ConfirmTarget = "ui.order.confirmTarget";
+
         private const string NamePrefix = "action.";
 
         /// <summary>Clave del nombre de una acción: <c>action.move</c> para <see cref="UnitActionId.Move"/>.</summary>
