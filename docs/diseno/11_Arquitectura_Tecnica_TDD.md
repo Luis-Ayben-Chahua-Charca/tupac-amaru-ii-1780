@@ -115,7 +115,7 @@ Carpeta `Scripts/Data/<Área>/`. Los `.asset` viven en `Assets/_Project/Data/` y
 | `BuildingDefinition` | `Data.Buildings` | `allowedTerrains[]`, `allowedReliefs[]`, `requiredResource?`, `requiredCover?`, `abilities[]`, `slots`, `turnPenalty`, costo y turnos de construcción, `isDestructible`, `visualPrefab` | §6.8 |
 | `FactionDefinition` | `Data.Factions` | `id`, `color`, `borderPattern` (Continuo, Punteado, Rayas, Doble), `bannerIcon`, `fillColor?` | Un asset por estado de control (§6.16); colores DA-54 |
 | `MapDefinition` | `Data.Map` | `width`, `height` (**sin valor por defecto en código**: 0 × 0; el tamaño real vive en el asset del escenario, D-04), `tiles[]` (capas por casilla, con su `SettlementId?`/`ZoneKind`), `settlements[]`, `plazaDeArmas` (`HexCoord?`: una sola, vacía = sin plaza; decisión 22-10), `patrolRoutes[]`, `spawns[]` como lista única de `SpawnSpec` (lado, tipo, casilla); la guarnición de cada pueblo se deriva (decisión 23-10). `zones[]` ya no se guarda: se deriva de las casillas (§5.4) | Lo escribe el editor de mapa (§6.21). Reparto (17-10): `width`, `height`, `tiles[]`, `plazaDeArmas` y `settlements[]` mínimo en **US-01**; `spawns[]` en **US-12**; `patrolRoutes[]` en **US-20**. `referenceImage` vive en `MapEditorSettings` (solo editor), no en el SO del mapa. `MapLoader` carga sin validar; valida `MapValidator` (US-12) |
-| `CalendarEventDefinition` | `Data.Narrative` | `id`, `phaseFraction`, `warningTurnsBefore[]`, `condition?`, `effects[]`, `letterKey`, `illustration?` | T0, T20, T40, T50, T60 (§6.2) |
+| `CalendarEventDefinition` | `Data.Narrative` | `id`, `phaseFraction`, `warningFractions[]`, `warningTextKeys[]` (paralelo a `warningFractions`), `condition?`, `effects[]`, `letterKey`, `illustration?` | T0, T20, T40, T50, T60 (§6.2) |
 | `EndingDefinition` | `Data.Narrative` | `id`, `titleKey`, `bodyKey`, `label` (Histórico / Alternativo), `condition`, **`illustration` (obligatoria)**, `cinematic?` (Timeline, opcional), `statsToShow[]` | P-02 §3.1 |
 | `ObjectiveDefinition` | `Data.Narrative` | `id`, `phase`, `titleKey`, `briefingKey`, `completion`, `nextObjectiveId` | 🔶 `DA-56` |
 | `EventDefinition` | `Data.Narrative` | `id`, `triggerCondition`, `cancelCondition`, `effects[]`, `ficheKey` | Eventos por condición que no son del calendario (p. ej. ficha de la excomunión) |
@@ -277,22 +277,23 @@ visibleUnits(bando) = { u enemiga | tile(u) Visible para bando ∧ (¬oculta(u) 
    · ReinforcementSystem.Tick() (refuerzos pasivos, DA-55; se agregó después de P-02 §4 y va al final del paso 4)
 5. EndingCheck: EndingEvaluator.Evaluate() → EndingId, o Turn + 1
 ```
-- Cada paso devuelve sus `DomainEvent` (`TurnStarted`, `MilestoneFired`, `OrderCompleted`, `UnitRetired`, `CuscoTaken`, `EndingReached`…) con **causa** legible (para explicar al jugador por qué pasó algo).
+- Cada paso devuelve sus `DomainEvent` (`TurnStarted`, `MilestoneFired`, `OrderCompleted`, `UnitRetired`, `CuscoTaken`, `EndingReached`…) con **causa** legible (para explicar al jugador por qué pasó algo). `DomainEvent.Step` (un `TurnStep`, `None` por defecto) dice en qué paso ocurrió el hecho (decisión 29-10).
 - El paso 1f usa las **banderas del paso 3 del turno anterior**, no el estado después de 1e: así el orden es claro y probable.
 - Recursos insuficientes en 1e: se atiende a las unidades Abastecidas por orden de `UnitId`; las que no alcanzan pasan a *Sin víveres* (la reserva nunca es negativa, I2).
 
 ### 6.2 Calendario (DA-01, DA-04 cerradas)
 - `Calendar(turnsPerPhase L, phases = 3)`: `EndTurn = 3·L` (60 con L = 20; 45 con L = 15). La partida empieza en **T1**; el hito T0 se muestra en la preparación de la partida, antes del paso 1a del T1.
-- Cada `CalendarEventDefinition` declara `phaseFraction`; turno = `floor(phaseFraction × L)` (modo de redondeo en `GameBalanceConfig`). Avisos: `warningTurnsBefore` en turnos.
+- Cada `CalendarEventDefinition` declara `phaseFraction`; turno = `floor(phaseFraction × L)`, siempre `floor` (`03` §3). Avisos: `warningFractions` (fracciones de fase), decisión 29-10.
 
 | Hito | Fracción | L = 20 | L = 15 | Efecto (valores en `03_Balance` §3) |
 |---|---:|---:|---:|---|
 | Intimación al Cusco | 0 | T0 | T0 | Solo texto [B verificar fecha y contenido] |
-| Cartas de Micaela (avisos −4 y −2) | 1,0 | T20 (T16, T18) | T15 (T11, T13) | Carta siempre; **efecto solo si no se cumplió la preparación** (ej.: < 3 posiciones realistas descubiertas): +2 abandono a desplegados, −1 cupo en 2 pueblos (lista en el asset) |
+| Cartas de Micaela (avisos 0,8 y 0,9) | 1,0 | T20 (T16, T18) | T15 (T12, T13) | Carta siempre; **efecto solo si no se cumplió la preparación** (ej.: < 3 posiciones realistas descubiertas): +2 abandono a desplegados, −1 cupo en 2 pueblos (lista en el asset) |
 | Más tropas se van + rumores | 2,0 | T40 | T30 | Si el Cusco no fue tomado: se retiran las 2 unidades con más abandono (empate: menor `UnitId`) + aviso de refuerzos |
 | Llega Avilés | 2,5 | T50 | T37 | Aparecen Avilés y su tropa en el Cusco; *Comandante* activo |
 | Fin del calendario | 3,0 | T60 | T45 | Aviso de último turno; el paso 5 de ese turno da el Final 1 si el Cusco no fue tomado |
 
+- Al terminar `EndTurn` la partida queda terminada y se publica `CalendarEnded`; no hay T61. T0 se dispara en `StartGame()` antes del paso 1a de T1 (decisión 29-10).
 - `CalendarState.fired` garantiza que **cada hito se dispara exactamente una vez** (I4) y que un efecto condicionado no se aplica si su condición se cumplió (I5).
 
 ### 6.3 Unidades (P-01 §5)
@@ -469,7 +470,7 @@ Al cumplirse: `Cusco.TakenTurn = Turn`, `Cusco.Via = A|B`. La ciudad nunca se de
 - `EventDefinition` para eventos no calendarizados (p. ej. ficha de la excomunión al visitar la iglesia): se disparan una vez y registran su causa.
 
 ### 6.18 Narrativa
-Textos por **claves** (`letter_micaela_t20`, `ending_1_title`, `reason_no_tool`…) en un archivo de localización (JSON/CSV). Las razones de validación también son claves. **Textos de interfaz (decisión 22-10):** la fuente es una tabla «clave `ui.*` → texto» en una sección nueva de `04_Guion` (§12 *Textos de interfaz*), que redacta el equipo con el vocabulario de `05` §9 y revisa el Planificador (representación y tono). El **formato en tiempo de ejecución** (JSON o CSV) lo fija el Issue de código que primero lo use (US-11 o US-22). **El agente de código nunca redacta textos.**
+Textos por **claves** (`letter_micaela_t20`, `ending_1_title`, `reason_no_tool`…) en un catálogo `TextCatalog` (ScriptableObject en Data), copiado a mano desde `04_Guion` (decisión 31-10). Las razones de validación también son claves. **Textos de interfaz (decisión 22-10):** la fuente es una tabla «clave `ui.*` → texto» en una sección nueva de `04_Guion` (§12 *Textos de interfaz*), que redacta el equipo con el vocabulario de `05` §9 y revisa el Planificador (representación y tono). Formato en tiempo de ejecución: `TextCatalog` (SO), fijado el 31-10. Generarlo automáticamente desde `04_Guion` queda para después del curso. **El agente de código nunca redacta textos.** **Catálogo en runtime (decisión 31-10):** `TextCatalog` (`ScriptableObject` en `Data`), copiado de `04_Guion`; una prueba comprueba que no falten claves.
 
 ### 6.19 Guardado 🔶 DA-15
 Serializar `GameState` (incluida la semilla) a JSON. Recomendación: fuera del MVP. Alternativa barata: semilla + `CommandLog` (repetición determinista, útil también para reproducir bugs).

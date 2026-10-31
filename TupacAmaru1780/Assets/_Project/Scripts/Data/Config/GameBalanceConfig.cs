@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using TupacAmaru.Data.Common;
+using TupacAmaru.Data.Narrative;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Pathfinding;
+using TupacAmaru.Domain.Turns;
 using UnityEngine;
 
 namespace TupacAmaru.Data.Config
@@ -79,6 +81,13 @@ namespace TupacAmaru.Data.Config
         [Tooltip("Con el movimiento completo, la unidad puede entrar a una vecina transitable aunque cueste más; gasta todo (decisión 22-10).")]
         [SerializeField] private bool _minOneTileMove;
 
+        [Header("Calendario (03_Balance §3)")]
+        [Tooltip("Turnos por fase (L): 20; probar 15. Los hitos se mueven solos al cambiarlo.")]
+        [SerializeField] private int _turnsPerPhase;
+
+        [Tooltip("Fases de la partida: 3 (→ 60 turnos con L = 20; 45 con L = 15).")]
+        [SerializeField] private int _phaseCount;
+
         /// <summary>Porcentajes de los caminos; falla con un mensaje claro si no se escribieron en el .asset.</summary>
         public RoadRules ToRoadRules()
         {
@@ -123,6 +132,28 @@ namespace TupacAmaru.Data.Config
         /// </summary>
         public MovementCost ToMovementCost(IEnumerable<TerrainRules> terrains) =>
             new MovementCost(terrains, ToReliefRules(), ToCoverRules(), ToRoadRules(), ToMovementRules());
+
+        /// <summary>
+        /// Reglas del calendario: <c>turnsPerPhase</c> y <c>phaseCount</c> de este asset y los hitos que da quien llama (los
+        /// <see cref="CalendarEventDefinition"/>). Falla con un mensaje claro si no se escribieron en el .asset.
+        /// </summary>
+        public CalendarRules ToCalendarRules(IEnumerable<CalendarEventDefinition> events)
+        {
+            if (events == null) throw new ArgumentNullException(nameof(events));
+            if (_turnsPerPhase < 1)
+                throw new InvalidOperationException($"{name}: 'turnsPerPhase' debe ser al menos 1 (03_Balance §3: 20); vale {_turnsPerPhase}.");
+            if (_phaseCount < 1)
+                throw new InvalidOperationException($"{name}: 'phaseCount' debe ser al menos 1 (03_Balance §3: 3); vale {_phaseCount}.");
+
+            var rules = new List<CalendarEventRules>();
+            foreach (CalendarEventDefinition definition in events)
+            {
+                if (definition == null)
+                    throw new InvalidOperationException($"{name}: hay un hito del calendario sin asignar.");
+                rules.Add(definition.ToRules());
+            }
+            return new CalendarRules(_turnsPerPhase, _phaseCount, rules);
+        }
 
         private void RequirePercent(int percent, string field)
         {

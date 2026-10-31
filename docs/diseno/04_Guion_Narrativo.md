@@ -112,6 +112,11 @@ Texto: *"Tropas regulares llegadas de Lima han entrado en el Cusco. Las manda {e
 Regla: el nombre solo se muestra si se verifica (**[B]**, `DA-10`); si no, la segunda opción.
 Efecto: aparecen Avilés y su tropa en la zona de ciudad (*Comandante del ejército realista*, `03_Balance` §5 y §10.4). Ficha 6.
 
+### E-06 — Último turno (fin del calendario, inicio del turno 3·L)
+*«Es el último turno del calendario. Si el Cusco no se toma en este turno, el cerco termina.»*
+Solo aviso; el final lo decide el chequeo de final de este turno (01 §16).
+Sin datos históricos nuevos (decisión 29-10).
+
 ## 5. Briefings por fase (voz principal: Micaela Bastidas)
 
 > 🔶 `DA-56`: los objetivos v2 por fase están en propuesta en `02_LDD`. Las claves B-01…B-08 se conservan; sus disparos ("objetivo N completado") se reasignan cuando se cierre.

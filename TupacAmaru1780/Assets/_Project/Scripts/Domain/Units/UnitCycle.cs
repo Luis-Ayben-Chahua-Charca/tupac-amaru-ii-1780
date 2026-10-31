@@ -10,6 +10,18 @@ namespace TupacAmaru.Domain.Units
     public static class UnitCycle
     {
         /// <summary>
+        /// Cuántas unidades de <paramref name="side"/> aún no tienen órdenes este turno: el mismo criterio de <c>Tab</c>. Es lo que avisa
+        /// «Terminar turno» (TC-TURN-03).
+        /// </summary>
+        public static int CountWithoutOrders(IReadOnlyList<Unit> units, Faction side)
+        {
+            int count = 0;
+            for (int i = 0; i < units.Count; i++)
+                if (units[i].Side == side && !units[i].HasOrders) count++;
+            return count;
+        }
+
+        /// <summary>
         /// La siguiente unidad de <paramref name="side"/> sin órdenes después de <paramref name="current"/> (o desde el
         /// principio si es <c>null</c> o ya no está). Si solo queda la propia unidad actual, la devuelve; si no queda
         /// ninguna, <c>null</c>.

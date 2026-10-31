@@ -53,8 +53,18 @@ namespace TupacAmaru.Core.Vision
         /// <summary>Rehace la visión de un bando desde las casillas actuales (paso 1h del turno, US-08) y la anuncia.</summary>
         public void Recalculate(Faction side, int turn)
         {
+            VisibilityChanged changed = Rebuild(side, turn);
+            if (changed != null) _bus.Publish(changed);
+        }
+
+        /// <summary>
+        /// Igual que <see cref="Recalculate"/>, pero devuelve el hecho en vez de publicarlo (<c>null</c> si nada cambió). Lo usa el paso 1h
+        /// (<c>VisionRefreshHandler</c>), cuyos hechos publica <c>TurnRunner</c> en orden, junto con los del resto del paso.
+        /// </summary>
+        public VisibilityChanged Rebuild(Faction side, int turn)
+        {
             _vision.Recalculate(side, _changed);
-            Publish(turn, TurnCause, side);
+            return _changed.Count == 0 ? null : new VisibilityChanged(turn, TurnCause, side, _changed.ToArray());
         }
 
         public void Dispose()

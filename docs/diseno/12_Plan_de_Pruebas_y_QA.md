@@ -136,7 +136,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-TURN-03 | "Terminar turno" con unidades sin órdenes | Aviso; se puede confirmar igual | P1 | S2 |
 | TC-TURN-04 | Calendario con L = 20 | Hitos en T0, T20, T40, T50, T60; último turno 60 | P0 | S2 |
 | TC-TURN-05 | Calendario con L = 15 | Hitos en T0, T15, T30, T37 (2,5 × 15 redondeado hacia abajo), T45; último turno 45 | P0 | S2 |
-| TC-TURN-06 | Avisos de las cartas (L = 20) | Aviso en T16 y T18; ninguno en otro turno | P0 | S2 |
+| TC-TURN-06 | Avisos de las cartas (L = 20) | Aviso en T16 y T18; ninguno en otro turno; con L = 15, en T12 y T13 | P0 | S2 |
 | TC-TURN-07 | Hito ya disparado; repetir el paso 1a del mismo turno o saltar turnos en depuración | No se vuelve a disparar (exactamente una vez) | P0 | S2 |
 | TC-TURN-08 | Cada paso publica sus eventos en el `EventBus` (**se cierra en US-08**; la mecánica del bus es TC-BUS-01…03) | `TurnStarted`, `StepChanged`, `MilestoneFired`… en orden y con causa | P1 | S2 |
 | TC-BUS-01 | `EventBus`: publicar un evento con 0, 1 y 2 suscriptores del mismo tipo y de otro tipo | Lo reciben solo los suscritos a ese tipo, en el orden en que se suscribieron; con 0 no falla | P0 | S2 |

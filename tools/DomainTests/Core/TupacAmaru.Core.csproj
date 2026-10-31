@@ -1,5 +1,5 @@
 <!--
-  Compila la parte de CORE que es C# puro (Application/Events, Application/Selection, Application/Commands y Application/Vision) fuera de Unity.
+  Compila la parte de CORE que es C# puro (Application/Events, Application/Selection, Application/Commands, Application/Vision y Application/Turns) fuera de Unity.
   El resto de Core (managers que usan UnityEngine) solo compila en Unity.
   netstandard2.1 = la misma superficie de API que Unity 6. No se mueven archivos: se enlazan.
 -->
@@ -18,6 +18,7 @@
     <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Application/Selection/**/*.cs" />
     <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Application/Commands/**/*.cs" />
     <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Application/Vision/**/*.cs" />
+    <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Application/Turns/**/*.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Domain/TupacAmaru.Domain.csproj" />
