@@ -304,6 +304,7 @@ Fuente de autor de los textos que el catálogo `TextCatalog` (ScriptableObject e
 - **Subclaves `base.variante`:** un hito o aviso con varios textos usa la clave base más una variante: `E-00.carta`, `E-01.preparado`, `E-01.noPreparado`, `E-03.rumor`… El asset guarda **solo la clave base** (`E-00`, `E-01`…); quien muestra el texto elige la variante.
 - **Parámetros:** entre llaves y en ASCII, sin tildes: `{lider}`, `{pueblo}`, `{n}`, `{comandante}`. Una clave faltante se muestra como `⟦clave⟧`, también en la build (decisión 31-10): la prueba de claves impide que llegue a la demo.
 - **Entidades del mismo tipo:** si un texto nombra dos o más entidades del mismo tipo, los parámetros se numeran (`{pueblo1}`, `{pueblo2}`). Si el texto repite la misma entidad, se usa el nombre sin número.
+- **Plural:** si un texto con `{n}` cambia con `n` = 1, se añade la variante `.one`; el código la elige cuando `n` = 1.
 
 ### 12.2 Nombres de recursos (`res.*`)
 
@@ -386,3 +387,67 @@ Valores de los parámetros: `{accion}` recibe el texto ya resuelto de `action.*`
 |---|---|
 | `ui.options.showHints` | *"Mostrar ayudas"* |
 | `ui.options.resetHints` | *"Volver a mostrar ayudas"* |
+
+### 12.10 Turno y calendario (US-11)
+
+| Clave | Texto | Parámetros |
+|---|---|---|
+| `ui.hud.turn` | *"Turno {n} / {total}"* | `n`, `total` |
+| `ui.hud.turnTooltip` | *"Fase {f}: {fase} · {fecha}"* | `f`, `fase`, `fecha` |
+| `ui.phase.1` | *"Reunir"* | — |
+| `ui.phase.1.date` | *"Diciembre de 1780"* | — |
+| `ui.phase.2` | *"Subir el valle"* | — |
+| `ui.phase.2.date` | *"Fines de 1780"* | — |
+| `ui.phase.3` | *"El cerco"* | — |
+| `ui.phase.3.date` | *"Enero de 1781"* | — |
+| `ui.calendar.detail` | *"Fase {f} · T {n}/{total}"* | `f`, `n`, `total` |
+| `ui.calendar.nextMilestone` | *"Próximo hito: T{turno} (faltan {n})"* | `turno`, `n` |
+| `ui.calendar.nextMilestone.one` | *"Próximo hito: T{turno} (falta 1)"* | `turno` |
+| `ui.calendar.noMilestone` | *"No quedan hitos"* | — |
+
+### 12.11 Recursos de la reserva (`resource.*`)
+
+| Clave | Texto |
+|---|---|
+| `resource.comida` | *"Comida"* |
+| `resource.comida.short` | *"Com"* |
+| `resource.madera` | *"Madera"* |
+| `resource.madera.short` | *"Mad"* |
+| `resource.metal` | *"Metal"* |
+| `resource.metal.short` | *"Met"* |
+| `resource.polvora` | *"Pólvora"* |
+| `resource.polvora.short` | *"Pól"* |
+| `resource.textiles` | *"Textiles"* |
+| `resource.textiles.short` | *"Tex"* |
+
+La barra muestra `.short` y el tooltip muestra el nombre completo. Las claves son `resource.<id>`, con el id del futuro `ResourceDefinition`; no se usa `ui.hud.resource.*` ni `res.*` (que son los recursos de casilla, §12.2).
+
+### 12.12 Estadísticas, bando y HUD
+
+| Clave | Texto |
+|---|---|
+| `ui.stat.hp` | *"PV"* |
+| `ui.stat.attack` | *"Ataque"* |
+| `ui.stat.defense` | *"Defensa"* |
+| `ui.stat.movement` | *"Movimiento"* |
+| `ui.stat.range` | *"Alcance"* |
+| `ui.stat.vision` | *"Visión"* |
+| `ui.faction.rebel` | *"Ejército rebelde"* |
+| `ui.faction.realist` | *"Fuerzas realistas"* |
+| `ui.hud.noSelection` | *"Selecciona una unidad"* |
+| `ui.hud.messages` | *"Mensajes"* |
+| `ui.hud.noMessages` | *"Sin mensajes por ahora."* |
+
+### 12.13 Nombres de unidad (`unit.*`)
+
+| Clave | Texto |
+|---|---|
+| `unit.comunero` | *"Comunero"* |
+| `unit.comunero.f` | *"Comunera"* |
+| `unit.auxiliar_lanza` | *"Auxiliar indígena (lanza)"* |
+| `unit.dragon` | *"Dragón"* |
+| `unit.milicia` | *"Milicia"* |
+| `unit.soldado_linea` | *"Soldado de línea"* |
+| `unit.vigia` | *"Vigía"* |
+
+`unit.<id>` se forma con el `_id` del `UnitDefinition`; cada unidad nueva necesita su fila. `unit.comunero.f` se usa cuando el `UnitVisualSet` de la unidad es de comunera; si no hay variante, se usa la clave base. `auxiliar_lanza` no lleva «de Chinchero»: `06` marca el origen como [B]; cuando se verifique, el curacazgo llegará por datos con la habilidad de Pumacahua (`05` §9).

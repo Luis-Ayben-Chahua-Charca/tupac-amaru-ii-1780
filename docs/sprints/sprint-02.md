@@ -68,7 +68,8 @@ Ver `AGENTS.md`, `docs/agentes/CODING_AGENT.md` y `docs/agentes/PROMPTS.md`. Una
 |---|---|---|
 | 🟢 Casi completo | US-01 (dominio), US-03, US-06 (dominio: `HexLine`, `VisibilityMap` por bando), US-07, US-08 (dominio: `TurnPipeline`, `Calendar`), US-30 (dominio: `GetAvailableActions`, `DefaultActionResolver`) | Revisar el PR; abrir Unity para generar `.meta`; Test Runner |
 | 🟡 Solo el script | US-04 (definiciones SO), US-12 (`EditorWindow` y `MapValidator`), `HexLayout` de US-02 | Crear los `.asset`, conectar en escena/prefab, probar el editor |
-| 🔴 Humano | US-02 (escena), US-05, US-11, vista provisional (agente de código, #28) → vista final ART-UI22 (🔴 humano), T-01 (sensación de cámara), D-04 (pintar el mapa), D-02, toda la pista de arte, D-01 | — |
+| 🟢🔴 Mixto | US-11 (🟢 agente de código: `MessageLog`, estado del HUD y vista provisional · 🔴 humano y Design Master: escena y vista final) | Conectar la escena; vista final (`ART-UI*`) |
+| 🔴 Humano | US-02 (escena), US-05, vista provisional (agente de código, #28) → vista final ART-UI22 (🔴 humano), T-01 (sensación de cámara), D-04 (pintar el mapa), D-02, toda la pista de arte, D-01 | — |
 
 ## Orden sugerido (dependencias)
 
@@ -112,6 +113,7 @@ Arte (en paralelo)
 | #22 · Idle y walk humanos (ANI-H01/H02) | ✅ entregado el 25 oct | **Entregado 11 días después de finalizado el Sprint 2** (fin: 14 oct). **Horas reales: 3 h (estimado: 3,5 h)**. Clips de Mixamo sin piel sobre el rig de 22 huesos (`idle` 8,3 s, `idle_b` 9,9 s, `walk` In Place de 1,03 s), Humanoid con avatar propio, `AC_Humano` (Speed, IdleVariant) y prueba en Sandbox. Decisiones del 25-10: `walkSpeed` de referencia 1,6 m/s, `unitVisualScale` provisional 0,5 (se confirma en ART-B15) y `Animator.speed` con tope de 2,0. El Animator en el prefab del comunero queda para US-04/05 (TC-3D-10) |
 | A1 · Pipeline de arte validado | 🟨 parcial | Cerrados: paleta, material, kit de terreno, luz/cámara (ART-P02), placeholders (A-00), malla base (ART-U00) y comunero (ART-U01) y animaciones idle y walk (ANI-H01/H02). Pendiente: el Animator en el prefab del comunero (US-04/05, TC-3D-10) y confirmar la escala en ART-B15. **Decisión del equipo (15-10): no se aplican recortes; se continúa con el plan.** |
 | #28 · Panel de órdenes y clic derecho (US-30) | 🟨 en curso | Decisiones del Planificador del 31-10: se entrega el marco completo (`ActionCatalog`, `ActionContext`, `DefaultActionResolver`) con solo `MoveAction` registrada; las otras 11 casillas quedan vacías en su posición fija y cada acción entra con el Issue de su historia (`11` §6.22). **TC-CMD-05 y TC-CMD-06** pasan a los Issues de combate e interacción. En **TC-CMD-02** se implementa solo el movimiento 0; la parte *Ocupada/Retirada* (I6) pasa al Issue que introduzca ese estado. No es un recorte: así estaba previsto |
+| #11 · HUD (US-11) | 🟨 en curso | Decisiones del Planificador del 31-10: entran Z1 (turno y fase, con «—» en los recursos), Z4 (estadísticas de la unidad) y Z5a (`MessageLog`); Z5b ya existe. Quedan fuera: el **tooltip de casilla** (`13` §5), que va con **US-22 (#33)**; la ración, la fila de estados, el retrato y el equipamiento de Z4 (S3); los objetivos de Z2 (`DA-56`); y el botón Menú (US-32). No es un recorte: así estaba previsto |
 
 > **Convención de observaciones:** cuando un Issue se entrega después de terminado su sprint, se anota en esta tabla como *"#N entregado X día(s) después de finalizado el Sprint M"*. Sirve para recalibrar las horas en la siguiente review.
 

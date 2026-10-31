@@ -284,6 +284,7 @@ visibleUnits(bando) = { u enemiga | tile(u) Visible para bando ∧ (¬oculta(u) 
 ### 6.2 Calendario (DA-01, DA-04 cerradas)
 - `Calendar(turnsPerPhase L, phases = 3)`: `EndTurn = 3·L` (60 con L = 20; 45 con L = 15). La partida empieza en **T1**; el hito T0 se muestra en la preparación de la partida, antes del paso 1a del T1.
 - Cada `CalendarEventDefinition` declara `phaseFraction`; turno = `floor(phaseFraction × L)`, siempre `floor` (`03` §3). Avisos: `warningFractions` (fracciones de fase), decisión 29-10.
+- **Fase de un turno (decisión 31-10):** `fase(t) = min(t ÷ L, fases − 1) + 1`, con división entera; vive en el Dominio (`Calendar.PhaseOf`). Con L = 20: T0–T19 → 1, T20–T39 → 2, T40–T60 → 3 (T60 queda en la fase 3).
 
 | Hito | Fracción | L = 20 | L = 15 | Efecto (valores en `03_Balance` §3) |
 |---|---:|---:|---:|---|
@@ -527,6 +528,12 @@ IReadOnlyList<AvailableAction> ActionCatalog.GetAvailableActions(Unit unit, Acti
 - **`DefaultActionResolver.Resolve(unit, target, context)`** (clic derecho) solo mira lo que el bando **ve**: casilla libre (o con enemigo no visto) → `Move` · enemigo visible → `Attack` si está en rango; si no, `MoveAndAttack` si alcanza el movimiento (con previsualización); si no, nada con razón · edificio propio → `Interact` (su habilidad) · caballo suelto ensillado → `Mount`. `Esc` cancela.
 - **IA:** `RealistAI` genera candidatos con `GetAvailableActions` y los filtra por `VisibleUnits(Realist)`; nunca crea un `ICommand` que el validador rechazaría.
 - **`MoveCommand` y `CommandValidator` mínimos desde US-05; `CommandLog` después** (decisión 25-10): el movimiento pasa por la misma validación que usarán el panel (US-30) y la IA; el `CommandLog` queda para el Issue de determinismo (I15).
+
+### 6.23 Mensajes narrativos y estado del HUD (US-11)
+- `MessageLog` (`Core.Messages`) escucha `MilestoneFired` en el `EventBus` y guarda `NarrativeMessage {Turn, TextKey, Args, Kind}`, del más reciente al más antiguo, con el número de no leídos. **Sin tope en el MVP** (decisión 31-10). Es estado de la interfaz, no de `GameState`.
+- `Kind`: `Warning` (aviso previo, `IsWarning`), `Milestone` (hito) e `Info` (futuros: `UnitRetired`…).
+- Un hito lleva su **clave base** (`E-00`). Un hito con variantes o parámetros se ve como `⟦clave⟧` o con el parámetro literal hasta que su historia aporte la variante y los valores. **De E-00 solo se muestra la clave base:** `E-00.carta` no entra en Z5a (dato [B], `DA-10`).
+- `HudState` (`Core.Hud`): turno, fase, próximo hito y unidad seleccionada, actualizado por `TurnStarted`, `SelectionState.Changed` y `UnitMoved`; la vista no calcula nada por fotograma. Las 5 etiquetas de recursos de Z1 llevan «—» en lugar de la cifra hasta que exista la economía (S3).
 
 ## 7. Estructura de carpetas
 
