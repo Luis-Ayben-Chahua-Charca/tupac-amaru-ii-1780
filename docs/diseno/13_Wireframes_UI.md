@@ -325,7 +325,7 @@ El Planificador revisó los wireframes el 22-10. Estas decisiones **ya están tr
 | 10 | Minimapa | **No entra ahora**: P2 en S5 solo si M4 (22 nov) llega a tiempo; si no, backlog. El espacio queda libre o para los objetivos |
 | 11 | Turno realista | **No dibujar** animaciones de unidades que el jugador no ve: **sí** (TC-3D-04, regla en US-20). Velocidades separadas de movimiento y combate: **no** (una sola opción), al backlog |
 | 12 | UI | **uGUI + TextMeshPro** confirmado; **DA-17 cerrada** |
-| 13 | Textos | Fuente: tabla «clave `ui.*` → texto» en una sección nueva de `04_Guion` (§12 *Textos de interfaz*), que redacta el equipo (vocabulario de `05` §9) y revisa el Planificador. El formato en ejecución (JSON o CSV) lo fija el Issue de código que primero la use (US-11 o US-22). **El agente de código nunca redacta textos** |
+| 13 | Textos | Fuente: tabla «clave `ui.*` → texto» en una sección nueva de `04_Guion` (§12 *Textos de interfaz*), que redacta el equipo (vocabulario de `05` §9) y revisa el Planificador. Formato en ejecución: `TextCatalog` (SO), fijado el 31-10. Generarlo automáticamente desde `04_Guion` queda para después del curso. **El agente de código nunca redacta textos** |
 
 **Backlog post-curso** (`10` §11): *Patrullar* del jugador · pantalla de reasignación de atajos · minimapa (si no entra en S5) · velocidades separadas de movimiento y de combate.
 
