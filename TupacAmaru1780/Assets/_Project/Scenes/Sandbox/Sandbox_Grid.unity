@@ -744,6 +744,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 57764c3ac0a927d4cbfb309774e1a726, type: 2}
   _endTurnController: {fileID: 2105689399}
   _endTurnView: {fileID: 719244217}
+  _textCatalog: {fileID: 11400000, guid: 0fb0983dffcbd434e8e66eddc093eca0, type: 2}
 --- !u!4 &1991994754
 Transform:
   m_ObjectHideFlags: 0

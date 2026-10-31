@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82aac6da86b23aa4791e198a85b84ba2, type: 3}
+  m_Name: TextCatalog
+  m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Narrative.TextCatalog
+  _entries:
+  - _key: res.maiz
+    _text: "Ma\xEDz"
+  - _key: res.papa
+    _text: Papa
+  - _key: res.quinua
+    _text: Quinua
+  - _key: res.trigo
+    _text: Trigo
+  - _key: res.ovejas
+    _text: Ovejas
+  - _key: res.vacas
+    _text: Vacas
+  - _key: res.llamas_alpacas
+    _text: Llamas y alpacas
+  - _key: res.vizcachas
+    _text: Vizcachas
+  - _key: res.frutales
+    _text: "Frutales (capul\xED y molle)"
+  - _key: place.cusco
+    _text: Cusco
+  - _key: place.tungasuca
+    _text: Tungasuca
+  - _key: move.outsideMap
+    _text: Fuera del mapa.
+  - _key: move.sameTile
+    _text: "La unidad ya est\xE1 aqu\xED."
+  - _key: move.noMovementLeft
+    _text: Esta unidad ya no puede moverse este turno.
+  - _key: move.impassable
+    _text: No se puede cruzar este terreno.
+  - _key: move.occupied
+    _text: Otra unidad ocupa esta casilla.
+  - _key: move.noPath
+    _text: "No hay camino hasta all\xED."
+  - _key: move.outOfRange
+    _text: Demasiado lejos para este turno.
+  - _key: command.unknownUnit
+    _text: "Esa unidad ya no est\xE1 disponible."
+  - _key: commander.aviles
+    _text: "el coronel Gabriel de Avil\xE9s"
+  - _key: commander.reinforcements
+    _text: el comandante de los refuerzos
+  - _key: E-00
+    _text: "T\xFApac Amaru env\xEDa a un comunero al Cusco con una carta para el cabildo: pide la rendici\xF3n de la ciudad."
+  - _key: E-00.carta
+    _text: 'Al cabildo de la ciudad del Cusco: por medio de este mensajero les pido que entreguen la ciudad. Espero su respuesta.'
+  - _key: E-00.fin
+    _text: No hay respuesta.
+  - _key: E-01.preparado
+    _text: "Me dicen que ya sabes d\xF3nde se mueven los realistas. Bien. Pero no te demores: la tropa no tiene mantenimiento para mucho tiempo y los pueblos esperan. Sigue hacia el Cusco."
+  - _key: E-01.noPreparado
+    _text: "Han pasado los d\xEDas y no sabemos d\xF3nde est\xE1n los realistas. La tropa no tiene mantenimiento y comienza a volver a sus pueblos. Esa es la verdad, y no puedo callarla."
+  - _key: E-01a
+    _text: 'Llegan rumores de las chacras: hay quienes hablan de volver.'
+  - _key: E-01b
+    _text: Ya son varios los que hablan de volver a sus pueblos. En Tungasuca esperan noticias tuyas.
+  - _key: E-03
+    _text: Muchos llevan semanas lejos de sus chacras. Las unidades de {pueblo1} y {pueblo2} regresan a sus pueblos.
+  - _key: E-03.rumor
+    _text: "Dicen que llegan tropas desde Lima. No se sabe cu\xE1ntas ni cu\xE1ndo."
+  - _key: E-05
+    _text: Tropas regulares llegadas de Lima han entrado en el Cusco. Las manda {comandante}.
+  - _key: E-06
+    _text: "Es el \xFAltimo turno del calendario. Si el Cusco no se toma en este turno, el cerco termina."
+  - _key: tooltip.hide.noRations
+    _text: "Sin v\xEDveres no puede ocultarse. Vuelve al Dep\xF3sito o busca a un arriero."
+  - _key: tooltip.forest
+    _text: "Bosque: +{n} defensa y madera. Oculta a las unidades que est\xE1n dentro."
+  - _key: placement.tileOccupied
+    _text: "Aqu\xED ya hay un edificio o una obra."
+  - _key: placement.impassableTerrain
+    _text: No se puede construir sobre el agua.
+  - _key: placement.reliefForbidsBuilding
+    _text: "En la monta\xF1a no se construye: es demasiado empinada."
+  - _key: placement.terrainNotAllowed
+    _text: Este edificio no se puede levantar en este tipo de terreno.
+  - _key: placement.reliefNotAllowed
+    _text: "Este edificio necesita un terreno m\xE1s llano."
+  - _key: placement.missingResource
+    _text: "Falta lo que este edificio necesita en la casilla: ma\xEDz para la chacra, un reba\xF1o para el corral."
+  - _key: E-01.efecto
+    _text: "Las unidades fuera de la ciudad suman abandono. {pueblo1} y {pueblo2} enviar\xE1n menos gente."

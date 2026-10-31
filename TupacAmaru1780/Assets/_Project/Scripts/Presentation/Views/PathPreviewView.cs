@@ -1,6 +1,7 @@
 using System;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Pathfinding;
+using TupacAmaru.Domain.Text;
 using TupacAmaru.Presentation.Config;
 using UnityEngine;
 
@@ -11,13 +12,14 @@ namespace TupacAmaru.Presentation.Views
     /// el destino, o en rojo la razón del rechazo. Muestra exactamente el <see cref="MovePlan"/> que luego se ejecuta
     /// (TC-MOV-09): no calcula nada. Solo lee datos. La etiqueta es IMGUI provisional hasta la UI de 13_Wireframes §5 y usa
     /// los textos de 13 §6: el chip <c>Costo &lt;n&gt; / Mov &lt;n&gt;</c> y el mensaje «Elige el objetivo · Esc cancela». Los
-    /// textos de rechazo (<c>move.*</c>) todavía no tienen texto en 04_Guion §12, así que se muestra la clave (TODO).
+    /// textos de rechazo (<c>move.*</c>) salen del catálogo (#138; 04_Guion §12.5); sin catálogo, o si falta la clave, se ve <c>⟦clave⟧</c>.
     /// </summary>
     public sealed class PathPreviewView : MonoBehaviour
     {
         private MapView _map;
         private UnitVisualSettings _settings;
         private Camera _camera;
+        private ITextProvider _texts;
         private LineRenderer _line;
         private GUIStyle _style;
         private Vector3 _labelAnchor;
@@ -27,11 +29,13 @@ namespace TupacAmaru.Presentation.Views
 
         public bool IsShowing { get; private set; }
 
-        public void Configure(MapView map, UnitVisualSettings settings, Camera camera)
+        /// <param name="texts">Catálogo de textos de las razones de rechazo; <c>null</c> = se ve <c>⟦clave⟧</c>.</param>
+        public void Configure(MapView map, UnitVisualSettings settings, Camera camera, ITextProvider texts = null)
         {
             _map = map != null ? map : throw new ArgumentNullException(nameof(map));
             _settings = settings != null ? settings : throw new ArgumentNullException(nameof(settings));
             _camera = camera != null ? camera : throw new ArgumentNullException(nameof(camera));
+            _texts = texts;
             EnsureLine();
             Hide();
         }
@@ -62,7 +66,7 @@ namespace TupacAmaru.Presentation.Views
         {
             _line.enabled = false;
             _labelAnchor = _map.GetSurfacePoint(target);
-            _label = reasonKey; // TODO: texto de 04_Guion §12 cuando exista para move.*
+            _label = _texts != null ? _texts.Resolve(reasonKey) : TextTemplate.Missing(reasonKey);
             _rejected = true;
             IsShowing = true;
         }
