@@ -10,6 +10,7 @@ using TupacAmaru.Data.Items;
 using TupacAmaru.Data.Map;
 using TupacAmaru.Data.Narrative;
 using TupacAmaru.Data.Units;
+using TupacAmaru.Domain.Actions;
 using TupacAmaru.Domain.Commands;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
@@ -73,6 +74,11 @@ namespace TupacAmaru.Presentation.Sandbox
         [SerializeField] private PathPreviewView _pathPreview;
         [SerializeField] private MoveController _moveController;
         [SerializeField] private HexPointerInput _pointerInput;
+
+        [Header("Panel de órdenes y clic derecho (US-30); opcionales: sin ellos no hay panel, clic derecho ni tecla 1")]
+        [SerializeField] private CommandPanelController _commandPanel;
+        [SerializeField] private CommandPanelView _commandPanelView;
+        [SerializeField] private ContextClickController _contextClick;
 
         [Header("Niebla (US-06); opcionales: sin ellas todo se ve")]
         [SerializeField] private FogVisualSettings _fogSettings;
@@ -166,9 +172,28 @@ namespace TupacAmaru.Presentation.Sandbox
             if (_textCatalog == null) Debug.LogWarning("SelectionSandbox: falta el TextCatalog; los rechazos de movimiento se ven como ⟦clave⟧.", this);
             _pathPreview.Configure(_mapView, _visualSettings, view, _textCatalog);
             _pointerInput.UseUnitPicking(_unitViews);
-            _moveController.Configure(_roster, _selection, _playerSide, planner, runner, () => _turnRunner != null ? _turnRunner.Turn : 0);
+            _moveController.Configure(_roster, _selection, _playerSide, planner, runner, () => _turnRunner != null ? _turnRunner.Turn : 0, _textCatalog);
+            WireCommands(planner, runner, vision);
             WireTurn(bus);
             _movementWired = true;
+        }
+
+        // Panel de órdenes y clic derecho (US-30): el catálogo con solo «Mover» y el contexto con las mismas piezas que la validación.
+        private void WireCommands(MovePlanner planner, CommandRunner runner, IVisibilityQuery vision)
+        {
+            if (_commandPanel == null || _commandPanelView == null || _contextClick == null)
+            {
+                Debug.LogWarning("SelectionSandbox: faltan CommandPanelController, CommandPanelView o ContextClickController; "
+                                 + "no hay panel de órdenes, clic derecho ni tecla 1.", this);
+                return;
+            }
+
+            var catalog = ActionCatalog.Default();
+            var context = new ActionContext(_roster, _mapView.Map.Grid, planner, vision);
+            _commandPanel.Configure(_roster, _selection, _playerSide, catalog, context, _moveController, _textCatalog);
+            _commandPanelView.Configure(_commandPanel);
+            _contextClick.Configure(_roster, _selection, _playerSide, new DefaultActionResolver(catalog), context, runner, _controller,
+                () => _turnRunner != null ? _turnRunner.Turn : 0, _textCatalog);
         }
 
         private void OnDestroy() => _visionSystem?.Dispose();

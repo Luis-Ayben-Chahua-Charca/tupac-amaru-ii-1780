@@ -171,7 +171,7 @@ Acotación: contador de turnos restantes. *(Sin vía de negociación: `DA-03` ce
 
 ## 6. Tutoriales y notificaciones
 
-Una sola vez por partida, desactivables. Voz: narrador. **[D]**
+Cada ayuda se muestra hasta que el jugador la aprende (`HintTracker`; umbral por ayuda en `HintSettings`). Se guarda como preferencia del jugador, no en la partida. Se desactivan con «Mostrar ayudas» y se reinician con «Volver a mostrar ayudas» (Opciones). Voz: narrador. **[D]**
 
 | Clave | Disparo | Texto |
 |---|---|---|
@@ -367,3 +367,22 @@ El texto de E-05 usa `{comandante}`. El código elige la clave según la condici
 | `E-01.efecto` | *"Las unidades fuera de la ciudad suman abandono. {pueblo1} y {pueblo2} enviarán menos gente."* | `{pueblo1}`, `{pueblo2}` |
 
 Cuándo se muestra lo decide E-01 (§4); el catálogo solo guarda el texto.
+
+### 12.8 Panel de órdenes (US-30)
+
+| Clave | Texto | Parámetros |
+|---|---|---|
+| `action.move` | *"Mover"* | — |
+| `ui.action.tooltip` | *"{accion} · {atajo} · {razon}"* | `accion`, `atajo`, `razon` |
+| `ui.action.tooltipEnabled` | *"{accion} · {atajo}"* | `accion`, `atajo` |
+| `ui.order.pickTarget` | *"Elige el objetivo · Esc cancela"* | — |
+| `ui.order.confirmTarget` | *"Clic derecho otra vez para confirmar · Esc cancela"* | — |
+
+Valores de los parámetros: `{accion}` recibe el texto ya resuelto de `action.*`; `{razon}` recibe el texto ya resuelto de la razón (`move.*`, etc.); `{atajo}` es la tecla tal como se muestra y **no** es un texto del catálogo. Hay dos tooltips porque una acción habilitada no tiene razón: con dos claves no queda un «·» colgando al final. `ui.order.pickTarget` dice «objetivo» y no «destino» para que sirva también para Atacar y las acciones con objetivo. `ui.order.confirmTarget` es la pista del clic derecho: se muestra en el mismo lugar que `ui.order.pickTarget` y lo reemplaza mientras hay una previsualización activa.
+
+### 12.9 Opciones (ayudas)
+
+| Clave | Texto |
+|---|---|
+| `ui.options.showHints` | *"Mostrar ayudas"* |
+| `ui.options.resetHints` | *"Volver a mostrar ayudas"* |

@@ -1,4 +1,5 @@
 using System;
+using TupacAmaru.Domain.Actions;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Pathfinding;
 using TupacAmaru.Domain.Units;
@@ -6,9 +7,10 @@ using TupacAmaru.Domain.Units;
 namespace TupacAmaru.Domain.Commands
 {
     /// <summary>
-    /// Valida una orden con las mismas reglas que usan el panel y la IA (11_TDD §6.22): para un movimiento, el mismo
-    /// <see cref="MovePlanner"/> que la previsualización, así lo que se muestra es lo que se acepta y se rechaza con la misma
-    /// razón (TC-CMD-09). Mínimo de US-05: solo conoce <see cref="MoveCommand"/>.
+    /// Valida una orden con las mismas reglas que usan el panel y la IA (11_TDD §6.22): para un movimiento, la misma comprobación
+    /// que <see cref="MoveAction"/> (<see cref="MoveAction.Check"/>, sobre el mismo <see cref="MovePlanner"/> que la previsualización),
+    /// así lo que se muestra es lo que se acepta y se rechaza con la misma razón (TC-CMD-09). Mínimo de US-05: solo conoce
+    /// <see cref="MoveCommand"/>.
     /// </summary>
     public sealed class CommandValidator
     {
@@ -37,8 +39,7 @@ namespace TupacAmaru.Domain.Commands
             plan = null;
             if (!_roster.TryGet(command.Unit, out Unit unit)) return ValidationResult.Fail(UnknownUnit);
 
-            plan = _planner.Plan(unit, command.Destination);
-            return plan.IsValid ? ValidationResult.Ok : ValidationResult.Fail(plan.ReasonKey);
+            return MoveAction.Check(unit, command.Destination, _planner, out plan);
         }
     }
 }

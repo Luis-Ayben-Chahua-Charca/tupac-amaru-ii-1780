@@ -184,8 +184,9 @@ Menú principal ─► Nota de los autores ─► [Cinemática de prólogo 🟡]
 | **Activo** (esperando objetivo) | Borde resaltado y forma distinta (no solo color) | Un segundo clic, o `Esc`, lo cancela |
 
 - **Tooltip** [D]: nombre de la orden · atajo · razón de la deshabilitación (clave del `ValidationResult`).
+  Claves `ui.action.tooltip` y `ui.action.tooltipEnabled` (`04` §12).
 - **Flujo de una orden explícita** (`01` §18.1): botón → mensaje «Elige el objetivo · Esc cancela» → clic izquierdo en la casilla → la ruta, el costo o el combate se **previsualizan** y se confirman con un segundo clic → se ejecuta. `Esc` cancela sin cambiar el estado (TC-CMD-08).
-- **Clic derecho = acción por defecto** (`01` §18.7): casilla libre → mover; enemigo visible → atacar; edificio propio → su habilidad; caballo suelto ensillado → montar. Misma validación que el panel (TC-CMD-04 a 07 y 09).
+- **Clic derecho = acción por defecto** (`01` §18.7): casilla libre → mover; enemigo visible → atacar; edificio propio → su habilidad; caballo suelto ensillado → montar. **Clic derecho:** la primera vez previsualiza (ruta, costo o combate) y un segundo clic derecho sobre la misma casilla la ejecuta. Un clic derecho en otra casilla cambia el objetivo; `Esc` o un clic izquierdo lo cancelan. Misma validación que el panel (TC-CMD-04 a 07 y 09).
 - **Previsualización de movimiento:** chip junto al cursor con `Costo <n> / Mov <n>`; la rejilla aparece sola (`G` la fuerza).
 - **Se construye desde** `ActionCatalog.GetAvailableActions(unit, state)` en el orden fijo del catálogo; **no** contiene reglas (`11` §6.22).
 
@@ -270,9 +271,12 @@ Menú principal ─► Nota de los autores ─► [Cinemática de prólogo 🟡]
  [ Nueva partida ]     [ Continuar ]       Volumen   ──●────
  [ Opciones ]          [ Opciones ]        Velocidad del turno realista
  [ Créditos ]          [ Volver al menú ]  ( ) normal  ( ) rápida  ( ) saltar
- [ Salir ]                                 [ Volver ]
+ [ Salir ]                                 [x] Mostrar ayudas
+                                           [ Volver a mostrar ayudas ]
+                                           [ Volver ]
 ```
 - **Opciones — decisión 22-10:** **una sola opción** de velocidad del turno realista (`normal / rápida / saltar`). Las velocidades **separadas** de movimiento y de combate **no entran** (backlog post-curso, `10` §11). **Las animaciones de unidades que el jugador no ve no se dibujan** (TC-3D-04: no se renderizan) y además **no consumen tiempo de espera**; es una regla dentro de US-20. La pantalla de **reasignación de atajos** tampoco entra en el MVP (§6).
+- Decisión 31-10: ayudas desactivables y reiniciables (`04` §6).
 - **Créditos:** equipo, curso, fuentes históricas y recursos de terceros (`09`), con **Mixamo (Adobe)** (`07` §10).
 - **Nota de los autores:** pantalla de texto antes del briefing; la redacta el equipo.
 
