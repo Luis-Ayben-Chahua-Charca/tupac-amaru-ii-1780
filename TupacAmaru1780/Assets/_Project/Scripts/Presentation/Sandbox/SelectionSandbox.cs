@@ -84,6 +84,9 @@ namespace TupacAmaru.Presentation.Sandbox
         [SerializeField] private EndTurnController _endTurnController;
         [SerializeField] private EndTurnView _endTurnView;
 
+        [Header("Textos (#138); opcional: sin catálogo las razones de rechazo se ven como ⟦clave⟧")]
+        [SerializeField] private TextCatalog _textCatalog;
+
         private const string PendingActionId = "prueba";
 
         private UnitRoster _roster;
@@ -160,7 +163,8 @@ namespace TupacAmaru.Presentation.Sandbox
             }
             Camera view = _camera != null ? _camera : Camera.main;
             _selectionRing.Configure(_selection, _unitViews, _visualSettings);
-            _pathPreview.Configure(_mapView, _visualSettings, view);
+            if (_textCatalog == null) Debug.LogWarning("SelectionSandbox: falta el TextCatalog; los rechazos de movimiento se ven como ⟦clave⟧.", this);
+            _pathPreview.Configure(_mapView, _visualSettings, view, _textCatalog);
             _pointerInput.UseUnitPicking(_unitViews);
             _moveController.Configure(_roster, _selection, _playerSide, planner, runner, () => _turnRunner != null ? _turnRunner.Turn : 0);
             WireTurn(bus);
