@@ -367,3 +367,14 @@ El texto de E-05 usa `{comandante}`. El código elige la clave según la condici
 | `E-01.efecto` | *"Las unidades fuera de la ciudad suman abandono. {pueblo1} y {pueblo2} enviarán menos gente."* | `{pueblo1}`, `{pueblo2}` |
 
 Cuándo se muestra lo decide E-01 (§4); el catálogo solo guarda el texto.
+
+### 12.8 Panel de órdenes (US-30)
+
+| Clave | Texto | Parámetros |
+|---|---|---|
+| `action.move` | *"Mover"* | — |
+| `ui.action.tooltip` | *"{accion} · {atajo} · {razon}"* | `accion`, `atajo`, `razon` |
+| `ui.action.tooltipEnabled` | *"{accion} · {atajo}"* | `accion`, `atajo` |
+| `ui.order.pickTarget` | *"Elige el objetivo · Esc cancela"* | — |
+
+Valores de los parámetros: `{accion}` recibe el texto ya resuelto de `action.*`; `{razon}` recibe el texto ya resuelto de la razón (`move.*`, etc.); `{atajo}` es la tecla tal como se muestra y **no** es un texto del catálogo. Hay dos tooltips porque una acción habilitada no tiene razón: con dos claves no queda un «·» colgando al final. `ui.order.pickTarget` dice «objetivo» y no «destino» para que sirva también para Atacar y las acciones con objetivo.

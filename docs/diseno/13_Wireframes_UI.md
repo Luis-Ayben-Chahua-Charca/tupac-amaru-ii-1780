@@ -184,6 +184,7 @@ Menú principal ─► Nota de los autores ─► [Cinemática de prólogo 🟡]
 | **Activo** (esperando objetivo) | Borde resaltado y forma distinta (no solo color) | Un segundo clic, o `Esc`, lo cancela |
 
 - **Tooltip** [D]: nombre de la orden · atajo · razón de la deshabilitación (clave del `ValidationResult`).
+  Claves `ui.action.tooltip` y `ui.action.tooltipEnabled` (`04` §12).
 - **Flujo de una orden explícita** (`01` §18.1): botón → mensaje «Elige el objetivo · Esc cancela» → clic izquierdo en la casilla → la ruta, el costo o el combate se **previsualizan** y se confirman con un segundo clic → se ejecuta. `Esc` cancela sin cambiar el estado (TC-CMD-08).
 - **Clic derecho = acción por defecto** (`01` §18.7): casilla libre → mover; enemigo visible → atacar; edificio propio → su habilidad; caballo suelto ensillado → montar. Misma validación que el panel (TC-CMD-04 a 07 y 09).
 - **Previsualización de movimiento:** chip junto al cursor con `Costo <n> / Mov <n>`; la rejilla aparece sola (`G` la fuerza).

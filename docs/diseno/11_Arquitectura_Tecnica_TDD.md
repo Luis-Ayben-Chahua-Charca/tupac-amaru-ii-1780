@@ -512,18 +512,19 @@ Una sola fuente de reglas para la UI, el clic derecho y la IA (namespace `TupacA
 ```csharp
 public interface IUnitAction {
     UnitActionId Id { get; }                                   // Move, Attack, MoveAndAttack, Hide, Forage, Resupply, Work, Equip, Distribute, Fortify, Mount, Interact, Ability… (Patrol y Construct reservados, sin implementar)
-    ValidationResult CanExecute(Unit unit, GameState state);                    // disponible para la unidad (razón si no)
-    ValidationResult CanTarget(Unit unit, HexCoord target, GameState state);    // válido sobre ese objetivo
+    ValidationResult CanExecute(Unit unit, ActionContext context);                    // disponible para la unidad (razón si no)
+    ValidationResult CanTarget(Unit unit, HexCoord target, ActionContext context);    // válido sobre ese objetivo
     ICommand ToCommand(Unit unit, HexCoord target);                             // lo que se registra en CommandLog
 }
-IReadOnlyList<AvailableAction> ActionCatalog.GetAvailableActions(Unit unit, GameState state);  // (acción, ValidationResult), orden fijo
+IReadOnlyList<AvailableAction> ActionCatalog.GetAvailableActions(Unit unit, ActionContext context);  // (acción, ValidationResult), orden fijo
 ```
+- **`ActionContext` (decisión 31-10):** parámetro mínimo del Dominio con el `UnitRoster`, la grilla, la consulta de visibilidad (`IVisibilityQuery`) y el `MovePlanner`. **Se sustituye por `GameState` cuando exista**; las firmas solo cambian en ese parámetro.
 - `ActionCatalog` recorre las acciones registradas en orden fijo (datos: el equipamiento y el líder agregan acciones con `grantsActions` / `AbilityDefinition`). Una acción deshabilitada viaja con su `ValidationResult` (clave de razón) para el tooltip.
 - `CommandValidator` usa las **mismas** `CanExecute`/`CanTarget`: lo que el panel muestra deshabilitado es rechazado con la misma razón (TC-CMD-09).
 - **`Resupply` (Abastecerse, decisión 22-10):** acción de la unidad que ocupa la **casilla de *Forrajear*** cuando la unidad está a **≤ 1 casilla de un Depósito propio** (`resupplyRange`, `03` §7.1). Llena la carga hasta `rationCapacity` desde la reserva general y reinicia el abandono a 0 (`03` §7.2); **sin costo de movimiento, 1 vez por turno y no termina el turno de la unidad**. La habilidad `Resupply` del Depósito queda como la regla que la habilita.
 - **`Forage` en la ciudad (decisión 22-10):** `CanExecute` falla con la razón `reason_forage_in_city` («En la ciudad se come de la reserva») en terreno Ciudad/pueblo o zona de ciudad (`03` §7.3).
 - **Casillas reservadas:** `Patrol` (Patrullar del jugador, fuera del MVP, `10` §11) y `Construct` (🟡) no se registran en el `ActionCatalog` mientras no existan, y la vista **no dibuja** su casilla.
-- **`DefaultActionResolver.Resolve(unit, target, state)`** (clic derecho) solo mira lo que el bando **ve**: casilla libre (o con enemigo no visto) → `Move` · enemigo visible → `Attack` si está en rango; si no, `MoveAndAttack` si alcanza el movimiento (con previsualización); si no, nada con razón · edificio propio → `Interact` (su habilidad) · caballo suelto ensillado → `Mount`. `Esc` cancela.
+- **`DefaultActionResolver.Resolve(unit, target, context)`** (clic derecho) solo mira lo que el bando **ve**: casilla libre (o con enemigo no visto) → `Move` · enemigo visible → `Attack` si está en rango; si no, `MoveAndAttack` si alcanza el movimiento (con previsualización); si no, nada con razón · edificio propio → `Interact` (su habilidad) · caballo suelto ensillado → `Mount`. `Esc` cancela.
 - **IA:** `RealistAI` genera candidatos con `GetAvailableActions` y los filtra por `VisibleUnits(Realist)`; nunca crea un `ICommand` que el validador rechazaría.
 - **`MoveCommand` y `CommandValidator` mínimos desde US-05; `CommandLog` después** (decisión 25-10): el movimiento pasa por la misma validación que usarán el panel (US-30) y la IA; el `CommandLog` queda para el Issue de determinismo (I15).
 
