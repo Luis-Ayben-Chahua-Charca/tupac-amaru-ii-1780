@@ -188,6 +188,28 @@ namespace TupacAmaru.Tests.EditMode
             Assert.Throws<ArgumentNullException>(() => new TextTable(null));
         }
 
+        // ---------- Clave base y variantes (04 §12.1) ----------
+
+        [Test]
+        public void HasKeyOrVariants_ClaveBaseConVariantes_EsVerdadero()
+        {
+            TextTable table = Table(("E-01.preparado", "a"), ("E-01.noPreparado", "b"), ("E-00", "c"));
+
+            Assert.IsTrue(table.HasKeyOrVariants("E-01"));
+            Assert.IsTrue(table.HasKeyOrVariants("E-00"));
+        }
+
+        [Test]
+        public void HasKeyOrVariants_PrefijoSinPunto_NoEsVariante()
+        {
+            TextTable table = Table(("E-01a", "aviso"), ("E-010", "otro"));
+
+            Assert.IsFalse(table.HasKeyOrVariants("E-01"));
+            Assert.IsFalse(table.HasKeyOrVariants("E-02"));
+            Assert.IsFalse(table.HasKeyOrVariants(""));
+            Assert.IsFalse(table.HasKeyOrVariants(null));
+        }
+
         [Test]
         public void Keys_ListaTodasLasClaves()
         {
