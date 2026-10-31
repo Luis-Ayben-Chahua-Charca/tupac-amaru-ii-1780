@@ -186,7 +186,7 @@ Menú principal ─► Nota de los autores ─► [Cinemática de prólogo 🟡]
 - **Tooltip** [D]: nombre de la orden · atajo · razón de la deshabilitación (clave del `ValidationResult`).
   Claves `ui.action.tooltip` y `ui.action.tooltipEnabled` (`04` §12).
 - **Flujo de una orden explícita** (`01` §18.1): botón → mensaje «Elige el objetivo · Esc cancela» → clic izquierdo en la casilla → la ruta, el costo o el combate se **previsualizan** y se confirman con un segundo clic → se ejecuta. `Esc` cancela sin cambiar el estado (TC-CMD-08).
-- **Clic derecho = acción por defecto** (`01` §18.7): casilla libre → mover; enemigo visible → atacar; edificio propio → su habilidad; caballo suelto ensillado → montar. Misma validación que el panel (TC-CMD-04 a 07 y 09).
+- **Clic derecho = acción por defecto** (`01` §18.7): casilla libre → mover; enemigo visible → atacar; edificio propio → su habilidad; caballo suelto ensillado → montar. **Clic derecho:** la primera vez previsualiza (ruta, costo o combate) y un segundo clic derecho sobre la misma casilla la ejecuta. Un clic derecho en otra casilla cambia el objetivo; `Esc` o un clic izquierdo lo cancelan. Misma validación que el panel (TC-CMD-04 a 07 y 09).
 - **Previsualización de movimiento:** chip junto al cursor con `Costo <n> / Mov <n>`; la rejilla aparece sola (`G` la fuerza).
 - **Se construye desde** `ActionCatalog.GetAvailableActions(unit, state)` en el orden fijo del catálogo; **no** contiene reglas (`11` §6.22).
 

@@ -376,5 +376,6 @@ Cuándo se muestra lo decide E-01 (§4); el catálogo solo guarda el texto.
 | `ui.action.tooltip` | *"{accion} · {atajo} · {razon}"* | `accion`, `atajo`, `razon` |
 | `ui.action.tooltipEnabled` | *"{accion} · {atajo}"* | `accion`, `atajo` |
 | `ui.order.pickTarget` | *"Elige el objetivo · Esc cancela"* | — |
+| `ui.order.confirmTarget` | *"Clic derecho otra vez para confirmar · Esc cancela"* | — |
 
-Valores de los parámetros: `{accion}` recibe el texto ya resuelto de `action.*`; `{razon}` recibe el texto ya resuelto de la razón (`move.*`, etc.); `{atajo}` es la tecla tal como se muestra y **no** es un texto del catálogo. Hay dos tooltips porque una acción habilitada no tiene razón: con dos claves no queda un «·» colgando al final. `ui.order.pickTarget` dice «objetivo» y no «destino» para que sirva también para Atacar y las acciones con objetivo.
+Valores de los parámetros: `{accion}` recibe el texto ya resuelto de `action.*`; `{razon}` recibe el texto ya resuelto de la razón (`move.*`, etc.); `{atajo}` es la tecla tal como se muestra y **no** es un texto del catálogo. Hay dos tooltips porque una acción habilitada no tiene razón: con dos claves no queda un «·» colgando al final. `ui.order.pickTarget` dice «objetivo» y no «destino» para que sirva también para Atacar y las acciones con objetivo. `ui.order.confirmTarget` es la pista del clic derecho: se muestra en el mismo lugar que `ui.order.pickTarget` y lo reemplaza mientras hay una previsualización activa.
