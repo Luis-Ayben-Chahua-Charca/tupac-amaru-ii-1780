@@ -375,5 +375,49 @@ namespace TupacAmaru.Tests.EditMode
         {
             Assert.Throws<ArgumentException>(() => new PlaneBounds(5f, -5f, 0f, 1f));
         }
+        [Test]
+        public void FocusOn_PuntoDentroDeLosLimites_CentraElFoco() // TC-CAM-07
+        {
+            RtsCameraModel model = NewModel();
+
+            model.FocusOn(new PlanePoint(12f, -4f));
+
+            Assert.AreEqual(12f, model.Pose.Focus.X, Tolerance);
+            Assert.AreEqual(-4f, model.Pose.Focus.Z, Tolerance);
+        }
+
+        [Test]
+        public void FocusOn_UnidadEnLaEsquina_DejaElFocoEnElBorde() // TC-CAM-07: no muestra más allá del mapa
+        {
+            RtsCameraModel model = NewModel();
+
+            model.FocusOn(new PlanePoint(500f, 500f));
+
+            Assert.AreEqual(20f, model.Pose.Focus.X, Tolerance);
+            Assert.AreEqual(10f, model.Pose.Focus.Z, Tolerance);
+        }
+
+        [Test]
+        public void FocusOn_UnaCoordenadaFueraYOtraDentro_AcotaSoloLaQueSale() // TC-CAM-07
+        {
+            RtsCameraModel model = NewModel();
+
+            model.FocusOn(new PlanePoint(-999f, 3f));
+
+            Assert.AreEqual(-20f, model.Pose.Focus.X, Tolerance);
+            Assert.AreEqual(3f, model.Pose.Focus.Z, Tolerance);
+        }
+
+        [Test]
+        public void FocusOn_ConLaCamaraGirada_ElFocoSigueSiendoElPunto() // TC-CAM-07: el giro no desplaza el foco
+        {
+            RtsCameraModel model = NewModel();
+            model.Rotate(2);
+
+            model.FocusOn(new PlanePoint(7f, 5f));
+
+            Assert.AreEqual(7f, model.Pose.Focus.X, Tolerance);
+            Assert.AreEqual(5f, model.Pose.Focus.Z, Tolerance);
+        }
     }
 }

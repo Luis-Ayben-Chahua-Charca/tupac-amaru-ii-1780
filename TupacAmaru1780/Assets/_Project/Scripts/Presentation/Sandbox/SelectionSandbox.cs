@@ -25,6 +25,7 @@ using TupacAmaru.Presentation.Config;
 using TupacAmaru.Presentation.Controllers;
 using TupacAmaru.Presentation.Views;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace TupacAmaru.Presentation.Sandbox
 {
@@ -76,6 +77,8 @@ namespace TupacAmaru.Presentation.Sandbox
         [SerializeField] private PathPreviewView _pathPreview;
         [SerializeField] private MoveController _moveController;
         [SerializeField] private HexPointerInput _pointerInput;
+        [Tooltip("Centra la cámara en la unidad que elige Tab (TC-CAM-07); opcional.")]
+        [SerializeField] private CameraFocusController _cameraFocus;
 
         [Header("Panel de órdenes y clic derecho (US-30); opcionales: sin ellos no hay panel, clic derecho ni tecla 1")]
         [SerializeField] private CommandPanelController _commandPanel;
@@ -99,7 +102,8 @@ namespace TupacAmaru.Presentation.Sandbox
         [Header("Textos (#138); opcional: sin catálogo las razones de rechazo se ven como ⟦clave⟧")]
         [SerializeField] private TextCatalog _textCatalog;
 
-        private const string PendingActionId = "prueba";
+        /// <summary>Tecla que muestra u oculta el panel de pruebas (F1–F3 son de las habilidades de líder).</summary>
+        private const string TestPanelBinding = "<Keyboard>/f9";
 
         private UnitRoster _roster;
         private SelectionState _selection;
@@ -110,6 +114,8 @@ namespace TupacAmaru.Presentation.Sandbox
         private TurnRunner _turnRunner;
         private IVisibilityQuery _fogQuery;
         private HudState _hudState;
+        private InputAction _toggleTestPanel;
+        private bool _showTestPanel;
         private MessageLog _messageLog;
 
         private void Start()
@@ -126,6 +132,8 @@ namespace TupacAmaru.Presentation.Sandbox
 
             _selection = new SelectionState();
             _controller.Configure(_roster, _selection, _playerSide);
+            if (_cameraFocus != null) _cameraFocus.Configure(_selection, _roster, _mapView);
+            else Debug.LogWarning("SelectionSandbox: falta el CameraFocusController; Tab no centra la cámara.", this);
         }
 
         // El mapa lo carga GridSandbox en su Start; este componente espera a que exista para armar el movimiento.
@@ -204,6 +212,21 @@ namespace TupacAmaru.Presentation.Sandbox
                 () => _turnRunner != null ? _turnRunner.Turn : 0, _textCatalog);
         }
 
+        private void OnEnable()
+        {
+            _toggleTestPanel = new InputAction("ToggleSandboxPanel", InputActionType.Button, TestPanelBinding);
+            _toggleTestPanel.performed += OnToggleTestPanel;
+            _toggleTestPanel.Enable();
+        }
+
+        private void OnDisable()
+        {
+            _toggleTestPanel.performed -= OnToggleTestPanel;
+            _toggleTestPanel.Dispose();
+        }
+
+        private void OnToggleTestPanel(InputAction.CallbackContext context) => _showTestPanel = !_showTestPanel;
+
         private void OnDestroy()
         {
             _visionSystem?.Dispose();
@@ -265,14 +288,14 @@ namespace TupacAmaru.Presentation.Sandbox
             if (_roster == null) return;
             if (Event.current.type == EventType.Repaint) DrawUnitLabels();
 
-            GUILayout.BeginArea(new Rect(Screen.width - 290f, 10f, 280f, 190f), GUI.skin.box);
+            if (!_showTestPanel) return;
+
+            GUILayout.BeginArea(new Rect(10f, Screen.height - 130f, 280f, 120f), GUI.skin.box);
             GUILayout.Label(Describe());
             Unit selected = SelectedUnit();
             using (new GuiEnabled(selected != null))
             {
                 if (GUILayout.Button("Alternar «tiene órdenes»") && selected != null) selected.HasOrders = !selected.HasOrders;
-                if (GUILayout.Button("Empezar orden pendiente") && selected != null) _selection.BeginOrder(PendingActionId);
-                if (GUILayout.Button("Terminar orden pendiente")) _selection.ClearPendingOrder();
             }
             GUILayout.EndArea();
         }
@@ -280,9 +303,8 @@ namespace TupacAmaru.Presentation.Sandbox
         private string Describe()
         {
             Unit selected = SelectedUnit();
-            string turn = _turnRunner != null ? $"Turno {_turnRunner.Turn}{(_turnRunner.IsFinished ? " · terminada" : string.Empty)}\n" : string.Empty;
-            if (selected == null) return turn + "Sin unidad seleccionada";
-            return $"{turn}{selected.Id} · {selected.DefinitionId}\nÓrdenes: {(selected.HasOrders ? "sí" : "no")}"
+            if (selected == null) return "Sin unidad seleccionada";
+            return $"{selected.Id} · {selected.DefinitionId}\nÓrdenes: {(selected.HasOrders ? "sí" : "no")}"
                    + $" · Pendiente: {(_selection.HasPendingOrder ? _selection.PendingOrder : "ninguna")}";
         }
 

@@ -31,8 +31,9 @@ namespace TupacAmaru.Presentation.Sandbox
         [Tooltip("Arista del río: 0 = E, 1 = NE, 2 = NW, 3 = W, 4 = SW, 5 = SE.")]
         [SerializeField, Range(0, 5)] private int _direction;
 
-        [Tooltip("Botones de prueba en la esquina de la ventana Game. Se alterna con la tecla T.")]
-        [SerializeField] private bool _showButtons = true;
+        // Botones de prueba en la esquina de la ventana Game: empiezan ocultos y se alternan con F10. Estado de ejecución, no serializado,
+        // para que el valor viejo guardado en la escena no los muestre. F1–F3 son de las habilidades de líder y F9 del panel de SelectionSandbox.
+        private bool _showButtons;
 
         [Tooltip("Número (columna, fila) sobre cada casilla. Se alterna con la tecla Y.")]
         [SerializeField] private bool _showCoordinates;
@@ -96,7 +97,7 @@ namespace TupacAmaru.Presentation.Sandbox
         {
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null) return;
-            if (keyboard.tKey.wasPressedThisFrame) _showButtons = !_showButtons;
+            if (keyboard.f10Key.wasPressedThisFrame) _showButtons = !_showButtons;
             if (keyboard.yKey.wasPressedThisFrame) _showCoordinates = !_showCoordinates;
         }
 
@@ -118,7 +119,7 @@ namespace TupacAmaru.Presentation.Sandbox
 
             if (_showCoordinates && Event.current.type == EventType.Repaint) DrawCoordinates();
 
-            GUI.Label(new Rect(10f, Screen.height - 28f, 520f, 22f), "T botones · Y números de casilla · G rejilla");
+            GUI.Label(new Rect(10f, Screen.height - 28f, 520f, 22f), "F10 botones · Y números de casilla · G rejilla");
             if (!_showButtons) return;
 
             GUILayout.BeginArea(new Rect(10f, 10f, 260f, 330f), GUI.skin.box);

@@ -49,6 +49,12 @@ namespace TupacAmaru.Core.Selection
         public event Action<UnitId?> Changed;
 
         /// <summary>
+        /// <c>Tab</c> (o «Revisar» del aviso de fin de turno) eligió la siguiente unidad sin órdenes: la cámara se centra en ella. Un clic sobre una
+        /// unidad cambia la selección pero no dispara este evento. Se publica después de <see cref="Changed"/>.
+        /// </summary>
+        public event Action<UnitId> NextUnitSelected;
+
+        /// <summary>
         /// Clic izquierdo sobre la casilla. <paramref name="canSelect"/> decide qué unidades se pueden seleccionar
         /// (p. ej. solo las visibles, US-06); <c>null</c> = todas.
         /// </summary>
@@ -91,6 +97,7 @@ namespace TupacAmaru.Core.Selection
             if (next == null) return false;
 
             SetSelected(next.Id);
+            NextUnitSelected?.Invoke(next.Id);
             return true;
         }
 
