@@ -108,7 +108,7 @@ Texto: *"El obispo del Cusco ha excomulgado a Túpac Amaru. En este pueblo la no
 
 ### E-05 — Llegan los refuerzos de Lima (T50)
 Disparo: T50, si el Cusco no fue tomado.
-Texto: *"Tropas regulares llegadas de Lima han entrado en el Cusco. Las manda {el coronel Gabriel de Avilés | el comandante de los refuerzos}."*
+Texto: *"Tropas regulares llegadas de Lima han entrado en el Cusco. Las manda {comandante}."*
 Regla: el nombre solo se muestra si se verifica (**[B]**, `DA-10`); si no, la segunda opción.
 Efecto: aparecen Avilés y su tropa en la zona de ciudad (*Comandante del ejército realista*, `03_Balance` §5 y §10.4). Ficha 6.
 
@@ -288,6 +288,7 @@ Equipo (Amaru GameDevs: Calcina Flores, Chahua Charca) · UNSA · Asesoría hist
 | Finales F-01/F-01b/F-02/F-03 y cierre | ✅ borrador (v2.0) |
 | Revisión histórica externa | ⬜ pendiente |
 | Revisión de quechua | ⬜ pendiente / no aplica en MVP |
+| §12 Catálogo de textos por clave | Vigente (31-10, #138). Fuente de los textos que se copian a mano al `TextCatalog`. |
 
 ## 11. Decisiones abiertas
 `DA-05` (¿el jugador es Túpac Amaru?) · `DA-07` (voces/quechua) · `DA-09` (prólogo Sangarará) · `DA-10` (verificar [B], incluida la intimación de E-00) · `DA-14` (contacto institucional) · `DA-56` (objetivos v2: disparos de briefings y condición de preparación de E-01).
@@ -301,7 +302,7 @@ Fuente de autor de los textos que el catálogo `TextCatalog` (ScriptableObject e
 
 - **Formato:** nombre con puntos, p. ej. `res.maiz`, `placement.tileOccupied`, `tooltip.forest`. Los IDs del documento (`E-00`, `TT-01`…) siguen como referencia de lectura; la clave técnica es la de este apartado.
 - **Subclaves `base.variante`:** un hito o aviso con varios textos usa la clave base más una variante: `E-00.carta`, `E-01.preparado`, `E-01.noPreparado`, `E-03.rumor`… El asset guarda **solo la clave base** (`E-00`, `E-01`…); quien muestra el texto elige la variante.
-- **Parámetros:** entre llaves y en ASCII, sin tildes: `{lider}`, `{pueblo}`, `{n}`, `{comandante}`. Una clave faltante se muestra como `⟦clave⟧`.
+- **Parámetros:** entre llaves y en ASCII, sin tildes: `{lider}`, `{pueblo}`, `{n}`, `{comandante}`. Una clave faltante se muestra como `⟦clave⟧`, también en la build (decisión 31-10): la prueba de claves impide que llegue a la demo.
 
 ### 12.2 Nombres de recursos (`res.*`)
 
@@ -324,3 +325,36 @@ Fuente de autor de los textos que el catálogo `TextCatalog` (ScriptableObject e
 | TT-01 | `tooltip.hide.noRations` | el de §6 |
 | TT-02 | `tooltip.forest` | el de §6 (parámetro `{n}`) |
 | TT-03…TT-08 | `placement.tileOccupied`, `placement.impassableTerrain`, `placement.reliefForbidsBuilding`, `placement.terrainNotAllowed`, `placement.reliefNotAllowed`, `placement.missingResource` | los de §6 |
+
+### 12.4 Lugares (`place.*`)
+
+| Clave | Texto |
+|---|---|
+| `place.cusco` | *"Cusco"* |
+| `place.tungasuca` | *"Tungasuca"* |
+
+Cada pueblo nuevo creado con el editor de mapa genera `place.<id>` y **necesita su fila en esta tabla**. Hasta tenerla se verá `⟦place.<id>⟧`.
+
+### 12.5 Movimiento y órdenes (`move.*`, `command.*`)
+
+Ningún texto de `move.*` puede revelar lo que el jugador no ve (decisión 26-10). La ruta se calcula solo con lo que el jugador conoce: una unidad enemiga oculta no la bloquea (eso lo resuelve la emboscada).
+
+| Clave | Cuándo aparece | Texto |
+|---|---|---|
+| `move.outsideMap` | Destino fuera del mapa | *"Fuera del mapa."* |
+| `move.sameTile` | Destino = casilla actual | *"La unidad ya está aquí."* |
+| `move.noMovementLeft` | Sin movimiento este turno | *"Esta unidad ya no puede moverse este turno."* |
+| `move.impassable` | Terreno intransitable | *"No se puede cruzar este terreno."* |
+| `move.occupied` | Casilla ocupada por una unidad visible | *"Otra unidad ocupa esta casilla."* |
+| `move.noPath` | No hay ruta | *"No hay camino hasta allí."* |
+| `move.outOfRange` | La ruta cuesta más de lo que queda (sin parámetros: el costo ya se ve en la vista previa) | *"Demasiado lejos para este turno."* |
+| `command.unknownUnit` | La orden se refiere a una unidad que ya no existe | *"Esa unidad ya no está disponible."* |
+
+### 12.6 Valores de parámetros (`commander.*`)
+
+El texto de E-05 usa `{comandante}`. El código elige la clave según la condición de E-05 (§4) y pasa al parámetro el texto ya resuelto. Ningún nombre de personaje va en el código.
+
+| Clave | Texto |
+|---|---|
+| `commander.aviles` | *"el coronel Gabriel de Avilés"* |
+| `commander.reinforcements` | *"el comandante de los refuerzos"* |
