@@ -301,6 +301,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &719244216
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 719244218}
+  - component: {fileID: 719244217}
+  m_Layer: 0
+  m_Name: EndTurnView
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &719244217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719244216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea2c3e5de22e26745a8413a872981235, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Views.EndTurnView
+--- !u!4 &719244218
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719244216}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.12648, y: 0, z: 2.03843}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1156657791
 GameObject:
   m_ObjectHideFlags: 0
@@ -692,6 +736,14 @@ MonoBehaviour:
   _pointerInput: {fileID: 2091310516}
   _fogSettings: {fileID: 11400000, guid: 391b0ee694b8d8141862644f89b61fdb, type: 2}
   _fogView: {fileID: 1884580142}
+  _calendarEvents:
+  - {fileID: 11400000, guid: 84db9535578d4ef4fba7de53313af674, type: 2}
+  - {fileID: 11400000, guid: 2b2b14dfa9f5dcf47aec4e2657e596dd, type: 2}
+  - {fileID: 11400000, guid: b254155f49df4cf488dadb211c47f756, type: 2}
+  - {fileID: 11400000, guid: f87d6dbbe91dd984fa48349d965c6483, type: 2}
+  - {fileID: 11400000, guid: 57764c3ac0a927d4cbfb309774e1a726, type: 2}
+  _endTurnController: {fileID: 2105689399}
+  _endTurnView: {fileID: 719244217}
 --- !u!4 &1991994754
 Transform:
   m_ObjectHideFlags: 0
@@ -734,6 +786,50 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 4810947511277760856, guid: 48b23daf4aa7b3e4db89b590ff7170a7, type: 3}
   m_PrefabInstance: {fileID: 3591842409124721232}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2105689398
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2105689400}
+  - component: {fileID: 2105689399}
+  m_Layer: 0
+  m_Name: EndTurnController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2105689399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2105689398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87d7bcf29eaf904408be2c7ac05ca0e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Controllers.EndTurnController
+--- !u!4 &2105689400
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2105689398}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.12648, y: 0, z: 2.03843}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &3591842409124721232
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -807,3 +903,5 @@ SceneRoots:
   - {fileID: 1172361748}
   - {fileID: 176967351}
   - {fileID: 1884580143}
+  - {fileID: 2105689400}
+  - {fileID: 719244218}
