@@ -288,7 +288,7 @@ Equipo (Amaru GameDevs: Calcina Flores, Chahua Charca) · UNSA · Asesoría hist
 | Finales F-01/F-01b/F-02/F-03 y cierre | ✅ borrador (v2.0) |
 | Revisión histórica externa | ⬜ pendiente |
 | Revisión de quechua | ⬜ pendiente / no aplica en MVP |
-| §12 Catálogo de textos por clave | Vigente (31-10, #138). Fuente de los textos que se copian a mano al `TextCatalog`. |
+| §12 Catálogo de textos por clave (§12.1–§12.13) | Vigente (31-10; #138, #28, #11). Fuente de los textos que se copian a mano al `TextCatalog`. Cada subsección nueva se cubre con esta fila; solo se actualizan el rango y los Issues. |
 
 ## 11. Decisiones abiertas
 `DA-05` (¿el jugador es Túpac Amaru?) · `DA-07` (voces/quechua) · `DA-09` (prólogo Sangarará) · `DA-10` (verificar [B], incluida la intimación de E-00) · `DA-14` (contacto institucional) · `DA-56` (objetivos v2: disparos de briefings y condición de preparación de E-01).

@@ -388,7 +388,7 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 
 | Sprint | Casos |
 |---|---|
-| **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-16 · TC-MOV-01 … TC-MOV-13, TC-MOV-15 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-BUS-01 … TC-BUS-03 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11, TC-3D-12, TC-3D-13, TC-3D-14 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-CAM-01 … TC-CAM-06 |
+| **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-16 · TC-MOV-01 … TC-MOV-13, TC-MOV-15 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-BUS-01 … TC-BUS-03 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11, TC-3D-12, TC-3D-13, TC-3D-14 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-HUD-01 … TC-HUD-05 · TC-CAM-01 … TC-CAM-06 |
 | **S3 — Economía y logística** (15 – 28 oct) | TC-MAP-17 … TC-MAP-21 · TC-MOV-16, TC-MOV-17 · TC-3D-17 · TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-14 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
 | **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-MOV-14 · TC-COMB-01 … TC-COMB-18 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-12 · TC-REC-05 · TC-AI-10 · TC-3D-02, TC-3D-03 |
 | **S5 — Campaña, finales y entrega** (12 – 30 nov) | TC-3D-15, TC-3D-16 · TC-TURN-09 … TC-TURN-14 · TC-END-01 … TC-END-11 · TC-CTRL-03 · TC-OBJ-01 … TC-OBJ-04 · TC-PROD-06 🟡 · TC-3D-06, TC-3D-07 · TC-INV-04 · SIM-01 … SIM-13 |
@@ -436,6 +436,17 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 | TC-CAM-04 | Clic en la cima (centro y borde) y en la pared visible de colinas y montañas, con varios zooms y rotaciones | Se selecciona la casilla cuya cima o pared está bajo el cursor (rayo contra la altura de cima por casilla) | P0 | S2 |
 | TC-CAM-05 (fuera de #12) | Cambiar a proyección ortográfica (alternativa, comparación T-01) | Zoom, paneo y picking siguen funcionando sin tocar código | P2 | S2 |
 | TC-CAM-06 (fuera de #12) | 🟡 Unidad tapada por una montaña | Se dibuja su silueta (URP *Render Objects*) | P2 | S2 |
+
+### 4.28 HUD (TC-HUD) — US-11, `13` §3, §4 y §7
+| ID | Caso | Esperado | Prio | Sprint |
+|---|---|---|---|---|
+| TC-HUD-01 | Turno y fase (Z1): T1, T19, T20, T39, T40 y T60 con L = 20, y los límites de fase con L = 15 | Z1 muestra «Turno n / 60». La fase es `min(t ÷ L, fases − 1) + 1`: **T19 → fase 1, T20 → fase 2, T60 → fase 3**. Al pasar el cursor por el turno, el tooltip dice «Fase f: nombre · fecha» (p. ej. «Fase 2: Subir el valle · Fines de 1780»); al pulsarlo, el detalle muestra «Fase f · T n/60» y el próximo hito | P0 | S2 |
+| TC-HUD-02 | Próximo hito del detalle de calendario: tras T0, T19, T20, T40, T50 y T60 (y con L = 15) | «Próximo hito: T20 (faltan n)» → T20, T40, T50, T60; con 1 turno restante, «falta 1» (variante `.one`); tras T60, «No quedan hitos». Los avisos (T16 y T18) no cuentan como hito | P0 | S2 |
+| TC-HUD-03 | Z5a, mensajes: avisos e hitos de T0 a T20 (E-00, E-01a, E-01b, E-01) | El panel los lista del más reciente al más antiguo, con su clase (aviso o hito) y el punto de no leídos hasta abrirlo. De E-00 solo se muestra la clave base: **`E-00.carta` no aparece** (dato [B], `DA-10`). Un hito con variante o parámetros sin resolver se ve como `⟦clave⟧` o con el parámetro literal | P0 | S2 |
+| TC-HUD-04 | El HUD se actualiza solo con eventos; Z1 de recursos | Turno, fase, próximo hito y movimiento restante cambian solo al llegar `TurnStarted`, un cambio de selección, `UnitMoved` o `VisibilityChanged`; un cambio de estado sin evento no los mueve. Las 5 etiquetas de recursos muestran `.short` (Com · Mad · Met · Pól · Tex), su tooltip el nombre completo, y la cifra es **«—»** mientras no exista la economía | P0 | S2 |
+| TC-HUD-05 | Panel de la unidad seleccionada (Z4): unidad propia / enemigo visible / enemigo no visto / sin selección | Propia: nombre (`unit.<id>`), bando, PV, ataque, defensa, movimiento restante y total, alcance y visión. Enemigo visible: **solo estadísticas** (sin movimiento restante ni visión). Enemigo no visto: no se expone. Sin selección: «Selecciona una unidad» | P0 | S2 |
+
+La lógica de estos casos se prueba con `dotnet test` (`CalendarPhaseTests`, `MessageLogTests`, `HudStateTests`); los textos, los tooltips, el «—» de los recursos y el punto de no leídos son prueba manual en Unity.
 
 ## 5. Pruebas de soft-lock y simulaciones (bots)
 
