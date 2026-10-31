@@ -105,3 +105,83 @@ MonoBehaviour:
     _text: "Elige el objetivo \xB7 Esc cancela"
   - _key: ui.order.confirmTarget
     _text: "Clic derecho otra vez para confirmar \xB7 Esc cancela"
+  - _key: ui.hud.turn
+    _text: Turno {n} / {total}
+  - _key: ui.hud.turnTooltip
+    _text: "Fase {f}: {fase} \xB7 {fecha}"
+  - _key: ui.phase.1
+    _text: Reunir
+  - _key: ui.phase.1.date
+    _text: Diciembre de 1780
+  - _key: ui.phase.2
+    _text: Subir el valle
+  - _key: ui.phase.2.date
+    _text: Fines de 1780
+  - _key: ui.phase.3
+    _text: El cerco
+  - _key: ui.phase.3.date
+    _text: Enero de 1781
+  - _key: ui.calendar.detail
+    _text: "Fase {f} \xB7 T {n}/{total}"
+  - _key: ui.calendar.nextMilestone
+    _text: "Pr\xF3ximo hito: T{turno} (faltan {n})"
+  - _key: ui.calendar.nextMilestone.one
+    _text: "Pr\xF3ximo hito: T{turno} (falta 1)"
+  - _key: ui.calendar.noMilestone
+    _text: No quedan hitos
+  - _key: resource.comida
+    _text: Comida
+  - _key: resource.comida.short
+    _text: Com
+  - _key: resource.madera
+    _text: Madera
+  - _key: resource.madera.short
+    _text: Mad
+  - _key: resource.metal
+    _text: Metal
+  - _key: resource.metal.short
+    _text: Met
+  - _key: resource.polvora
+    _text: "P\xF3lvora"
+  - _key: resource.polvora.short
+    _text: "P\xF3l"
+  - _key: resource.textiles
+    _text: Textiles
+  - _key: resource.textiles.short
+    _text: Tex
+  - _key: ui.stat.attack
+    _text: Ataque
+  - _key: ui.stat.hp
+    _text: PV
+  - _key: ui.stat.defense
+    _text: Defensa
+  - _key: ui.stat.movement
+    _text: Movimiento
+  - _key: ui.stat.range
+    _text: Alcance
+  - _key: ui.stat.vision
+    _text: "Visi\xF3n"
+  - _key: ui.faction.rebel
+    _text: "Ej\xE9rcito rebelde"
+  - _key: ui.faction.realist
+    _text: Fuerzas realistas
+  - _key: ui.hud.noSelection
+    _text: Selecciona una unidad
+  - _key: ui.hud.messages
+    _text: Mensajes
+  - _key: ui.hud.noMessages
+    _text: Sin mensajes por ahora.
+  - _key: unit.comunero
+    _text: Comunero
+  - _key: unit.comunero.f
+    _text: Comunera
+  - _key: unit.auxiliar_lanza
+    _text: "Auxiliar ind\xEDgena (lanza)"
+  - _key: unit.dragon
+    _text: "Drag\xF3n"
+  - _key: unit.milicia
+    _text: Milicia
+  - _key: unit.soldado_linea
+    _text: "Soldado de l\xEDnea"
+  - _key: unit.vigia
+    _text: "Vig\xEDa"

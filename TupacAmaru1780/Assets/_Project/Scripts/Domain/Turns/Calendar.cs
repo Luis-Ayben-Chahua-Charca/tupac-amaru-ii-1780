@@ -64,6 +64,35 @@ namespace TupacAmaru.Domain.Turns
             return warnings;
         }
 
+        /// <summary>
+        /// Fase de un turno (decisión 31-10): <c>min(t ÷ L, fases − 1) + 1</c> con división entera. Con L = 20: T0–T19 → 1, T20–T39 → 2 y
+        /// T40–T60 → 3 (T60 queda en la fase 3).
+        /// </summary>
+        public int PhaseOf(int turn)
+        {
+            if (turn < 0) throw new ArgumentOutOfRangeException(nameof(turn), "El turno no puede ser negativo.");
+            return Math.Min(turn / _rules.TurnsPerPhase, _rules.PhaseCount - 1) + 1;
+        }
+
+        /// <summary>
+        /// El próximo hito: el de menor turno estrictamente posterior a <paramref name="turn"/> (13_Wireframes §7: «Próximo hito: T20»).
+        /// Falso si ya no quedan hitos. Los avisos no cuentan como hito.
+        /// </summary>
+        public bool TryGetNextMilestone(int turn, out CalendarEventRules milestone, out int milestoneTurn)
+        {
+            milestone = null;
+            milestoneTurn = 0;
+            foreach (CalendarEventRules candidate in _rules.Events)
+            {
+                int candidateTurn = MilestoneTurn(candidate);
+                if (candidateTurn <= turn || (milestone != null && candidateTurn >= milestoneTurn)) continue;
+
+                milestone = candidate;
+                milestoneTurn = candidateTurn;
+            }
+            return milestone != null;
+        }
+
         private int TurnOf(int percent) => (int)((long)percent * _rules.TurnsPerPhase / 100);
     }
 }

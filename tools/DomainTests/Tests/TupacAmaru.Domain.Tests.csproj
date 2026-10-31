@@ -22,6 +22,8 @@
     <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Core/Commands/**/*.cs" />
     <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Core/Vision/**/*.cs" />
     <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Core/Turns/**/*.cs" />
+    <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Core/Messages/**/*.cs" />
+    <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Core/Hud/**/*.cs" />
     <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Presentation/Layout/**/*.cs" />
     <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Presentation/CameraRig/**/*.cs" />
     <Compile Include="../../../TupacAmaru1780/Assets/Tests/EditMode/Presentation/Motion/**/*.cs" />

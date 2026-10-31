@@ -29,6 +29,14 @@ namespace TupacAmaru.Presentation.Controllers
             ApplyPose();
         }
 
+        /// <summary>Centra la cámara en un punto del suelo, sin salir de los límites del mapa (<c>Tab</c> sobre una unidad).</summary>
+        public void FocusOn(float x, float z)
+        {
+            if (_model == null) return;
+            _model.FocusOn(new PlanePoint(x, z));
+            ApplyPose();
+        }
+
         private void Update()
         {
             if (_model == null) return;

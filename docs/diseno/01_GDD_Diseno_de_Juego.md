@@ -374,7 +374,7 @@ Reglas de UI: un objetivo principal y, como máximo, uno secundario visibles; lo
 | Orden explícita | Botón del **panel de órdenes** (o su atajo) y luego clic izquierdo en el objetivo (§18.7) |
 | Cancelar orden | `Esc` |
 | Terminar turno | Botón · `Espacio` |
-| Siguiente unidad sin orden | `Tab` |
+| Siguiente unidad sin orden | `Tab`: y centra la cámara en ella; si la unidad está en el borde, la cámara se queda en el límite del mapa. Clic sobre una unidad no mueve la cámara |
 | Mostrar/ocultar la rejilla (también aparece sola al previsualizar movimiento) | `G` |
 | Cámara | Arrastre con botón central / `WASD` · rueda para zoom · `Q`/`E` rotar 60° (🟢 P1) (§18.6) |
 | Objetivos · Correspondencia/diario | `O` · `C` |

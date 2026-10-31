@@ -297,7 +297,7 @@ Menú principal ─► Nota de los autores ─► [Cinemática de prólogo 🟡]
 ## 10. Trazabilidad
 | Panel | Issue | `ART-UI` | Casos de prueba |
 |---|---|---|---|
-| A · HUD | US-11 (#11) | UI01, UI02, UI03, UI20 | — |
+| A · HUD | US-11 (#11) | UI01, UI02, UI03, UI20 | TC-HUD-01 … TC-HUD-05 |
 | B · Unidad y edificio | #11, #33 | UI04, UI17 | TC-UNIT-01 |
 | C · Casilla (hover y recurso) | #11, #33 | UI05 | TC-3D-11 (niebla) |
 | D · Órdenes | US-30 (#28) | UI22 | TC-CMD-01 a 11 (TC-CMD-03 actualizado; TC-CMD-10 *Abastecerse*; TC-CMD-11 *Forrajear* en la ciudad) |

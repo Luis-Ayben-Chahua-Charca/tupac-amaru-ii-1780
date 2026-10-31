@@ -421,7 +421,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Controllers.ContextClickController
   _pointerInput: {fileID: 2091310516}
   _preview: {fileID: 1172361747}
-  _move: {fileID: 176967350}
   _reasonSeconds: 2
 --- !u!4 &975818811
 Transform:
@@ -680,6 +679,50 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3661adfb9a79a3b4393111e86bdfe99e, type: 2}
   - {fileID: 11400000, guid: bb08185242c811f4bb46c3bf039186cf, type: 2}
   - {fileID: 11400000, guid: 668d7e16687abe5498c405dc0396e4a1, type: 2}
+--- !u!1 &1745658109
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1745658111}
+  - component: {fileID: 1745658110}
+  m_Layer: 0
+  m_Name: HudView
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1745658110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1745658109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0dbcdd59625b114393210e272f64958, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Views.HudView
+--- !u!4 &1745658111
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1745658109}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.93834, y: 0, z: 14.83982}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1748972315
 GameObject:
   m_ObjectHideFlags: 0
@@ -778,6 +821,56 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1968633961
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1968633963}
+  - component: {fileID: 1968633962}
+  m_Layer: 0
+  m_Name: HudController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1968633962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968633961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3717e95373c87fe4ea4177becc7b342f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Controllers.HudController
+  _resourceIds:
+  - comida
+  - madera
+  - metal
+  - polvora
+  - textiles
+--- !u!4 &1968633963
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968633961}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.93834, y: 0, z: 14.83982}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1991994752
 GameObject:
   m_ObjectHideFlags: 0
@@ -788,6 +881,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1991994754}
   - component: {fileID: 1991994753}
+  - component: {fileID: 1991994755}
   m_Layer: 0
   m_Name: SelectionSandbox
   m_TagString: Untagged
@@ -871,6 +965,7 @@ MonoBehaviour:
   _pathPreview: {fileID: 1172361747}
   _moveController: {fileID: 176967350}
   _pointerInput: {fileID: 2091310516}
+  _cameraFocus: {fileID: 1991994755}
   _commandPanel: {fileID: 281406253}
   _commandPanelView: {fileID: 1461535762}
   _contextClick: {fileID: 975818810}
@@ -884,6 +979,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 57764c3ac0a927d4cbfb309774e1a726, type: 2}
   _endTurnController: {fileID: 2105689399}
   _endTurnView: {fileID: 719244217}
+  _hudController: {fileID: 1968633962}
+  _hudView: {fileID: 1745658110}
   _textCatalog: {fileID: 11400000, guid: 0fb0983dffcbd434e8e66eddc093eca0, type: 2}
 --- !u!4 &1991994754
 Transform:
@@ -900,6 +997,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1991994755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1991994752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b16e88ac6359d04ca13a3bf2c02f1e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Controllers.CameraFocusController
+  _camera: {fileID: 2091310517}
 --- !u!114 &2091310516 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 91036908625127187, guid: 48b23daf4aa7b3e4db89b590ff7170a7, type: 3}
@@ -1049,3 +1159,5 @@ SceneRoots:
   - {fileID: 281406254}
   - {fileID: 1461535763}
   - {fileID: 975818811}
+  - {fileID: 1968633963}
+  - {fileID: 1745658111}

@@ -93,6 +93,16 @@ namespace TupacAmaru.Presentation.CameraRig
             MoveFocus(-screenDx * metersPerPixel, -screenDy * metersPerPixel);
         }
 
+        /// <summary>
+        /// Centra el foco en un punto del suelo (p. ej. la unidad que eligió <c>Tab</c>). El foco no sale de los límites del mapa: una unidad
+        /// en la esquina deja el foco en el borde, lo más cerca posible de ella.
+        /// </summary>
+        public void FocusOn(PlanePoint target)
+        {
+            _focusX = _bounds.ClampX(target.X);
+            _focusZ = _bounds.ClampZ(target.Z);
+        }
+
         /// <summary>Gira la cámara <paramref name="steps"/> pasos de 60° (positivo = horario visto desde arriba).</summary>
         public void Rotate(int steps)
         {
