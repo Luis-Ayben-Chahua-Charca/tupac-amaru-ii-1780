@@ -483,3 +483,12 @@ La barra muestra `.short` y el tooltip muestra el nombre completo. Las claves so
 | `unit.vigia` | *"Vigía"* |
 
 `unit.<id>` se forma con el `_id` del `UnitDefinition`; cada unidad nueva necesita su fila. `unit.comunero.f` se usa cuando el `UnitVisualSet` de la unidad es de comunera; si no hay variante, se usa la clave base. `auxiliar_lanza` no lleva «de Chinchero»: `06` marca el origen como [B]; cuando se verifique, el curacazgo llegará por datos con la habilidad de Pumacahua (`05` §9).
+
+### 12.14 Editor de mapa (`settlement.*`)
+
+| Clave | Texto |
+|---|---|
+| `settlement.idInvalid` | *"Id no válido: usa solo minúsculas sin tildes, dígitos y _."* |
+| `settlement.idDuplicated` | *"Ya existe un pueblo con ese id."* |
+
+Razones con las que el editor de mapa rechaza el renombrado de un pueblo (#146). El duplicado usa la clave `settlement.idDuplicated`, que `SettlementEditing` ya tenía.
