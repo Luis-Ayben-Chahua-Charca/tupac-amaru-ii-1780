@@ -122,6 +122,7 @@ Menú principal ─► Nota de los autores ─► [Cinemática de prólogo 🟡]
 ```
 - Muestra el **costo de movimiento** de la casilla (terreno + relieve + camino, `03`) y el **recurso** con su icono si lo hay.
 - Una casilla **no explorada** ✅ muestra solo **«No explorado»**.
+- Sobre una casilla de asentamiento ya vista, el tooltip muestra el nombre del pueblo (`place.<id>`). Decisión 01-11. Solo aparece en casillas que el jugador ha visto alguna vez, para no revelar dónde hay un pueblo bajo la niebla.
 
 **Qué se puede seleccionar con clic izquierdo [E]:**
 | Se selecciona | Se muestra |

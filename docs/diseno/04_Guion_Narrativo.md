@@ -334,8 +334,40 @@ Fuente de autor de los textos que el catálogo `TextCatalog` (ScriptableObject e
 |---|---|
 | `place.cusco` | *"Cusco"* |
 | `place.tungasuca` | *"Tungasuca"* |
+| `place.tinta` | *"Tinta"* |
+| `place.pampamarca` | *"Pampamarca"* |
+| `place.surimana` | *"Surimana"* |
+| `place.yanaoca` | *"Yanaoca"* |
+| `place.combapata` | *"Combapata"* |
+| `place.checacupe` | *"Checacupe"* |
+| `place.pitumarca` | *"Pitumarca"* |
+| `place.cusipata` | *"Cusipata"* |
+| `place.quiquijana` | *"Quiquijana"* |
+| `place.urcos` | *"Urcos"* |
+| `place.huaro` | *"Huaro"* |
+| `place.andahuaylillas` | *"Andahuaylillas"* |
+| `place.saylla` | *"Saylla"* |
+| `place.acopia` | *"Acopía"* |
+| `place.pomacanchi` | *"Pomacanchi"* |
+| `place.sangarara` | *"Sangarará"* |
+| `place.marcaconga` | *"Marcaconga"* |
+| `place.acomayo` | *"Acomayo"* |
+| `place.acos` | *"Acos"* |
+| `place.paruro` | *"Paruro"* |
+| `place.paccarectambo` | *"Paccarectambo"* |
+| `place.rondocan` | *"Rondocán"* |
+| `place.colcha` | *"Colcha"* |
+| `place.pampacucho` | *"Pampacucho"* |
+| `place.chinchero` | *"Chinchero"* |
+| `place.anta` | *"Anta"* |
+| `place.sacsayhuaman` | *"Sacsayhuamán"* |
+| `place.picchu` | *"Picchu"* |
+| `place.pisac` | *"Pisac"* |
+| `place.ccatcca` | *"Ccatcca"* |
 
 Cada pueblo nuevo creado con el editor de mapa genera `place.<id>` y **necesita su fila en esta tabla**. Hasta tenerla se verá `⟦place.<id>⟧`.
+
+**Decisión 01-11:** cada `place.<id>` lleva como texto el nombre de la columna *Localidad* de `02_LDD` §3, en la forma normalizada (`DA-07`). El `<id>` del pueblo en el mapa debe coincidir con su clave (en minúsculas y sin tildes, como `place.cusco`). **Pendientes de id** (nombre compuesto): San Jerónimo, San Sebastián y Lucre / Oropesa.
 
 ### 12.5 Movimiento y órdenes (`move.*`, `command.*`)
 
