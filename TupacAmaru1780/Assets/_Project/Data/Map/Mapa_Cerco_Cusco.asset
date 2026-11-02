@@ -8284,7 +8284,7 @@ MonoBehaviour:
     Road: 1
     RiverBits: 0
     DefenseBonus: 0
-    SettlementId: Tungasua
+    SettlementId: tungasuca
     Zone: 1
     BuildingId: 
   - Terrain: ciudad
@@ -8295,7 +8295,7 @@ MonoBehaviour:
     Road: 1
     RiverBits: 0
     DefenseBonus: 0
-    SettlementId: Tungasua
+    SettlementId: tungasuca
     Zone: 1
     BuildingId: 
   - Terrain: valle
@@ -8647,7 +8647,7 @@ MonoBehaviour:
     Road: 0
     RiverBits: 0
     DefenseBonus: 0
-    SettlementId: Tungasua
+    SettlementId: tungasuca
     Zone: 1
     BuildingId: 
   - Terrain: valle
@@ -8658,7 +8658,7 @@ MonoBehaviour:
     Road: 0
     RiverBits: 0
     DefenseBonus: 0
-    SettlementId: Tungasua
+    SettlementId: tungasuca
     Zone: 1
     BuildingId: 
   - Terrain: valle
@@ -9099,8 +9099,8 @@ MonoBehaviour:
     IsIndestructible: 0
     NeutralQuota: 0
     InitialControl: 0
-  - Id: Tungasua
-    NameKey: place.Tungasua
+  - Id: tungasuca
+    NameKey: place.tungasuca
     IsIndestructible: 0
     NeutralQuota: 10
     InitialControl: 0
