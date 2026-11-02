@@ -217,6 +217,7 @@ Se permite usar agentes (Claude Code, Codex, Copilot, etc.) bajo `AGENTS.md` (li
 - Un agente trabaja **un Issue por sesión**. Quien hace el commit de ese trabajo responde por él como si fuera propio: debe poder explicar el código (es un proyecto de curso).
 - Antes de commitear, el humano abre Unity (se generan los `.meta`) y corre el Test Runner; los `.meta` van en el mismo commit o en `chore(unity): agrega .meta de <área>`.
 - `.claude/settings.json` (versionado) desactiva la atribución de Claude Code y le pide confirmación antes de cualquier `git commit`, `git push` o comando `gh` que escriba.
+- **Skills del proyecto (versionadas):** viven en `.claude/skills/<nombre>/SKILL.md` y cualquier clon las tiene: `work-issue` (de la ficha técnica al PR), `evaluar-responsabilidad` (de quién es un Issue y cómo se llama su rama) y `git-autorizado` (solo el humano la activa con `/git-autorizado on`: permite `git add`, commit y push en la rama actual, sin `force` ni PR). Para agregar una: crea `.claude/skills/<nombre>/SKILL.md` con `name` y `description` en el frontmatter, sin rutas absolutas, tokens ni datos personales, y súbela en un PR. Los ajustes personales van en `.claude/settings.local.json` (ignorado).
 - Prompts de trabajo: `docs/agentes/PROMPTS.md`.
 
 ## 11. Chuleta de comandos
