@@ -334,8 +334,40 @@ Fuente de autor de los textos que el catálogo `TextCatalog` (ScriptableObject e
 |---|---|
 | `place.cusco` | *"Cusco"* |
 | `place.tungasuca` | *"Tungasuca"* |
+| `place.tinta` | *"Tinta"* |
+| `place.pampamarca` | *"Pampamarca"* |
+| `place.surimana` | *"Surimana"* |
+| `place.yanaoca` | *"Yanaoca"* |
+| `place.combapata` | *"Combapata"* |
+| `place.checacupe` | *"Checacupe"* |
+| `place.pitumarca` | *"Pitumarca"* |
+| `place.cusipata` | *"Cusipata"* |
+| `place.quiquijana` | *"Quiquijana"* |
+| `place.urcos` | *"Urcos"* |
+| `place.huaro` | *"Huaro"* |
+| `place.andahuaylillas` | *"Andahuaylillas"* |
+| `place.saylla` | *"Saylla"* |
+| `place.acopia` | *"Acopía"* |
+| `place.pomacanchi` | *"Pomacanchi"* |
+| `place.sangarara` | *"Sangarará"* |
+| `place.marcaconga` | *"Marcaconga"* |
+| `place.acomayo` | *"Acomayo"* |
+| `place.acos` | *"Acos"* |
+| `place.paruro` | *"Paruro"* |
+| `place.paccarectambo` | *"Paccarectambo"* |
+| `place.rondocan` | *"Rondocán"* |
+| `place.colcha` | *"Colcha"* |
+| `place.pampacucho` | *"Pampacucho"* |
+| `place.chinchero` | *"Chinchero"* |
+| `place.anta` | *"Anta"* |
+| `place.sacsayhuaman` | *"Sacsayhuamán"* |
+| `place.picchu` | *"Picchu"* |
+| `place.pisac` | *"Pisac"* |
+| `place.ccatcca` | *"Ccatcca"* |
 
 Cada pueblo nuevo creado con el editor de mapa genera `place.<id>` y **necesita su fila en esta tabla**. Hasta tenerla se verá `⟦place.<id>⟧`.
+
+**Decisión 01-11:** cada `place.<id>` lleva como texto el nombre de la columna *Localidad* de `02_LDD` §3, en la forma normalizada (`DA-07`). El `<id>` del pueblo en el mapa debe coincidir con su clave (en minúsculas y sin tildes, como `place.cusco`). **Pendientes de id** (nombre compuesto): San Jerónimo, San Sebastián y Lucre / Oropesa.
 
 ### 12.5 Movimiento y órdenes (`move.*`, `command.*`)
 
@@ -451,3 +483,12 @@ La barra muestra `.short` y el tooltip muestra el nombre completo. Las claves so
 | `unit.vigia` | *"Vigía"* |
 
 `unit.<id>` se forma con el `_id` del `UnitDefinition`; cada unidad nueva necesita su fila. `unit.comunero.f` se usa cuando el `UnitVisualSet` de la unidad es de comunera; si no hay variante, se usa la clave base. `auxiliar_lanza` no lleva «de Chinchero»: `06` marca el origen como [B]; cuando se verifique, el curacazgo llegará por datos con la habilidad de Pumacahua (`05` §9).
+
+### 12.14 Editor de mapa (`settlement.*`)
+
+| Clave | Texto |
+|---|---|
+| `settlement.idInvalid` | *"Id no válido: usa solo minúsculas sin tildes, dígitos y _."* |
+| `settlement.idDuplicated` | *"Ya existe un pueblo con ese id."* |
+
+Razones con las que el editor de mapa rechaza el renombrado de un pueblo (#146). El duplicado usa la clave `settlement.idDuplicated`, que `SettlementEditing` ya tenía.
