@@ -38,6 +38,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - `royalRoadFactor` de 0,5 a **0,75**; cupos neutrales 46 → 45 (Huaro queda fuera del mapa); Saylla, San Sebastián y San Jerónimo vuelven al mapa (`03` §13).
 
 ### Conocido
+- `v0.1.0` usa `Sandbox_Escenario` como escena del build e incluye las teclas de prueba T/Y/G; `Main` se arma en el Sprint 4.
 - `SandboxMapFactory` se mantiene hasta que TC-3D-08/09/12/14 usen el `MapDefinition` real.
 
 ### Cambiado — cierre del Sprint 1 (1 oct 2026)
