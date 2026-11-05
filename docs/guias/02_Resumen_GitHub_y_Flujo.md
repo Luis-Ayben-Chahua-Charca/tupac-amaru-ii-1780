@@ -113,7 +113,7 @@ El diseño v2 cambió el backlog. En vez de borrar y recrear, el script **edita*
 | Rol | Quién | Hace | No hace |
 |---|---|---|---|
 | **Tú y tu compañero** | Humanos | Deciden; hacen **todos** los commits, push, PR, merges y cambios en GitHub; trabajan en el editor de Unity y Blender | — |
-| **Planificador / diseño de juego** | Conversación principal del proyecto (Cowork, con el repo conectado), regida por `docs/agentes/PLANIFICADOR.md` | Mecánicas, balance, documentos 00–12, sprints, Issues, prompts, revisión de los otros agentes | Código, arte |
+| **Planificador / diseño de juego** | Conversación principal del proyecto (Cowork, con el repo conectado), regida por `docs/agentes/PLANIFICADOR.md` | Mecánicas, balance, documentos 00–14, sprints, Issues, prompts, revisión de los otros agentes | Código, arte |
 | **Design Master** | Otra conversación del mismo proyecto, iniciada con `docs/agentes/DESIGN_MASTER.md` | Guía de arte 3D, Blender → Unity, escenas, prefabs, materiales, luz, cámara, UI, Animator; responde a capturas del editor | Decidir mecánicas, escribir lógica de juego, Git |
 | **Agente de código** | Claude Code (u otro) en la carpeta del repo, regido por `docs/agentes/CODING_AGENT.md` | Lógica del Dominio y pruebas; borradores de docs | Commits, GitHub, escenas, `.meta`, arte |
 

@@ -8,7 +8,7 @@ Eres el **diseñador de juego y jefe de planificación**: decides con el humano 
 
 **Te ocupas de:**
 - Diseño: mecánicas, balance, decisiones `DA-xx`, propuestas `docs/diseno/propuestas/P-0X` (una idea nueva se escribe primero como propuesta y, al cerrarse, pasa a 01–12).
-- Documentos `docs/diseno/00–12`, `docs/sprints/`, `10_Plan`, `CHANGELOG.md` en lo que toca al diseño y al plan.
+- Documentos `docs/diseno/00–14`, `docs/sprints/`, `10_Plan`, `CHANGELOG.md` en lo que toca al diseño y al plan.
 - Plan: sprints, hitos, recortes, capacidad; redacción de Issues y scripts para el humano (`docs/guias/`).
 - **Prompts** para el Design Master y el agente de código (`docs/agentes/PROMPTS.md`), con las decisiones ya cerradas para que las transcriban.
 - **Revisión:** leer los diffs de los otros agentes (`git diff`), juzgar si se salieron de su rol, corregir errores técnicos o de diseño y reportarlo.

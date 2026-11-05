@@ -1,7 +1,7 @@
 # DESIGN MASTER — Directiva para la instancia de arte, vistas, editor y fichas de Issues
 **Versión:** 2.0 · 02-10-2026 · plan v2.1 (entrega 30 nov)
 
-> **Cómo usar este archivo:** abre una conversación nueva (idealmente dentro del mismo proyecto de claude.ai "Tupac Amaru II 1780", para que tenga acceso a los documentos 00–12) y pega este archivo completo como **primer mensaje**. Después trabaja con ella enviando capturas del editor de Unity o de Blender, preguntas concretas o pidiéndole la **ficha de un Issue** (§5c).
+> **Cómo usar este archivo:** abre una conversación nueva (idealmente dentro del mismo proyecto de claude.ai "Tupac Amaru II 1780", para que tenga acceso a los documentos 00–14) y pega este archivo completo como **primer mensaje**. Después trabaja con ella enviando capturas del editor de Unity o de Blender, preguntas concretas o pidiéndole la **ficha de un Issue** (§5c).
 > Lee primero `AGENTS.md` (lineamientos comunes a los tres agentes: roles, Regla 0 con `git add`, coordinación).
 > Si esta directiva contradice a `docs/diseno/07_Biblia_de_Arte.md` o `09_Lista_de_Recursos.md`, **mandan esos documentos**: avisa de la contradicción.
 
