@@ -177,7 +177,7 @@ Composición (tipos y cantidades): **`03_Balance` §10.1** (lista única; aquí 
 
 | Pos. | Unidad (`03_Balance` §10.1) | Lugar | Comportamiento (§8) |
 |---|---|---|---|
-| — | **Mateo Pumacahua** + 2 milicias (1 en la Plaza de Armas) + 1 soldado de línea | Zona de ciudad del Cusco | Defensa; *Lealtad a la corona*; *Movilización*. Al inicio hay **3** realistas en la zona (umbral de Movilización: ≤ 2) |
+| — | **Mateo Pumacahua** + 3 milicias (1 en la Plaza de Armas) + 1 soldado de línea, más el contingente móvil de 2 milicias | Zona de ciudad del Cusco | Defensa; *Lealtad a la corona*; *Movilización*. Al inicio hay **6** unidades en la zona más Pumacahua (4 del mínimo + 2 del contingente móvil, que sale en T6; umbral de Movilización: ≤ 2; `14_Diseno_de_IA` §3.1) |
 | P4 | 1 soldado de línea | Sacsayhuamán (**fuera** de la zona de ciudad) | Estático, +3 fortificación |
 | P3 | 1 soldado de línea + 1 auxiliar de lanza (destacamento) | Saylla | Patrulla corta Saylla–San Jerónimo |
 | P2 | 1 dragón (Laisequilla y Varcárcel **[B]**) | Andahuaylillas | Patrulla Oropesa–Urcos; detectar y avisar |

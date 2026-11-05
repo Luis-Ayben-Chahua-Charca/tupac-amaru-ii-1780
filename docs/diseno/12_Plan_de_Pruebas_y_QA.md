@@ -279,12 +279,11 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-LEAD-05 | Micaela en *Logística* a ≤ 2 de la Herrería al crear una orden | −1 turno (mín. 1), fijado en la orden | P0 | S4 |
 | TC-LEAD-06 | Micaela en *Recolección* | +1 en el snapshot del ciclo que empieza en su rango | P0 | S4 |
 | TC-LEAD-07 | Micaela en *Suministros* | Unidades a ≤ 2 consumen como Abastecidas y su abandono no sube | P0 | S4 |
-| TC-LEAD-08 | Líder a 0 PV | Se retira a Tinta y vuelve tras 3 turnos; no reduce cupos | P0 | S4 |
+| TC-LEAD-08 | Líder a 0 PV (`14` §10, §15) | Se retira a Tinta (o Tungasuca, o el pueblo rebelde más cercano) / el realista al Cusco; 3 turnos sin acciones ni auras; vuelve con la mitad de PV; sin derrota; no reduce cupos | P0 | S4 |
 | TC-LEAD-09 | Usar una habilidad en recarga o sin usos | Deshabilitada con razón | P0 | S4 |
 | TC-LEAD-10 | Realista en la zona del Cusco con Pumacahua | *Lealtad a la corona*: +1 defensa | P0 | S4 |
 | TC-LEAD-11 | Realista en la zona del Cusco tras T50 | *Comandante*: +3 ataque; cambiar el valor a +5 en config cambia el resultado | P0 | S4 |
 | TC-LEAD-12 | Tomasa Tito Condemayta | Visión 4 y movimiento 5 desde datos | P1 | S4 |
-| TC-LEAD-13 | Líder a 0 PV (`14` §10, §15) | Se retira a Tinta (o Tungasuca, o el pueblo rebelde más cercano) / al Cusco; 3 turnos sin acciones ni auras; vuelve con la mitad de PV; sin derrota | P0 | S4 |
 
 ### 4.16 Reclutamiento (TC-REC)
 | ID | Caso | Esperado | Prio | Sprint |
@@ -405,7 +404,7 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 |---|---|
 | **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-16 · TC-MOV-01 … TC-MOV-13, TC-MOV-15 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-BUS-01 … TC-BUS-03 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11, TC-3D-12, TC-3D-13, TC-3D-14 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-HUD-01 … TC-HUD-05 · TC-CAM-01 … TC-CAM-07 |
 | **S3 — Economía y logística** (15 – 28 oct) | TC-MAP-17 … TC-MAP-21 · TC-MOV-16, TC-MOV-17 · TC-3D-17 · TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-14 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
-| **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-MOV-14 · TC-COMB-01 … TC-COMB-18 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-13 · TC-REC-05 · TC-AI-10 · TC-AI-12 … TC-AI-24 · TC-3D-02, TC-3D-03 · TC-MAP-22 |
+| **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-MOV-14 · TC-COMB-01 … TC-COMB-18 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-12 · TC-REC-05 · TC-AI-10 · TC-AI-12 … TC-AI-24 · TC-3D-02, TC-3D-03 · TC-MAP-22 |
 | **S5 — Campaña, finales y entrega** (12 – 30 nov) | TC-3D-15, TC-3D-16 · TC-TURN-09 … TC-TURN-14 · TC-END-01 … TC-END-11 · TC-CTRL-03 · TC-OBJ-01 … TC-OBJ-04 · TC-PROD-06 🟡 · TC-3D-06, TC-3D-07 · TC-INV-04 · SIM-01 … SIM-13 |
 
 ### 4.25 Ocultación (TC-HIDE) — P-03 §2, TDD §5.8

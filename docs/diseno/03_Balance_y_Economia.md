@@ -386,14 +386,14 @@ Lista única: `02_LDD` §5.2 da las posiciones (P1–P6 y comportamiento) y cita
 | Pos. (`02_LDD`) | Lugar | Unidades | Papel |
 |---|---|---|---|
 | — | Cusco (**zona de ciudad**: Plaza de Armas + anillo; **sin** Sacsayhuamán) | **3 milicias** (1 en la Plaza de Armas), 1 soldado de línea + **Pumacahua** (mínimo 4; `14_Diseno_de_IA` §3.1) | Defensa; *Lealtad*; Movilización |
-| — | Cusco, **contingente móvil** | 2 milicias | Salen en T6 a alinear pueblos (`14_Diseno_de_IA` §3.1 y §5) |
+| — | Cusco, **contingente móvil** | 2 milicias | Empiezan dentro de la zona de ciudad pero no cuentan para el mínimo; salen en T6 a alinear pueblos (`14_Diseno_de_IA` §3.1 y §5) |
 | P4 | Sacsayhuamán (**fuera** de la zona de ciudad) | 1 soldado de línea | Estático; altura (+3, §9) |
 | P3 | Saylla | 1 soldado de línea, 1 auxiliar de lanza | Destacamento **[B]**; patrulla corta Saylla–San Jerónimo |
 | P2 | Andahuaylillas | 1 dragón | Patrulla Oropesa–Urcos; detectar y avisar **[B]** |
 | P1 | Colina junto a Urcos | 1 vigía | Estático; alerta |
 | P5 | Oropesa | 1 auxiliar de lanza (curacazgo de Oropesa **[B]**) | Guarnición; genera refuerzos (§10.2) |
 | P6 | Paruro | 2 auxiliares de lanza (auxiliares de Paruro **[A]**) | Guarnición; genera refuerzos (§10.2) |
-| | **Total** | **14 + Pumacahua** | Zona de ciudad al inicio: **4** unidades + Pumacahua (> umbral de Movilización ≤ 2, que no cambia), más el contingente móvil |
+| | **Total** | **14 + Pumacahua** | Zona de ciudad al inicio: **6** unidades + Pumacahua (4 del mínimo + 2 del contingente móvil, que sale en T6) |
 
 Cambio del 05-11 (D-05): composición del Cusco y contingente móvil según `14_Diseno_de_IA` §3.1.
 

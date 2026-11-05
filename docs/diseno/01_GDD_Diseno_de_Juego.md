@@ -277,7 +277,7 @@ Requiere **hacha**. Cada bosque tiene un **stock de madera** (definido en el edi
 Los reclutados marchan solos a Tinta (con movimiento extra) y allí se equipan. Sustituye al "reclutar con comida": recompensa explorar y visitar pueblos. Cupos: `02_LDD` §3 y `03_Balance` §8.1 (cierra DA-11).
 
 ### 12.2 Líderes rebeldes 🟢 — DA-28, DA-32
-Reglas comunes: unidades únicas; **nunca mueren**: a 0 PV **se retiran** a Tinta y vuelven a los pocos turnos; pueden montar como cualquier unidad; las auras se fijan al inicio del turno (§6, paso 1b).
+Reglas comunes: unidades únicas; **nunca mueren**: a 0 PV **se retiran** a Tinta y vuelven tras 3 turnos con la mitad de PV (`14` §10); pueden montar como cualquier unidad; las auras se fijan al inicio del turno (§6, paso 1b).
 
 | Líder | Forma / modo | Efecto |
 |---|---|---|
@@ -310,7 +310,7 @@ Diseño detallado: `14_Diseno_de_IA`. Reglas mínimas del Núcleo:
 - **La IA no hace trampa:** usa el mapa de visibilidad de su bando + la ocultación (§7.4–§7.5); solo conoce las unidades rebeldes que ve.
 - **Patrullas** en rutas fijas del `02_LDD`; **detección** por visión (sube la alerta, que retrasa encargos y activa respuestas).
 - **Defensa** del Cusco y de pueblos realistas; ataque a unidades rebeldes a su alcance; **captura** de caballos sueltos.
-- **Habilidades de los líderes realistas:** *Movilización*, *Llamar a los pueblos* y *Última defensa* (§12.3; `14_Diseno_de_IA` §8); las demás son pasivas. **[D]**
+- **Habilidades de los líderes realistas:** *Movilización*, *Llamar a los pueblos* y *Última defensa* (§12.3); las demás son pasivas (`14` §8).
 - **Refuerzos pasivos (DA-55):** cada pueblo realista **con guarnición** genera 1 unidad cada 8 turnos, tope 3 vivas por pueblo. **Se corta al tomar el pueblo** (objetivo secundario con sentido). Generan **Oropesa y Paruro** (desde T8); **Chinchero no genera** (su aporte es la Movilización) y **el Cusco tampoco** (sus refuerzos son la Movilización y Avilés). Guarniciones iniciales: `03_Balance` §10.1; refuerzos: §10.2. Qué pueblos eran realistas y su guarnición: `🔶 DA-57` **[B]**.
 - **Mínimo del Cusco:** en la zona de ciudad quedan siempre ≥ 4 unidades más Pumacahua; nada sale si lo deja por debajo (`14_Diseno_de_IA` §3).
 - **Alinear pueblos:** desde T6, cada 5 turnos un contingente de ≥ 2 unidades pasa 2 turnos sin rebeldes en un pueblo neutral y lo vuelve Realista; deja 1 defensor; es reversible (`14_Diseno_de_IA` §5).

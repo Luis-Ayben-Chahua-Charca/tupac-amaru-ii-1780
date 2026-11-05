@@ -65,6 +65,8 @@ Para que el mínimo de 4 se cumpla desde el turno 0 y la primera alineación ten
 | Resto (P1–P6) | sin cambios | sin cambios |
 | **Total** | 11 + Pumacahua | **14 + Pumacahua** |
 
+El contingente móvil empieza **dentro** de la zona de ciudad pero **no cuenta** para el mínimo: al inicio hay 6 unidades + Pumacahua en la zona (4 del mínimo + 2 del contingente, que sale en T6).
+
 El umbral de *Movilización* (≤ 2 realistas en la zona de ciudad) no cambia: es la emergencia por debajo del mínimo.
 
 ## 4. Roles que se conservan (`02` §8)
@@ -163,7 +165,7 @@ Lo de este documento ya queda preparado para que el jugador maneje al realista:
 
 ## 14. Implementación (Issues)
 - **#59 (US-20)** conserva su alcance actual: roles de §4, alerta, no hacer trampa, refuerzos pasivos, determinismo → TC-AI-01…11. Añade solo la prioridad 1 con el mínimo de 4 (TC-AI-12).
-- **Issue nuevo** `feat(ai): alineación de pueblos, columnas y habilidades de Pumacahua`: §5, §6, §8 (nuevas), §9.1, §10 → TC-AI-13…23, TC-LEAD-13. Depende de #59, #62 (líderes y habilidades) y del control territorial (US-21).
+- **Issue nuevo** `feat(ai): alineación de pueblos, columnas y habilidades de Pumacahua`: §5, §6, §8 (nuevas), §9.1, §10 → TC-AI-13…24 y TC-LEAD-08 (actualizado). Depende de #59, #62 (líderes y habilidades) y del control territorial (US-21).
 - `RealistAIConfig` y `AbilityDefinition` en `Data`; las reglas en el Dominio (C# puro, probadas con dotnet).
 
 ## 15. Casos de prueba (`12` §4)
@@ -182,7 +184,7 @@ Lo de este documento ya queda preparado para que el jugador maneje al realista:
 | TC-AI-22 | *Última defensa* realista | Solo desde T40 y con un rebelde en la zona de ciudad; 1 vez; todos los defensores alineados y los sobrantes marchan al Cusco | P0 |
 | TC-AI-23 | *Última defensa* rebelde (Micaela) | Solo con un realista en Tinta o Tungasuca; 1 vez; cada aliado y pueblo de la base con cupo envía 1 comunero a Tinta | P0 |
 | TC-AI-24 | `maxRealistUnits = 20` alcanzado | Ninguna fuente genera más | P0 |
-| TC-LEAD-13 | Líder a 0 PV | Se retira a Tinta (o Tungasuca, o el más cercano) / al Cusco; 3 turnos sin acciones ni auras; vuelve con la mitad de PV; sin derrota | P0 |
+| TC-LEAD-08 (actualizado) | Líder a 0 PV | Se retira a Tinta (o Tungasuca, o el más cercano) / al Cusco; 3 turnos sin acciones ni auras; vuelve con la mitad de PV; sin derrota; no reduce cupos | P0 |
 | TC-3D-05 (ampliado) | 40 unidades visibles, zoom mínimo | ≥ 60 FPS; ≤ 300 k triángulos | P1 |
 
 ## 16. Historial
