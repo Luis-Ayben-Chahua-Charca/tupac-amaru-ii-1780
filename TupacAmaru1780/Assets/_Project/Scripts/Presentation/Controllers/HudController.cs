@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TupacAmaru.Core.Hud;
 using TupacAmaru.Core.Messages;
+using TupacAmaru.Data.Economy;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Text;
 using UnityEngine;
@@ -11,8 +12,8 @@ namespace TupacAmaru.Presentation.Controllers
     /// <summary>
     /// Une el estado del HUD (<see cref="HudState"/>) y el registro de mensajes (<see cref="MessageLog"/>) con los textos del catálogo
     /// (US-11; 13_Wireframes §3, §4 y §7). Cuando llega un evento reconstruye el <see cref="HudSnapshot"/> con los textos ya resueltos; la
-    /// vista solo lo lee. Una clave que falta se ve como <c>⟦clave⟧</c>. Las cifras de recursos son «—» hasta que exista la economía
-    /// (decisión 31-10). Mientras el panel de mensajes está abierto, lo que llega se marca como leído.
+    /// vista solo lo lee. Una clave que falta se ve como <c>⟦clave⟧</c>. Las cifras de recursos son la reserva del bando del jugador
+    /// (#10); sin reserva siguen en «—» (decisión 31-10). Mientras el panel de mensajes está abierto, lo que llega se marca como leído.
     /// </summary>
     public sealed class HudController : MonoBehaviour
     {
@@ -21,24 +22,23 @@ namespace TupacAmaru.Presentation.Controllers
 
         private static readonly ITextProvider NoTexts = new TextTable(new List<KeyValuePair<string, string>>());
 
-        [Tooltip("Ids de los recursos de la reserva, en el orden de la barra: comida, madera, metal, polvora, textiles. Las claves son resource.<id>; "
-                 + "vendrán del ResourceDefinition cuando exista.")]
-        [SerializeField] private string[] _resourceIds = new string[0];
-
         private HudState _state;
         private MessageLog _log;
         private ITextProvider _texts;
+        private IReadOnlyList<ResourceDefinition> _resources = new ResourceDefinition[0];
         private bool _messagesOpen;
 
         public HudSnapshot Snapshot { get; } = new HudSnapshot();
 
         /// <param name="texts">Catálogo de textos; <c>null</c> = se ven las claves como <c>⟦clave⟧</c>.</param>
-        public void Configure(HudState state, MessageLog log, ITextProvider texts = null)
+        /// <param name="resources">Los recursos en el orden de la barra (comida, madera, metal, polvora, textiles); de ellos salen la clave del nombre y el tipo.</param>
+        public void Configure(HudState state, MessageLog log, ITextProvider texts = null, IReadOnlyList<ResourceDefinition> resources = null)
         {
             Unsubscribe();
             _state = state ?? throw new ArgumentNullException(nameof(state));
             _log = log ?? throw new ArgumentNullException(nameof(log));
             _texts = texts;
+            _resources = resources ?? new ResourceDefinition[0];
             if (isActiveAndEnabled) Subscribe();
 
             RebuildHud();
@@ -90,8 +90,11 @@ namespace TupacAmaru.Presentation.Controllers
             HudSnapshot s = Snapshot;
             s.HasTurn = _state.Turn > 0;
             s.Resources.Clear();
-            foreach (string id in _resourceIds)
-                s.Resources.Add(new HudSnapshot.ResourceEntry($"{Resolve("resource." + id + ".short")} {NoValue}", Resolve("resource." + id)));
+            foreach (ResourceDefinition resource in _resources)
+            {
+                string value = _state.HasResources ? _state.Resource(resource.Type).ToString() : NoValue;
+                s.Resources.Add(new HudSnapshot.ResourceEntry($"{Resolve(resource.NameKey + ".short")} {value}", Resolve(resource.NameKey)));
+            }
 
             if (s.HasTurn) BuildCalendar(s);
             BuildUnit(s);

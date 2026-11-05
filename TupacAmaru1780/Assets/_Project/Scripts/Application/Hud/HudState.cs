@@ -2,6 +2,7 @@ using System;
 using TupacAmaru.Core.Events;
 using TupacAmaru.Core.Selection;
 using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Economy;
 using TupacAmaru.Domain.State;
 using TupacAmaru.Domain.Turns;
 using TupacAmaru.Domain.Units;
@@ -12,7 +13,7 @@ namespace TupacAmaru.Core.Hud
     /// <summary>
     /// El estado que dibuja el HUD (US-11; 13_Wireframes §3, §4 y §7; 11_TDD §6.23): el turno <c>n/total</c>, su fase, el próximo hito y la
     /// unidad seleccionada. Se actualiza <b>solo con eventos</b> (<see cref="TurnStarted"/>, el cambio de selección, <see cref="UnitMoved"/>
-    /// y <see cref="VisibilityChanged"/>) y avisa con <see cref="Changed"/>; la vista no calcula nada por fotograma. Es estado de la
+    /// <see cref="VisibilityChanged"/> y <see cref="ResourcesChanged"/> del bando del jugador) y avisa con <see cref="Changed"/>; la vista no calcula nada por fotograma. Es estado de la
     /// interfaz, no de <c>GameState</c>. Una unidad enemiga que el jugador no ve no se expone. C# puro.
     /// </summary>
     public sealed class HudState : IDisposable
@@ -22,11 +23,12 @@ namespace TupacAmaru.Core.Hud
         private readonly SelectionState _selection;
         private readonly Faction _playerSide;
         private readonly IVisibilityQuery _visibility;
+        private readonly FactionStockpiles _stockpiles;
         private readonly IDisposable[] _subscriptions;
 
         public HudState(
             Calendar calendar, UnitRoster roster, SelectionState selection, EventBus bus, Faction playerSide,
-            IVisibilityQuery visibility = null)
+            IVisibilityQuery visibility = null, FactionStockpiles stockpiles = null)
         {
             _calendar = calendar ?? throw new ArgumentNullException(nameof(calendar));
             _roster = roster ?? throw new ArgumentNullException(nameof(roster));
@@ -34,6 +36,7 @@ namespace TupacAmaru.Core.Hud
             if (bus == null) throw new ArgumentNullException(nameof(bus));
             _playerSide = playerSide;
             _visibility = visibility ?? VisibilityQueries.AllVisible;
+            _stockpiles = stockpiles;
 
             SetTurn(0);
             Selected = Describe();
@@ -43,7 +46,8 @@ namespace TupacAmaru.Core.Hud
             {
                 bus.Subscribe<TurnStarted>(OnTurnStarted),
                 bus.Subscribe<UnitMoved>(OnUnitMoved),
-                bus.Subscribe<VisibilityChanged>(OnVisibilityChanged)
+                bus.Subscribe<VisibilityChanged>(OnVisibilityChanged),
+                bus.Subscribe<ResourcesChanged>(OnResourcesChanged)
             };
         }
 
@@ -67,6 +71,16 @@ namespace TupacAmaru.Core.Hud
 
         /// <summary>Turnos que faltan para el próximo hito; solo vale si <see cref="HasNextMilestone"/>.</summary>
         public int TurnsToNextMilestone => NextMilestoneTurn - Turn;
+
+        /// <summary>Hay una reserva que mostrar (Z1). Sin economía las cifras del HUD son «—» (decisión 31-10).</summary>
+        public bool HasResources => _stockpiles != null;
+
+        /// <summary>Cantidad que tiene el bando del jugador de un recurso; solo vale si <see cref="HasResources"/>.</summary>
+        public Fixed4 Resource(ResourceType type)
+        {
+            if (_stockpiles == null) throw new InvalidOperationException("El HUD no tiene una reserva que leer.");
+            return _stockpiles.Get(_playerSide).Resources.Get(type);
+        }
 
         /// <summary>La unidad seleccionada; <c>null</c> si no hay ninguna o si es un enemigo que el jugador no ve.</summary>
         public SelectedUnitInfo Selected { get; private set; }
@@ -92,6 +106,12 @@ namespace TupacAmaru.Core.Hud
         }
 
         private void OnVisibilityChanged(VisibilityChanged changed) => Refresh();
+
+        // Solo importa la reserva del bando del jugador; la del otro bando no cambia nada en Z1.
+        private void OnResourcesChanged(ResourcesChanged changed)
+        {
+            if (changed.Faction == _playerSide) Changed?.Invoke();
+        }
 
         private void Refresh()
         {
