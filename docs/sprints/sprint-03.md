@@ -8,7 +8,7 @@
 | **Planning** | jue 15 oct · **Review + retro** mié 28 oct |
 | **Milestone de GitHub** | `Sprint 3 — Economía y logística` (vence 28 oct) |
 
-> Estado: **planificado**; se ajusta en la planning del 15 oct con la review del Sprint 2.
+> Estado: **En curso desde el 5-11 (arrastre).** El docente acepta el avance hasta donde se llegue; se prioriza el proceso. Se trabaja en el orden de la tabla «Orden de trabajo y responsables».
 > Estimación: **S** ≤ ½ día · **M** ≈ 1 día · **L** 2–3 días. Capacidad: ~28 días-persona, menos ~6 de arte ≈ **22 de código**.
 
 ## Backlog del sprint
@@ -27,6 +27,33 @@
 | D-05 | `docs(ai): diseño de la IA realista` | Docs | S | P0 | Árbol de decisiones, parámetros, **visibilidad propia y ocultación** (P-03 §2.4) |
 
 **Total P0 de código:** ≈ **17 días-persona** frente a ~22 disponibles. Si M2 se atrasa: US-16 sin reata, captura ni cría; US-17 sin encargo (stock fijo).
+
+## Orden de trabajo y responsables (5-11)
+
+| # | Issue | Quién | Depende de | Por qué en este orden |
+|:-:|---|---|---|---|
+| 1 | #36 D-05 diseño de la IA realista | Tú + Planificador | — | Es corto y sin dependencias. Hay que tenerlo antes de la IA (#59, S4) |
+| 2 | #10 US-10 recursos, reserva e inventario del Depósito | 🤖 Agente | #1 ✅, #4 ✅, #8 ✅ | La base de la economía. Lo usan #31, #32, #9, #30, #34 y #33 |
+| 3 | #149 pincel de recursos de casilla | 🤖 Agente | #27 ✅, #29 ✅ | Permite pintar la capa de recursos antes de #9 |
+| 4 | #52 ART-B09 depósito · #53 ART-B03 herrería | Design Master | — | Los dos edificios que necesitan #31 y #32 para probar equipar y fabricar |
+| 5 | #154 pintar la capa de recursos (02 §4.1) | Design Master | #149 | Deja el mapa listo para el trabajo en bucle, la tala y los frutales de #9 |
+| 6 | #31 US-14 edificios | 🤖 Agente → Tú (.asset, colocar en el mapa) | #10, #29 ✅ | Aporta los lugares y las habilidades que usan #32, #9, #30, #34 y #35 |
+| 7 | #49 ART-B02 chacra · #54 ART-B13 corral · #55 ART-B10 obraje | Design Master | 4 | Siguen el estilo de depósito y herrería, y acompañan al trabajo en bucle |
+| 8 | #32 US-15 equipar y fabricar | 🤖 Agente | #10, #31 | La taclla, el hacha y las alforjas tienen que existir antes del trabajo y del arriero |
+| 9 | #37 ART-U11 · #38 ART-U13 · #39 ART-U15 | Design Master | #21 ✅ | Las props que se equipan desde #32 |
+| 10 | #9 US-09 producción y trabajo en bucle | 🤖 Agente | #10, #31, #32, #154 | Lo más largo del sprint. Usa una aura de Micaela simulada; la integración real llega con #62. Incluye «Ocupada» de TC-CMD-02 |
+| 11 | #46 ANI-H03 work | Design Master | #22 ✅ | La animación del trabajo en bucle |
+| 12 | #30 US-13 raciones y logística | 🤖 Agente | #10, #31, #8 ✅ | Necesita el Depósito y las zonas de abastecimiento. TC-RAT-08 usa la aura simulada. Recibe la ración y los estados de Z4 |
+| 13 | #40 ART-U09 estandartes · #41 ART-U10 anillos de estado | Design Master | #21 ✅ | Muestran los estados que introduce #30 |
+| 14 | #34 US-16 caballos | 🤖 Agente | #10, #31, #32 | Necesita el Establo, la montura como objeto y el inventario del Depósito (TC-HORSE-01) |
+| 15 | #35 US-17 arriero | 🤖 Agente | #30, #32, #34, #31 | Reúne alforjas, animal de carga, Repartir y el Tambo |
+| 16 | #57 ART-B06 · #56 ART-B11 · #50 ART-B04 · #51 ART-B15 | Design Master | — | Arte sin dependencias, mientras avanza el código. #51 cierra A1 |
+| 17 | #33 US-22 paneles de unidad, casilla, Depósito y producción | 🤖 Agente → Tú (vista final) | #10, #31, #32, #9, #30 | Va al final porque muestra todo lo anterior. Incluye el tooltip de casilla y lo que salió de Z4 |
+| 18 | #42 ART-U17 · #43 ART-U18 · #44 ART-U19 · #45 ART-U22 | Design Master | #21 ✅ | Las reglas de los líderes son de #62 (S4), así que pueden esperar |
+| 19 | #47 ANI-H04 · #48 ANI-H05 | Design Master | #22 ✅ | Las usa el combate (#58, S4) |
+| 20 | #155 build v0.2.0 → M2 | Tú | todo lo anterior | Cierra el sprint con EditMode en verde en Unity y dotnet test |
+
+> Aura de Micaela en TC-WORK-02, TC-PROD-01/02 y TC-RAT-08: simulada en S3; integración real en #62. Fuera de esta tabla (S4, sin dependencias abiertas): #148 y #141.
 
 ## Pista de arte 3D (A2, 1.ª parte · mié 28 oct)
 
