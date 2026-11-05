@@ -22,7 +22,7 @@ Un único escenario, **un mapa** y un **calendario de 60 turnos = 3 fases × 20*
 | Parámetro | Valor [D] | Nota |
 |---|---|---|
 | Rejilla | Hex *pointy-top*, coordenadas axiales (`11_TDD`) | El editor muestra además (columna, fila) para pintar |
-| Tamaño | **30 × 15 ≈ 450 casillas** (mínimo aceptable 24 × 14) | Configurable en `MapDefinition`; se congela tras la prueba de recorrido (§6.3) |
+| Tamaño | **33 × 25 = 825 casillas** (decisión 04-11; TC-MAP-14 (a) y TC-3D-05; mínimo aceptable 24 × 14) | Configurable en `MapDefinition`; se congela al medir (b)–(d) (§6.3) |
 | Escala | Abstracta ("Mapa a escala libre"); hexágono ~2,5–3× más grande que en la rejilla original | Pueblos ~3 casillas; Cusco 7–9 (la zona más grande) |
 | Orientación | Norte arriba. Cusco al **noroeste** (arriba-izquierda); Tinta/Tungasuca al **sureste** (abajo-derecha) | El corredor cruza el mapa en diagonal |
 | Distancia clave | Tungasuca → Cusco: **20+ casillas** por el camino real | Objetivo 7–10 turnos de marcha (§6.3) |
@@ -70,7 +70,7 @@ Un único escenario, **un mapa** y un **calendario de 60 turnos = 3 fases × 20*
 ```
 
 ### 2.4 Dos ejes, dos filosofías (se conserva de v1)
-- **Camino real por el fondo del valle:** costo bajo (−50 %), rápido, **expuesto** a vigías y caballería.
+- **Camino real por el fondo del valle:** costo bajo (−25 %, decisión 04-11), rápido, **expuesto** a vigías y caballería.
 - **Senderos y punas** (lado de Acomayo–Paruro o lado de Ccatcca): costo alto, lentos, ocultos tras los cerros (la montaña bloquea la visión) y con ventaja de posición si hay combate.
 La elección de ruta es la decisión central de la fase 2.
 
@@ -91,12 +91,12 @@ Tamaño = casillas de su **zona de asentamiento**. Cupo = comuneros neutrales re
 | Cusipata | C | (21,8) | 3 | Neutral | Chacras | 1 |
 | **Quiquijana** | C | (20,7) | 3 | Neutral | **Tambo inicial** (encargo de pólvora) | 2 |
 | **Urcos** | C | (18,6) | 3 | Neutral **[B]** | Iglesia (visual); **puesto de vigilancia realista P1** en una colina vecina | 2 |
-| Huaro | D | (16,6) | 3 | Neutral | Chacra | 1 |
+| Huaro | D | — | — | — | **Fuera del mapa (decisión 04-11)**: está demasiado cerca de Andahuaylillas | — |
 | Andahuaylillas | D | (14,5) | 3 | Neutral | Iglesia (visual); patrulla de caballería P2 | 1 |
 | **Lucre / Oropesa** | D | (12,4) | 3 | **Realista [B]** | Iglesia (visual) en Oropesa; **guarnición P5** (refuerzos pasivos); auxiliares por curacazgo **[B]** | 0 |
-| **Saylla** | D | (10,3) | 3 | Neutral **[B]** | **Destacamento realista P3** (choque del 2 de enero **[B]**); sin cupo por la presión realista | 0 |
-| San Jerónimo | D | (8,3) | 3 | Neutral **[B]** | Chacras; última parada antes de la ciudad | 0 |
-| San Sebastián | D | (6,3) | 3 | Neutral **[B]** | Contiguo a la zona de ciudad del Cusco | 0 |
+| **Saylla** | D | (10,7) | 3 | Neutral **[B]** | **Destacamento realista P3** (choque del 2 de enero **[B]**); sin cupo por la presión realista | 0 |
+| San Jerónimo | D | (9,6) y (8,7) | 3 | Neutral **[B]** | Chacras; última parada antes de la ciudad | 0 |
+| San Sebastián | D | (8,6) y (7,7) | 3 | Neutral **[B]** | Contiguo a la zona de ciudad del Cusco | 0 |
 | Acopía | B | (21,10) | 3 | Neutral | Ovejas; borde este de la laguna | 2 |
 | **Pomacanchi** | B | (18,13) | 3 | Neutral | **Obraje [B]**; iglesia (visual); deserciones reportadas **[B]** | 3 |
 | **Sangarará** | B | (16,9) | 3 | Neutral | Iglesia (visual, **patrimonio vivo** **[A]**; no se juega combate en el templo); ovejas | 3 |
@@ -111,10 +111,10 @@ Tamaño = casillas de su **zona de asentamiento**. Cupo = comuneros neutrales re
 | Anta | G | (0,3) | 3 | Realista **[B]** | Borde oeste; decorativo, sin guarnición | 0 |
 | **Cusco** | G | (4,3) | **7** | **Realista** | Zona de ciudad = **Plaza de Armas** (casilla marcada) + anillo de 6; fortificación **+2** (DA-49); no se destruye (I1) | 0 |
 | **Sacsayhuamán** | G | (3,1) | 1 | Realista | **Colina + fortificación +3** (DA-49) **[B]**; **fuera** de la zona de ciudad (no cuenta para "Tomar el Cusco") | — |
-| **Picchu** | G | (2,2) | 1 | Libre | Relieve colina/montaña; campamento rebelde del cerco **[A]**; vista sobre la ciudad | — |
+| **Picchu** | G | (2,2) | 1 | Libre → Neutral en el modelo (no existe «Libre»; decisión 04-11) | Relieve colina/montaña; campamento rebelde del cerco **[A]**; vista sobre la ciudad | — |
 | Pisac · Ccatcca | E | (11,0) · (22,2) | 3 c/u | Neutral | Pueblos de altura; llamas/alpacas | 1 c/u |
 
-- **Totales** (`03_Balance` §8.1): **46** = 12 en la base (Tungasuca, Tinta, Pampamarca, Surimana, Yanaoca) + 34 en el resto de pueblos. Con el tope de 16 unidades (`03_Balance` §2) y la pérdida de cupo por abandono, sobra gente: **la mano de obra la limita el tiempo y la exploración**, no el cupo. Ajustar en playtests.
+- **Totales** (`03_Balance` §8.1): **45** = 12 en la base (Tungasuca, Tinta, Pampamarca, Surimana, Yanaoca) + 33 en el resto de pueblos (Huaro queda fuera del mapa, decisión 04-11). Con el tope de 16 unidades (`03_Balance` §2) y la pérdida de cupo por abandono, sobra gente: **la mano de obra la limita el tiempo y la exploración**, no el cupo. Ajustar en playtests.
 - **Pueblos con 3 casillas** (DA-53): una casilla central (plaza, edificio principal) + 2 de chacra o corral. Los de 1–2 casillas (Surimana, Yanaoca, Pampamarca) son deliberadamente menores.
 - **Iglesias:** solo visuales (patrimonio vivo). La primera que el jugador ve dispara la ficha 3 (La excomunión) como evento de lugar. Ninguna iglesia se destruye ni se daña.
 - **Tomar un pueblo realista [D, 🔶 DA-56]:** al final del turno del jugador, **ninguna unidad realista** en la zona del pueblo y **al menos una rebelde** dentro → pasa a rebelde; su refuerzo pasivo se corta. Neutral → aliado solo con "Convocar" de Tomasa.
@@ -217,7 +217,8 @@ Alivios tras cada hito: ficha histórica o carta/briefing (`04_Guion`).
 1. **Prueba de recorrido en greybox** con el mapa pintado solo en terreno + relieve + camino: contar turnos Tungasuca → Plaza de Armas para (a) comunero a pie por camino real, (b) jinete por camino real, (c) comunero por senderos del oeste (Acomayo–Paruro), (d) con marcha forzada.
 2. **Objetivo:** (a) **7–10 turnos**; (c) al menos +40 % sobre (a); (b) ~la mitad de (a).
 3. **Si (a) < 7:** alargar el corredor (más casillas entre pueblos) o bajar el movimiento base. **Si (a) > 10:** recortar zonas E/F o subir el movimiento. Movimiento (`UnitDefinition`), bono de camino (`royalRoadFactor`, `trailFactor`) y tamaño (`MapDefinition`) son las **perillas de datos**.
-   > 🔶 **Aviso:** con los valores actuales de `03_Balance` §6.1 (movimiento 3, camino real −50 %, valle 1) un comunero cruza **~6 casillas por turno** → **~4 turnos** Tungasuca → Cusco con 20+ casillas, por debajo de 7–10. La prueba de recorrido del S2 decide entre: **movimiento base 2**; **bono de camino −25 %** (o −50 % solo en el camino real, sin bono en senderos); o **más casillas** en el corredor (~42–60 con 6 casillas/turno; ~28–40 con 4). Objetivo: **7–10 turnos**. Registrar la elección en `03_Balance` §13.
+   > 🔶 **Aviso:** con los valores actuales de `03_Balance` §6.1 (movimiento 3, camino real −50 % entonces, valle 1) un comunero cruza **~6 casillas por turno** → **~4 turnos** Tungasuca → Cusco con 20+ casillas, por debajo de 7–10. La prueba de recorrido del S2 decide entre: **movimiento base 2**; **bono de camino −25 %** (o −50 % solo en el camino real, sin bono en senderos); o **más casillas** en el corredor (~42–60 con 6 casillas/turno; ~28–40 con 4). Objetivo: **7–10 turnos**. Registrar la elección en `03_Balance` §13.
+   > ✅ **Resuelto (decisión 04-11):** movimiento 3, **camino real −25 % (`royalRoadFactor` 0,75)** y sendero −25 % (`trailFactor` 0,75). La prueba del Issue #29 con el mapa de 33 × 25 dio **9 turnos con movimiento 2 y 6 con movimiento 3 y factores 0,5 / 0,75**; el resultado con 0,75 / 0,75 queda en `03_Balance` §13. `trailFactor` 1,0 queda en reserva: se aplica solo si el caso (c) no sale al menos un 40 % más lento que (a).
 4. Registrar además decisiones por turno y minutos por fase; con L = 15 repetir 1 partida.
 5. El mapa se **congela antes de meter assets** (M1, 14 oct); el resultado va al registro de ajustes de `03_Balance` §13.
 

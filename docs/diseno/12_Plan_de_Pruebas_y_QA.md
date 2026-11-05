@@ -350,7 +350,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-3D-02 | Unidad Ocupada (trabajo o fabricación) | Reproduce `work`; vuelve a `idle` al dejar el trabajo | P0 | S4 |
 | TC-3D-03 | Unidad que se retira | Reproduce `retreat` y desaparece; **nunca** animación de muerte | P0 | S4 |
 | TC-3D-04 | Enemigo o caballo en hex no visible | No se renderiza | P0 | S2 |
-| TC-3D-05 | Mapa completo (~450 casillas), 30 unidades, zoom mínimo | ≥ 60 FPS en el PC de referencia (criterio de verdad); ≤ 300 k triángulos (`07` §5.2, decisión 25-10) (se repite en S5 con arte final) | P1 | S2 |
+| TC-3D-05 | Mapa completo (~825 casillas), 30 unidades, zoom mínimo | ≥ 60 FPS en el PC de referencia (criterio de verdad); ≤ 300 k triángulos (`07` §5.2, decisión 25-10) (se repite en S5 con arte final) | P1 | S2 |
 | TC-3D-06 | Captura en escala de grises y simulación de daltonismo | Se distinguen terrenos, relieves, bandos y equipamientos | P0 | S5 |
 | TC-3D-07 | Cinemática de final | Se puede saltar con `Esc`; sin violencia explícita ni fuego en iglesias | P1 | S5 |
 | TC-3D-08 | Caminos en el editor y en el juego | Centro + un rayo por conexión; 2 niveles distintos; se redibujan al cambiar una vecina | P0 | S2 |
