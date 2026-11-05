@@ -8,6 +8,7 @@ using TupacAmaru.Core.Selection;
 using TupacAmaru.Core.Turns;
 using TupacAmaru.Core.Vision;
 using TupacAmaru.Data.Config;
+using TupacAmaru.Data.Economy;
 using TupacAmaru.Data.Items;
 using TupacAmaru.Data.Map;
 using TupacAmaru.Data.Narrative;
@@ -16,8 +17,10 @@ using TupacAmaru.Domain.Actions;
 using TupacAmaru.Domain.Commands;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
+using TupacAmaru.Domain.Economy;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Pathfinding;
+using TupacAmaru.Domain.State;
 using TupacAmaru.Domain.Turns;
 using TupacAmaru.Domain.Units;
 using TupacAmaru.Domain.Vision;
@@ -98,6 +101,8 @@ namespace TupacAmaru.Presentation.Sandbox
         [Header("HUD (US-11); opcionales: sin ellos no hay HUD")]
         [SerializeField] private HudController _hudController;
         [SerializeField] private HudView _hudView;
+        [Tooltip("Los 5 recursos de la reserva, en el orden de la barra: comida, madera, metal, polvora, textiles (#10). Sin ellos Z1 muestra «—».")]
+        [SerializeField] private ResourceDefinition[] _resourceDefinitions = new ResourceDefinition[0];
 
         [Header("Textos (#138); opcional: sin catálogo las razones de rechazo se ven como ⟦clave⟧")]
         [SerializeField] private TextCatalog _textCatalog;
@@ -114,6 +119,7 @@ namespace TupacAmaru.Presentation.Sandbox
         private TurnRunner _turnRunner;
         private IVisibilityQuery _fogQuery;
         private HudState _hudState;
+        private FactionStockpiles _stockpiles;
         private InputAction _toggleTestPanel;
         private bool _showTestPanel;
         private MessageLog _messageLog;
@@ -265,10 +271,28 @@ namespace TupacAmaru.Presentation.Sandbox
                 return;
             }
 
-            _hudState = new HudState(calendar, _roster, _selection, bus, _playerSide, _fogQuery);
+            _stockpiles = BuildStockpiles();
+            _hudState = new HudState(calendar, _roster, _selection, bus, _playerSide, _fogQuery, _stockpiles);
             _messageLog = new MessageLog(bus);
-            _hudController.Configure(_hudState, _messageLog, _textCatalog);
+            _hudController.Configure(_hudState, _messageLog, _textCatalog, _resourceDefinitions);
             _hudView.Configure(_hudController);
+            // El HUD ya escucha: avisa de la reserva inicial para que Z1 muestre las cifras desde el primer fotograma.
+            if (_stockpiles != null) bus.Publish(new ResourcesChanged(0, "Reserva inicial", _playerSide));
+        }
+
+        // Reserva y Depósito (#10): los topes de los 5 ResourceDefinition y la reserva inicial de GameBalanceConfig para el bando del
+        // jugador (en el MVP solo la rebelde tiene datos). Sin las definiciones no hay economía y Z1 muestra «—».
+        private FactionStockpiles BuildStockpiles()
+        {
+            if (_resourceDefinitions.Length == 0)
+            {
+                Debug.LogWarning("SelectionSandbox: faltan los ResourceDefinition; Z1 muestra «—» en los recursos.", this);
+                return null;
+            }
+
+            var stockpiles = new FactionStockpiles(ResourceDefinition.ToCapRules(_resourceDefinitions));
+            _balance.ToInitialStock().ApplyTo(stockpiles.Get(_playerSide));
+            return stockpiles;
         }
 
         private void AddTestUnit(TestUnit test)

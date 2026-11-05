@@ -247,7 +247,7 @@ Forrajear **siempre** suma +1 al abandono. `armedForageFactor = 0.5`.
 |---:|---:|---:|---:|---:|
 | 40 | 10 | 6 | 12 | 6 |
 Campo: `GameBalanceConfig.initialReserve`. Base: en Tinta se obtuvieron fusiles, un cajón de pólvora y mulas **[B]**.
-**Objetos iniciales (stock total):** 3 mosquetes, 4 lanzas, 4 huaracas, 2 tacllas, 1 lazo, 1 martillo, 2 monturas, 2 alforjas, 1 equipo de explorador. De ese stock salen el equipo de los profesionales y la montura del caballo ensillado (abajo); **quedan en el Depósito** (`GameBalanceConfig.initialDepotItems`): **3 mosquetes, 4 lanzas, 4 huaracas, 1 montura, 2 alforjas, 1 equipo de explorador** [D].
+**Objetos iniciales (stock total):** 3 mosquetes, 4 lanzas, 4 huaracas, 2 tacllas, 1 lazo, 1 martillo, 2 monturas, 2 alforjas, 1 equipo de explorador. De ese stock salen el equipo de los profesionales y la montura del caballo ensillado (abajo); **quedan en el Depósito** (`GameBalanceConfig.initialDepotItems`): **3 mosquetes, 4 lanzas, 4 huaracas, 1 montura (id `montura`; la silla del inventario, distinta de `caballo_ensillado`), 2 alforjas, 1 equipo de explorador** [D].
 **Unidades iniciales** (`MapDefinition.initialUnits`; posiciones en `02_LDD` §5.1) [D]:
 - **7 comuneros en Tinta:** 2 Agricultores **con taclla**, 1 Pastor **con lazo**, 1 Artesano **con martillo** (pueden trabajar desde T1) y **3 sin profesión ni equipamiento** (enseñan a equipar en el Depósito: objetivo 1.1).
 - **Líderes** (no cuentan en el tope): Túpac Amaru (Tungasuca), Micaela Bastidas (Tinta), **Tomasa Tito Condemayta (Acos)**.

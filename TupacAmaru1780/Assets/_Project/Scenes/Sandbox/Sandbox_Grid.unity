@@ -754,10 +754,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Sandbox.GridSandbox
   _mapView: {fileID: 1529174092}
   _overlay: {fileID: 237881967}
+  _mapDefinition: {fileID: 0}
+  _resources: []
   _col: 4
   _row: 5
   _direction: 0
-  _showButtons: 1
   _showCoordinates: 0
   _camera: {fileID: 2091310521}
   _cameraController: {fileID: 2091310517}
@@ -850,12 +851,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3717e95373c87fe4ea4177becc7b342f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Controllers.HudController
-  _resourceIds:
-  - comida
-  - madera
-  - metal
-  - polvora
-  - textiles
 --- !u!4 &1968633963
 Transform:
   m_ObjectHideFlags: 0
@@ -981,6 +976,12 @@ MonoBehaviour:
   _endTurnView: {fileID: 719244217}
   _hudController: {fileID: 1968633962}
   _hudView: {fileID: 1745658110}
+  _resourceDefinitions:
+  - {fileID: 11400000, guid: 5118e0c68ee5b1c4ca278b91b70b2d79, type: 2}
+  - {fileID: 11400000, guid: 54315d8ce13eb2743aefc8da641b5113, type: 2}
+  - {fileID: 11400000, guid: 873b4c11748381d4895216449690ca3e, type: 2}
+  - {fileID: 11400000, guid: 722c2985bdf18a142bd49139c506475b, type: 2}
+  - {fileID: 11400000, guid: ba6a84502d4bfc347b969150297b6d96, type: 2}
   _textCatalog: {fileID: 11400000, guid: 0fb0983dffcbd434e8e66eddc093eca0, type: 2}
 --- !u!4 &1991994754
 Transform:

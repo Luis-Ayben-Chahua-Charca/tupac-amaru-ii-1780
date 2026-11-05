@@ -49,3 +49,27 @@ MonoBehaviour:
   _minOneTileMove: 1
   _turnsPerPhase: 20
   _phaseCount: 3
+  _initialReserve:
+  - Type: 0
+    Amount: 40
+  - Type: 1
+    Amount: 10
+  - Type: 2
+    Amount: 6
+  - Type: 3
+    Amount: 12
+  - Type: 4
+    Amount: 6
+  _initialDepotItems:
+  - ItemId: mosquete
+    Quantity: 3
+  - ItemId: lanza
+    Quantity: 4
+  - ItemId: huaraca
+    Quantity: 4
+  - ItemId: alforjas
+    Quantity: 2
+  - ItemId: explorador
+    Quantity: 1
+  - ItemId: montura
+    Quantity: 1

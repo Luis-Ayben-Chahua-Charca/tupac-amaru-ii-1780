@@ -4,6 +4,7 @@ using TupacAmaru.Data.Common;
 using TupacAmaru.Data.Narrative;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
+using TupacAmaru.Domain.Economy;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Pathfinding;
 using TupacAmaru.Domain.Turns;
@@ -59,6 +60,27 @@ namespace TupacAmaru.Data.Config
             public float MoveCostAdd;
         }
 
+        /// <summary>Cantidad inicial de un recurso de la reserva tal como se escribe en el Inspector.</summary>
+        [Serializable]
+        public struct ResourceAmountEntry
+        {
+            public ResourceType Type;
+
+            [Tooltip("Múltiplo de 0,25 y no negativo.")]
+            public float Amount;
+        }
+
+        /// <summary>Objeto inicial del Depósito tal como se escribe en el Inspector.</summary>
+        [Serializable]
+        public struct DepotItemEntry
+        {
+            [Tooltip("Id del tipo de objeto (el mismo de su definición).")]
+            public string ItemId;
+
+            [Tooltip("Cuántos hay; mayor que cero.")]
+            public int Quantity;
+        }
+
         [Tooltip("Una entrada por cada relieve: plano, colina y montaña.")]
         [SerializeField] private ReliefEntry[] _reliefs = new ReliefEntry[0];
 
@@ -87,6 +109,34 @@ namespace TupacAmaru.Data.Config
 
         [Tooltip("Fases de la partida: 3 (→ 60 turnos con L = 20; 45 con L = 15).")]
         [SerializeField] private int _phaseCount;
+
+        [Header("Reserva inicial (03_Balance §7.4)")]
+        [Tooltip("Reserva con la que empieza el bando del jugador: Comida 40, Madera 10, Metal 6, Pólvora 12, Textiles 6. Un recurso sin entrada empieza en 0.")]
+        [SerializeField] private ResourceAmountEntry[] _initialReserve = new ResourceAmountEntry[0];
+
+        [Tooltip("Objetos que quedan en el Depósito al empezar (03_Balance §7.4): 3 mosquetes, 4 lanzas, 4 huaracas, 1 montura, 2 alforjas y 1 equipo de explorador.")]
+        [SerializeField] private DepotItemEntry[] _initialDepotItems = new DepotItemEntry[0];
+
+        /// <summary>
+        /// Reserva y objetos iniciales del Depósito (03_Balance §7.4). Falla con un mensaje claro si un recurso o un objeto se repite,
+        /// si un valor no es múltiplo de 0,25 o negativo, o si una cantidad de objetos no es mayor que cero.
+        /// </summary>
+        public InitialStock ToInitialStock()
+        {
+            ResourceCost reserve = ResourceCost.None;
+            var types = new HashSet<ResourceType>();
+            foreach (ResourceAmountEntry entry in _initialReserve)
+            {
+                if (!types.Add(entry.Type))
+                    throw new InvalidOperationException($"{name}: la reserva inicial repite el recurso {entry.Type}.");
+                reserve = reserve.With(entry.Type, FixedConversion.FromFloat(entry.Amount, name + ".initialReserve." + entry.Type));
+            }
+
+            var items = new List<KeyValuePair<string, int>>(_initialDepotItems.Length);
+            foreach (DepotItemEntry entry in _initialDepotItems)
+                items.Add(new KeyValuePair<string, int>(entry.ItemId, entry.Quantity));
+            return new InitialStock(reserve, items);
+        }
 
         /// <summary>Porcentajes de los caminos; falla con un mensaje claro si no se escribieron en el .asset.</summary>
         public RoadRules ToRoadRules()
