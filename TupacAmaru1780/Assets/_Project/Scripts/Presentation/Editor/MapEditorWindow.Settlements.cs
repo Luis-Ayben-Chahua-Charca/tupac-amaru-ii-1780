@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Grid;
@@ -21,6 +22,7 @@ namespace TupacAmaru.Presentation.EditorTools
         [SerializeField] private bool _cityZone;
         [SerializeField] private bool _eraseZone;
         [SerializeField] private string _newSettlementId = string.Empty;
+        [SerializeField] private string _renamedSettlementId = string.Empty;
         [SerializeField] private int _buildingIndex;
         [SerializeField] private bool _eraseBuilding;
         [SerializeField] private Faction _spawnSide;
@@ -83,6 +85,14 @@ namespace TupacAmaru.Presentation.EditorTools
             }
 
             EditorGUILayout.LabelField("Guarnición (se deriva de las posiciones realistas en su zona)", GarrisonCount(id) + " unidad(es)");
+
+            EditorGUILayout.BeginHorizontal();
+            _renamedSettlementId = EditorGUILayout.TextField("Renombrar a (id)", _renamedSettlementId);
+            using (new EditorGUI.DisabledScope(string.IsNullOrWhiteSpace(_renamedSettlementId)))
+            {
+                if (GUILayout.Button("Renombrar", GUILayout.Width(80f))) RenameSettlement(id);
+            }
+            EditorGUILayout.EndHorizontal();
             if (GUILayout.Button("Quitar pueblo y su zona")) RemoveSettlement(id);
         }
 
@@ -134,6 +144,48 @@ namespace TupacAmaru.Presentation.EditorTools
             _newSettlementId = string.Empty;
             GUI.FocusControl(null);
             SetStatus($"Pueblo '{id}' agregado (clave del nombre place.{id}). Elige su zona con el pincel.", MessageType.Info);
+        }
+
+        // El pueblo conserva su posición en la lista, así que _settlementIndex sigue apuntando a él. Un paso de Undo cubre las casillas y la lista.
+        private void RenameSettlement(string id)
+        {
+            string newId = _renamedSettlementId.Trim();
+            TileSpec[] before = (TileSpec[])_tiles.Clone();
+            ValidationResult result = SettlementEditing.TryRename(_tiles, _settlements, id, newId, out SettlementSpec[] list, out int renamed);
+            if (!result.IsValid)
+            {
+                SetStatus(Describe(result.ReasonKey), MessageType.Warning);
+                return;
+            }
+            if (newId == id)
+            {
+                SetStatus($"El pueblo ya se llama '{id}'.", MessageType.Info);
+                return;
+            }
+
+            WriteChanges(before, _plaza, serialized => SerializedListWriter.WriteSettlements(serialized, list));
+            _settlements = list;
+            _renamedSettlementId = string.Empty;
+            GUI.FocusControl(null);
+
+            string stale = StaleReferences(id, newId);
+            string message = $"Pueblo '{id}' renombrado a '{newId}' ({renamed} casilla(s); clave del nombre place.{newId}).";
+            if (stale.Length == 0) SetStatus(message, MessageType.Info);
+            else SetStatus($"{message} {stale}", MessageType.Warning);
+        }
+
+        // MapEditorSettings guarda ids de pueblo por texto y no se toca desde aquí: se avisa de los que quedaron apuntando al id viejo.
+        private string StaleReferences(string oldId, string newId)
+        {
+            if (_settings == null) return string.Empty;
+
+            var fields = new List<string>();
+            if (_settings.ProbeFrom == oldId) fields.Add("_probeFrom");
+            if (_settings.ProbeTo == oldId) fields.Add("_probeTo");
+            if (_settings.PlazaSettlement == oldId) fields.Add("_plazaSettlement");
+            if (fields.Count == 0) return string.Empty;
+
+            return $"MapEditorSettings sigue apuntando a '{oldId}' en {string.Join(", ", fields)}: cámbialo a '{newId}'.";
         }
 
         private void RemoveSettlement(string id)

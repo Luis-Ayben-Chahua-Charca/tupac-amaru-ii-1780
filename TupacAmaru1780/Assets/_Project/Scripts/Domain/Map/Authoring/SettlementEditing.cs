@@ -16,6 +16,9 @@ namespace TupacAmaru.Domain.Map.Authoring
         public const string IdDuplicated = "settlement.idDuplicated";
         public const string Unknown = "settlement.unknown";
 
+        /// <summary>El id nuevo no cumple <c>[a-z0-9_]</c> (decisión 01-11: minúsculas, sin tildes ni espacios).</summary>
+        public const string IdInvalid = "settlement.idInvalid";
+
         /// <summary>La casilla ya pertenece a la zona de otro pueblo.</summary>
         public const string Overlap = "zone.overlap";
 
@@ -58,6 +61,37 @@ namespace TupacAmaru.Domain.Map.Authoring
                 if (tiles[i].SettlementId != id) continue;
                 Clear(ref tiles[i]);
                 cleared++;
+            }
+            return ValidationResult.Ok;
+        }
+
+        /// <summary>
+        /// Cambia el id de un pueblo: las casillas que lo tenían pasan al id nuevo (<paramref name="renamed"/> las cuenta) con su zona
+        /// intacta, y el pueblo conserva su posición en la lista y todos sus campos salvo <c>NameKey</c>, que se regenera como
+        /// <c>place.&lt;nuevoId&gt;</c> (decisión 01-11: id y clave coinciden). El id nuevo solo admite <c>[a-z0-9_]</c> y no puede
+        /// repetirse (comparación ordinal: pasar de <c>Cusco</c> a <c>cusco</c> es un cambio válido). Renombrar a su propio id no
+        /// hace nada. Si se rechaza, <paramref name="result"/> es la lista sin cambios y las casillas no se tocan.
+        /// </summary>
+        public static ValidationResult TryRename(
+            TileSpec[] tiles, SettlementSpec[] settlements, string oldId, string newId, out SettlementSpec[] result, out int renamed)
+        {
+            result = settlements;
+            renamed = 0;
+            int at = IndexOf(settlements, oldId);
+            if (at < 0) return ValidationResult.Fail(Unknown);
+            if (string.IsNullOrEmpty(newId)) return ValidationResult.Fail(IdEmpty);
+            if (newId == oldId) return ValidationResult.Ok;
+            if (!IsValidId(newId)) return ValidationResult.Fail(IdInvalid);
+            if (IndexOf(settlements, newId) >= 0) return ValidationResult.Fail(IdDuplicated);
+
+            result = (SettlementSpec[])settlements.Clone();
+            result[at].Id = newId;
+            result[at].NameKey = NameKeyPrefix + newId;
+            for (int i = 0; i < tiles.Length; i++)
+            {
+                if (tiles[i].SettlementId != oldId) continue;
+                tiles[i].SettlementId = newId;
+                renamed++;
             }
             return ValidationResult.Ok;
         }
@@ -116,6 +150,17 @@ namespace TupacAmaru.Domain.Map.Authoring
         {
             tile.SettlementId = string.Empty;
             tile.Zone = ZoneKind.None;
+        }
+
+        // Solo ASCII en minúscula, dígitos y guion bajo: no se usan char.IsLower ni IsLetterOrDigit porque admiten tildes y ñ.
+        private static bool IsValidId(string id)
+        {
+            foreach (char c in id)
+            {
+                bool allowed = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_';
+                if (!allowed) return false;
+            }
+            return true;
         }
 
         private static int IndexOf(SettlementSpec[] settlements, string id)

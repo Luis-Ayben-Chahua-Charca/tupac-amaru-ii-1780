@@ -11,7 +11,7 @@ namespace TupacAmaru.Tests.EditMode
 {
     /// <summary>
     /// Pincel de pueblo y zona y pincel de DefenseBonus (decisión 23-10): TC-MAP-13 (pintar y deshacer lo cubre la
-    /// ventana), TC-MAP-21 (a: la zona no se solapa; c: DefenseBonus no va en agua).
+    /// ventana), TC-MAP-21 (a: la zona no se solapa; c: DefenseBonus no va en agua) y TC-MAP-22 (renombrar el id, #146).
     /// </summary>
     public class SettlementEditingTests
     {
@@ -109,6 +109,226 @@ namespace TupacAmaru.Tests.EditMode
             Assert.AreEqual(SettlementEditing.Unknown, result.ReasonKey);
             Assert.AreEqual(2, list.Length);
             Assert.AreEqual(0, cleared);
+        }
+
+        // ---------- renombrar (TC-MAP-22, #146) ----------
+
+        private static SettlementSpec[] TownsWithData() => new[]
+        {
+            new SettlementSpec
+            {
+                Id = "Tungasua", NameKey = "place.Tungasua", IsIndestructible = true, NeutralQuota = 3, InitialControl = SettlementControl.Rebel
+            },
+            new SettlementSpec { Id = Cusco, NameKey = "place.cusco", InitialControl = SettlementControl.Realist }
+        };
+
+        private static TileSpec[] TilesOfTwoTowns()
+        {
+            TileSpec[] tiles = NewTiles();
+            tiles[Index(1, 1)] = new TileSpec { Terrain = TerrainIds.Valle, SettlementId = "Tungasua", Zone = ZoneKind.City, DefenseBonus = 2 };
+            tiles[Index(2, 1)] = new TileSpec { Terrain = TerrainIds.Valle, SettlementId = "Tungasua", Zone = ZoneKind.Town };
+            tiles[Index(5, 4)] = new TileSpec { Terrain = TerrainIds.Valle, SettlementId = Cusco, Zone = ZoneKind.City };
+            return tiles;
+        }
+
+        [Test]
+        public void TryRename_IdNuevo_MueveLasCasillasDelPuebloYSoloEsas() // TC-MAP-22 (a)
+        {
+            TileSpec[] tiles = TilesOfTwoTowns();
+
+            ValidationResult result = SettlementEditing.TryRename(
+                tiles, TownsWithData(), "Tungasua", "tungasuca", out SettlementSpec[] list, out int renamed);
+
+            Assert.IsTrue(result.IsValid);
+            Assert.AreEqual(2, renamed);
+            Assert.AreEqual("tungasuca", tiles[Index(1, 1)].SettlementId);
+            Assert.AreEqual("tungasuca", tiles[Index(2, 1)].SettlementId);
+            Assert.AreEqual(Cusco, tiles[Index(5, 4)].SettlementId, "las casillas de otro pueblo no se tocan");
+            Assert.IsTrue(string.IsNullOrEmpty(tiles[Index(3, 3)].SettlementId), "las casillas sin pueblo siguen sin pueblo");
+            Assert.AreEqual(2, list.Length);
+        }
+
+        [Test]
+        public void TryRename_ConservaLaZonaYLosDemasCamposDeLaCasilla() // TC-MAP-22 (a)
+        {
+            TileSpec[] tiles = TilesOfTwoTowns();
+
+            SettlementEditing.TryRename(tiles, TownsWithData(), "Tungasua", "tungasuca", out _, out _);
+
+            Assert.AreEqual(ZoneKind.City, tiles[Index(1, 1)].Zone);
+            Assert.AreEqual(ZoneKind.Town, tiles[Index(2, 1)].Zone);
+            Assert.AreEqual(2, tiles[Index(1, 1)].DefenseBonus);
+            Assert.AreEqual(TerrainIds.Valle, tiles[Index(1, 1)].Terrain);
+        }
+
+        [Test]
+        public void TryRename_ConservaCupoIndestructibleYControlInicial() // TC-MAP-22 (a); isSupplyBase llega con US-13 y viaja en el struct
+        {
+            SettlementEditing.TryRename(
+                TilesOfTwoTowns(), TownsWithData(), "Tungasua", "tungasuca", out SettlementSpec[] list, out _);
+
+            Assert.IsTrue(list[0].IsIndestructible);
+            Assert.AreEqual(3, list[0].NeutralQuota);
+            Assert.AreEqual(SettlementControl.Rebel, list[0].InitialControl);
+        }
+
+        [Test]
+        public void TryRename_GeneraElNameKeyPlacePuntoNuevoId() // TC-MAP-22 (b), decisión 01-11
+        {
+            SettlementEditing.TryRename(
+                TilesOfTwoTowns(), TownsWithData(), "Tungasua", "tungasuca", out SettlementSpec[] list, out _);
+
+            Assert.AreEqual("tungasuca", list[0].Id);
+            Assert.AreEqual("place.tungasuca", list[0].NameKey);
+        }
+
+        [Test]
+        public void TryRename_RegeneraElNameKeyAunqueSeHubieraEditado() // 01-11: id y clave coinciden siempre
+        {
+            SettlementSpec[] towns = TownsWithData();
+            towns[0].NameKey = "place.otra_cosa";
+
+            SettlementEditing.TryRename(TilesOfTwoTowns(), towns, "Tungasua", "tungasuca", out SettlementSpec[] list, out _);
+
+            Assert.AreEqual("place.tungasuca", list[0].NameKey);
+        }
+
+        [Test]
+        public void TryRename_ConservaElOrdenYLosOtrosPueblos() // TC-MAP-22 (b)
+        {
+            SettlementEditing.TryRename(
+                TilesOfTwoTowns(), TownsWithData(), "Tungasua", "tungasuca", out SettlementSpec[] list, out _);
+
+            Assert.AreEqual("tungasuca", list[0].Id, "sigue en la misma posición de la lista");
+            Assert.AreEqual(Cusco, list[1].Id);
+            Assert.AreEqual("place.cusco", list[1].NameKey);
+            Assert.AreEqual(SettlementControl.Realist, list[1].InitialControl);
+        }
+
+        [Test]
+        public void TryRename_NoModificaLaListaOriginal()
+        {
+            SettlementSpec[] towns = TownsWithData();
+
+            SettlementEditing.TryRename(TilesOfTwoTowns(), towns, "Tungasua", "tungasuca", out SettlementSpec[] list, out _);
+
+            Assert.AreNotSame(towns, list);
+            Assert.AreEqual("Tungasua", towns[0].Id);
+        }
+
+        [Test]
+        public void TryRename_IdRepetido_EsRechazadoYNadaCambia() // TC-MAP-22 (c)
+        {
+            TileSpec[] tiles = TilesOfTwoTowns();
+            SettlementSpec[] towns = TownsWithData();
+
+            ValidationResult result = SettlementEditing.TryRename(tiles, towns, "Tungasua", Cusco, out SettlementSpec[] list, out int renamed);
+
+            Assert.AreEqual(SettlementEditing.IdDuplicated, result.ReasonKey);
+            Assert.AreSame(towns, list);
+            Assert.AreEqual(0, renamed);
+            Assert.AreEqual("Tungasua", tiles[Index(1, 1)].SettlementId);
+        }
+
+        [TestCase("")]
+        [TestCase(null)]
+        public void TryRename_IdVacio_EsRechazado(string newId) // TC-MAP-22 (c)
+        {
+            TileSpec[] tiles = TilesOfTwoTowns();
+
+            ValidationResult result = SettlementEditing.TryRename(tiles, TownsWithData(), "Tungasua", newId, out SettlementSpec[] list, out int renamed);
+
+            Assert.AreEqual(SettlementEditing.IdEmpty, result.ReasonKey);
+            Assert.AreEqual("Tungasua", list[0].Id);
+            Assert.AreEqual(0, renamed);
+            Assert.AreEqual("Tungasua", tiles[Index(1, 1)].SettlementId);
+        }
+
+        [Test]
+        public void TryRename_PuebloInexistente_EsRechazado() // TC-MAP-22 (c)
+        {
+            TileSpec[] tiles = TilesOfTwoTowns();
+
+            ValidationResult result = SettlementEditing.TryRename(tiles, TownsWithData(), "nada", "otro", out SettlementSpec[] list, out int renamed);
+
+            Assert.AreEqual(SettlementEditing.Unknown, result.ReasonKey);
+            Assert.AreEqual(2, list.Length);
+            Assert.AreEqual(0, renamed);
+            Assert.AreEqual("Tungasua", tiles[Index(1, 1)].SettlementId);
+        }
+
+        [TestCase("Tungasuca")]
+        [TestCase("tungasuca ")]
+        [TestCase("san jeronimo")]
+        [TestCase("san-jeronimo")]
+        [TestCase("jerónimo")]
+        [TestCase("ñandú")]
+        public void TryRename_FormatoNoValido_EsRechazado(string newId) // TC-MAP-22 (c); solo [a-z0-9_]
+        {
+            TileSpec[] tiles = TilesOfTwoTowns();
+
+            ValidationResult result = SettlementEditing.TryRename(tiles, TownsWithData(), "Tungasua", newId, out SettlementSpec[] list, out int renamed);
+
+            Assert.AreEqual(SettlementEditing.IdInvalid, result.ReasonKey);
+            Assert.AreEqual("Tungasua", list[0].Id);
+            Assert.AreEqual(0, renamed);
+            Assert.AreEqual("Tungasua", tiles[Index(1, 1)].SettlementId);
+        }
+
+        [TestCase("san_jeronimo", "place.san_jeronimo")] // decisión 02-11
+        [TestCase("san_sebastian", "place.san_sebastian")]
+        [TestCase("lucre_oropesa", "place.lucre_oropesa")]
+        [TestCase("pueblo2", "place.pueblo2")]
+        public void TryRename_IdCompuestoConGuionBajo_EsValido(string newId, string nameKey) // TC-MAP-22 (a, b)
+        {
+            ValidationResult result = SettlementEditing.TryRename(
+                TilesOfTwoTowns(), TownsWithData(), "Tungasua", newId, out SettlementSpec[] list, out int renamed);
+
+            Assert.IsTrue(result.IsValid);
+            Assert.AreEqual(nameKey, list[0].NameKey);
+            Assert.AreEqual(2, renamed);
+        }
+
+        [Test]
+        public void TryRename_MismoId_NoCambiaNada() // TC-MAP-22 (d)
+        {
+            TileSpec[] tiles = TilesOfTwoTowns();
+            SettlementSpec[] towns = TownsWithData();
+
+            ValidationResult result = SettlementEditing.TryRename(tiles, towns, "Tungasua", "Tungasua", out SettlementSpec[] list, out int renamed);
+
+            Assert.IsTrue(result.IsValid, "renombrar a su propio id no es duplicado ni formato inválido");
+            Assert.AreSame(towns, list);
+            Assert.AreEqual(0, renamed);
+            Assert.AreEqual("Tungasua", tiles[Index(1, 1)].SettlementId);
+            Assert.AreEqual("place.Tungasua", list[0].NameKey, "no se regenera nada");
+        }
+
+        [Test]
+        public void TryRename_SoloCambiaMayusculas_EsPermitido() // TC-MAP-22 (e): comparación ordinal
+        {
+            TileSpec[] tiles = TilesOfTwoTowns();
+            tiles[Index(6, 4)] = new TileSpec { Terrain = TerrainIds.Valle, SettlementId = "Cusco", Zone = ZoneKind.City };
+            SettlementSpec[] towns = { new SettlementSpec { Id = "Cusco", NameKey = "place.Cusco" } };
+
+            ValidationResult result = SettlementEditing.TryRename(tiles, towns, "Cusco", "cusco", out SettlementSpec[] list, out int renamed);
+
+            Assert.IsTrue(result.IsValid);
+            Assert.AreEqual("cusco", list[0].Id);
+            Assert.AreEqual("place.cusco", list[0].NameKey);
+            Assert.AreEqual(1, renamed);
+            Assert.AreEqual("cusco", tiles[Index(6, 4)].SettlementId);
+        }
+
+        [Test]
+        public void TryRename_PuebloSinCasillas_RenombraSoloLaEntrada()
+        {
+            ValidationResult result = SettlementEditing.TryRename(
+                NewTiles(), TownsWithData(), "Tungasua", "tungasuca", out SettlementSpec[] list, out int renamed);
+
+            Assert.IsTrue(result.IsValid);
+            Assert.AreEqual("tungasuca", list[0].Id);
+            Assert.AreEqual(0, renamed);
         }
 
         // ---------- pincel de zona ----------

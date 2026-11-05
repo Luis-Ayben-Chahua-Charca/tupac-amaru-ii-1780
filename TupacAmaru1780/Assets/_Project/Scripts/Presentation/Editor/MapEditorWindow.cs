@@ -584,6 +584,7 @@ namespace TupacAmaru.Presentation.EditorTools
                 case TerrainLayerRules.Water: return "esa casilla es agua y solo admite terreno.";
                 case SettlementEditing.IdEmpty: return "el pueblo necesita un id.";
                 case SettlementEditing.IdDuplicated: return "ya existe un pueblo con ese id.";
+                case SettlementEditing.IdInvalid: return "Id no válido: usa solo minúsculas sin tildes, dígitos y _."; // 04 §12.14
                 case SettlementEditing.Unknown: return "ese pueblo no existe.";
                 case SettlementEditing.Overlap: return "esa casilla ya es zona de otro pueblo: borra su zona antes.";
                 case SpawnEditing.IdEmpty: return "falta elegir la unidad.";

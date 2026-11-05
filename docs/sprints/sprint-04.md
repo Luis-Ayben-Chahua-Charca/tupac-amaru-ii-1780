@@ -21,6 +21,7 @@
 | US-25 | `feat(leaders): líderes, auras y habilidades` | Dominio | L | P0 | Túpac Amaru a pie / a caballo, Micaela 3 modos, Tomasa "Convocar", Pumacahua, Avilés; auras al inicio del turno → **TC-LEAD-01…12, TC-REC-05, TC-AI-10** |
 | US-21 | `feat(territory): control territorial y bordes de asentamiento` | Dominio + Vista | M | P0 | Rebelde / Realista / Neutral / Neutral aliado con color + forma (DA-54) → **TC-CTRL-01, TC-CTRL-02, TC-CTRL-04…07** |
 | US-23 | `feat(anim): Animator conectado a los estados de la unidad` | Presentación | M | P0 | `idle`, `walk`, `work`, `attack_melee`, `retreat`, `ride`; nunca animación de muerte → **TC-3D-02, TC-3D-03** |
+| #146 | `feat(map-editor): renombrar el id de un pueblo conservando su zona` | Dominio + Editor | S | P1 | Cambiar el id conserva casillas, zona y campos del pueblo y genera `place.<id>`; el nuevo id no puede repetirse; desbloquea D-04 (#29) → **TC-MAP-22** |
 
 **Total P0 de código:** ≈ **13 días-persona**; el margen se usa para ajustar el balance del combate con el mapa real.
 
