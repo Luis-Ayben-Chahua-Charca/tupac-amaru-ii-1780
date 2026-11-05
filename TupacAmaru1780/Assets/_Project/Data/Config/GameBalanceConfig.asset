@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 013c3649a6e7e8645b17723ae3c94759, type: 3}
+  m_Name: GameBalanceConfig
+  m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Config.GameBalanceConfig
+  _reliefs:
+  - Relief: 0
+    AllowsBuilding: 1
+    AllowsRiver: 1
+    MoveMode: 0
+    MoveValue: 0
+    VisionBonus: 0
+    BlocksLineOfSight: 0
+    SeesOverBlockers: 0
+  - Relief: 1
+    AllowsBuilding: 1
+    AllowsRiver: 0
+    MoveMode: 0
+    MoveValue: 1
+    VisionBonus: 1
+    BlocksLineOfSight: 0
+    SeesOverBlockers: 0
+  - Relief: 2
+    AllowsBuilding: 0
+    AllowsRiver: 0
+    MoveMode: 1
+    MoveValue: 3
+    VisionBonus: 2
+    BlocksLineOfSight: 1
+    SeesOverBlockers: 1
+  _covers:
+  - Cover: 0
+    MoveCostAdd: 0
+  - Cover: 1
+    MoveCostAdd: 1
+  _royalRoadPercent: 75
+  _trailPercent: 75
+  _minMoveCost: 0.5
+  _riverCrossCost: 1
+  _minOneTileMove: 1
+  _turnsPerPhase: 20
+  _phaseCount: 3

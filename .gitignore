@@ -118,3 +118,9 @@ docs/**/*.tmp
 
 # Claude Code: ajustes personales (los compartidos van en .claude/settings.json)
 .claude/settings.local.json
+
+# Unity: esquemas de UI Toolkit que genera el editor
+TupacAmaru1780/UIElementsSchema/
+
+# Copia de las skills para Codex (se mantiene solo en local)
+.agents/

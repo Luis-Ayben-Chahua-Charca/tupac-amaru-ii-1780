@@ -1,0 +1,576 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d42e40c108a4af4f999628528584d66, type: 3}
+  m_Name: Mapa_Prueba
+  m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Map.MapDefinition
+  _width: 8
+  _height: 6
+  _tiles:
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: tungasuca
+    Zone: 1
+    BuildingId: tambo
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: tungasuca
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: tungasuca
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: tungasuca
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: tungasuca
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: laguna
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: laguna
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: maiz
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: chacra
+  - Terrain: pradera
+    Relief: 0
+    Cover: 1
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 1
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: llamas_alpacas
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: corral
+  - Terrain: laguna
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 1
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 32
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 1
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 48
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 1
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 32
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: vacas
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: vacas
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 33
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 2
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 1
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 63
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 1
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 60
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 4
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: maiz
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: ovejas
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 2
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 7
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 2
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 14
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 2
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 4
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 2
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 2
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 2
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: ovejas
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: vacas
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  _hasPlaza: 1
+  _plazaCol: 1
+  _plazaRow: 4
+  _settlements:
+  - Id: cusco
+    NameKey: place.cusco
+    IsIndestructible: 0
+    NeutralQuota: 0
+    InitialControl: 0
+  - Id: tungasuca
+    NameKey: place.tungasuca
+    IsIndestructible: 0
+    NeutralQuota: 0
+    InitialControl: 0
+  _spawns:
+  - Side: 0
+    UnitId: comunero
+    Col: 5
+    Row: 2
+  - Side: 0
+    UnitId: tupac_amaru
+    Col: 4
+    Row: 2
+  - Side: 1
+    UnitId: milicia
+    Col: 1
+    Row: 0
+  - Side: 1
+    UnitId: pumacahua
+    Col: 1
+    Row: 1

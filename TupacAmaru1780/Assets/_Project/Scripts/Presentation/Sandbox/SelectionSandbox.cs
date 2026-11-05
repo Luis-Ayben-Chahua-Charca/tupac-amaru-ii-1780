@@ -1,0 +1,352 @@
+using System;
+using System.Collections.Generic;
+using TupacAmaru.Core.Commands;
+using TupacAmaru.Core.Events;
+using TupacAmaru.Core.Hud;
+using TupacAmaru.Core.Messages;
+using TupacAmaru.Core.Selection;
+using TupacAmaru.Core.Turns;
+using TupacAmaru.Core.Vision;
+using TupacAmaru.Data.Config;
+using TupacAmaru.Data.Items;
+using TupacAmaru.Data.Map;
+using TupacAmaru.Data.Narrative;
+using TupacAmaru.Data.Units;
+using TupacAmaru.Domain.Actions;
+using TupacAmaru.Domain.Commands;
+using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Config;
+using TupacAmaru.Domain.Grid;
+using TupacAmaru.Domain.Pathfinding;
+using TupacAmaru.Domain.Turns;
+using TupacAmaru.Domain.Units;
+using TupacAmaru.Domain.Vision;
+using TupacAmaru.Presentation.Config;
+using TupacAmaru.Presentation.Controllers;
+using TupacAmaru.Presentation.Views;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace TupacAmaru.Presentation.Sandbox
+{
+    /// <summary>
+    /// Solo Sandbox_Grid: arma un <see cref="UnitRoster"/> con unidades de prueba a partir de las definiciones asignadas y
+    /// se lo da al <see cref="SelectionController"/> (TC-UNIT-04). Con las referencias de movimiento asignadas (US-05) arma
+    /// también el planificador, el <see cref="CommandRunner"/> y las vistas (unidades, anillo, ruta) y conecta el
+    /// <see cref="MoveController"/> y el picking de unidades, para probar TC-MOV-09, TC-MOV-13, TC-MOV-16 y TC-MOV-17 a mano.
+    /// Si falta alguna referencia de movimiento, avisa y sigue como antes. Rotula cada unidad con una etiqueta de la ventana
+    /// Game y ofrece botones para marcar «tiene órdenes» y para simular una orden pendiente. No forma parte del juego; se
+    /// retira con el mapa de D-04.
+    /// </summary>
+    public sealed class SelectionSandbox : MonoBehaviour
+    {
+        [Serializable]
+        private struct TestUnit
+        {
+            public UnitDefinition Definition;
+            public int Col;
+            public int Row;
+            [Tooltip("Empieza con órdenes este turno: Tab la salta.")]
+            public bool HasOrders;
+        }
+
+        [SerializeField] private MapView _mapView;
+        [SerializeField] private SelectionController _controller;
+
+        [Tooltip("Bando del jugador: Tab recorre solo sus unidades.")]
+        [SerializeField] private Faction _playerSide;
+
+        [Header("Definiciones (arrastra los .asset de Data)")]
+        [SerializeField] private UnitDefinition[] _units = new UnitDefinition[0];
+        [SerializeField] private EquipmentDefinition[] _equipment = new EquipmentDefinition[0];
+        [SerializeField] private ProfessionDefinition[] _professions = new ProfessionDefinition[0];
+
+        [Header("Unidades de prueba (columna y fila del mapa; los números salen con la tecla Y)")]
+        [SerializeField] private TestUnit[] _testUnits = new TestUnit[0];
+
+        [Tooltip("Cámara con la que se ubican las etiquetas; vacía = la de la etiqueta MainCamera.")]
+        [SerializeField] private Camera _camera;
+
+        [Header("Movimiento (US-05); opcionales: sin ellas solo hay selección")]
+        [SerializeField] private GameBalanceConfig _balance;
+        [Tooltip("Los 5 terrenos: dan el costo de movimiento y la laguna intransitable.")]
+        [SerializeField] private TerrainDefinition[] _terrains = new TerrainDefinition[0];
+        [SerializeField] private UnitVisualSettings _visualSettings;
+        [SerializeField] private UnitViews _unitViews;
+        [SerializeField] private SelectionRingView _selectionRing;
+        [SerializeField] private PathPreviewView _pathPreview;
+        [SerializeField] private MoveController _moveController;
+        [SerializeField] private HexPointerInput _pointerInput;
+        [Tooltip("Centra la cámara en la unidad que elige Tab (TC-CAM-07); opcional.")]
+        [SerializeField] private CameraFocusController _cameraFocus;
+
+        [Header("Panel de órdenes y clic derecho (US-30); opcionales: sin ellos no hay panel, clic derecho ni tecla 1")]
+        [SerializeField] private CommandPanelController _commandPanel;
+        [SerializeField] private CommandPanelView _commandPanelView;
+        [SerializeField] private ContextClickController _contextClick;
+
+        [Header("Niebla (US-06); opcionales: sin ellas todo se ve")]
+        [SerializeField] private FogVisualSettings _fogSettings;
+        [SerializeField] private FogView _fogView;
+
+        [Header("Turno (US-08); opcionales: sin ellos no hay «Terminar turno»")]
+        [Tooltip("Los hitos del calendario (03_Balance §3): se arrastran los CalendarEventDefinition.")]
+        [SerializeField] private CalendarEventDefinition[] _calendarEvents = new CalendarEventDefinition[0];
+        [SerializeField] private EndTurnController _endTurnController;
+        [SerializeField] private EndTurnView _endTurnView;
+
+        [Header("HUD (US-11); opcionales: sin ellos no hay HUD")]
+        [SerializeField] private HudController _hudController;
+        [SerializeField] private HudView _hudView;
+
+        [Header("Textos (#138); opcional: sin catálogo las razones de rechazo se ven como ⟦clave⟧")]
+        [SerializeField] private TextCatalog _textCatalog;
+
+        /// <summary>Tecla que muestra u oculta el panel de pruebas (F1–F3 son de las habilidades de líder).</summary>
+        private const string TestPanelBinding = "<Keyboard>/f9";
+
+        private UnitRoster _roster;
+        private SelectionState _selection;
+        private GUIStyle _labelStyle;
+        private bool _movementWired;
+        private bool _movementWarned;
+        private VisionSystem _visionSystem;
+        private TurnRunner _turnRunner;
+        private IVisibilityQuery _fogQuery;
+        private HudState _hudState;
+        private InputAction _toggleTestPanel;
+        private bool _showTestPanel;
+        private MessageLog _messageLog;
+
+        private void Start()
+        {
+            var unitRules = new List<UnitRules>();
+            foreach (UnitDefinition unit in _units) unitRules.Add(unit.ToRules());
+            var equipmentRules = new List<EquipmentRules>();
+            foreach (EquipmentDefinition item in _equipment) equipmentRules.Add(item.ToRules());
+            var professionRules = new List<ProfessionRules>();
+            foreach (ProfessionDefinition profession in _professions) professionRules.Add(profession.ToRules());
+
+            _roster = new UnitRoster(new UnitCatalog(unitRules, equipmentRules, professionRules));
+            foreach (TestUnit test in _testUnits) AddTestUnit(test);
+
+            _selection = new SelectionState();
+            _controller.Configure(_roster, _selection, _playerSide);
+            if (_cameraFocus != null) _cameraFocus.Configure(_selection, _roster, _mapView);
+            else Debug.LogWarning("SelectionSandbox: falta el CameraFocusController; Tab no centra la cámara.", this);
+        }
+
+        // El mapa lo carga GridSandbox en su Start; este componente espera a que exista para armar el movimiento.
+        private void Update()
+        {
+            if (_movementWired || _roster == null || _mapView == null || _mapView.Map == null) return;
+            WireMovement();
+        }
+
+        private void WireMovement()
+        {
+            if (_balance == null || _terrains.Length == 0 || _visualSettings == null || _unitViews == null
+                || _selectionRing == null || _pathPreview == null || _moveController == null || _pointerInput == null)
+            {
+                if (!_movementWarned)
+                    Debug.LogWarning("SelectionSandbox: faltan referencias de movimiento (balance, terrenos, ajustes visuales, vistas, "
+                                     + "controlador o picking); solo funciona la selección.", this);
+                _movementWarned = true;
+                return;
+            }
+
+            var terrainRules = new List<TerrainRules>();
+            foreach (TerrainDefinition terrain in _terrains) terrainRules.Add(terrain.ToRules());
+
+            var bus = new EventBus();
+            MovementCost cost = _balance.ToMovementCost(terrainRules);
+            // Niebla (US-06): la visión real sustituye a «todo se ve» y alimenta al planificador, a las casillas y a las unidades.
+            FactionVision vision = null;
+            if (_fogSettings != null && _fogView != null)
+            {
+                vision = new FactionVision(_mapView.Map.Grid, new VisionRules(_balance.ToReliefRules()), _roster);
+                _visionSystem = new VisionSystem(vision, _roster, bus);
+                _fogQuery = vision;
+            }
+            else
+            {
+                Debug.LogWarning("SelectionSandbox: falta FogVisualSettings o FogView; sin niebla, todo se ve.", this);
+            }
+
+            var planner = new MovePlanner(_mapView.Map.Grid, cost, _roster, vision);
+            var runner = new CommandRunner(new CommandExecutor(_roster, new CommandValidator(_roster, planner)), bus);
+
+            _unitViews.Build(_roster, _mapView, bus, _visualSettings);
+            if (vision != null)
+            {
+                _fogView.Configure(_mapView, vision.MapOf(_playerSide), _playerSide, bus, _fogSettings);
+                _unitViews.ConfigureFog(vision, _playerSide, bus);
+                _visionSystem.Start(0); // publica la niebla inicial: las vistas ya escuchan
+            }
+            Camera view = _camera != null ? _camera : Camera.main;
+            _selectionRing.Configure(_selection, _unitViews, _visualSettings);
+            if (_textCatalog == null) Debug.LogWarning("SelectionSandbox: falta el TextCatalog; los rechazos de movimiento se ven como ⟦clave⟧.", this);
+            _pathPreview.Configure(_mapView, _visualSettings, view, _textCatalog);
+            _pointerInput.UseUnitPicking(_unitViews);
+            _moveController.Configure(_roster, _selection, _playerSide, planner, runner, () => _turnRunner != null ? _turnRunner.Turn : 0, _textCatalog);
+            WireCommands(planner, runner, vision);
+            WireTurn(bus);
+            _movementWired = true;
+        }
+
+        // Panel de órdenes y clic derecho (US-30): el catálogo con solo «Mover» y el contexto con las mismas piezas que la validación.
+        private void WireCommands(MovePlanner planner, CommandRunner runner, IVisibilityQuery vision)
+        {
+            if (_commandPanel == null || _commandPanelView == null || _contextClick == null)
+            {
+                Debug.LogWarning("SelectionSandbox: faltan CommandPanelController, CommandPanelView o ContextClickController; "
+                                 + "no hay panel de órdenes, clic derecho ni tecla 1.", this);
+                return;
+            }
+
+            var catalog = ActionCatalog.Default();
+            var context = new ActionContext(_roster, _mapView.Map.Grid, planner, vision);
+            _commandPanel.Configure(_roster, _selection, _playerSide, catalog, context, _moveController, _textCatalog);
+            _commandPanelView.Configure(_commandPanel);
+            _contextClick.Configure(_roster, _selection, _playerSide, new DefaultActionResolver(catalog), context, runner, _controller,
+                () => _turnRunner != null ? _turnRunner.Turn : 0, _textCatalog);
+        }
+
+        private void OnEnable()
+        {
+            _toggleTestPanel = new InputAction("ToggleSandboxPanel", InputActionType.Button, TestPanelBinding);
+            _toggleTestPanel.performed += OnToggleTestPanel;
+            _toggleTestPanel.Enable();
+        }
+
+        private void OnDisable()
+        {
+            _toggleTestPanel.performed -= OnToggleTestPanel;
+            _toggleTestPanel.Dispose();
+        }
+
+        private void OnToggleTestPanel(InputAction.CallbackContext context) => _showTestPanel = !_showTestPanel;
+
+        private void OnDestroy()
+        {
+            _visionSystem?.Dispose();
+            _hudState?.Dispose();
+            _messageLog?.Dispose();
+        }
+
+        // Turno (US-08): el calendario de los datos, el pipeline con los manejadores de 1h y «Terminar turno». Empieza la partida al final,
+        // cuando todas las vistas ya escuchan el bus.
+        private void WireTurn(EventBus bus)
+        {
+            if (_calendarEvents.Length == 0 || _endTurnController == null || _endTurnView == null)
+            {
+                Debug.LogWarning("SelectionSandbox: faltan los hitos del calendario, EndTurnController o EndTurnView; no hay «Terminar turno».", this);
+                return;
+            }
+
+            var calendar = new Calendar(_balance.ToCalendarRules(_calendarEvents));
+            var pipeline = new TurnPipeline(calendar, new CalendarState());
+            pipeline.AddHandler(new UnitRefreshHandler(_roster));
+            if (_visionSystem != null) pipeline.AddHandler(new VisionRefreshHandler(_visionSystem));
+
+            _turnRunner = new TurnRunner(pipeline, _roster, bus);
+            WireHud(calendar, bus);
+            _endTurnController.Configure(_turnRunner, _roster, _selection, _playerSide);
+            _endTurnView.Configure(_endTurnController);
+            _turnRunner.StartGame();
+        }
+
+        // HUD (US-11): el estado y el registro de mensajes escuchan el bus antes de empezar la partida, para no perder el hito T0.
+        private void WireHud(Calendar calendar, EventBus bus)
+        {
+            if (_hudController == null || _hudView == null)
+            {
+                Debug.LogWarning("SelectionSandbox: faltan HudController o HudView; no hay HUD.", this);
+                return;
+            }
+
+            _hudState = new HudState(calendar, _roster, _selection, bus, _playerSide, _fogQuery);
+            _messageLog = new MessageLog(bus);
+            _hudController.Configure(_hudState, _messageLog, _textCatalog);
+            _hudView.Configure(_hudController);
+        }
+
+        private void AddTestUnit(TestUnit test)
+        {
+            var position = new OffsetCoord(test.Col, test.Row).ToHex();
+            ValidationResult result = _roster.TryAdd(test.Definition.Id, position, out Unit unit);
+            if (!result.IsValid)
+            {
+                Debug.LogWarning($"No se pudo colocar '{test.Definition.Id}' en {test.Col},{test.Row}: {result.ReasonKey}", this);
+                return;
+            }
+            unit.HasOrders = test.HasOrders;
+        }
+
+        private void OnGUI()
+        {
+            if (_roster == null) return;
+            if (Event.current.type == EventType.Repaint) DrawUnitLabels();
+
+            if (!_showTestPanel) return;
+
+            GUILayout.BeginArea(new Rect(10f, Screen.height - 130f, 280f, 120f), GUI.skin.box);
+            GUILayout.Label(Describe());
+            Unit selected = SelectedUnit();
+            using (new GuiEnabled(selected != null))
+            {
+                if (GUILayout.Button("Alternar «tiene órdenes»") && selected != null) selected.HasOrders = !selected.HasOrders;
+            }
+            GUILayout.EndArea();
+        }
+
+        private string Describe()
+        {
+            Unit selected = SelectedUnit();
+            if (selected == null) return "Sin unidad seleccionada";
+            return $"{selected.Id} · {selected.DefinitionId}\nÓrdenes: {(selected.HasOrders ? "sí" : "no")}"
+                   + $" · Pendiente: {(_selection.HasPendingOrder ? _selection.PendingOrder : "ninguna")}";
+        }
+
+        private Unit SelectedUnit() =>
+            _selection != null && _selection.Selected.HasValue && _roster.TryGet(_selection.Selected.Value, out Unit unit) ? unit : null;
+
+        private void DrawUnitLabels()
+        {
+            Camera view = _camera != null ? _camera : Camera.main;
+            if (view == null || _mapView == null) return;
+
+            if (_labelStyle == null)
+                _labelStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 12, fontStyle = FontStyle.Bold };
+
+            Color previous = GUI.color;
+            foreach (Unit unit in _roster.Units)
+            {
+                Vector3 screen = view.WorldToScreenPoint(_mapView.GetSurfacePoint(unit.Position));
+                if (screen.z <= 0f) continue;
+
+                if (_fogQuery != null && unit.Side != _playerSide && !_fogQuery.IsVisibleTo(_playerSide, unit.Position)) continue; // no rotular lo que no se ve
+
+                bool isSelected = _selection.Selected.HasValue && _selection.Selected.Value == unit.Id;
+                GUI.color = isSelected ? Color.yellow : unit.Side == Faction.Rebel ? new Color(1f, 0.55f, 0.55f) : new Color(0.6f, 0.75f, 1f);
+                string text = unit.HasOrders ? $"{unit.Id} *" : unit.Id.ToString();
+                GUI.Label(new Rect(screen.x - 40f, Screen.height - screen.y - 32f, 80f, 22f), text, _labelStyle);
+            }
+            GUI.color = previous;
+        }
+
+        // Activa o desactiva los controles de IMGUI dentro de un bloque using.
+        private readonly struct GuiEnabled : IDisposable
+        {
+            private readonly bool _previous;
+
+            public GuiEnabled(bool enabled)
+            {
+                _previous = GUI.enabled;
+                GUI.enabled = enabled;
+            }
+
+            public void Dispose() => GUI.enabled = _previous;
+        }
+    }
+}

@@ -1,0 +1,192 @@
+using System;
+using System.Collections.Generic;
+using TupacAmaru.Data.Common;
+using TupacAmaru.Data.Narrative;
+using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Config;
+using TupacAmaru.Domain.Grid;
+using TupacAmaru.Domain.Pathfinding;
+using TupacAmaru.Domain.Turns;
+using UnityEngine;
+
+namespace TupacAmaru.Data.Config
+{
+    /// <summary>
+    /// Configuración de balance como ScriptableObject único. Por ahora las reglas de relieve (US-12: por cada relieve,
+    /// si admite construir, si admite ríos y cómo afecta al movimiento) y las de movimiento de US-05: caminos,
+    /// cobertura, mínimo por casilla, recargo de río y <c>minOneTileMove</c>. Sin valores por defecto en código:
+    /// se escriben en el .asset a partir de 03_Balance §6.1 y §6.2 y 07_Biblia_de_Arte §6.1.8.
+    /// Ver 11_Arquitectura_Tecnica_TDD §4.1.
+    /// </summary>
+    [CreateAssetMenu(fileName = "GameBalanceConfig", menuName = "Tupac Amaru/Game Balance Config")]
+    public sealed class GameBalanceConfig : ScriptableObject
+    {
+        /// <summary>Reglas de un relieve tal como se escriben en el Inspector.</summary>
+        [Serializable]
+        public struct ReliefEntry
+        {
+            public Relief Relief;
+
+            [Tooltip("Montaña = no: nada se construye en montaña (I16).")]
+            public bool AllowsBuilding;
+
+            [Tooltip("Plano sí; colina y montaña no hasta ART-T20 (07 §6.1.8).")]
+            public bool AllowsRiver;
+
+            [Tooltip("Sumar al costo del terreno (plano, colina) o reemplazarlo (montaña).")]
+            public TupacAmaru.Domain.Config.MoveMode MoveMode;
+
+            [Tooltip("Plano 0, colina 1 (suma) y montaña 3 (fijo). Múltiplo de 0,25.")]
+            public float MoveValue;
+
+            [Tooltip("Radio extra de visión desde este relieve: plano 0, colina 1, montaña 2 (03_Balance §6.1).")]
+            public int VisionBonus;
+
+            [Tooltip("Tapa la línea de visión a quien está más abajo: solo la montaña (03_Balance §6.3).")]
+            public bool BlocksLineOfSight;
+
+            [Tooltip("Quien observa desde aquí ve por encima de lo que bloquea: solo la montaña (03_Balance §6.1).")]
+            public bool SeesOverBlockers;
+        }
+
+        /// <summary>Reglas de movimiento de una cobertura tal como se escriben en el Inspector.</summary>
+        [Serializable]
+        public struct CoverEntry
+        {
+            public CoverType Cover;
+
+            [Tooltip("Suma al costo de entrar: ninguna 0, bosque 1 (03_Balance §6.1). Múltiplo de 0,25.")]
+            public float MoveCostAdd;
+        }
+
+        [Tooltip("Una entrada por cada relieve: plano, colina y montaña.")]
+        [SerializeField] private ReliefEntry[] _reliefs = new ReliefEntry[0];
+
+        [Header("Movimiento (03_Balance §6.1 y §6.2)")]
+        [Tooltip("Una entrada por cada cobertura: ninguna y bosque.")]
+        [SerializeField] private CoverEntry[] _covers = new CoverEntry[0];
+
+        [Tooltip("Camino real: porcentaje entero del costo (50 = ×0,5).")]
+        [SerializeField] private int _royalRoadPercent;
+
+        [Tooltip("Sendero: porcentaje entero del costo (75 = ×0,75).")]
+        [SerializeField] private int _trailPercent;
+
+        [Tooltip("Costo mínimo por casilla (0,5). Múltiplo de 0,25 y mayor que cero.")]
+        [SerializeField] private float _minMoveCost;
+
+        [Tooltip("Recargo por cruzar una arista con río sin puente (1). Múltiplo de 0,25.")]
+        [SerializeField] private float _riverCrossCost;
+
+        [Tooltip("Con el movimiento completo, la unidad puede entrar a una vecina transitable aunque cueste más; gasta todo (decisión 22-10).")]
+        [SerializeField] private bool _minOneTileMove;
+
+        [Header("Calendario (03_Balance §3)")]
+        [Tooltip("Turnos por fase (L): 20; probar 15. Los hitos se mueven solos al cambiarlo.")]
+        [SerializeField] private int _turnsPerPhase;
+
+        [Tooltip("Fases de la partida: 3 (→ 60 turnos con L = 20; 45 con L = 15).")]
+        [SerializeField] private int _phaseCount;
+
+        /// <summary>Porcentajes de los caminos; falla con un mensaje claro si no se escribieron en el .asset.</summary>
+        public RoadRules ToRoadRules()
+        {
+            RequirePercent(_royalRoadPercent, nameof(_royalRoadPercent));
+            RequirePercent(_trailPercent, nameof(_trailPercent));
+            return new RoadRules(_royalRoadPercent, _trailPercent);
+        }
+
+        /// <summary>Reglas de las coberturas; falla si falta alguna o está repetida.</summary>
+        public CoverRules[] ToCoverRules()
+        {
+            var rules = new List<CoverRules>(_covers.Length);
+            var seen = new HashSet<CoverType>();
+            foreach (CoverEntry entry in _covers)
+            {
+                if (!seen.Add(entry.Cover))
+                    throw new InvalidOperationException($"GameBalanceConfig repite la cobertura {entry.Cover}.");
+                rules.Add(new CoverRules(entry.Cover, FixedConversion.FromFloat(entry.MoveCostAdd, name + "." + entry.Cover + ".moveCostAdd")));
+            }
+
+            foreach (CoverType cover in (CoverType[])Enum.GetValues(typeof(CoverType)))
+            {
+                if (!seen.Contains(cover))
+                    throw new InvalidOperationException($"GameBalanceConfig no tiene reglas para la cobertura {cover}.");
+            }
+            return rules.ToArray();
+        }
+
+        /// <summary>Mínimo por casilla, recargo de río y <c>minOneTileMove</c>; falla si el mínimo no es mayor que cero.</summary>
+        public MovementRules ToMovementRules()
+        {
+            Fixed4 minimum = FixedConversion.FromFloat(_minMoveCost, name + ".minMoveCost");
+            if (!(minimum > Fixed4.Zero))
+                throw new InvalidOperationException($"{name}: el costo mínimo por casilla debe ser mayor que cero (03_Balance §6.1: 0,5).");
+            return new MovementRules(minimum, FixedConversion.FromFloat(_riverCrossCost, name + ".riverCrossCost"), _minOneTileMove);
+        }
+
+        /// <summary>
+        /// La función de costo de movimiento del juego: los terrenos que da quien llama (de <c>TerrainDefinition</c>) más las
+        /// reglas de relieve, cobertura, caminos y movimiento de este asset. Es la que usan la previsualización, la ejecución
+        /// y la prueba de recorrido del editor.
+        /// </summary>
+        public MovementCost ToMovementCost(IEnumerable<TerrainRules> terrains) =>
+            new MovementCost(terrains, ToReliefRules(), ToCoverRules(), ToRoadRules(), ToMovementRules());
+
+        /// <summary>
+        /// Reglas del calendario: <c>turnsPerPhase</c> y <c>phaseCount</c> de este asset y los hitos que da quien llama (los
+        /// <see cref="CalendarEventDefinition"/>). Falla con un mensaje claro si no se escribieron en el .asset.
+        /// </summary>
+        public CalendarRules ToCalendarRules(IEnumerable<CalendarEventDefinition> events)
+        {
+            if (events == null) throw new ArgumentNullException(nameof(events));
+            if (_turnsPerPhase < 1)
+                throw new InvalidOperationException($"{name}: 'turnsPerPhase' debe ser al menos 1 (03_Balance §3: 20); vale {_turnsPerPhase}.");
+            if (_phaseCount < 1)
+                throw new InvalidOperationException($"{name}: 'phaseCount' debe ser al menos 1 (03_Balance §3: 3); vale {_phaseCount}.");
+
+            var rules = new List<CalendarEventRules>();
+            foreach (CalendarEventDefinition definition in events)
+            {
+                if (definition == null)
+                    throw new InvalidOperationException($"{name}: hay un hito del calendario sin asignar.");
+                rules.Add(definition.ToRules());
+            }
+            return new CalendarRules(_turnsPerPhase, _phaseCount, rules);
+        }
+
+        private void RequirePercent(int percent, string field)
+        {
+            if (percent < 1 || percent > 100)
+                throw new InvalidOperationException($"{name}: '{field}' debe estar entre 1 y 100 (03_Balance §6.1: camino real 50, sendero 75); vale {percent}.");
+        }
+
+        /// <summary>Reglas inmutables de los tres relieves; falla si falta alguno o está repetido.</summary>
+        public ReliefRules[] ToReliefRules()
+        {
+            var rules = new List<ReliefRules>(_reliefs.Length);
+            var seen = new HashSet<Relief>();
+            foreach (ReliefEntry entry in _reliefs)
+            {
+                if (!seen.Add(entry.Relief))
+                    throw new InvalidOperationException($"GameBalanceConfig repite el relieve {entry.Relief}.");
+                rules.Add(new ReliefRules(
+                    entry.Relief,
+                    entry.AllowsBuilding,
+                    entry.AllowsRiver,
+                    entry.MoveMode,
+                    FixedConversion.FromFloat(entry.MoveValue, name + "." + entry.Relief + ".moveValue"),
+                    entry.VisionBonus,
+                    entry.BlocksLineOfSight,
+                    entry.SeesOverBlockers));
+            }
+
+            foreach (Relief relief in (Relief[])Enum.GetValues(typeof(Relief)))
+            {
+                if (!seen.Contains(relief))
+                    throw new InvalidOperationException($"GameBalanceConfig no tiene reglas para el relieve {relief}.");
+            }
+            return rules.ToArray();
+        }
+    }
+}

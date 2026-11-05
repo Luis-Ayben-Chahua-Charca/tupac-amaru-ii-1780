@@ -1,0 +1,9267 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d42e40c108a4af4f999628528584d66, type: 3}
+  m_Name: Mapa_Cerco_Cusco
+  m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Map.MapDefinition
+  _width: 33
+  _height: 25
+  _tiles:
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pisac
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pisac
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pisac
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: chinchero
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: chinchero
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pisac
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: chinchero
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: chinchero
+    Zone: 1
+    BuildingId: 
+  - Terrain: laguna
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: ccatcca
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: ccatcca
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: sacsayhuaman
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 2
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: ccatcca
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: ccatcca
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 2
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 2
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 2
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: san_sebastian
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: san_jeronimo
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 33
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 8
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: anta
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 2
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: cusco
+    Zone: 2
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: san_sebastian
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: san_jeronimo
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: saylla
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: lucre_oropesa
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: lucre_oropesa
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 1
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 28
+    DefenseBonus: 0
+    SettlementId: urcos
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: urcos
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: laguna
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: anta
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: anta
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: picchu
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: andahuaylillas
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: andahuaylillas
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 3
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 56
+    DefenseBonus: 0
+    SettlementId: urcos
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 16
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: laguna
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: andahuaylillas
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 2
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 7
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 24
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 3
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 24
+    DefenseBonus: 0
+    SettlementId: quiquijana
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 3
+    DefenseBonus: 0
+    SettlementId: quiquijana
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 56
+    DefenseBonus: 0
+    SettlementId: quiquijana
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 16
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: paruro
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: paruro
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 2
+    DefenseBonus: 0
+    SettlementId: quiquijana
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 7
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 24
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: paruro
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: paruro
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 3
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 56
+    DefenseBonus: 0
+    SettlementId: cusipata
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 16
+    DefenseBonus: 0
+    SettlementId: cusipata
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: rondocan
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: rondocan
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 2
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 7
+    DefenseBonus: 0
+    SettlementId: cusipata
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 24
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pitumarca
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: rondocan
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 3
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 24
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pitumarca
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pitumarca
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: paccarectambo
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: colcha
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: acomayo
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: acomayo
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: sangarara
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: sangarara
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: marcaconga
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 3
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 24
+    DefenseBonus: 0
+    SettlementId: checacupe
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: checacupe
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pitumarca
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: paccarectambo
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: paccarectambo
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: colcha
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: colcha
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: acomayo
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: sangarara
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: marcaconga
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: marcaconga
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 3
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 56
+    DefenseBonus: 0
+    SettlementId: checacupe
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 16
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: paccarectambo
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: laguna
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: laguna
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 2
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 7
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 56
+    DefenseBonus: 0
+    SettlementId: combapata
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 16
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pampacucho
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pampacucho
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: acos
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: acos
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pomacanchi
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pomacanchi
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: laguna
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: laguna
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: acopia
+    Zone: 1
+    BuildingId: 
+  - Terrain: laguna
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 2
+    DefenseBonus: 0
+    SettlementId: combapata
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 7
+    DefenseBonus: 0
+    SettlementId: combapata
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 56
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 16
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pampacucho
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: acos
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pomacanchi
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pomacanchi
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pomacanchi
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: acopia
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: acopia
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 2
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 7
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 24
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: laguna
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: laguna
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pampamarca
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 3
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 56
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 16
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: surimana
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: surimana
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: tungasuca
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: tungasuca
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pampamarca
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: pampamarca
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 2
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 7
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 24
+    DefenseBonus: 0
+    SettlementId: tinta
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: surimana
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: surimana
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: tungasuca
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: tungasuca
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: yanaoca
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 3
+    DefenseBonus: 0
+    SettlementId: tinta
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 2
+    RiverBits: 24
+    DefenseBonus: 0
+    SettlementId: tinta
+    Zone: 1
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 2
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 1
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: pradera
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: yanaoca
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 1
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: yanaoca
+    Zone: 1
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: 
+    Zone: 0
+    BuildingId: 
+  - Terrain: valle
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 0
+    DefenseBonus: 0
+    SettlementId: tinta
+    Zone: 1
+    BuildingId: 
+  - Terrain: ciudad
+    Relief: 0
+    Cover: 0
+    WoodStockQuarters: 0
+    ResourceId: 
+    Road: 0
+    RiverBits: 2
+    DefenseBonus: 0
+    SettlementId: tinta
+    Zone: 1
+    BuildingId: 
+  _hasPlaza: 1
+  _plazaCol: 6
+  _plazaRow: 6
+  _settlements:
+  - Id: cusco
+    NameKey: place.cusco
+    IsIndestructible: 1
+    NeutralQuota: 0
+    InitialControl: 2
+  - Id: tungasuca
+    NameKey: place.tungasuca
+    IsIndestructible: 0
+    NeutralQuota: 2
+    InitialControl: 1
+  - Id: surimana
+    NameKey: place.surimana
+    IsIndestructible: 0
+    NeutralQuota: 2
+    InitialControl: 1
+  - Id: combapata
+    NameKey: place.combapata
+    IsIndestructible: 0
+    NeutralQuota: 2
+    InitialControl: 0
+  - Id: yanaoca
+    NameKey: place.yanaoca
+    IsIndestructible: 0
+    NeutralQuota: 2
+    InitialControl: 1
+  - Id: pampamarca
+    NameKey: place.pampamarca
+    IsIndestructible: 0
+    NeutralQuota: 2
+    InitialControl: 1
+  - Id: checacupe
+    NameKey: place.checacupe
+    IsIndestructible: 0
+    NeutralQuota: 2
+    InitialControl: 0
+  - Id: quiquijana
+    NameKey: place.quiquijana
+    IsIndestructible: 0
+    NeutralQuota: 2
+    InitialControl: 0
+  - Id: pitumarca
+    NameKey: place.pitumarca
+    IsIndestructible: 0
+    NeutralQuota: 2
+    InitialControl: 0
+  - Id: tinta
+    NameKey: place.tinta
+    IsIndestructible: 0
+    NeutralQuota: 4
+    InitialControl: 1
+  - Id: pomacanchi
+    NameKey: place.pomacanchi
+    IsIndestructible: 0
+    NeutralQuota: 3
+    InitialControl: 0
+  - Id: urcos
+    NameKey: place.urcos
+    IsIndestructible: 0
+    NeutralQuota: 2
+    InitialControl: 0
+  - Id: sangarara
+    NameKey: place.sangarara
+    IsIndestructible: 0
+    NeutralQuota: 3
+    InitialControl: 0
+  - Id: acomayo
+    NameKey: place.acomayo
+    IsIndestructible: 0
+    NeutralQuota: 3
+    InitialControl: 0
+  - Id: acos
+    NameKey: place.acos
+    IsIndestructible: 0
+    NeutralQuota: 3
+    InitialControl: 3
+  - Id: paruro
+    NameKey: place.paruro
+    IsIndestructible: 0
+    NeutralQuota: 0
+    InitialControl: 2
+  - Id: ccatcca
+    NameKey: place.ccatcca
+    IsIndestructible: 0
+    NeutralQuota: 1
+    InitialControl: 0
+  - Id: lucre_oropesa
+    NameKey: place.lucre_oropesa
+    IsIndestructible: 0
+    NeutralQuota: 0
+    InitialControl: 2
+  - Id: pisac
+    NameKey: place.pisac
+    IsIndestructible: 0
+    NeutralQuota: 1
+    InitialControl: 0
+  - Id: paccarectambo
+    NameKey: place.paccarectambo
+    IsIndestructible: 0
+    NeutralQuota: 1
+    InitialControl: 0
+  - Id: chinchero
+    NameKey: place.chinchero
+    IsIndestructible: 0
+    NeutralQuota: 0
+    InitialControl: 2
+  - Id: rondocan
+    NameKey: place.rondocan
+    IsIndestructible: 0
+    NeutralQuota: 1
+    InitialControl: 0
+  - Id: anta
+    NameKey: place.anta
+    IsIndestructible: 0
+    NeutralQuota: 0
+    InitialControl: 2
+  - Id: cusipata
+    NameKey: place.cusipata
+    IsIndestructible: 0
+    NeutralQuota: 1
+    InitialControl: 0
+  - Id: acopia
+    NameKey: place.acopia
+    IsIndestructible: 0
+    NeutralQuota: 2
+    InitialControl: 0
+  - Id: marcaconga
+    NameKey: place.marcaconga
+    IsIndestructible: 0
+    NeutralQuota: 1
+    InitialControl: 0
+  - Id: sacsayhuaman
+    NameKey: place.sacsayhuaman
+    IsIndestructible: 0
+    NeutralQuota: 0
+    InitialControl: 2
+  - Id: picchu
+    NameKey: place.picchu
+    IsIndestructible: 0
+    NeutralQuota: 0
+    InitialControl: 0
+  - Id: colcha
+    NameKey: place.colcha
+    IsIndestructible: 0
+    NeutralQuota: 1
+    InitialControl: 0
+  - Id: pampacucho
+    NameKey: place.pampacucho
+    IsIndestructible: 0
+    NeutralQuota: 1
+    InitialControl: 0
+  - Id: andahuaylillas
+    NameKey: place.andahuaylillas
+    IsIndestructible: 0
+    NeutralQuota: 1
+    InitialControl: 0
+  - Id: san_sebastian
+    NameKey: place.san_sebastian
+    IsIndestructible: 0
+    NeutralQuota: 0
+    InitialControl: 0
+  - Id: san_jeronimo
+    NameKey: place.san_jeronimo
+    IsIndestructible: 0
+    NeutralQuota: 0
+    InitialControl: 0
+  - Id: saylla
+    NameKey: place.saylla
+    IsIndestructible: 0
+    NeutralQuota: 0
+    InitialControl: 0
+  _spawns: []

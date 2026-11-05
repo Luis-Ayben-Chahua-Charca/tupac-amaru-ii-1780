@@ -34,13 +34,14 @@ Fin de sprint: develop → main (PR de release) + tag vX.Y.Z + CHANGELOG
 | `main` | Solo versiones entregables (fin de sprint / hitos). Siempre compila. | ❌ Solo por PR desde `develop` |
 | `develop` | Integración del sprint en curso. | ❌ Solo por PR |
 | `feature/<issue>-<descripcion>` | Nueva funcionalidad | ✅ |
+| `art/<issue>-<descripcion>` | Arte: modelos, animaciones, materiales, UI gráfica (pista de arte) | ✅ |
 | `fix/<issue>-<descripcion>` | Corrección de bug | ✅ |
 | `docs/<descripcion>` | Cambios solo de documentación | ✅ |
 | `chore/<descripcion>` | Configuración, dependencias, mantenimiento | ✅ |
 | `hotfix/<descripcion>` | Arreglo urgente sobre `main` (ej. el día de la entrega) | ✅, luego se fusiona en `main` **y** `develop` |
 
 **Nombres:** minúsculas, guiones, sin tildes ni ñ, con el número de Issue cuando exista.
-Ejemplos: `feature/12-hex-grid`, `feature/15-astar-movement`, `fix/31-fog-not-updating`, `docs/actualiza-balance-t20`.
+Ejemplos: `feature/12-hex-grid`, `feature/15-astar-movement`, `fix/31-fog-not-updating`, `art/21-comunero-model`, `art/22-anim-idle-walk`, `docs/actualiza-balance-t20`.
 
 **Ramas cortas:** una rama = un Issue = 1–3 días de trabajo. Antes de abrir el PR, actualizar con `develop`:
 
@@ -61,8 +62,13 @@ Seguimos la especificación **[Conventional Commits 1.0.0](https://www.conventio
 
 [cuerpo opcional: qué y por qué, no cómo; líneas de ≤ 72 caracteres]
 
-[pie opcional: Refs #12 · Closes #12 · BREAKING CHANGE: …]
+[BREAKING CHANGE: … (solo si rompe datos o escenas)]
+
+Refs #12
 ```
+
+- **Cada commit termina con `Refs #<issue>` como última línea** (una línea en blanco antes). Vincula el commit con su Issue sin cerrarlo.
+- **Los commits nunca llevan `Closes`.** El Issue se cierra solo desde el **Pull Request** (`Closes #<issue>` en su descripción, ver §5).
 
 - **Tipo y ámbito en inglés** (son palabras clave de la convención); **descripción en español**, en imperativo: *agrega*, *corrige*, *elimina* (no *agregado*, *agregando*).
 - Encabezado de **máximo 72 caracteres**.
@@ -111,7 +117,7 @@ BREAKING CHANGE: hay que reasignar la duración en los 10 assets de Data/Interac
 |---|---|
 | `cambios` | `feat(grid): agrega vecinos de HexCoord` |
 | `Fix bug` | `fix(fog): recalcula visibilidad al terminar el movimiento` |
-| `feat: Agregué el HUD.` | `feat(hud): muestra comida, reclutas y suministros` |
+| `feat: Agregué el HUD.` | `feat(hud): muestra el turno, la fase y los recursos` |
 | `update docs` | `docs(plan): replanifica sprints 2-4 tras cerrar el sprint 1` |
 | `wip` | (no se sube; usar `git stash` o un commit local que se reescribe antes del PR) |
 
@@ -141,7 +147,7 @@ El archivo `.gitmessage` de la raíz recuerda el formato cada vez que se ejecuta
 - **Título del PR = mensaje de commit convencional**, porque usamos **Squash and merge** y ese título queda en el historial de `develop`.
   Ej.: `feat(movement): implementa A* con costos de terreno (#15)`
 - **Descripción:** completar la plantilla (`.github/pull_request_template.md`): qué cambia, cómo probarlo, capturas si hay UI, checklist de DoD.
-- **Enlazar el Issue:** `Closes #15` en la descripción.
+- **Enlazar el Issue:** `Closes #15` en la descripción. **Es el único lugar donde se usa `Closes`**: los commits de la rama solo llevan `Refs #15` (§3.1).
 - **Revisión:** aprobación del otro miembro. Revisar especialmente: dominio sin `UnityEngine`, datos en ScriptableObjects, pruebas nuevas, escenas tocadas.
 - **Tamaño:** idealmente < 400 líneas de código (sin contar `.meta`/escenas). Si es más grande, dividir.
 - Tras fusionar: borrar la rama remota.
@@ -205,12 +211,13 @@ El archivo `.gitmessage` de la raíz recuerda el formato cada vez que se ejecuta
 
 ## 10b. Trabajo con agentes de código
 
-Se permite usar agentes (Claude Code, Codex, Copilot, etc.) bajo `AGENTS.md`:
-- **Los commits, las ramas, los PR y todo lo que pasa en GitHub los hace un humano.** El agente solo edita archivos en la rama que el humano ya creó y entrega una *Propuesta para el humano* con los commits y el PR sugeridos (`AGENTS.md`, Regla 0).
+Se permite usar agentes (Claude Code, Codex, Copilot, etc.) bajo `AGENTS.md` (lineamientos comunes) y la directiva de su rol en `docs/agentes/` (`PLANIFICADOR.md`, `DESIGN_MASTER.md`, `CODING_AGENT.md`):
+- **Los commits, las ramas, los PR y todo lo que pasa en GitHub los hace un humano.** El agente edita archivos en la rama que el humano ya creó, puede hacer `git add` de los archivos de su tarea (rutas explícitas, con reporte) y entrega una *Propuesta para el humano* con los commits y el PR sugeridos (`AGENTS.md` §3). El mensaje del commit pendiente queda en `.git/PROPUESTA_COMMIT.txt` (dentro de `.git/`, no se sube; `AGENTS.md` §3.1): antes de commitear, revisar con `git diff --cached` y ejecutar `git commit -F .git/PROPUESTA_COMMIT.txt`.
 - Si un humano le ordena explícitamente a un agente hacer un commit o un PR, **no lleva coautoría ni firma de la herramienta** (`Co-Authored-By`, "Generated with…", enlaces de sesión). Si aparece, se corrige con `git commit --amend` antes del push.
 - Un agente trabaja **un Issue por sesión**. Quien hace el commit de ese trabajo responde por él como si fuera propio: debe poder explicar el código (es un proyecto de curso).
 - Antes de commitear, el humano abre Unity (se generan los `.meta`) y corre el Test Runner; los `.meta` van en el mismo commit o en `chore(unity): agrega .meta de <área>`.
 - `.claude/settings.json` (versionado) desactiva la atribución de Claude Code y le pide confirmación antes de cualquier `git commit`, `git push` o comando `gh` que escriba.
+- **Skills del proyecto (versionadas):** viven en `.claude/skills/<nombre>/SKILL.md` y cualquier clon las tiene: `work-issue` (de la ficha técnica al PR), `evaluar-responsabilidad` (de quién es un Issue y cómo se llama su rama) y `git-autorizado` (solo el humano la activa con `/git-autorizado on`: permite `git add`, commit y push en la rama actual, sin `force` ni PR). Para agregar una: crea `.claude/skills/<nombre>/SKILL.md` con `name` y `description` en el frontmatter, sin rutas absolutas, tokens ni datos personales, y súbela en un PR. Los ajustes personales van en `.claude/settings.local.json` (ignorado).
 - Prompts de trabajo: `docs/agentes/PROMPTS.md`.
 
 ## 11. Chuleta de comandos

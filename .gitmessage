@@ -8,13 +8,14 @@
 #
 # Cuerpo (opcional): qué cambia y por qué. Líneas ≤ 72 caracteres.
 #
-# Pie (opcional):
-#   Refs #12 | Closes #12
-#   BREAKING CHANGE: <qué se rompe y cómo migrar>
+# Pie:
+#   BREAKING CHANGE: <qué se rompe y cómo migrar>   (solo si rompe algo)
+#   Refs #12   <- OBLIGATORIO, última línea. Nunca "Closes" en un commit:
+#                 el Issue se cierra con "Closes #12" en el Pull Request.
 #
 # Ejemplo:
 #   feat(fog): agrega estados Unexplored/Explored/Visible
 #
 #   La visibilidad se recalcula al terminar cada movimiento.
 #
-#   Closes #18
+#   Refs #18

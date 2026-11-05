@@ -1,0 +1,251 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82aac6da86b23aa4791e198a85b84ba2, type: 3}
+  m_Name: TextCatalog
+  m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Narrative.TextCatalog
+  _entries:
+  - _key: res.maiz
+    _text: "Ma\xEDz"
+  - _key: res.papa
+    _text: Papa
+  - _key: res.quinua
+    _text: Quinua
+  - _key: res.trigo
+    _text: Trigo
+  - _key: res.ovejas
+    _text: Ovejas
+  - _key: res.vacas
+    _text: Vacas
+  - _key: res.llamas_alpacas
+    _text: Llamas y alpacas
+  - _key: res.vizcachas
+    _text: Vizcachas
+  - _key: res.frutales
+    _text: "Frutales (capul\xED y molle)"
+  - _key: place.cusco
+    _text: Cusco
+  - _key: place.tungasuca
+    _text: Tungasuca
+  - _key: place.tinta
+    _text: Tinta
+  - _key: place.pampamarca
+    _text: Pampamarca
+  - _key: place.surimana
+    _text: Surimana
+  - _key: place.yanaoca
+    _text: Yanaoca
+  - _key: place.sacsayhuaman
+    _text: "Sacsayhuam\xE1n"
+  - _key: place.chinchero
+    _text: Chinchero
+  - _key: place.anta
+    _text: Anta
+  - _key: place.paruro
+    _text: Paruro
+  - _key: place.lucre_oropesa
+    _text: Lucre y Oropesa
+  - _key: place.acos
+    _text: Acos
+  - _key: place.pomacanchi
+    _text: Pomacanchi
+  - _key: place.acomayo
+    _text: Acomayo
+  - _key: place.sangarara
+    _text: "Sangarar\xE1"
+  - _key: place.combapata
+    _text: Combapata
+  - _key: place.checacupe
+    _text: Checacupe
+  - _key: place.pitumarca
+    _text: Pitumarca
+  - _key: place.quiquijana
+    _text: Quiquijana
+  - _key: place.urcos
+    _text: Urcos
+  - _key: place.acopia
+    _text: "Acop\xEDa"
+  - _key: place.cusipata
+    _text: Cusipata
+  - _key: place.marcaconga
+    _text: Marcaconga
+  - _key: place.andahuaylillas
+    _text: Andahuaylillas
+  - _key: place.pisac
+    _text: Pisac
+  - _key: place.ccatcca
+    _text: Ccatcca
+  - _key: place.paccarectambo
+    _text: Paccarectambo
+  - _key: place.rondocan
+    _text: "Rondoc\xE1n"
+  - _key: place.colcha
+    _text: Colcha
+  - _key: place.pampacucho
+    _text: Pampacucho
+  - _key: place.picchu
+    _text: Picchu
+  - _key: move.outsideMap
+    _text: Fuera del mapa.
+  - _key: move.sameTile
+    _text: "La unidad ya est\xE1 aqu\xED."
+  - _key: move.noMovementLeft
+    _text: Esta unidad ya no puede moverse este turno.
+  - _key: move.impassable
+    _text: No se puede cruzar este terreno.
+  - _key: move.occupied
+    _text: Otra unidad ocupa esta casilla.
+  - _key: move.noPath
+    _text: "No hay camino hasta all\xED."
+  - _key: move.outOfRange
+    _text: Demasiado lejos para este turno.
+  - _key: command.unknownUnit
+    _text: "Esa unidad ya no est\xE1 disponible."
+  - _key: commander.aviles
+    _text: "el coronel Gabriel de Avil\xE9s"
+  - _key: commander.reinforcements
+    _text: el comandante de los refuerzos
+  - _key: E-00
+    _text: "T\xFApac Amaru env\xEDa a un comunero al Cusco con una carta para el cabildo: pide la rendici\xF3n de la ciudad."
+  - _key: E-00.carta
+    _text: 'Al cabildo de la ciudad del Cusco: por medio de este mensajero les pido que entreguen la ciudad. Espero su respuesta.'
+  - _key: E-00.fin
+    _text: No hay respuesta.
+  - _key: E-01.preparado
+    _text: "Me dicen que ya sabes d\xF3nde se mueven los realistas. Bien. Pero no te demores: la tropa no tiene mantenimiento para mucho tiempo y los pueblos esperan. Sigue hacia el Cusco."
+  - _key: E-01.noPreparado
+    _text: "Han pasado los d\xEDas y no sabemos d\xF3nde est\xE1n los realistas. La tropa no tiene mantenimiento y comienza a volver a sus pueblos. Esa es la verdad, y no puedo callarla."
+  - _key: E-01a
+    _text: 'Llegan rumores de las chacras: hay quienes hablan de volver.'
+  - _key: E-01b
+    _text: Ya son varios los que hablan de volver a sus pueblos. En Tungasuca esperan noticias tuyas.
+  - _key: E-03
+    _text: Muchos llevan semanas lejos de sus chacras. Las unidades de {pueblo1} y {pueblo2} regresan a sus pueblos.
+  - _key: E-03.rumor
+    _text: "Dicen que llegan tropas desde Lima. No se sabe cu\xE1ntas ni cu\xE1ndo."
+  - _key: E-05
+    _text: Tropas regulares llegadas de Lima han entrado en el Cusco. Las manda {comandante}.
+  - _key: E-06
+    _text: "Es el \xFAltimo turno del calendario. Si el Cusco no se toma en este turno, el cerco termina."
+  - _key: tooltip.hide.noRations
+    _text: "Sin v\xEDveres no puede ocultarse. Vuelve al Dep\xF3sito o busca a un arriero."
+  - _key: tooltip.forest
+    _text: "Bosque: +{n} defensa y madera. Oculta a las unidades que est\xE1n dentro."
+  - _key: placement.tileOccupied
+    _text: "Aqu\xED ya hay un edificio o una obra."
+  - _key: placement.impassableTerrain
+    _text: No se puede construir sobre el agua.
+  - _key: placement.reliefForbidsBuilding
+    _text: "En la monta\xF1a no se construye: es demasiado empinada."
+  - _key: placement.terrainNotAllowed
+    _text: Este edificio no se puede levantar en este tipo de terreno.
+  - _key: placement.reliefNotAllowed
+    _text: "Este edificio necesita un terreno m\xE1s llano."
+  - _key: placement.missingResource
+    _text: "Falta lo que este edificio necesita en la casilla: ma\xEDz para la chacra, un reba\xF1o para el corral."
+  - _key: E-01.efecto
+    _text: "Las unidades fuera de la ciudad suman abandono. {pueblo1} y {pueblo2} enviar\xE1n menos gente."
+  - _key: action.move
+    _text: Mover
+  - _key: ui.action.tooltip
+    _text: "{accion} \xB7 {atajo} \xB7 {razon}"
+  - _key: ui.action.tooltipEnabled
+    _text: "{accion} \xB7 {atajo}"
+  - _key: ui.order.pickTarget
+    _text: "Elige el objetivo \xB7 Esc cancela"
+  - _key: ui.order.confirmTarget
+    _text: "Clic derecho otra vez para confirmar \xB7 Esc cancela"
+  - _key: ui.hud.turn
+    _text: Turno {n} / {total}
+  - _key: ui.hud.turnTooltip
+    _text: "Fase {f}: {fase} \xB7 {fecha}"
+  - _key: ui.phase.1
+    _text: Reunir
+  - _key: ui.phase.1.date
+    _text: Diciembre de 1780
+  - _key: ui.phase.2
+    _text: Subir el valle
+  - _key: ui.phase.2.date
+    _text: Fines de 1780
+  - _key: ui.phase.3
+    _text: El cerco
+  - _key: ui.phase.3.date
+    _text: Enero de 1781
+  - _key: ui.calendar.detail
+    _text: "Fase {f} \xB7 T {n}/{total}"
+  - _key: ui.calendar.nextMilestone
+    _text: "Pr\xF3ximo hito: T{turno} (faltan {n})"
+  - _key: ui.calendar.nextMilestone.one
+    _text: "Pr\xF3ximo hito: T{turno} (falta 1)"
+  - _key: ui.calendar.noMilestone
+    _text: No quedan hitos
+  - _key: resource.comida
+    _text: Comida
+  - _key: resource.comida.short
+    _text: Com
+  - _key: resource.madera
+    _text: Madera
+  - _key: resource.madera.short
+    _text: Mad
+  - _key: resource.metal
+    _text: Metal
+  - _key: resource.metal.short
+    _text: Met
+  - _key: resource.polvora
+    _text: "P\xF3lvora"
+  - _key: resource.polvora.short
+    _text: "P\xF3l"
+  - _key: resource.textiles
+    _text: Textiles
+  - _key: resource.textiles.short
+    _text: Tex
+  - _key: ui.stat.attack
+    _text: Ataque
+  - _key: ui.stat.hp
+    _text: PV
+  - _key: ui.stat.defense
+    _text: Defensa
+  - _key: ui.stat.movement
+    _text: Movimiento
+  - _key: ui.stat.range
+    _text: Alcance
+  - _key: ui.stat.vision
+    _text: "Visi\xF3n"
+  - _key: ui.faction.rebel
+    _text: "Ej\xE9rcito rebelde"
+  - _key: ui.faction.realist
+    _text: Fuerzas realistas
+  - _key: ui.hud.noSelection
+    _text: Selecciona una unidad
+  - _key: ui.hud.messages
+    _text: Mensajes
+  - _key: ui.hud.noMessages
+    _text: Sin mensajes por ahora.
+  - _key: unit.comunero
+    _text: Comunero
+  - _key: unit.comunero.f
+    _text: Comunera
+  - _key: unit.auxiliar_lanza
+    _text: "Auxiliar ind\xEDgena (lanza)"
+  - _key: unit.dragon
+    _text: "Drag\xF3n"
+  - _key: unit.milicia
+    _text: Milicia
+  - _key: unit.soldado_linea
+    _text: "Soldado de l\xEDnea"
+  - _key: unit.vigia
+    _text: "Vig\xEDa"
+  - _key: place.san_sebastian
+    _text: "San Sebasti\xE1n"
+  - _key: place.san_jeronimo
+    _text: "San Jer\xF3nimo"
+  - _key: place.saylla
+    _text: Saylla

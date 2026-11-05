@@ -1,0 +1,28 @@
+<!--
+  Compila la parte de CORE que es C# puro (Application/Events, Application/Selection, Application/Commands, Application/Vision, Application/Turns, Application/Messages y Application/Hud) fuera de Unity.
+  El resto de Core (managers que usan UnityEngine) solo compila en Unity.
+  netstandard2.1 = la misma superficie de API que Unity 6. No se mueven archivos: se enlazan.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>TupacAmaru.Core</RootNamespace>
+    <AssemblyName>TupacAmaru.Core</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Application/Events/**/*.cs" />
+    <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Application/Selection/**/*.cs" />
+    <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Application/Commands/**/*.cs" />
+    <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Application/Vision/**/*.cs" />
+    <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Application/Turns/**/*.cs" />
+    <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Application/Messages/**/*.cs" />
+    <Compile Include="../../../TupacAmaru1780/Assets/_Project/Scripts/Application/Hud/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Domain/TupacAmaru.Domain.csproj" />
+  </ItemGroup>
+</Project>

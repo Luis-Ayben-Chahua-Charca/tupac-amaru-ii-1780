@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80abf7f85e3637046934ee3bda8578f8, type: 3}
+  m_Name: Terrain_Valle
+  m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Map.TerrainDefinition
+  _id: valle
+  _paletteColor: {r: 0.56078434, g: 0.6509804, b: 0.39215687, a: 1}
+  _detailProps:
+  - {fileID: 2610283028537039171, guid: 53a74af36ee63fb4fa6ce61d110d24bb, type: 3}
+  - {fileID: 8442344833818809383, guid: 93bfb43cf0b24c14995358dfda86a4c1, type: 3}
+  - {fileID: 3454597549638852378, guid: 4ce6c389d9d10394b9e73ca82b5e318b, type: 3}
+  _detailAnchorCount: 2
+  _visualPrefab: {fileID: 0}
+  _moveCost: 1
+  _impassable: 0
+  _isWater: 0

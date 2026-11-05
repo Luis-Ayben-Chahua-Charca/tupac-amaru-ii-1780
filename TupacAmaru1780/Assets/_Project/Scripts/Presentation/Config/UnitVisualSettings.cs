@@ -1,0 +1,105 @@
+using System;
+using UnityEngine;
+
+namespace TupacAmaru.Presentation.Config
+{
+    /// <summary>
+    /// Datos de Presentación de las unidades (US-05, decisión 25-10): la velocidad visual de marcha, el ritmo de la animación,
+    /// el picking de respaldo, el anillo de selección y la línea de ruta. No son reglas del juego: las reglas de movimiento son
+    /// casillas por turno (<c>03_Balance</c>) y viven en <c>GameBalanceConfig</c>. <c>unitMoveSpeed</c> es solo la sensación
+    /// visual, único en el MVP. La escala de la unidad NO está aquí: es la escala local del hijo <c>Visual</c> de cada prefab
+    /// (07 §5.2). Al crear el asset se rellenan los valores de 07 §5.3 como sugerencia (<see cref="Reset"/>); son editables.
+    /// </summary>
+    [CreateAssetMenu(fileName = "UnitVisualSettings", menuName = "Tupac Amaru/Presentation/Unit Visual Settings")]
+    public sealed class UnitVisualSettings : ScriptableObject
+    {
+        [Header("Marcha (07 §5.3)")]
+        [Tooltip("Velocidad de la unidad en el mundo (m/s): solo la sensación visual. 07 §5.3: 1,6 (~1 s por casilla).")]
+        [SerializeField] private float _unitMoveSpeed;
+
+        [Tooltip("Velocidad del clip walk a escala 1,0 (m/s). 07 §5.3: 1,6. Es propiedad del clip: se retira cuando cada Visual lleve su perfil (US-16).")]
+        [SerializeField] private float _humanWalkSpeed;
+
+        [Tooltip("Tope del Animator.speed. 07 §5.3: 2,0.")]
+        [SerializeField] private float _maxAnimatorSpeed;
+
+        [Tooltip("Escala del Visual si el prefab no tiene el hijo Visual (placeholder). 07 §5.2: 0,5 provisional.")]
+        [SerializeField] private float _fallbackVisualScale;
+
+        [Tooltip("Giro hacia el rumbo del tramo, en grados por segundo.")]
+        [SerializeField] private float _turnSpeed;
+
+        [Header("Picking de respaldo (decisión 25-10)")]
+        [Tooltip("Radio del cilindro de picking si la raíz del prefab no tiene CapsuleCollider (m).")]
+        [SerializeField] private float _fallbackPickRadius;
+
+        [Tooltip("Altura del cilindro de picking si la raíz del prefab no tiene CapsuleCollider (m). ~0,85 a escala 0,5.")]
+        [SerializeField] private float _fallbackPickHeight;
+
+        [Header("Prefabs por bando (TODO US-04/US-16: sustituir por UnitDefinition → UnitVisualSet)")]
+        [Tooltip("Parche temporal del placeholder A-00 (Unit_Rebelde).")]
+        [SerializeField] private GameObject _rebelPrefab;
+
+        [Tooltip("Parche temporal del placeholder A-00 (Unit_Realista).")]
+        [SerializeField] private GameObject _realistPrefab;
+
+        [Header("Anillo de selección")]
+        [Tooltip("Radio del anillo en metros. 07 ART-U10: ~1,2 m de diámetro, es decir, 0,6.")]
+        [SerializeField] private float _selectionRingRadius;
+        [SerializeField] private Color _selectionRingColor = Color.yellow;
+
+        [Header("Línea de ruta")]
+        [SerializeField] private Color _pathColor = Color.white;
+        [SerializeField] private Color _pathRejectedColor = Color.red;
+
+        [Tooltip("Grosor de las líneas del anillo y de la ruta, en metros.")]
+        [SerializeField] private float _lineWidth;
+
+        [Tooltip("Cuánto se levantan las líneas sobre la superficie, en metros.")]
+        [SerializeField] private float _lineLift;
+
+        [Tooltip("Material de las líneas (URP Unlit). Vacío = Sprites/Default por código.")]
+        [SerializeField] private Material _lineMaterial;
+
+        public float UnitMoveSpeed => Positive(_unitMoveSpeed, nameof(_unitMoveSpeed));
+        public float HumanWalkSpeed => Positive(_humanWalkSpeed, nameof(_humanWalkSpeed));
+        public float MaxAnimatorSpeed => Positive(_maxAnimatorSpeed, nameof(_maxAnimatorSpeed));
+        public float FallbackVisualScale => Positive(_fallbackVisualScale, nameof(_fallbackVisualScale));
+        public float TurnSpeed => Mathf.Max(0f, _turnSpeed);
+        public float FallbackPickRadius => Positive(_fallbackPickRadius, nameof(_fallbackPickRadius));
+        public float FallbackPickHeight => Positive(_fallbackPickHeight, nameof(_fallbackPickHeight));
+        public float SelectionRingRadius => Positive(_selectionRingRadius, nameof(_selectionRingRadius));
+        public Color SelectionRingColor => _selectionRingColor;
+        public Color PathColor => _pathColor;
+        public Color PathRejectedColor => _pathRejectedColor;
+        public float LineWidth => Positive(_lineWidth, nameof(_lineWidth));
+        public float LineLift => _lineLift;
+        public Material LineMaterial => _lineMaterial;
+
+        /// <summary>Prefab del placeholder según el bando (parche temporal hasta <c>UnitVisualSet</c>); puede ser <c>null</c>.</summary>
+        public GameObject PrefabFor(TupacAmaru.Domain.Common.Faction side) =>
+            side == TupacAmaru.Domain.Common.Faction.Rebel ? _rebelPrefab : _realistPrefab;
+
+        // Valores sugeridos al crear el asset; vienen de 07 §5.2 y §5.3 y se editan en el Inspector.
+        private void Reset()
+        {
+            _unitMoveSpeed = 1.6f;
+            _humanWalkSpeed = 1.6f;
+            _maxAnimatorSpeed = 2f;
+            _fallbackVisualScale = 0.5f;
+            _turnSpeed = 540f;
+            _fallbackPickRadius = 0.3f;
+            _fallbackPickHeight = 0.85f;
+            _selectionRingRadius = 0.6f;
+            _lineWidth = 0.08f;
+            _lineLift = 0.05f;
+        }
+
+        private float Positive(float value, string field)
+        {
+            if (value <= 0f)
+                throw new InvalidOperationException($"{name}: '{field}' debe ser mayor que cero (vale {value}); complétalo en el .asset.");
+            return value;
+        }
+    }
+}
