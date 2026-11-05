@@ -42,7 +42,7 @@ MonoBehaviour:
     MoveCostAdd: 0
   - Cover: 1
     MoveCostAdd: 1
-  _royalRoadPercent: 50
+  _royalRoadPercent: 75
   _trailPercent: 75
   _minMoveCost: 0.5
   _riverCrossCost: 1
