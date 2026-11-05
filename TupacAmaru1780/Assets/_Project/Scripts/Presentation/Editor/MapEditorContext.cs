@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TupacAmaru.Domain.Buildings;
 using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Map;
+using TupacAmaru.Domain.Map.Authoring;
 
 namespace TupacAmaru.Presentation.EditorTools
 {
@@ -21,6 +22,9 @@ namespace TupacAmaru.Presentation.EditorTools
         public PlacementValidator Placement { get; }
         public SpawnSideRules SpawnSides { get; }
 
+        /// <summary>Protege los edificios al pintar recursos (#149): no deja un edificio sin el recurso que pide.</summary>
+        public ResourceBrushRules ResourceBrush { get; }
+
         public MapEditorContext(
             MapValidator validator, RiverRules rivers, TerrainLayerRules layers, IReadOnlyList<ResourceRules> resourceRules,
             IReadOnlyList<BuildingRules> buildings, PlacementValidator placement, SpawnSideRules spawnSides)
@@ -32,6 +36,7 @@ namespace TupacAmaru.Presentation.EditorTools
             Buildings = buildings;
             Placement = placement;
             SpawnSides = spawnSides;
+            ResourceBrush = new ResourceBrushRules(buildings, resourceRules);
         }
     }
 }
