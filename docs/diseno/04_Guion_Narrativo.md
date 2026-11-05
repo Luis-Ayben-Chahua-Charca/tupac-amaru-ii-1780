@@ -346,7 +346,10 @@ Fuente de autor de los textos que el catálogo `TextCatalog` (ScriptableObject e
 | `place.urcos` | *"Urcos"* |
 | `place.huaro` | *"Huaro"* |
 | `place.andahuaylillas` | *"Andahuaylillas"* |
+| `place.lucre_oropesa` | *"Lucre y Oropesa"* |
 | `place.saylla` | *"Saylla"* |
+| `place.san_jeronimo` | *"San Jerónimo"* |
+| `place.san_sebastian` | *"San Sebastián"* |
 | `place.acopia` | *"Acopía"* |
 | `place.pomacanchi` | *"Pomacanchi"* |
 | `place.sangarara` | *"Sangarará"* |
@@ -367,7 +370,7 @@ Fuente de autor de los textos que el catálogo `TextCatalog` (ScriptableObject e
 
 Cada pueblo nuevo creado con el editor de mapa genera `place.<id>` y **necesita su fila en esta tabla**. Hasta tenerla se verá `⟦place.<id>⟧`.
 
-**Decisión 01-11:** cada `place.<id>` lleva como texto el nombre de la columna *Localidad* de `02_LDD` §3, en la forma normalizada (`DA-07`). El `<id>` del pueblo en el mapa debe coincidir con su clave (en minúsculas y sin tildes, como `place.cusco`). **Pendientes de id** (nombre compuesto): San Jerónimo, San Sebastián y Lucre / Oropesa.
+**Decisión 01-11:** cada `place.<id>` lleva como texto el nombre de la columna *Localidad* de `02_LDD` §3, en la forma normalizada (`DA-07`). El `<id>` del pueblo en el mapa debe coincidir con su clave (en minúsculas y sin tildes, como `place.cusco`). **Ids compuestos (decisión 02-11):** `san_jeronimo`, `san_sebastian` y `lucre_oropesa` (una sola zona, *«Lucre y Oropesa»*); el formato del id es `[a-z0-9_]`.
 
 ### 12.5 Movimiento y órdenes (`move.*`, `command.*`)
 

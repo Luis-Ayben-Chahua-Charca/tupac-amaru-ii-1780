@@ -33,8 +33,8 @@ Cambiar un valor = editar un campo; sin recompilar. 🔵 Futuro: exportar/import
 | Rebeldes en el cerco | ~30 000 (Campbell) | — | [A] |
 | Defensores del Cusco | ~3 000 + 1 300 de Lima + 7 000–9 000 auxiliares de Paruro | — | [A] |
 | Tope de unidades rebeldes (sin contar líderes) | 16 | `GameBalanceConfig.maxRebelUnits` | [D] |
-| Tamaño del mapa | ≈ 30 × 15 (~450 casillas) | `MapDefinition.width/height` | [D] |
-| Distancia Tungasuca → Cusco por camino real | 20+ casillas; objetivo 7–10 turnos de marcha | `MapDefinition` (medir en greybox) | [D] |
+| Tamaño del mapa | 33 × 25 (825 casillas; decisión 04-11) | `MapDefinition.width/height` | [D] |
+| Distancia Tungasuca → Cusco por camino real | 20+ casillas; objetivo 7–10 turnos de marcha | `MapDefinition`; medido 04-11: **9 turnos** con movimiento 3, camino real 0,75 (costo 23,5; 15 turnos con movimiento 2) | [D] |
 
 La desproporción histórica (gran número, inferior en armas y formación) se expresa en **estadísticas y logística**, no en cantidad literal.
 
@@ -171,13 +171,13 @@ Costo de entrar = **terreno base** (si el relieve es plano) + **relieve** + **co
 
 | Camino (`GameBalanceConfig`) | Efecto |
 |---|---|
-| Camino real | costo × 0,5 (`royalRoadFactor = 0.5`; en datos como porcentaje entero 50, `Fixed4.ScalePercent`, redondeo hacia abajo al cuarto) |
+| Camino real | costo × 0,75 (`royalRoadFactor = 0.75` [D], decisión 04-11; en datos como porcentaje entero 75, `Fixed4.ScalePercent`, redondeo hacia abajo al cuarto) |
 | Sendero | costo × 0,75 (`trailFactor = 0.75`) |
 | Mínimo por casilla | 0,5 (`minMoveCost = 0.5`) |
 
 > 🔶 **Tiempo de marcha (a decidir en la prueba de recorrido del Sprint 2, `02_LDD` §6.3, TC-MAP-14).** Con estos valores, un comunero a pie (movimiento 3) por camino real en valle paga 0,5 por casilla → **~6 casillas por turno** → con 20+ casillas llega de Tungasuca al Cusco en **~4 turnos**, por debajo del objetivo de **7–10** (§2). No se cambian los valores aquí; la prueba en greybox decide entre estas perillas (una o combinadas):
 > 1. **Movimiento base 2** (`UnitDefinition[comunero].movement`): ~4 casillas/turno.
-> 2. **Bono de camino menor:** −25 % en lugar de −50 % (`royalRoadFactor = 0.75`), o −50 % **solo** en el camino real y sin bono en senderos (`trailFactor = 1`).
+> 2. **Bono de camino menor:** −25 % en lugar de −50 % (`royalRoadFactor = 0.75`), o −50 % **solo** en el camino real y sin bono en senderos (`trailFactor = 1`). **✅ Elegida (decisión 04-11):** `royalRoadFactor = 0.75` con movimiento 3; `trailFactor = 1` queda en reserva.
 > 3. **Más casillas** en el corredor (`MapDefinition.width/height`, distancia Tungasuca → Cusco): con 6 casillas/turno harían falta ~42–60; con 4 casillas/turno, ~28–40.
 > Objetivo: **7–10 turnos** para el comunero a pie por camino real. El resultado va al registro (§13).
 
@@ -329,14 +329,14 @@ Zonas A–G y estado inicial según `02_LDD` §2.2 y §3 (la columna "Cupo" de `
 | | Cusipata | 1 | Neutral |
 | | Quiquijana | 2 | Neutral |
 | | Urcos | 2 | Neutral **[B]** |
-| D. Corredor alto | Huaro, Andahuaylillas | 1 c/u | Neutral |
+| D. Corredor alto | Andahuaylillas (Huaro fuera del mapa, decisión 04-11) | 1 | Neutral |
 | | Saylla, San Jerónimo, San Sebastián | 0 | Neutral **[B]** (bajo presión realista: sin cupo) |
 | | Lucre / Oropesa | 0 | Realista **[B]** (guarnición, §10.1) |
 | E. Cordilleras | Pisac, Ccatcca | 1 c/u | Neutral |
 | F. Flanco de Paruro | Paccarectambo, Rondocán, Colcha, Pampacucho | 1 c/u | Neutral |
 | | Paruro | 0 | Realista **[B]** (guarnición, §10.1) |
 | G. Cusco y alturas | Chinchero, Anta, Cusco | 0 | Realista **[B]** |
-| **Total** | | **46** | 12 en la zona A + 34 en el resto; + 7 comuneros iniciales (§7.4); el tope de 16 manda |
+| **Total** | | **45** | 12 en la zona A + 33 en el resto; + 7 comuneros iniciales (§7.4); el tope de 16 manda |
 
 ### 8.2 Reglas
 | Fuente | Valor | Campo |
@@ -434,7 +434,7 @@ Avilés + **4 tropa regular de Lima** (de v1: "+4 unidades realistas"), en el bo
 | 7 | `reinforcementInterval` · `reinforcementCapPerTown` | 8 · 3 | ¿Ahogan la fase 1? |
 | 8 | `t20PrepPositionsRequired` y avisos T16/T18 | 3 | ¿El aviso alcanza para reaccionar? |
 | 9 | Cupos (§8.1) y `alliedTownInterval` | 46 · 5 | ¿Se llega al tope de 16 muy pronto o muy tarde? |
-| 10 | 🔶 Tamaño del mapa, movimiento y camino (`MapDefinition`, `UnitDefinition[comunero].movement`, `royalRoadFactor`, `trailFactor`) | ~450 · 3 · 0,5 · 0,75 | ¿7–10 turnos de marcha Tungasuca → Cusco? Con estos valores salen ~4 (§6.1). La prueba de recorrido del S2 decide: movimiento base 2, bono de camino −25 % (o −50 % solo en camino real) o más casillas |
+| 10 | 🔶 Tamaño del mapa, movimiento y camino (`MapDefinition`, `UnitDefinition[comunero].movement`, `royalRoadFactor`, `trailFactor`) | 825 · 3 · 0,75 · 0,75 (decisión 04-11) | ¿7–10 turnos de marcha Tungasuca → Cusco? Con estos valores salen ~4 (§6.1). La prueba de recorrido del S2 decide: movimiento base 2, bono de camino −25 % (o −50 % solo en camino real) o más casillas |
 | 11 | 🔶 `ResourceNodeDefinition[frutales].stock` · casillas de frutales | 12 · 4 | ¿48 de Comida en todo el mapa alivian la logística sin anularla? Si sobra: 3 casillas o stock 8 |
 | 11 | `powderOrderTurns` / `powderOrderAmount` | 6 / 6 | ¿Vale la pena dedicar un Arriero? |
 | 12 | Cría del Establo | 4 t · 3 C · 6 | ¿Hay jinetes suficientes para el relevo? |
@@ -452,6 +452,8 @@ Otras preguntas: ¿un jugador que no se prepara en la fase 1 sobrevive a la fase
 | 30-09-2026 | Integra P-03 | v2.0 → v2.1 | §4.2 equipo de explorador (visión 5, +1 mov, −1 atq, Ocultarse); §4.4 Pastor: la visión 5 pasa del lazo al equipo, conserva +1 mov con el equipo; §4.5 ejemplos; §6.1 el bosque oculta (reemplaza 🟡 "bloquea visión desde el plano"); §6.4 ocultación; §7.4 +1 equipo de explorador en el Depósito; §7.7 fabricación del equipo |
 | 14-10-2026 | Frutales (capulí y molle) | — → ciclo 2, +4 a la carga, stock 12, 4 casillas | Nuevo recurso de recolección (licencia creativa, `05_Lore` §3.3): alternativa al forrajeo sin abandono; ≈ 48 de Comida en el mapa (≈ 0,8/turno) frente a un déficit de 1–2,6/turno |
 | 17-10-2026 | Colocación de edificios (§7.8) | — → tabla nueva | Pedido del Issue #1 (US-01): Chacra, Corral, Tambo y edificios de asentamiento. Recurso requerido expresado por `workKind`; ids de recurso fijados en `11_TDD` §4.1 |
+| 04-11-2026 | `royalRoadFactor` | 0,5 → **0,75** | Decisión del Planificador tras la prueba de recorrido del #29: con 0,5 / 0,75 el caso (a) dio 9 turnos con movimiento 2 y 6 con movimiento 3 (< 7). El comunero conserva movimiento 3; `trailFactor` 1,0 queda en reserva (caso (c)). Medición con 0,75 / 0,75 (herramienta, mapa 33 × 25 con Saylla, San Sebastián y San Jerónimo): **9 turnos con movimiento 3** (costo total 23,5) y 15 con movimiento 2; dentro de 7–10, queda así |
+| 04-11-2026 | Cupos totales (§8.1) | 46 → 45 | Huaro queda fuera del mapa (demasiado cerca de Andahuaylillas) |
 | — | — | — | (se llena durante las pruebas) |
 
 ## 14. Decisiones abiertas de este documento

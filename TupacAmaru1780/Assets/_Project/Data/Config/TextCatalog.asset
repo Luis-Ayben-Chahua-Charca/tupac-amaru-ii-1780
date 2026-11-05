@@ -35,6 +35,64 @@ MonoBehaviour:
     _text: Cusco
   - _key: place.tungasuca
     _text: Tungasuca
+  - _key: place.tinta
+    _text: Tinta
+  - _key: place.pampamarca
+    _text: Pampamarca
+  - _key: place.surimana
+    _text: Surimana
+  - _key: place.yanaoca
+    _text: Yanaoca
+  - _key: place.sacsayhuaman
+    _text: "Sacsayhuam\xE1n"
+  - _key: place.chinchero
+    _text: Chinchero
+  - _key: place.anta
+    _text: Anta
+  - _key: place.paruro
+    _text: Paruro
+  - _key: place.lucre_oropesa
+    _text: Lucre y Oropesa
+  - _key: place.acos
+    _text: Acos
+  - _key: place.pomacanchi
+    _text: Pomacanchi
+  - _key: place.acomayo
+    _text: Acomayo
+  - _key: place.sangarara
+    _text: "Sangarar\xE1"
+  - _key: place.combapata
+    _text: Combapata
+  - _key: place.checacupe
+    _text: Checacupe
+  - _key: place.pitumarca
+    _text: Pitumarca
+  - _key: place.quiquijana
+    _text: Quiquijana
+  - _key: place.urcos
+    _text: Urcos
+  - _key: place.acopia
+    _text: "Acop\xEDa"
+  - _key: place.cusipata
+    _text: Cusipata
+  - _key: place.marcaconga
+    _text: Marcaconga
+  - _key: place.andahuaylillas
+    _text: Andahuaylillas
+  - _key: place.pisac
+    _text: Pisac
+  - _key: place.ccatcca
+    _text: Ccatcca
+  - _key: place.paccarectambo
+    _text: Paccarectambo
+  - _key: place.rondocan
+    _text: "Rondoc\xE1n"
+  - _key: place.colcha
+    _text: Colcha
+  - _key: place.pampacucho
+    _text: Pampacucho
+  - _key: place.picchu
+    _text: Picchu
   - _key: move.outsideMap
     _text: Fuera del mapa.
   - _key: move.sameTile
@@ -185,3 +243,9 @@ MonoBehaviour:
     _text: "Soldado de l\xEDnea"
   - _key: unit.vigia
     _text: "Vig\xEDa"
+  - _key: place.san_sebastian
+    _text: "San Sebasti\xE1n"
+  - _key: place.san_jeronimo
+    _text: "San Jer\xF3nimo"
+  - _key: place.saylla
+    _text: Saylla

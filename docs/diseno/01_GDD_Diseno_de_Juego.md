@@ -109,7 +109,7 @@ Una sola clase `Tile`; el "tipo" de casilla es la combinación de capas, no una 
 - Cada `BuildingDefinition` declara `allowedTerrains`, `allowedReliefs` y, si aplica, un recurso requerido (el corral requiere rebaño). Un tambo en colina es solo un dato (y gana +1 de visión por la regla de colina).
 
 ### 7.3 Movimiento 🟢 — DA-21
-- Puntos de movimiento por unidad (según equipamiento, montura y auras); costo por casilla = terreno + relieve (colina +1; montaña lenta pero transitable), reducido por el camino (**camino real −50 %, sendero −25 %, mín. 0,5**). Costos en `03_Balance` §6.
+- Puntos de movimiento por unidad (según equipamiento, montura y auras); costo por casilla = terreno + relieve (colina +1; montaña lenta pero transitable), reducido por el camino (**camino real −25 %, sendero −25 %, mín. 0,5**; decisión 04-11). Costos en `03_Balance` §6.
 - **Cruzar un río:** pasar de una casilla a otra por una arista con río cuesta **+1** [D]. Si el **camino real** cruza esa arista (puente o vado), **no hay recargo**.
 - **Previsualización obligatoria:** ruta A*, costo y casillas alcanzables antes de confirmar.
 - **Marcha forzada:** gastar raciones de la carga para ganar movimiento extra ese turno (ej.: 2 raciones → +50 %).

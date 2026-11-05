@@ -79,7 +79,7 @@ Contexto:
 - Depende de: HexCoord (ya existe en Domain/Grid).
 
 Alcance: enum Terrain; clase Tile (terreno, tieneCamino, esIntransitable, esCiudad);
-MovementCost.For(Tile) según GDD §6.2 (camino −50 %, mínimo 0,5; laguna intransitable);
+MovementCost.For(Tile) según GDD §6.2 (camino real −25 % y sendero −25 % desde la decisión 04-11, mínimo 0,5; laguna intransitable);
 HexMap (diccionario HexCoord→Tile, consultas de vecinos transitables) y un mapa de prueba de
 ~15 casillas construido en código (no .asset) para las pruebas. La ciudad (Cusco) marca IsDestructible
 = false (invariante I1) con su prueba.

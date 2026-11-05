@@ -1,4 +1,7 @@
+using System.Collections.Generic;
 using TupacAmaru.Core.Events;
+using TupacAmaru.Data.Map;
+using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Map;
 using TupacAmaru.Domain.State;
@@ -23,6 +26,12 @@ namespace TupacAmaru.Presentation.Sandbox
     {
         [SerializeField] private MapView _mapView;
         [SerializeField] private GridOverlayView _overlay;
+
+        [Header("Mapa del escenario (D-04); opcional: vacío = mapa de prueba en código")]
+        [Tooltip("Si se asigna, se carga este mapa en lugar de SandboxMapFactory (escena Sandbox_Escenario).")]
+        [SerializeField] private MapDefinition _mapDefinition;
+        [Tooltip("Recursos que usan las casillas del mapa; vacío mientras el mapa no tenga recursos pintados.")]
+        [SerializeField] private ResourceNodeDefinition[] _resources = new ResourceNodeDefinition[0];
 
         [Header("Casilla de prueba (columna y fila del mapa)")]
         [SerializeField] private int _col = 2;
@@ -57,11 +66,19 @@ namespace TupacAmaru.Presentation.Sandbox
         private void Start()
         {
             _bus = new EventBus();
-            _map = SandboxMapFactory.Create();
+            _map = _mapDefinition != null ? _mapDefinition.ToMapData(BuildResourceRules()) : SandboxMapFactory.Create();
             _mapView.Build(_map, _bus);
             if (_overlay != null) _overlay.Rebuild();
             BuildCoordinateTexts();
             ConfigureCamera();
+        }
+
+        private List<ResourceRules> BuildResourceRules()
+        {
+            var rules = new List<ResourceRules>();
+            foreach (ResourceNodeDefinition resource in _resources)
+                if (resource != null) rules.Add(resource.ToRules());
+            return rules;
         }
 
         private void OnDestroy()
