@@ -121,3 +121,6 @@ docs/**/*.tmp
 
 # Unity: esquemas de UI Toolkit que genera el editor
 TupacAmaru1780/UIElementsSchema/
+
+# Copia de las skills para Codex (se mantiene solo en local)
+.agents/
