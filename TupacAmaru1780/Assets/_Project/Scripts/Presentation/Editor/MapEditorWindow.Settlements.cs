@@ -62,7 +62,13 @@ namespace TupacAmaru.Presentation.EditorTools
             if (GUILayout.Button("Agregar", GUILayout.Width(70f))) AddSettlement();
             EditorGUILayout.EndHorizontal();
 
-            if (ids.Length > 0) DrawSettlementFields(ids[_settlementIndex]);
+            // «Agregar» cambia _settlements y _settlementIndex dentro de este mismo método: se lee la lista viva, no la copia
+            // de ids armada arriba (con ella, el índice del pueblo recién agregado caía fuera del arreglo).
+            if (_settlements.Length > 0)
+            {
+                _settlementIndex = Mathf.Clamp(_settlementIndex, 0, _settlements.Length - 1);
+                DrawSettlementFields(_settlements[_settlementIndex].Id);
+            }
         }
 
         private void DrawSettlementFields(string id)
