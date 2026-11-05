@@ -78,7 +78,7 @@ Raíz: `Assets/_Project/Scripts/Domain/` · namespace `TupacAmaru.Domain.<Módul
 | `Territory` | `SettlementControl`, `TerritorySystem` | Control de pueblos Rebelde / Realista / Neutral / Neutral aliado (§6.16) | S4 |
 | `Endings` | `CuscoCaptureRule`, `EndingEvaluator`, `EndingId`, `ArmyDissolvedRule` | Tomar el Cusco (2 vías), 3 finales, final anticipado (§6.15) | S5 |
 | `Objectives` | `ObjectiveState`, `ObjectiveSystem` | Objetivos v2 por fase 🔶 `DA-56` (§6.17) | S5 |
-| `State` | `GameState`, `GameStateHasher`, `InvariantChecker`, `DomainEvent` (base mínima en **US-07**: `Turn` y `Cause`; **US-08** le agrega `Step`, decisión 17-10) | Estado completo, hash para pruebas de determinismo, invariantes (§4.4, §9) | S2 |
+| `State` | `GameState`, `GameStateHasher`, `InvariantChecker`, `DomainEvent` (base mínima en **US-07**: `Turn` y `Cause`; **US-08** le agrega `Step`, decisión 17-10) | Estado completo, hash para pruebas de determinismo, invariantes (§4.4, §9) | S2; `InvariantChecker` se crea en #10 (S3) y cada Issue añade su regla |
 
 **Sprints (P-03 §1, `10_Plan`):** S2 2–14 oct (rejilla, editor de mapa, movimiento, visión/niebla, turno + calendario, panel de órdenes/clic derecho, cámara) · S3 15–28 oct (recursos, producción/trabajo en bucle, raciones, edificios, objetos, paneles de UI, caballos, arriero) · S4 29 oct–11 nov (combate, IA + visibilidad realista, reclutamiento, territorio, Animator, ocultación, líderes) · S5 12–30 nov (eventos del calendario, finales, objetivos, narrativa, audio, menús, QA, entrega). Hitos: **M1** 14 oct · **M2** 28 oct · **M3** 11 nov · **M4** 22 nov (congelamiento) · **M5** 30 nov.
 
@@ -141,7 +141,7 @@ public sealed class GameState {
     public UnitRegistry Units;                // ordenado por UnitId
     public HorseRegistry Horses;
     public ResourcePool Resources;            // 5 recursos, Fixed4
-    public Depot Depot;                       // inventario de objetos
+    public Depot Depot;                       // inventario de objetos (en #10 viven en FactionStockpiles, por facción; GameState la absorberá)
     public List<ProductionOrder> Orders;
     public List<Errand> Errands;
     public AuraRegistry Auras;                // reconstruido en el paso 1b
@@ -154,6 +154,8 @@ public sealed class GameState {
     public GameStats Stats;                   // desertores, turnos sin víveres… (para el cierre)
 }
 ```
+
+> **`FactionStockpiles` (decisión 05-11, #10):** hasta que exista `GameState`, la reserva (`ResourcePool`) y el Depósito (`Depot`) viven en `Domain/Economy/FactionStockpiles`, con `Get(Faction)`; `GameState` la absorberá cuando exista. Los objetos del Depósito se identifican con su id de tipo `string`, como en `UnitCatalog` y `UnitLoadout`.
 
 ## 5. Rejilla, mapa, movimiento y visión
 

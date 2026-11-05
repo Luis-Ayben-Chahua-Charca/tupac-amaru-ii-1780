@@ -176,7 +176,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 ### 4.8 Recursos y Depósito (TC-RES)
 | ID | Caso | Esperado | Prio | Sprint |
 |---|---|---|---|---|
-| TC-RES-01 | 10 unidades en la ciudad, 1 turno | Comida −5 | P0 | S3 |
+| TC-RES-01 | 10 unidades en la ciudad, 1 turno | Comida −5. **#10: aritmética del gasto; el caso con unidades se prueba en #30 (TC-RAT-01)** | P0 | S3 |
 | TC-RES-04 | Cualquier recurso tras un gasto | Nunca < 0 | P0 | S3 |
 | TC-RES-05 | Reserva inicial de Tinta | Coincide con `03_Balance` §7.4 (ej.: 40/10/6/12/6 + objetos del Depósito) | P0 | S3 |
 | TC-RES-06 | Gasto multi-recurso con un recurso insuficiente | Rechazado; no se descuenta **nada** (atómico) | P0 | S3 |
@@ -382,7 +382,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 |---|---|---|---|---|
 | TC-INV-01 | Cualquier acción sobre la zona del Cusco (combate, toma, depuración) | No la destruye ni arrasa (`IsDestructible == false`) | P0 | S2 |
 | TC-INV-04 | Partida de 60 turnos con semilla fija y `CommandLog`, repetida | Mismo hash de `GameState` en cada turno | P0 | S5 |
-| TC-INV-05 | `InvariantChecker` con estados corruptos a propósito (recurso negativo, dos trabajadores, caballo en dos lugares) | Detecta y reporta cada violación con su ID (I1–I22) | P1 | S3 |
+| TC-INV-05 | `InvariantChecker` con estados corruptos a propósito (recurso negativo, dos trabajadores, caballo en dos lugares). **Repartido: #10: I2; #9: un trabajador por casilla; #34: caballo en un solo lugar** | Detecta y reporta cada violación con su ID (I1–I22) | P1 | S3 |
 
 ### 4.23 IDs retirados en v2.0
 No se reutilizan. Si una prueba antigua los cita, se renombra al reemplazo.
