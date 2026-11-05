@@ -27,6 +27,7 @@
 | 11 | `11_Arquitectura_Tecnica_TDD.md` | Módulos, datos, sistemas, ocultación, panel de órdenes, invariantes I1–I22 | 🟡 v2.1 |
 | 12 | `12_Plan_de_Pruebas_y_QA.md` | Casos por módulo y por sprint, simulaciones, playtests, checklist histórico | 🟡 v2.1 |
 | 13 | `13_Wireframes_UI.md` | Wireframes en ASCII del HUD, panel de selección, panel de órdenes, paneles de Depósito y producción, menús y final (D-02, decisión 22-10) | 🟡 borrador v0.4 |
+| 14 | `14_Diseno_de_IA.md` | Diseño de la IA realista: prioridades, mínimo del Cusco, alineación de pueblos, columnas a Tungasuca, habilidades de Pumacahua y Micaela, líder a 0 PV (D-05, #36) | 🟢 v1.0 |
 
 **Propuestas (registro de decisiones, `docs/diseno/propuestas/`):** `P-01_Logistica_Profesiones_Equipamiento.md` (✅ cerrada, DA-21…37) · `P-02_Estructura_Partida_Turno_Economia.md` (✅ cerrada, DA-38…55) · `P-03_Ocultacion_Camara_Ordenes_Plazo.md` (✅ aceptada, DA-08 y DA-59…61). Su contenido ya está en 01–12; se conservan como historia de las decisiones. Una idea nueva de diseño se escribe primero como `P-0X` y, al cerrarse, pasa a los documentos.
 

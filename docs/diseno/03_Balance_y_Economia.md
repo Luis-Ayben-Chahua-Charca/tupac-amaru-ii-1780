@@ -385,14 +385,17 @@ Lista única: `02_LDD` §5.2 da las posiciones (P1–P6 y comportamiento) y cita
 
 | Pos. (`02_LDD`) | Lugar | Unidades | Papel |
 |---|---|---|---|
-| — | Cusco (**zona de ciudad**: Plaza de Armas + anillo; **sin** Sacsayhuamán) | 2 milicias (1 en la Plaza de Armas), 1 soldado de línea + **Pumacahua** | Defensa; *Lealtad*; Movilización |
+| — | Cusco (**zona de ciudad**: Plaza de Armas + anillo; **sin** Sacsayhuamán) | **3 milicias** (1 en la Plaza de Armas), 1 soldado de línea + **Pumacahua** (mínimo 4; `14_Diseno_de_IA` §3.1) | Defensa; *Lealtad*; Movilización |
+| — | Cusco, **contingente móvil** | 2 milicias | Salen en T6 a alinear pueblos (`14_Diseno_de_IA` §3.1 y §5) |
 | P4 | Sacsayhuamán (**fuera** de la zona de ciudad) | 1 soldado de línea | Estático; altura (+3, §9) |
 | P3 | Saylla | 1 soldado de línea, 1 auxiliar de lanza | Destacamento **[B]**; patrulla corta Saylla–San Jerónimo |
 | P2 | Andahuaylillas | 1 dragón | Patrulla Oropesa–Urcos; detectar y avisar **[B]** |
 | P1 | Colina junto a Urcos | 1 vigía | Estático; alerta |
 | P5 | Oropesa | 1 auxiliar de lanza (curacazgo de Oropesa **[B]**) | Guarnición; genera refuerzos (§10.2) |
 | P6 | Paruro | 2 auxiliares de lanza (auxiliares de Paruro **[A]**) | Guarnición; genera refuerzos (§10.2) |
-| | **Total** | **11 + Pumacahua** | Zona de ciudad al inicio: **3** unidades + Pumacahua (> umbral de Movilización ≤ 2) |
+| | **Total** | **14 + Pumacahua** | Zona de ciudad al inicio: **4** unidades + Pumacahua (> umbral de Movilización ≤ 2, que no cambia), más el contingente móvil |
+
+Cambio del 05-11 (D-05): composición del Cusco y contingente móvil según `14_Diseno_de_IA` §3.1.
 
 ### 10.2 Refuerzos pasivos (DA-55)
 | Regla | Valor | Campo |
@@ -410,6 +413,29 @@ Lista única: `02_LDD` §5.2 da las posiciones (P1–P6 y comportamiento) y cita
 
 ### 10.4 Llegada de Avilés (2,5·L) (`GameBalanceConfig.avilesArrivalUnits`)
 Avilés + **4 tropa regular de Lima** (de v1: "+4 unidades realistas"), en el borde norte de la zona de ciudad (`MapDefinition.avilesSpawnPoint`).
+
+### 10.5 Parámetros de la IA realista (`RealistAIConfig`) [D]
+Fuente: `14_Diseno_de_IA` §2. Se ajustan en playtest.
+
+| Campo | Valor | Sección de `14` |
+|---|---:|---|
+| `cityMinDefenders` | **4** (+ Pumacahua) | §3 |
+| `maxRealistUnits` | 20 (sin líderes) | §11 |
+| `alignStartTurn` | 6 | §5 |
+| `alignInterval` | 5 | §5 |
+| `alignSize` | 2 (mínimo) | §5 |
+| `alignTurns` | 2 | §5 |
+| `alignedTownDefenders` | 1 | §5 |
+| `alignedTownRegenDelay` | 5 | §5 |
+| `columnStartFraction` | 0,6 · L (T12 con L = 20) | §6 |
+| `columnIntervalFraction` | 0,7 · L (14) | §6 |
+| `columnStopFraction` | 2 · L (T40) | §6 |
+| `columnSize` | 4 | §6 |
+| `columnRetargetMemory` | 3 turnos | §6 |
+| `columnRetreatLossFraction` | 0,5 | §6 |
+| `rumorDelay` | 1 turno | §6 |
+
+Las fracciones de L siguen la misma convención que los avisos del calendario (redondeo hacia abajo; `14` §2).
 
 ## 11. Comprobación de equilibrio (corregida)
 - **Comida.** Chacra: 8 cada 3 turnos ≈ **2,7/turno** (Agricultor ≈ **4**). 10 unidades en la ciudad consumen **5/turno** → **2 chacras + 1 corral** trabajados (2,7 + 2,7 + 2 = 7,4) las sostienen, pero son 3 trabajadores que no combaten.

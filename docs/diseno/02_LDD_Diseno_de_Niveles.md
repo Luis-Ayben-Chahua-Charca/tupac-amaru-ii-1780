@@ -255,7 +255,7 @@ Si 1.6 no está cumplido en T20, las cartas tienen efecto (avisos en T16 y T18).
 El objetivo 3.1 está **activo desde T1**: tomar el Cusco antes de T40 da el Final 2; entre T40 y T60, el Final 3. La ciudad no se destruye (I1); los vencidos **se retiran**.
 
 ## 8. IA realista: colocación y comportamiento 🟢 (esquema)
-Diseño detallado en el futuro documento **"Diseño de IA"**; aquí lo que el mapa necesita.
+Diseño detallado: `14_Diseno_de_IA`; aquí lo que el mapa necesita.
 
 | Rol | Dónde | Comportamiento [D] |
 |---|---|---|
@@ -267,11 +267,13 @@ Diseño detallado en el futuro documento **"Diseño de IA"**; aquí lo que el ma
 | **Movilización** (Pumacahua) | Zona de ciudad | Si hay ≤ 2 realistas en ella: +2 auxiliares de Chinchero en la ciudad; recarga 8, máx. 3 usos (DA-35) |
 | **Avilés** (T50) | Zona de ciudad | Llega con tropa regular; *Comandante*: +3 ataque en la zona de ciudad (DA-36) |
 | **Captura de caballos** | Cualquier patrulla | Entra en la casilla de un caballo suelto sin rebeldes a 1 casilla → lo captura |
+| **Alineación** | Pueblos neutrales (el más cercano al Cusco por costo de ruta) | Desde T6, cada 5 turnos sale un contingente de ≥ 2 unidades; tras 2 turnos en la zona sin rebeldes el pueblo pasa a Realista y deja 1 defensor; es reversible. Detalle en `14_Diseno_de_IA` §5 |
+| **Columna** | Camino real hacia Tungasuca | Sale en T12 y T26 con 4 unidades (ninguna desde T40); el jugador recibe un rumor 1 turno después. Detalle en `14_Diseno_de_IA` §6 |
 
 - **Alerta:** sube con cada detección; alta → el encargo del tambo se retrasa +2 turnos y las patrullas acortan su ruta hacia el Cusco. Umbrales en `03_Balance` §7.6.
 - **Detección (traduce Saylla [B]):** la información decide; explorar por punas y detrás de montañas, o con exploradores ocultos, evita la alerta.
 - **La IA no hace trampa (P-03):** usa el mapa de visibilidad de su bando y solo conoce las unidades rebeldes que ve y que no están ocultas (`01_GDD` §7.5).
-- La IA **no** busca la batalla campal en fase 1: presiona con detección y refuerzos, no con ataques a Tinta.
+- La primera columna sale en T12 y llega en la fase 2 (`14_Diseno_de_IA` §6).
 
 ## 9. Control territorial — DA-54 (resumen)
 Borde de la zona de asentamiento con **color + forma** (`07_Biblia_de_Arte` §3, regla anti-daltonismo; colores como datos en `FactionDefinition`):

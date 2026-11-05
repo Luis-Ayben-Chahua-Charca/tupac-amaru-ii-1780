@@ -287,24 +287,36 @@ Reglas comunes: unidades únicas; **nunca mueren**: a 0 PV **se retiran** a Tint
 | **Micaela Bastidas** (un modo activo; cambiar consume su acción; alcance 2) | **Maestra logística** | Herrería, obraje y casa del corregidor cercanos: −1 turno (mín. 1) |
 | | **Maestra de la recolección** | Chacras y corrales cercanos: +rendimiento por ciclo |
 | | **Maestra de suministros** | Unidades cercanas consumen como *Abastecidas* y su abandono no sube |
+| | Habilidad **Última defensa** (1 vez por partida) | Si una unidad realista entra en la zona de Tinta o de Tungasuca: cada pueblo aliado y cada pueblo de la base con cupo envía 1 comunero a Tinta (`14_Diseno_de_IA` §9.1). No es un cuarto modo ni consume su acción de cambio de modo |
 | **Tomasa Tito Condemayta** | Reclutadora y exploradora (mucha visión y movimiento) | "Convocar" (§12.1). Cacica de Acos con fuerza propia **[A]** |
 
 El caballo es el selector de la forma de Túpac Amaru (no hay modos aparte). Micaela: jefa de la retaguardia, organizaba abasto, reclutamiento y salvoconductos **[A]**.
+
+**Líder a 0 PV** (`14_Diseno_de_IA` §10): se retira a Tinta (si no es rebelde, a Tungasuca; si ninguno lo es, al pueblo rebelde más cercano) y queda 3 turnos fuera de juego, sin acciones ni auras; vuelve con la mitad de sus PV. No hay derrota por perder a Túpac Amaru.
 
 ### 12.3 Líderes realistas (IA) 🟢 — DA-35, DA-36
 | Líder | Habilidad | Efecto |
 |---|---|---|
 | **Mateo Pumacahua** | **Movilización** (activa, recarga, máx. 3 usos) | Si quedan pocos realistas en la zona de ciudad del Cusco, aparecen 2 **auxiliares de Chinchero** (lanza) **[A: comandaba auxiliares indígenas]**. Se presenta con su curacazgo y su ficha antes del primer contacto |
 | | **Lealtad a la corona** (pasiva) | +1 defensa a sus unidades en la zona de ciudad |
+| | **Llamar a los pueblos** (activa, recarga 6) | Saca hasta 2 defensores de los pueblos alineados para formar un contingente o completar una columna (`14_Diseno_de_IA` §8) |
+| | **Última defensa** (activa, 1 vez por partida, desde T40) | Cuando una unidad rebelde entra en la zona de ciudad del Cusco, los defensores de los pueblos alineados y los sobrantes de Oropesa y Paruro marchan al Cusco (`14_Diseno_de_IA` §8) |
 | **Gabriel de Avilés** | **Comandante del ejército realista** (pasiva, llega en T50) | +3 ataque a realistas en la zona de ciudad (config; probar +5) |
 
+**Líder realista a 0 PV** (`14_Diseno_de_IA` §10): se retira al Cusco y queda 3 turnos fuera de juego; vuelve con la mitad de sus PV.
+
 ## 13. IA realista 🟢 (esquema)
-Diseño detallado pendiente (documento de IA). Reglas mínimas del Núcleo:
+Diseño detallado: `14_Diseno_de_IA`. Reglas mínimas del Núcleo:
 - **La IA no hace trampa:** usa el mapa de visibilidad de su bando + la ocultación (§7.4–§7.5); solo conoce las unidades rebeldes que ve.
 - **Patrullas** en rutas fijas del `02_LDD`; **detección** por visión (sube la alerta, que retrasa encargos y activa respuestas).
 - **Defensa** del Cusco y de pueblos realistas; ataque a unidades rebeldes a su alcance; **captura** de caballos sueltos.
-- **Movilización** de Pumacahua según su regla; los líderes realistas solo usan pasivas y esa activa.
+- **Habilidades de los líderes realistas:** *Movilización*, *Llamar a los pueblos* y *Última defensa* (§12.3; `14_Diseno_de_IA` §8); las demás son pasivas. **[D]**
 - **Refuerzos pasivos (DA-55):** cada pueblo realista **con guarnición** genera 1 unidad cada 8 turnos, tope 3 vivas por pueblo. **Se corta al tomar el pueblo** (objetivo secundario con sentido). Generan **Oropesa y Paruro** (desde T8); **Chinchero no genera** (su aporte es la Movilización) y **el Cusco tampoco** (sus refuerzos son la Movilización y Avilés). Guarniciones iniciales: `03_Balance` §10.1; refuerzos: §10.2. Qué pueblos eran realistas y su guarnición: `🔶 DA-57` **[B]**.
+- **Mínimo del Cusco:** en la zona de ciudad quedan siempre ≥ 4 unidades más Pumacahua; nada sale si lo deja por debajo (`14_Diseno_de_IA` §3).
+- **Alinear pueblos:** desde T6, cada 5 turnos un contingente de ≥ 2 unidades pasa 2 turnos sin rebeldes en un pueblo neutral y lo vuelve Realista; deja 1 defensor; es reversible (`14_Diseno_de_IA` §5).
+- **Columnas a Tungasuca:** salen en T12 y T26 (ninguna desde T40) con 4 unidades por el camino real; el jugador recibe un rumor 1 turno después (`14_Diseno_de_IA` §6).
+- **Llamar a los pueblos:** Pumacahua saca hasta 2 defensores de los pueblos alineados; recarga 6 (`14_Diseno_de_IA` §8).
+- **Última defensa:** 1 vez por partida; Pumacahua desde T40 con un rebelde en la zona de ciudad, Micaela con un realista en Tinta o Tungasuca (`14_Diseno_de_IA` §8 y §9.1).
 
 ## 14. Combate 🟢 — DA-43 (estilo Civ VI, determinista)
 

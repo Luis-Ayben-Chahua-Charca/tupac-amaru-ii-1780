@@ -284,6 +284,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-LEAD-10 | Realista en la zona del Cusco con Pumacahua | *Lealtad a la corona*: +1 defensa | P0 | S4 |
 | TC-LEAD-11 | Realista en la zona del Cusco tras T50 | *Comandante*: +3 ataque; cambiar el valor a +5 en config cambia el resultado | P0 | S4 |
 | TC-LEAD-12 | Tomasa Tito Condemayta | Visión 4 y movimiento 5 desde datos | P1 | S4 |
+| TC-LEAD-13 | Líder a 0 PV (`14` §10, §15) | Se retira a Tinta (o Tungasuca, o el pueblo rebelde más cercano) / al Cusco; 3 turnos sin acciones ni auras; vuelve con la mitad de PV; sin derrota | P0 | S4 |
 
 ### 4.16 Reclutamiento (TC-REC)
 | ID | Caso | Esperado | Prio | Sprint |
@@ -308,6 +309,19 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-AI-09 | Chinchero / Cusco | No generan refuerzos pasivos (solo Oropesa y Paruro, `03_Balance` §10.2) | P0 | S4 |
 | TC-AI-10 | ≤ 2 realistas en la zona del Cusco | *Movilización*: 2 auxiliares de Chinchero; recarga 8; máx. 3 usos; cupo 6 | P0 | S4 |
 | TC-AI-11 | Misma semilla y mismas órdenes | La IA hace exactamente lo mismo (orden por id) | P1 | S4 |
+| TC-AI-12 | Cusco con 4 unidades + Pumacahua y una salida pendiente (`14` §15) | Ninguna unidad sale del Cusco; la salida se aplaza | P0 | S4 |
+| TC-AI-13 | T6 y luego cada 5 turnos (`14` §15) | Sale un contingente de ≥ 2 hacia el neutral más cercano por costo (empate → id); nunca a Acos, a un aliado ni a un rebelde | P0 | S4 |
+| TC-AI-14 | Contingente 2 turnos en la zona sin rebeldes / con un rebelde que entra | Pasa a Realista / el contador vuelve a 0 | P0 | S4 |
+| TC-AI-15 | Pueblo alineado | 1 defensor; otro solo tras 5 turnos seguidos sin defensor | P0 | S4 |
+| TC-AI-16 | Los rebeldes recuperan un pueblo alineado | Pasa a Rebelde, su cupo restante vuelve y deja de generar | P0 | S4 |
+| TC-AI-17 | Columnas | Salen en T12 y T26 con 4; se aplazan si no hay 4 sin romper el mínimo; ninguna desde T40 | P0 | S4 |
+| TC-AI-18 | Túpac Amaru visto hace ≤ 3 turnos / no visto o > 3 | La columna va a su última casilla vista / va a Tungasuca (no hace trampa) | P0 | S4 |
+| TC-AI-19 | La columna pierde la mitad | Las restantes vuelven al pueblo realista más cercano | P1 | S4 |
+| TC-AI-20 | Salida de una columna | `ai.rumor.column` en Z5a 1 turno después | P1 | S4 |
+| TC-AI-21 | *Llamar a los pueblos* | Hasta 2 defensores de pueblos alineados; recarga 6 | P0 | S4 |
+| TC-AI-22 | *Última defensa* realista | Solo desde T40 y con un rebelde en la zona de ciudad; 1 vez; todos los defensores alineados y los sobrantes marchan al Cusco | P0 | S4 |
+| TC-AI-23 | *Última defensa* rebelde (Micaela) | Solo con un realista en Tinta o Tungasuca; 1 vez; cada aliado y pueblo de la base con cupo envía 1 comunero a Tinta | P0 | S4 |
+| TC-AI-24 | `maxRealistUnits = 20` alcanzado | Ninguna fuente genera más | P0 | S4 |
 
 ### 4.18 Tomar el Cusco y finales (TC-END)
 | ID | Caso | Esperado | Prio | Sprint |
@@ -350,7 +364,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-3D-02 | Unidad Ocupada (trabajo o fabricación) | Reproduce `work`; vuelve a `idle` al dejar el trabajo | P0 | S4 |
 | TC-3D-03 | Unidad que se retira | Reproduce `retreat` y desaparece; **nunca** animación de muerte | P0 | S4 |
 | TC-3D-04 | Enemigo o caballo en hex no visible | No se renderiza | P0 | S2 |
-| TC-3D-05 | Mapa completo (~825 casillas), 30 unidades, zoom mínimo | ≥ 60 FPS en el PC de referencia (criterio de verdad); ≤ 300 k triángulos (`07` §5.2, decisión 25-10) (se repite en S5 con arte final) | P1 | S2 |
+| TC-3D-05 | Mapa completo (~825 casillas), 30 unidades, zoom mínimo | ≥ 60 FPS en el PC de referencia (criterio de verdad); ≤ 300 k triángulos (`07` §5.2, decisión 25-10) (se repite en S5 con arte final); se repite con 40 unidades visibles (`14` §11 y §15) | P1 | S2 |
 | TC-3D-06 | Captura en escala de grises y simulación de daltonismo | Se distinguen terrenos, relieves, bandos y equipamientos | P0 | S5 |
 | TC-3D-07 | Cinemática de final | Se puede saltar con `Esc`; sin violencia explícita ni fuego en iglesias | P1 | S5 |
 | TC-3D-08 | Caminos en el editor y en el juego | Centro + un rayo por conexión; 2 niveles distintos; se redibujan al cambiar una vecina | P0 | S2 |
@@ -391,7 +405,7 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 |---|---|
 | **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-16 · TC-MOV-01 … TC-MOV-13, TC-MOV-15 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-BUS-01 … TC-BUS-03 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11, TC-3D-12, TC-3D-13, TC-3D-14 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-HUD-01 … TC-HUD-05 · TC-CAM-01 … TC-CAM-07 |
 | **S3 — Economía y logística** (15 – 28 oct) | TC-MAP-17 … TC-MAP-21 · TC-MOV-16, TC-MOV-17 · TC-3D-17 · TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-14 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
-| **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-MOV-14 · TC-COMB-01 … TC-COMB-18 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-12 · TC-REC-05 · TC-AI-10 · TC-3D-02, TC-3D-03 · TC-MAP-22 |
+| **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-MOV-14 · TC-COMB-01 … TC-COMB-18 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-13 · TC-REC-05 · TC-AI-10 · TC-AI-12 … TC-AI-24 · TC-3D-02, TC-3D-03 · TC-MAP-22 |
 | **S5 — Campaña, finales y entrega** (12 – 30 nov) | TC-3D-15, TC-3D-16 · TC-TURN-09 … TC-TURN-14 · TC-END-01 … TC-END-11 · TC-CTRL-03 · TC-OBJ-01 … TC-OBJ-04 · TC-PROD-06 🟡 · TC-3D-06, TC-3D-07 · TC-INV-04 · SIM-01 … SIM-13 |
 
 ### 4.25 Ocultación (TC-HIDE) — P-03 §2, TDD §5.8

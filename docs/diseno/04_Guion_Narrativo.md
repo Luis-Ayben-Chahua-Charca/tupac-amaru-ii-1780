@@ -495,3 +495,19 @@ La barra muestra `.short` y el tooltip muestra el nombre completo. Las claves so
 | `settlement.idDuplicated` | *"Ya existe un pueblo con ese id."* |
 
 Razones con las que el editor de mapa rechaza el renombrado de un pueblo (#146). El duplicado usa la clave `settlement.idDuplicated`, que `SettlementEditing` ya tenía.
+
+### 12.15 IA realista, habilidades y líderes (`ai.*`, `ability.*`, `leader.*`)
+
+| Clave | Texto | Parámetros |
+|---|---|---|
+| `ai.rumor.column` | *"Se dice que una columna salió del Cusco hacia el sur."* | — |
+| `ai.townAligned` | *"{pueblo} se ha declarado por la corona."* | `pueblo` |
+| `ai.lastStand.realist` | *"Pumacahua llama a los pueblos leales a defender el Cusco."* | — |
+| `ai.lastStand.rebel` | *"Los pueblos aliados envían a su gente a defender {pueblo}."* | `pueblo` |
+| `ability.callTowns` | *"Llamar a los pueblos"* | — |
+| `ability.lastStand` | *"Última defensa"* | — |
+| `ability.lastStand.tooltip` | *"Una sola vez: los pueblos aliados y de la base envían de inmediato un comunero cada uno a Tinta."* | — |
+| `ability.lastStand.unavailable` | *"Solo cuando el enemigo entra en Tinta o Tungasuca."* | — |
+| `leader.retreat` | *"{lider} se retira a {pueblo} para reponerse. Volverá en 3 turnos."* | `lider`, `pueblo` |
+
+Fuente: `14_Diseno_de_IA` §12. Los mensajes de la IA solo llegan a Z5a cuando el jugador puede saberlo: `ai.townAligned` al ver el pueblo; `ai.rumor.column` siempre (es un rumor); `ai.lastStand.realist` cuando el jugador tiene una unidad en la zona de ciudad (ahí lo ve).
