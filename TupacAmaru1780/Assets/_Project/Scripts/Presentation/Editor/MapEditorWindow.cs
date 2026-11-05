@@ -472,7 +472,7 @@ namespace TupacAmaru.Presentation.EditorTools
 
             MapSpecEditing.BrushIndices(_spec.Width, _spec.Height, offset, _radius, _brush);
             BrushResult result = MapSpecEditing.Apply(
-                _tiles, _spec.Width, _spec.Height, _brush, CurrentBrush(), _context.Layers, ref _plaza);
+                _tiles, _spec.Width, _spec.Height, _brush, CurrentBrush(), _context.Layers, ref _plaza, _context.ResourceBrush);
             ReportBrush(result, offset);
             return true;
         }
@@ -481,7 +481,7 @@ namespace TupacAmaru.Presentation.EditorTools
         {
             if (result.Rejected > 0)
             {
-                SetStatus($"{result.Rejected} casilla(s) no admiten esa capa: {Describe(result.RejectedReason)}", MessageType.Warning);
+                SetStatus($"{result.Rejected} casilla(s) no se pintaron: {Describe(result.RejectedReason)}", MessageType.Warning);
             }
             else if (result.HasCleanup)
             {
@@ -599,7 +599,7 @@ namespace TupacAmaru.Presentation.EditorTools
                 case PlacementValidator.ReliefForbidsBuilding: return "el relieve no admite edificios.";
                 case PlacementValidator.TerrainNotAllowed: return "este edificio no se puede construir en ese terreno.";
                 case PlacementValidator.ReliefNotAllowed: return "este edificio no se puede construir en ese relieve.";
-                case PlacementValidator.MissingResource: return "falta el recurso que pide el edificio en esa casilla.";
+                case PlacementValidator.MissingResource: return "el edificio exige en esa casilla un recurso de su clase de trabajo (Chacra = Cosecha, Corral = Rebaño).";
                 default: return reasonKey;
             }
         }

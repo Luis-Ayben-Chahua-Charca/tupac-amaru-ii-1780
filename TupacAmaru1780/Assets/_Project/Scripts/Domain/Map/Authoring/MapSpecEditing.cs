@@ -35,7 +35,8 @@ namespace TupacAmaru.Domain.Map.Authoring
         /// Aplica el pincel a las casillas indicadas cambiando solo su capa. Una casilla de agua solo admite la capa de
         /// terreno (<see cref="TerrainLayerRules"/>): las otras capas se rechazan con razón, y pintar un terreno de agua
         /// limpia las capas incompatibles de la casilla (camino, recurso, bosque, relieve, edificio, pueblo, ríos de sus
-        /// aristas en las dos casillas y la Plaza de Armas), todo en una sola llamada. Borrar una capa siempre se puede.
+        /// aristas en las dos casillas y la Plaza de Armas), todo en una sola llamada. Borrar una capa siempre se puede, salvo el recurso
+        /// de una casilla con un edificio que lo pide: con <paramref name="resourceRules"/> el pincel de recurso lo rechaza con su razón (#149).
         /// </summary>
         public static BrushResult Apply(
             TileSpec[] tiles,
@@ -44,7 +45,8 @@ namespace TupacAmaru.Domain.Map.Authoring
             IReadOnlyList<int> indices,
             TileBrush brush,
             TerrainLayerRules rules,
-            ref OffsetCoord? plaza)
+            ref OffsetCoord? plaza,
+            ResourceBrushRules resourceRules = null)
         {
             var result = new BrushResult();
             for (int i = 0; i < indices.Count; i++)
@@ -56,6 +58,15 @@ namespace TupacAmaru.Domain.Map.Authoring
                 }
                 else
                 {
+                    if (brush.Layer == BrushLayer.Resource && resourceRules != null)
+                    {
+                        ValidationResult guarded = resourceRules.CanSetResource(tiles[index], brush.ResourceId);
+                        if (!guarded.IsValid)
+                        {
+                            result.Reject(guarded.ReasonKey);
+                            continue;
+                        }
+                    }
                     if (PaintsLayer(brush, out MapLayer layer))
                     {
                         ValidationResult allowed = rules.CanHold(tiles[index].Terrain, layer);

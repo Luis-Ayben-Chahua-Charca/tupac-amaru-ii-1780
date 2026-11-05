@@ -25,6 +25,7 @@
 | US-16 | `feat(horses): caballos como entidad` | Dominio | L | P0 | En establo / montado / suelto; ensillar, montar, desmontar, reata (2), captura, cría → **TC-HORSE-01…09** |
 | US-17 | `feat(logistics): arriero, Repartir y encargo de pólvora` | Dominio | M | P0 | Comunero + alforjas + animal de carga; carga 20; Repartir; encargo en el Tambo (1 a la vez) → **TC-ARR-01…07** |
 | D-05 | `docs(ai): diseño de la IA realista` | Docs | S | P0 | Árbol de decisiones, parámetros, **visibilidad propia y ocultación** (P-03 §2.4) |
+| #149 | `feat(map-editor): el pincel de recursos no rompe edificios` *(movido de S4 el 5-11)* | Dominio + Editor | S | P1 | El pincel de recursos ya existe desde #27 (US-12); esto añade la protección de los edificios: no se puede cambiar ni borrar el recurso que un edificio pide (`requiredWorkKind`) y se rechaza con la razón `placement.missingResource` → **TC-MAP-23** |
 
 **Total P0 de código:** ≈ **17 días-persona** frente a ~22 disponibles. Si M2 se atrasa: US-16 sin reata, captura ni cría; US-17 sin encargo (stock fijo).
 
@@ -34,9 +35,9 @@
 |:-:|---|---|---|---|
 | 1 | #36 D-05 diseño de la IA realista | Tú + Planificador | — | Es corto y sin dependencias. Hay que tenerlo antes de la IA (#59, S4) |
 | 2 | #10 US-10 recursos, reserva e inventario del Depósito | 🤖 Agente | #1 ✅, #4 ✅, #8 ✅ | La base de la economía. Lo usan #31, #32, #9, #30, #34 y #33 |
-| 3 | #149 pincel de recursos de casilla | 🤖 Agente | #27 ✅, #29 ✅ | Permite pintar la capa de recursos antes de #9 |
+| 3 | #149 pincel de recursos de casilla | 🤖 Agente | #27 ✅, #29 ✅ | Protege los edificios al pintar recursos; el pincel ya existía desde #27 |
 | 4 | #52 ART-B09 depósito · #53 ART-B03 herrería | Design Master | — | Los dos edificios que necesitan #31 y #32 para probar equipar y fabricar |
-| 5 | #154 pintar la capa de recursos (02 §4.1) | Design Master | #149 | Deja el mapa listo para el trabajo en bucle, la tala y los frutales de #9 |
+| 5 | #154 pintar la capa de recursos (02 §4.1) | Design Master | #27 ✅ (el pincel ya existe) | Puede empezar ya; #149 solo añade la protección de los edificios |
 | 6 | #31 US-14 edificios | 🤖 Agente → Tú (.asset, colocar en el mapa) | #10, #29 ✅ | Aporta los lugares y las habilidades que usan #32, #9, #30, #34 y #35 |
 | 7 | #49 ART-B02 chacra · #54 ART-B13 corral · #55 ART-B10 obraje | Design Master | 4 | Siguen el estilo de depósito y herrería, y acompañan al trabajo en bucle |
 | 8 | #32 US-15 equipar y fabricar | 🤖 Agente | #10, #31 | La taclla, el hacha y las alforjas tienen que existir antes del trabajo y del arriero |
