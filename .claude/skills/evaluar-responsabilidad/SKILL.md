@@ -23,7 +23,7 @@ Este skill es **solo lectura**: no edita archivos, no hace `git add`, no crea ra
 |---|---|
 | Etiqueta `track:arte`, `type:art`, prefijo `art(...)` en el título, IDs `ART-*`, `ANI-*`, `A-0x` | **Design Master** |
 | Etiqueta `track:codigo`, título `feat/fix/test/refactor(domain|core|data|movement…)`, lógica C#, Dominio, Data, Core, scripts de Presentación | **Agente de código** |
-| Documentos `00–12`, reglas y números, `P-0X`, `DA-xx`, sprints, redacción de Issues, textos de diseño | **Planificador** |
+| Documentos `00–14`, reglas y números, `P-0X`, `DA-xx`, sprints, redacción de Issues, textos de diseño | **Planificador** |
 | Escena, prefab, `.asset`, `.mat`, `.controller`, conexión de referencias en Unity, ProjectSettings | **Humano** (en Unity); el rol que escribe el script solo lo prepara |
 | Mezcla de varias | **Partir el Issue**: dar el reparto parte por parte |
 

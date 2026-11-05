@@ -9,7 +9,7 @@
 
 | Rol | Directiva propia (léela entera antes de trabajar) | Se ocupa de | No se ocupa de |
 |---|---|---|---|
-| **Planificador** | `docs/agentes/PLANIFICADOR.md` | Diseño del juego, reglas y números, documentos 00–12, propuestas `P-0X`, sprints, Issues (redacción), revisión del trabajo de los otros agentes | Código de juego, modelado |
+| **Planificador** | `docs/agentes/PLANIFICADOR.md` | Diseño del juego, reglas y números, documentos 00–14, propuestas `P-0X`, sprints, Issues (redacción), revisión del trabajo de los otros agentes | Código de juego, modelado |
 | **Design Master** | `docs/agentes/DESIGN_MASTER.md` | Arte 3D, Blender → Unity, editor, prefabs, UI visual, fichas de Issue, `07`/`09` | Decidir reglas o números, lógica C# |
 | **Agente de código** | `docs/agentes/CODING_AGENT.md` | Dominio C# y sus pruebas, Data, Core, scripts de Presentación | Decidir diseño, escenas, arte |
 
@@ -79,7 +79,7 @@ Además del reporte en el chat, el agente deja su propuesta de commit en un arch
 
 ```text
 AGENTS.md  CLAUDE.md  README.md  CONTRIBUTING.md  CHANGELOG.md
-docs/diseno/            documentos 00–12 (fuente de verdad) y propuestas/ (P-0X)
+docs/diseno/            documentos 00–14 (fuente de verdad) y propuestas/ (P-0X)
 docs/sprints/           backlog y cierre de cada sprint
 docs/agentes/           PLANIFICADOR.md · DESIGN_MASTER.md · CODING_AGENT.md · PROMPTS.md
 docs/guias/             guías y scripts para el humano

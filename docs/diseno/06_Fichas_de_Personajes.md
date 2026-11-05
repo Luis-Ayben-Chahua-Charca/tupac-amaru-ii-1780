@@ -36,6 +36,7 @@ Cuidados de representación
   - *Maestra logística:* −1 turno a la producción de herrería, obraje y casa del corregidor cercanos (se fija al iniciar la orden).
   - *Maestra de la recolección:* +1 a cosechas y corrales cercanos.
   - *Maestra de suministros:* las unidades militares cercanas consumen como en la ciudad y su abandono no sube.
+  - *Última defensa* (habilidad aparte, 1 vez por partida; `14_Diseno_de_IA` §9.1): si una unidad realista entra en la zona de Tinta o de Tungasuca, cada pueblo aliado y cada pueblo de la base con cupo envía 1 comunero a Tinta. No es un cuarto modo y no consume su acción de cambio de modo.
   Refleja lo documentado (abastecimiento y organización de la retaguardia); los modos son abstracción.
 - **Relaciones:** Túpac Amaru II (cónyuge y jefe); curacas; capitanes locales.
 - **Arco en la partida:** Fase 1 confiada y práctica (B-00…B-04) → avisos T16/T18 si el jugador no se prepara → **cartas de T20** (E-01c: variante "preparado", que igual urge; o "no preparado", que advierte con dureza) → Fase 3, sobria.
@@ -87,6 +88,8 @@ Cuidados de representación
 - **Rol en el juego [D] 🟢:** en el Cusco.
   - *Movilización* (activa, IA): si quedan pocas unidades realistas en la zona de ciudad (p. ej. ≤ 2), aparecen **auxiliares de Chinchero** (lanza), con recarga y usos limitados (`DA-35`, p. ej. 2 por uso, recarga 8, máx. 3).
   - *Lealtad a la corona* (pasiva): +1 defensa a sus unidades dentro de la zona de ciudad.
+  - *Llamar a los pueblos* (activa, IA; `14_Diseno_de_IA` §8): saca hasta 2 defensores de los pueblos alineados para formar un contingente o completar una columna; recarga 6.
+  - *Última defensa* (activa, 1 vez por partida; `14_Diseno_de_IA` §8): desde T40, si una unidad rebelde entra en la zona de ciudad, los defensores de los pueblos alineados y los sobrantes de Oropesa y Paruro marchan al Cusco.
 - **Arte:** malla base con distintivo de curacazgo; sin rasgos caricaturescos.
 - **Aparece en:** Ficha 4, N-03, F-01 (como "auxiliares indígenas").
 
