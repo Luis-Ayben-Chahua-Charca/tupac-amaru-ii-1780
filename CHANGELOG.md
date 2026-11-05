@@ -5,6 +5,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+## [0.1.0] — 2026-11-04 — Sprint 2: Mapa y movimiento (M1, A1)
+
+> Hito M1 previsto el 14-10; se cierra con arrastres entregados hasta el 4-11 (se registran en `docs/sprints/sprint-02.md`).
+
 ### Cambiado — diseño de terreno y recursos (13/14-10-2026, Issue #23)
 - Terreno sin bisel con rejilla superpuesta (`G`), ríos en aristas como franja, laguna solo agua, variantes de relieve (ART-T16/T17, P1 S5).
 - Bosque: queñual + aliso (sin roble ni eucalipto).
@@ -15,9 +19,27 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - `CLAUDE.md`: el rol por defecto en Claude Code es el agente de código. `.claude/settings.json`: `git add` permitido con rutas; `git add .`/`-A`/`--all`/`-u` denegados.
 - Diseño (#23): terreno por capas con anclajes y tapa tintable (2 ranuras de material); ríos en aristas (+1 al cruzar, −2 al atacar a través entre adyacentes).
 
-### Por hacer — Sprint 2: Mapa y movimiento (2 – 14 oct 2026)
-- Casilla por capas, editor de mapa, mapa del escenario en greybox y prueba de recorrido, cámara, A*, panel de órdenes y clic derecho, visión por relieve y niebla, turno en 5 pasos y calendario (M1 → `v0.1.0`).
-- Arte: prueba vertical (textura-paleta, malla base con rig, comunero animado, kit de terreno v0) (A1).
+### Agregado — código (M1)
+- Casilla por capas y `MapDefinition`, editor de mapa con pincel por capas y validador, rejilla hexagonal 3D en greybox con relieve y caminos, cámara RTS en perspectiva con selección por rayo.
+- A* con costos de terreno, relieve y caminos; mover unidades con previsualización de ruta y costo; unidad compuesta (comunero, equipamiento, montura, profesión) y selección.
+- Visión por relieve y niebla, turno en 5 pasos y calendario (T/60).
+- Panel de órdenes y clic derecho contextual (marco completo con la acción Mover; las demás entran con la historia de cada una) y HUD con turno y fase, estadísticas de la unidad y registro de mensajes.
+- Mapa del escenario `Mapa_Cerco_Cusco` en greybox: 33 × 25 = 825 casillas, 31 pueblos, cupos neutrales 45, y prueba de recorrido (#29). Escena `Sandbox_Escenario`.
+
+### Medido — prueba de recorrido (decisión del Planificador, 04-11-2026)
+- TC-MAP-14 (a): Tungasuca → Cusco en **9 turnos** con el comunero (movimiento 3, camino real y sendero con `royalRoadFactor` y `trailFactor` en 0,75); objetivo 7–10. Los casos (b), (c) y (d) esperan la prueba de recorrido ampliada.
+- TC-3D-05: 825 casillas, 30 unidades, 195,7 k triángulos y ~196 FPS (≤ 300 k y ≥ 60).
+
+### Agregado — arte (A1)
+- Pipeline Blender → Unity validado: textura-paleta, malla base humana con rig (22 huesos), comunero en dos variantes con `idle` y `walk` (`AC_Humano`) en el prefab, kit de terreno v0, iluminación y cámara de juego, placeholders.
+- Comunero con el prefab dividido en `PF_Unit_Comunero_01` y `_02`.
+
+### Cambiado — balance (04-11-2026)
+- `royalRoadFactor` de 0,5 a **0,75**; cupos neutrales 46 → 45 (Huaro queda fuera del mapa); Saylla, San Sebastián y San Jerónimo vuelven al mapa (`03` §13).
+
+### Conocido
+- `v0.1.0` usa `Sandbox_Escenario` como escena del build e incluye las teclas de prueba T/Y/G; `Main` se arma en el Sprint 4.
+- `SandboxMapFactory` se mantiene hasta que TC-3D-08/09/12/14 usen el `MapDefinition` real.
 
 ### Cambiado — cierre del Sprint 1 (1 oct 2026)
 - **Diseño v2**: propuestas P-01, P-02 y P-03 integradas en `docs/diseno/00`–`12` (mapa de ~450 casillas por capas, calendario de 60 turnos en 3 fases, logística y economía, unidad = comunero + equipamiento + profesión, caballos, arriero, líderes, combate v2, control territorial, 2 vías para tomar el Cusco y 3 finales; explorador y ocultación, panel de órdenes, cámara).
