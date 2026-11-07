@@ -200,6 +200,8 @@ Cuando te pidan *"ficha de ART-U00"*, *"¿qué tengo que entregar en este Issue?
 - **Issues de código que se montan en Unity** (escena, prefabs, UI, cámara, editor de mapa, D-04…): ficha **desde el editor**: qué objetos, prefabs, componentes y referencias deben quedar en la escena, qué asset crear y qué debe verse en la demo. Las reglas del juego y la lógica C# no se redefinen: se citan (`01_GDD`, `11_TDD`) y se derivan al agente de código (§1).
 - **Issues de documentos** (D-02 wireframes…): estructura del entregable y criterios.
 
+En Claude Code, este flujo está en el skill `/work-issue-arte <n>`.
+
 **Formato de la ficha:**
 
 ```text

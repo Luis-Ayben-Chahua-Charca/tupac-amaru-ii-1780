@@ -85,7 +85,7 @@ docs/agentes/           PLANIFICADOR.md · DESIGN_MASTER.md · CODING_AGENT.md �
 docs/guias/             guías y scripts para el humano
 tools/DomainTests/      dotnet para compilar y probar el Dominio sin Unity
 art-source/             .blend (fuente de arte)
-.claude/skills/        skills de Claude Code del proyecto: work-issue · evaluar-responsabilidad · git-autorizado
+.claude/skills/        skills de Claude Code del proyecto: work-issue · work-issue-arte · evaluar-responsabilidad · git-autorizado
 TupacAmaru1780/         proyecto Unity (Assets/_Project/…, Assets/Tests/…)
 ```
 
