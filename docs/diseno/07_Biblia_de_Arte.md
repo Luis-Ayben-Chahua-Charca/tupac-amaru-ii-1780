@@ -156,7 +156,7 @@ Blender (modelado, UV a paleta, rig, animación)
 |---|---|
 | Textura | Una textura-paleta 256×256 compartida; sin mapas normales ni PBR complejo |
 | Material | 1 material URP *Lit* (o *Simple Lit*) compartido; variante con color de bando por *MaterialPropertyBlock* |
-| Escala | 1 unidad Unity = 1 m; humano ≈ 1,7 m **de alto y ~0,5 m de ancho** (hombros); hex ≈ 2 m de ancho (*pointy-top*). **Una unidad por casilla** (`01_GDD` §7.3). Se modela a escala real; si en el juego se ve grande, se ajusta un **`unitVisualScale`** en el prefab (escala del hijo `Visual`; **rango 0,5–1,0, provisional 0,5**, decisión 25-10, se confirma en `ART-B15`), **sin remodelar** (decisión 17-10). En `ART-B15` se comprueba además la **regla de 60 px a zoom máximo**: a 0,5 el humano mide ~0,85 m y puede dejar de leerse; si no se lee, se sube la escala dentro del rango. El anillo de selección (ART-U10) se dimensiona a la casilla (~1,2 m de diámetro), no a la unidad |
+| Escala | 1 unidad Unity = 1 m; humano ≈ 1,7 m **de alto y ~0,5 m de ancho** (hombros); hex ≈ 2 m de ancho (*pointy-top*). **Una unidad por casilla** (`01_GDD` §7.3). Se modela a escala real; si en el juego se ve grande, se ajusta un **`unitVisualScale`** en el prefab (escala del hijo `Visual`; **rango 0,5–1,0, provisional 0,5**, decisión 25-10, se confirma en `ART-B15`), **sin remodelar** (decisión 17-10). En `ART-B15` se comprueba además la **regla de 60 px a zoom máximo**: a 0,5 el humano mide ~0,85 m y puede dejar de leerse; si no se lee, se sube la escala dentro del rango. El anillo de selección (ART-U10) se dimensiona a la casilla (~1,2 m de diámetro), no a la unidad. **Edificios:** se modelan a escala real con huella ≤ 4,5 m y altura ≥ 3 m; `buildingVisualScale` = 0,4 en el hijo `Visual` (uniforme; decisión 11-11; se confirma en `ART-B15`) |
 | Pivote | En los pies (unidades) o en el centro de la base (hex/edificios) |
 | Orientación | Mirando a +Z en Unity |
 | Nombres | `categoria_nombre_variante` en minúsculas: `unit_comunero_a.fbx`, `prop_taclla.fbx`, `anim_humano_walk.fbx`, `bld_deposito_01.fbx`, `terr_valle_01.fbx`, `relief_colina_01.fbx`, `road_real_rayo.fbx`, `fauna_llama.fbx`, `ill_final_01.png` |
@@ -365,6 +365,8 @@ Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesia
 | Cusco | Zona de **7–9 casillas**: bloques de casas (3 variantes), plaza de armas con catedral simplificada; **Sacsayhuamán** en colina con muros de piedra | 🟢 |
 | Marcador de posición realista | Destacamento descubierto | 🟢 |
 | Indicador de progreso | Contador de turnos restantes sobre la casilla (ProductionOrder, TileWork, obra) | 🟢 |
+
+**Contrato de ranuras de edificios (decisión 11-11):** 0 estática · 1 alineación (celda blanca «Tapa», tinte por `MaterialPropertyBlock`, color de `FactionDefinition`; neutral = gris) sobre un elemento de tela pequeño (toldo, bandera, puerta o paño; ≤ ~20 % de la superficie visible), nunca el techo. La iglesia no lleva ranura 1.
 
 **Placeholder intermedio [D]:** una **casa colonial genérica** (adobe + teja, 2 variantes) con el **icono** del edificio sirve para Obraje, Casa del corregidor, Tambo, Establo y Base de mando mientras no esté su modelo propio (ver `09` §10.2). Con el plazo del 30 nov todos tienen **modelo propio P0**; la casa genérica queda como respaldo.
 
