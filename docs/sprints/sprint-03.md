@@ -94,7 +94,7 @@
 
 | Historia | Estado | Nota |
 |---|---|---|
-| | | |
+| #52 · Depósito (ART-B09) | ✅ entregado el 11-11 | **Horas reales: 8 h (estimado: 2,5 h).** Galpón con colca, cajas, sacos y carretilla; 1 221 tris; planta de 5 × 4,5 m. Ranura 0 estática y ranura 1 alineación (puertas, cajas y sacos, por encima del ~20 % orientativo: criterio visual del humano, aceptado); techo sin tinte. Prefab `PF_Bld_deposito_01` con `Visual` a **0,24**: decisión del Planificador del 11-11 (revisada; sustituye a la de 0,4), con huella ≤ 6,5 m y sin altura mínima. La escala se confirma en ART-B15 |
 
 | ¿Qué funcionó? | ¿Qué no funcionó? | Acción (dueño) |
 |---|---|---|
