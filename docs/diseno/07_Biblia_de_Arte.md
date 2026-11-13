@@ -94,9 +94,11 @@ Cuadrícula de **8 × 8 celdas de 32 px** (se usan 26 de 64; el resto queda libr
 | **0** | Ocre | Terracota | Verde valle | Verde puna | Azul laguna | Gris piedra | Índigo | Crema |
 | **1** | Marrón tinta | Ámbar | Carmín apagado | Adobe | Teja | Gris de borde | Terracota claro | Ocre dorado |
 | **2** | Piel 1 | Piel 2 | Piel 3 | **Tapa (blanco, tintable)** | Ichu semiseco `#93884D` [D] | Roca parda `#7A6652` [D] | Verde oscuro `#4B6340` [D] | Fruto oscuro `#5B2335` [D] |
-| **3** | Verde pradera `#8DB275` [D] | Negro `#000000` [D] | Gris oscuro `#4B4842` [D] | *(libre)* | *(libre)* | *(libre)* | *(libre)* | *(libre)* |
+| **3** | Verde pradera `#8DB275` [D] | Negro `#000000` [D] | Gris oscuro `#4B4842` [D] | Naranja fuego `#F13C14` [D] | Marrón madera `#8B5A2B` [D] | *(libre)* | *(libre)* | *(libre)* |
 
 **Celdas añadidas en `ART-U01` (24-10)**, sin cambiar ninguna de las 23 anteriores (se comprobó celda por celda contra la paleta de `ART-P01`): **Verde pradera** (fila 3, col 0: u 0,0625 · v 0,5625) es el verde del terreno *pradera*, que hasta ahora no tenía celda propia (había Verde valle y Verde puna); **Negro** (fila 3, col 1: u 0,1875 · v 0,5625) y **Gris oscuro** (fila 3, col 2: u 0,3125 · v 0,5625) los usa el comunero: **Negro** para las **ojotas** y **Gris oscuro** para el **pantalón** (reutilizables en otras unidades y elementos). Los nombres de las dos últimas son **[D]**. **Decisión 25-10:** **Verde pradera** es el `paletteColor` de la pradera, y **Negro** y **Gris oscuro** quedan aprobados.
+
+**Celdas añadidas en `ART-B03` (12-11)**, sin cambiar ninguna de las anteriores (se comprobó celda por celda contra la textura del repositorio: solo cambiaron celdas que estaban en blanco) [D]: **Naranja fuego** (`#F13C14`, fila 3, col 3: u 0,4375 · v 0,5625; se aviva a un tono más rojo que el aprobado `#F16414` porque se mezclaba con el Adobe; el Planificador queda informado) es la brasa del horno de la herrería y el hijo `Activo` de los edificios que producen; **Marrón madera** (fila 3, col 4: u 0,5625 · v 0,5625; ocupa la celda del Gris metal, que no se aprobó, para no dejar un hueco) es la madera de la estructura y del mobiliario. **Regla del Naranja fuego:** solo en superficies pequeñas; no se usa como color de bando ni de alerta. El carbón y las piezas de metal de la herrería usan el **Gris oscuro** que ya existía (fila 3, col 2).
 
 La celda "Ichu semiseco" (fila 2, col 4: u 0,5625 · v 0,6875) es la mezcla a partes iguales de Ocre y Verde puna; la usa la variante intermedia del ichu (§6.1.1b, T02).
 
@@ -354,7 +356,7 @@ Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesia
 | Chacra | Campo con surcos de maíz | 🟢 |
 | Corral | Cerco de piedra + ovejas/llamas (props de §6.1.5) | 🟢 |
 | **Depósito** (almacén + despensa) | Galpón con costales y cajas visibles | 🟢 |
-| **Herrería** | Fragua con chimenea y yunque; indicador de orden en curso | 🟢 |
+| **Herrería** | Fragua con chimenea y yunque; hijo opcional `Activo` del prefab (en la herrería, la brasa), que el código activa con una orden en curso; el contador de turnos es ART-B08 | 🟢 |
 | **Herrería improvisada** | Fragua al aire libre bajo toldo (reusa piezas de la herrería) | 🟡 |
 | **Establo** | Techo de teja sobre corral con pesebre; caballos visibles si hay | 🟢 |
 | **Obraje** | Casa larga con telares visibles por el costado | 🟢 |
@@ -366,7 +368,7 @@ Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesia
 | Marcador de posición realista | Destacamento descubierto | 🟢 |
 | Indicador de progreso | Contador de turnos restantes sobre la casilla (ProductionOrder, TileWork, obra) | 🟢 |
 
-**Contrato de ranuras de edificios (decisión 11-11):** 0 estática · 1 alineación (celda blanca «Tapa», tinte por `MaterialPropertyBlock`, color de `FactionDefinition`; neutral = gris) sobre un elemento de tela pequeño (toldo, bandera, puerta o paño; ≤ ~20 % de la superficie visible), nunca el techo. La iglesia no lleva ranura 1.
+**Contrato de ranuras de edificios (decisión 11-11):** 0 estática · 1 alineación (celda blanca «Tapa», tinte por `MaterialPropertyBlock`, color de `FactionDefinition`; neutral = gris) La ranura 1 va en tela y en piezas pintadas o de cerámica (puertas, paños, sacos, cajas pintadas, jarrones), con un total de ≤ ~20 % de la superficie visible. Nunca en metal, piedra ni techo. La iglesia no lleva ranura 1.
 
 **Placeholder intermedio [D]:** una **casa colonial genérica** (adobe + teja, 2 variantes) con el **icono** del edificio sirve para Obraje, Casa del corregidor, Tambo, Establo y Base de mando mientras no esté su modelo propio (ver `09` §10.2). Con el plazo del 30 nov todos tienen **modelo propio P0**; la casa genérica queda como respaldo.
 
