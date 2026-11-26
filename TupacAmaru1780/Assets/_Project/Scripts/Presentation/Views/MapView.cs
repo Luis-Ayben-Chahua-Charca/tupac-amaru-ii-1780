@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TupacAmaru.Core.Events;
+using TupacAmaru.Data.Buildings;
 using TupacAmaru.Data.Map;
 using TupacAmaru.Domain.Grid;
 using TupacAmaru.Domain.Map;
@@ -37,9 +38,13 @@ namespace TupacAmaru.Presentation.Views
         [Tooltip("Recursos de casilla con props visuales (los cultivos, #49); se buscan por id. Los que falten no muestran props.")]
         [SerializeField] private ResourceNodeDefinition[] _resources = new ResourceNodeDefinition[0];
 
+        [Tooltip("Edificios con prefab visual (#49); se buscan por id. Un edificio del mapa sin su definición aquí no se dibuja.")]
+        [SerializeField] private BuildingDefinition[] _buildings = new BuildingDefinition[0];
+
         private readonly Dictionary<HexCoord, Slot> _slots = new Dictionary<HexCoord, Slot>();
         private readonly Dictionary<string, TerrainDefinition> _terrainById = new Dictionary<string, TerrainDefinition>();
         private readonly Dictionary<string, ResourceNodeDefinition> _resourceById = new Dictionary<string, ResourceNodeDefinition>();
+        private readonly Dictionary<string, BuildingDefinition> _buildingById = new Dictionary<string, BuildingDefinition>();
 
         private MapData _map;
         private Transform _tilesRoot;
@@ -64,8 +69,9 @@ namespace TupacAmaru.Presentation.Views
             _tilesRoot.SetParent(transform, false);
             _map = map;
             Layout = new HexLayout(_settings.HexRadius);
-            IndexTerrains();
-            IndexResources();
+            Index(_terrains, t => t.Id, _terrainById, "terreno");
+            Index(_resources, r => r.Id, _resourceById, "recurso");
+            Index(_buildings, b => b.Id, _buildingById, "edificio");
 
             foreach (Tile tile in map.Grid.Tiles)
                 _slots.Add(tile.Coord, CreateSlot(tile));
@@ -116,7 +122,8 @@ namespace TupacAmaru.Presentation.Views
             RiverView river = CreateChild<RiverView>(tileObject.transform, "River");
             river.Initialize(Layout, _heights, _settings);
 
-            tileView.Refresh(tile, TerrainOf(tile), ResourceOf(tile), TileLayers.Terrain | TileLayers.Relief | TileLayers.Cover);
+            tileView.Refresh(
+                tile, TerrainOf(tile), ResourceOf(tile), BuildingOf(tile), TileLayers.Terrain | TileLayers.Relief | TileLayers.Cover);
             road.Refresh(tile);
             river.Refresh(tile);
             return new Slot { Tile = tileView, Road = road, River = river };
@@ -134,8 +141,8 @@ namespace TupacAmaru.Presentation.Views
             if (!_slots.TryGetValue(change.Coord, out Slot slot)) return;
             Tile tile = _map.Grid.Get(change.Coord);
 
-            if (change.Affects(TileLayers.Terrain | TileLayers.Relief | TileLayers.Cover | TileLayers.Resource))
-                slot.Tile.Refresh(tile, TerrainOf(tile), ResourceOf(tile), change.Layers);
+            if (change.Affects(TileLayers.Terrain | TileLayers.Relief | TileLayers.Cover | TileLayers.Resource | TileLayers.Building))
+                slot.Tile.Refresh(tile, TerrainOf(tile), ResourceOf(tile), BuildingOf(tile), change.Layers);
 
             // El camino y el río dependen de las vecinas (máscaras y aristas propias): se redibujan juntas.
             if (change.Affects(TileLayers.Road))
@@ -171,29 +178,24 @@ namespace TupacAmaru.Presentation.Views
             return resource;
         }
 
-        private void IndexResources()
+        private BuildingDefinition BuildingOf(Tile tile)
         {
-            _resourceById.Clear();
-            foreach (ResourceNodeDefinition resource in _resources)
-            {
-                if (resource == null) continue;
-                if (_resourceById.ContainsKey(resource.Id))
-                    Debug.LogWarning($"MapView: el recurso '{resource.Id}' está repetido; se usa el primero.", this);
-                else
-                    _resourceById.Add(resource.Id, resource);
-            }
+            if (tile.Building == null) return null;
+            _buildingById.TryGetValue(tile.Building.DefinitionId, out BuildingDefinition building);
+            return building;
         }
 
-        private void IndexTerrains()
+        private void Index<T>(T[] items, Func<T, string> idOf, Dictionary<string, T> byId, string label) where T : UnityEngine.Object
         {
-            _terrainById.Clear();
-            foreach (TerrainDefinition terrain in _terrains)
+            byId.Clear();
+            foreach (T item in items)
             {
-                if (terrain == null) continue;
-                if (_terrainById.ContainsKey(terrain.Id))
-                    Debug.LogWarning($"MapView: el terreno '{terrain.Id}' está repetido; se usa el primero.", this);
+                if (item == null) continue;
+                string id = idOf(item);
+                if (byId.ContainsKey(id))
+                    Debug.LogWarning($"MapView: el {label} '{id}' está repetido; se usa el primero.", this);
                 else
-                    _terrainById.Add(terrain.Id, terrain);
+                    byId.Add(id, item);
             }
         }
 

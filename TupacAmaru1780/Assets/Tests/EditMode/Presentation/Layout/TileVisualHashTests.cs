@@ -76,6 +76,11 @@ namespace TupacAmaru.Tests.EditMode
             foreach (int streamBase in bases)
             for (int i = 0; i <= 5; i++)
                 Assert.IsTrue(used.Add(streamBase + i), $"El stream {streamBase + i} se repite.");
+
+            // anchor_crop_01…MaxCropAnchors del edificio (chacra).
+            foreach (int streamBase in new[] { TileVisualHash.StreamCropPropBase, TileVisualHash.StreamCropYawBase })
+            for (int i = 1; i <= TileVisualHash.MaxCropAnchors; i++)
+                Assert.IsTrue(used.Add(streamBase + i), $"El stream {streamBase + i} se repite.");
         }
 
         [Test]

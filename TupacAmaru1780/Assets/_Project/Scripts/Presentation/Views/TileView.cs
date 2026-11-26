@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using TupacAmaru.Data.Buildings;
 using TupacAmaru.Data.Map;
 using TupacAmaru.Domain.Grid;
+using TupacAmaru.Domain.Map;
 using TupacAmaru.Domain.State;
 using TupacAmaru.Domain.Vision;
 using TupacAmaru.Presentation.Config;
@@ -24,6 +26,8 @@ namespace TupacAmaru.Presentation.Views
         private const string CenterAnchor = "anchor_center";
         private const string DecorAnchorPrefix = "anchor_decor_";
         private const string TreeAnchorPrefix = "anchor_tree_";
+        private const string CropAnchorPrefix = "anchor_crop_";
+        private const int MaxCropAnchors = TileVisualHash.MaxCropAnchors;
 
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
@@ -42,6 +46,8 @@ namespace TupacAmaru.Presentation.Views
         private MaterialPropertyBlock _block;
         private float _surfaceHeight;
         private bool _canDecorate;
+        private BuildingView _building;
+        private bool _buildingInSettlement;
         private Color _capTint = Color.white;
         private VisibilityState _fogState = VisibilityState.Visible;
         private FogVisualSettings _fog;
@@ -50,6 +56,9 @@ namespace TupacAmaru.Presentation.Views
 
         /// <summary>Hijo <c>Visual</c>: contiene la forma de relieve (o la pieza propia de laguna).</summary>
         public Transform Visual => _visual;
+
+        /// <summary>Vista del edificio de la casilla, o <c>null</c> si no tiene (#49).</summary>
+        public BuildingView Building => _building;
 
         /// <summary>
         /// Punto donde se apoya la unidad o el edificio: el <c>anchor_center</c> de la forma, o la cima
@@ -75,29 +84,33 @@ namespace TupacAmaru.Presentation.Views
         }
 
         /// <summary>
-        /// Redibuja lo que cambió. <paramref name="resource"/> es la definición del recurso de la casilla (o <c>null</c>): si tiene
-        /// props, ocupan los <c>anchor_decor</c> en lugar de los detalles del terreno (#49). Las capas de camino y río las dibujan
-        /// sus propias vistas.
+        /// Redibuja lo que cambió (#49, decisión del humano, 26-11). <paramref name="resource"/> es la definición del recurso de la
+        /// casilla y <paramref name="building"/> la de su edificio (o <c>null</c>). Sin edificio, los props del recurso ocupan los
+        /// <c>anchor_decor</c> en lugar de los detalles del terreno. Con edificio, su <c>visualPrefab</c> va en <c>anchor_center</c>
+        /// mirando a +Z, los <c>anchor_decor</c> quedan vacíos y los props del recurso van en los <c>anchor_crop_NN</c> del
+        /// edificio. Las capas de camino y río las dibujan sus propias vistas.
         /// </summary>
-        public void Refresh(Tile tile, TerrainDefinition terrain, ResourceNodeDefinition resource, TileLayers layers)
+        public void Refresh(
+            Tile tile, TerrainDefinition terrain, ResourceNodeDefinition resource, BuildingDefinition building, TileLayers layers)
         {
             const TileLayers shapeLayers = TileLayers.Terrain | TileLayers.Relief;
+            const TileLayers surfaceLayers = TileLayers.Resource | TileLayers.Building;
             if ((layers & shapeLayers) != TileLayers.None)
             {
                 RebuildShape(tile, terrain);
-                RebuildDecor(tile, terrain, resource);
+                RebuildSurface(tile, terrain, resource, building);
                 RebuildTrees(tile, terrain);
             }
             else
             {
-                if ((layers & TileLayers.Resource) != TileLayers.None) RebuildDecor(tile, terrain, resource);
+                if ((layers & surfaceLayers) != TileLayers.None) RebuildSurface(tile, terrain, resource, building);
                 if ((layers & TileLayers.Cover) != TileLayers.None) RebuildTrees(tile, terrain);
             }
 
             ApplyFog();
         }
 
-        /// <summary>Estado de niebla de la casilla (US-06): tiñe la forma, los detalles y los árboles y, si no está explorada, oculta los detalles (también los props del recurso, 07 §6.1.1) y los árboles.</summary>
+        /// <summary>Estado de niebla de la casilla (US-06): tiñe la forma, los detalles y los árboles y, si no está explorada, oculta los detalles (también los props del recurso, 07 §6.1.1), los árboles y el edificio fuera de zona de asentamiento (07 §5.4).</summary>
         public void SetFog(VisibilityState state, FogVisualSettings fog)
         {
             _fogState = state;
@@ -116,6 +129,7 @@ namespace TupacAmaru.Presentation.Views
             _treeRenderers.Clear();
             _capTint = Color.white;
             _canDecorate = false;
+            _building = null; // ClearChildren ya lo destruyó con la forma.
             _surfaceHeight = _heights.TopOf(tile.Relief);
 
             if (terrain != null && terrain.VisualPrefab != null)
@@ -160,9 +174,10 @@ namespace TupacAmaru.Presentation.Views
             }
         }
 
-        // Los anchor_decor llevan los props del recurso si los tiene (cultivos, #49) o, si no, los detalles del terreno. Nunca
-        // anchor_center. La pieza propia (laguna, ciudad) no lleva ninguno.
-        private void RebuildDecor(Tile tile, TerrainDefinition terrain, ResourceNodeDefinition resource)
+        // Edificio y props de la superficie (#49). Con edificio: su prefab en anchor_center mirando a +Z, anchor_decor vacíos y los
+        // props del recurso en sus anchor_crop_NN. Sin edificio: los anchor_decor llevan los props del recurso si los tiene
+        // (cultivos) o, si no, los detalles del terreno; nunca anchor_center. La pieza propia (laguna, ciudad) no lleva detalles.
+        private void RebuildSurface(Tile tile, TerrainDefinition terrain, ResourceNodeDefinition resource, BuildingDefinition building)
         {
             foreach (GameObject detail in _details)
             {
@@ -172,14 +187,79 @@ namespace TupacAmaru.Presentation.Views
             }
             _details.Clear();
             _detailRenderers.Clear();
-            if (!_canDecorate || terrain == null) return;
+            if (_building != null)
+            {
+                _building.transform.SetParent(null);
+                Destroy(_building.gameObject);
+                _building = null;
+            }
 
+            if (tile.Building != null)
+            {
+                PlaceBuilding(tile, building);
+                if (_building != null && resource != null && resource.HasVisualProps) PlaceCrops(resource.VisualProps, tile.Coord);
+                return;
+            }
+
+            if (!_canDecorate || terrain == null) return;
             if (resource != null && resource.HasVisualProps)
                 PlaceDecor(resource.VisualProps, resource.VisualAnchorCount, tile.Coord,
                     TileVisualHash.StreamResourcePropBase, TileVisualHash.StreamResourceYawBase);
             else
                 PlaceDecor(terrain.DetailProps, terrain.DetailAnchorCount, tile.Coord,
                     TileVisualHash.StreamDecorBase, TileVisualHash.StreamDecorYawBase);
+        }
+
+        private void PlaceBuilding(Tile tile, BuildingDefinition building)
+        {
+            if (building == null)
+            {
+                Debug.LogWarning($"{name}: MapView no tiene BuildingDefinition para '{tile.Building.DefinitionId}'; no se dibuja.", this);
+                return;
+            }
+            if (building.VisualPrefab == null)
+            {
+                Debug.LogWarning($"{name}: el edificio '{building.Id}' no tiene visualPrefab; no se dibuja.", this);
+                return;
+            }
+
+            Transform parent = _anchors.TryGetValue(CenterAnchor, out Transform center) ? center : _visual;
+            GameObject instance = Instantiate(building.VisualPrefab, parent);
+            if (parent == _visual) instance.transform.localPosition = Vector3.up * _surfaceHeight;
+            // Mira a +Z del mapa aunque la forma de relieve esté girada 60°·k (07 §6.2).
+            instance.transform.rotation = transform.rotation;
+
+            _building = instance.GetComponent<BuildingView>();
+            if (_building == null) _building = instance.AddComponent<BuildingView>();
+            _building.Initialize(building, tile.Coord);
+            // 07 §5.4: el edificio de un asentamiento (zona de pueblo o ciudad) se ve aun sin explorar; el resto se oculta.
+            _buildingInSettlement = tile.Zone != ZoneKind.None || tile.SettlementId.HasValue;
+        }
+
+        // Un prop por cada anchor_crop_01, 02… del edificio, hasta el primer número que falte. Se compensa la escala del Visual del
+        // edificio (0,24) para que el prop mida en el mundo lo mismo que en un anchor_decor.
+        private void PlaceCrops(GameObject[] props, HexCoord coord)
+        {
+            Vector3 tileScale = transform.lossyScale;
+            for (int i = 1; i <= MaxCropAnchors; i++)
+            {
+                Transform anchor = _building.FindAnchor($"{CropAnchorPrefix}{i:00}");
+                if (anchor == null) break;
+                GameObject prop = props[TileVisualHash.Pick(coord, props.Length, TileVisualHash.StreamCropPropBase + i)];
+                if (prop == null) continue;
+
+                GameObject instance = Instantiate(prop, anchor);
+                Vector3 anchorScale = anchor.lossyScale;
+                Vector3 baseScale = prop.transform.localScale;
+                instance.transform.localScale = new Vector3(
+                    baseScale.x * tileScale.x / anchorScale.x,
+                    baseScale.y * tileScale.y / anchorScale.y,
+                    baseScale.z * tileScale.z / anchorScale.z);
+                int yawSteps = TileVisualHash.Pick(coord, HexDirections.Count, TileVisualHash.StreamCropYawBase + i);
+                instance.transform.localRotation = Quaternion.Euler(0f, 60f * yawSteps, 0f);
+                _details.Add(instance);
+                _detailRenderers.AddRange(instance.GetComponentsInChildren<Renderer>());
+            }
         }
 
         private void PlaceDecor(GameObject[] props, int anchorCount, HexCoord coord, int propStream, int yawStream)
@@ -237,6 +317,7 @@ namespace TupacAmaru.Presentation.Views
             bool showDetail = _fogState != VisibilityState.Unexplored; // 07 §5.4: sin matorral, ichu, piedras ni árboles
             SetActive(_details, showDetail);
             SetActive(_trees, showDetail);
+            if (_building != null) _building.gameObject.SetActive(showDetail || _buildingInSettlement);
 
             Paint(_shapeRenderers, factor, _capTint);
             Paint(_detailRenderers, factor, Color.white);
