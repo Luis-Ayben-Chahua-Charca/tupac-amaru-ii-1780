@@ -77,9 +77,18 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         [Test]
-        public void All_HoySoloMoverTieneCasilla_LasDemasQuedanVacias() // decisión 31-10
+        public void All_HoyMoverYEquiparTienenCasilla_LasDemasQuedanVacias() // decisión 31-10; Equipar en la 7 (#32)
         {
-            CollectionAssert.AreEqual(new[] { 1 }, CommandSlots.All.Where(s => s.Responds).Select(s => s.Number).ToArray());
+            CollectionAssert.AreEqual(new[] { 1, 7 }, CommandSlots.All.Where(s => s.Responds).Select(s => s.Number).ToArray());
+        }
+
+        [Test]
+        public void TryGetSlotOf_Equipar_EsLaCasillaSieteConLaTeclaSiete() // 01_GDD §18.7; #32
+        {
+            Assert.IsTrue(CommandSlots.TryGetSlotOf(UnitActionId.Equip, out CommandSlot slot));
+
+            Assert.AreEqual(7, slot.Number);
+            Assert.AreEqual("7", slot.Shortcut);
         }
 
         [Test]

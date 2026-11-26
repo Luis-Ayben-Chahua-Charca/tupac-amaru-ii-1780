@@ -37,6 +37,15 @@ namespace TupacAmaru.Domain.Units
         /// </summary>
         public Fixed4 MovementLeft { get; internal set; }
 
+        /// <summary>
+        /// Ocupada: trabaja o fabrica (11_TDD §6.6). Una unidad Ocupada no puede equipar ni desequipar: primero deja el trabajo
+        /// (03_Balance §4, decisión 26-11). La marcan la orden de fabricación (#32) y el trabajo en bucle (#9).
+        /// </summary>
+        public bool IsBusy { get; set; }
+
+        /// <summary>Cambios de equipo hechos este turno (03_Balance §4: <c>equipChangesPerTurn</c>); vuelve a 0 al empezar el turno.</summary>
+        public int EquipChangesThisTurn { get; private set; }
+
         /// <summary>Si conserva todo su movimiento: es la condición de <c>minOneTileMove</c> (decisión 22-10).</summary>
         public bool HasFullMovement => MovementLeft == Stats.Movement;
 
@@ -60,6 +69,7 @@ namespace TupacAmaru.Domain.Units
         {
             MovementLeft = Stats.Movement;
             HasOrders = false;
+            EquipChangesThisTurn = 0;
         }
 
         public UnitStats Stats => UnitStatsCalculator.Compute(_catalog.GetUnit(DefinitionId), Loadout, _catalog);
@@ -73,6 +83,16 @@ namespace TupacAmaru.Domain.Units
             bool isMount = _catalog.GetEquipment(itemId).Slot != EquipmentSlot.Equipment;
             Loadout = isMount ? Loadout.WithMount(itemId) : Loadout.WithEquipment(itemId);
             return result;
+        }
+
+        /// <summary>
+        /// Cambia el equipo como resultado de equipar o desequipar en el Depósito y cuenta un cambio del turno. Las reglas (Depósito,
+        /// rango, límite por turno, Ocupada) las comprueba <see cref="DepotEquipping"/>; aquí no se valida.
+        /// </summary>
+        internal void ApplyEquipChange(UnitLoadout loadout)
+        {
+            Loadout = loadout;
+            EquipChangesThisTurn++;
         }
 
         /// <summary>Asigna la profesión si no tiene otra y es de su bando; si no, no cambia nada y devuelve la razón.</summary>
