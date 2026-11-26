@@ -56,6 +56,7 @@
 - Reglas de comunicación dadas al Design Master: coordinación técnica directa con el agente de código; reglas, números, alcance y documentos de diseño pasan por el Planificador; cada rol registra en su zona con bloques REGISTRA.
 - Aviso y REGISTRA de 11 (`ResourceNodeDefinition` con prefabs visuales, fila `TileView`) enviados al agente de código el 26-11; el contrato técnico se lo pasó el Design Master. Orden de commits en `art/49-chacra`: Planificador → Design Master → agente de código.
 - Frutales fuera de #49: sus props (ART-T18/T19) no existen; cuando lleguen, el mecanismo necesita conteo por especie (07 §6.1.3). Choque de anclajes: los 5 `anchor_decor` de `rel_plano_01` caen bajo la chacra; lo resuelve el Design Master (plantas en la chacra o `anchor_crop`) y vuelve al Planificador si cambia el contrato de relieve.
+- **Vista de edificios en el mapa dentro de #49 (decisión del humano, 26-11, opción A):** `BuildingDefinition.visualPrefab`; `TileView` instancia el edificio en `anchor_center` mirando a +Z, con componente `BuildingView` mínimo; plantas en `anchor_crop_NN` de la chacra; casilla con edificio sin props en `anchor_decor`. TC-3D-18 nuevo. Hasta ahora ningún Issue dibujaba edificios. Niebla: en «no explorado» se ocultan los edificios fuera de zona de asentamiento (07 §5.4), también en #49.
 - #32: las 38 claves del `TextCatalog` ya están cargadas (05f00c5, en develop con #167); el humano quitó el deny de `.asset` (f3e5830).
 
 ### IA
