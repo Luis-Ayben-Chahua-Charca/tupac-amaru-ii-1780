@@ -2698,7 +2698,7 @@ MonoBehaviour:
     DefenseBonus: 0
     SettlementId: lucre_oropesa
     Zone: 1
-    BuildingId: 
+    BuildingId: iglesia
   - Terrain: ciudad
     Relief: 0
     Cover: 0
@@ -2753,7 +2753,7 @@ MonoBehaviour:
     DefenseBonus: 0
     SettlementId: urcos
     Zone: 1
-    BuildingId: 
+    BuildingId: iglesia
   - Terrain: valle
     Relief: 0
     Cover: 0
@@ -3105,7 +3105,7 @@ MonoBehaviour:
     DefenseBonus: 0
     SettlementId: andahuaylillas
     Zone: 1
-    BuildingId: 
+    BuildingId: iglesia
   - Terrain: valle
     Relief: 0
     Cover: 0
@@ -3448,7 +3448,7 @@ MonoBehaviour:
     Zone: 0
     BuildingId: 
   - Terrain: ciudad
-    Relief: 1
+    Relief: 0
     Cover: 0
     WoodStockQuarters: 0
     ResourceId: 
@@ -6064,7 +6064,7 @@ MonoBehaviour:
     DefenseBonus: 0
     SettlementId: sangarara
     Zone: 1
-    BuildingId: 
+    BuildingId: iglesia
   - Terrain: pradera
     Relief: 0
     Cover: 0
@@ -6119,7 +6119,7 @@ MonoBehaviour:
     DefenseBonus: 0
     SettlementId: checacupe
     Zone: 1
-    BuildingId: 
+    BuildingId: iglesia
   - Terrain: pradera
     Relief: 0
     Cover: 0
@@ -7494,7 +7494,7 @@ MonoBehaviour:
     DefenseBonus: 0
     SettlementId: pomacanchi
     Zone: 1
-    BuildingId: 
+    BuildingId: obraje
   - Terrain: ciudad
     Relief: 0
     Cover: 0
@@ -7505,7 +7505,7 @@ MonoBehaviour:
     DefenseBonus: 0
     SettlementId: pomacanchi
     Zone: 1
-    BuildingId: 
+    BuildingId: iglesia
   - Terrain: pradera
     Relief: 0
     Cover: 0
@@ -7983,13 +7983,13 @@ MonoBehaviour:
     Relief: 0
     Cover: 0
     WoodStockQuarters: 0
-    ResourceId: 
+    ResourceId: ovejas
     Road: 0
     RiverBits: 16
     DefenseBonus: 0
     SettlementId: 
     Zone: 0
-    BuildingId: 
+    BuildingId: corral_tinta
   - Terrain: valle
     Relief: 1
     Cover: 0
@@ -8346,13 +8346,13 @@ MonoBehaviour:
     Relief: 0
     Cover: 0
     WoodStockQuarters: 0
-    ResourceId: ovejas
+    ResourceId: 
     Road: 2
     RiverBits: 7
     DefenseBonus: 0
-    SettlementId: 
-    Zone: 0
-    BuildingId: corral_tinta
+    SettlementId: tinta
+    Zone: 1
+    BuildingId: deposito
   - Terrain: ciudad
     Relief: 0
     Cover: 0
@@ -8363,7 +8363,7 @@ MonoBehaviour:
     DefenseBonus: 0
     SettlementId: tinta
     Zone: 1
-    BuildingId: 
+    BuildingId: herreria
   - Terrain: pradera
     Relief: 0
     Cover: 0
@@ -8649,7 +8649,7 @@ MonoBehaviour:
     DefenseBonus: 0
     SettlementId: tungasuca
     Zone: 1
-    BuildingId: 
+    BuildingId: base_mando
   - Terrain: valle
     Relief: 0
     Cover: 0
@@ -8726,7 +8726,7 @@ MonoBehaviour:
     DefenseBonus: 0
     SettlementId: tinta
     Zone: 1
-    BuildingId: 
+    BuildingId: casa_corregidor
   - Terrain: pradera
     Relief: 0
     Cover: 0
@@ -9078,7 +9078,7 @@ MonoBehaviour:
     DefenseBonus: 0
     SettlementId: tinta
     Zone: 1
-    BuildingId: 
+    BuildingId: establo
   - Terrain: ciudad
     Relief: 0
     Cover: 0

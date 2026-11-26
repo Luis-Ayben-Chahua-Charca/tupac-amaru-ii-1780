@@ -73,3 +73,5 @@ MonoBehaviour:
     Quantity: 1
   - ItemId: montura
     Quantity: 1
+  _equipRange: 1
+  _resupplyRange: 1
