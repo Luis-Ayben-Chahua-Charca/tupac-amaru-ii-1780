@@ -117,6 +117,27 @@ namespace TupacAmaru.Data.Config
         [Tooltip("Objetos que quedan en el Depósito al empezar (03_Balance §7.4): 3 mosquetes, 4 lanzas, 4 huaracas, 1 montura, 2 alforjas y 1 equipo de explorador.")]
         [SerializeField] private DepotItemEntry[] _initialDepotItems = new DepotItemEntry[0];
 
+        [Header("Edificios (03_Balance §4 y §7.1)")]
+        [Tooltip("Equipar y desequipar en el Depósito o a esta distancia en casillas: 1 (03 §4, equipRange).")]
+        [SerializeField] private int _equipRange;
+
+        [Tooltip("Abastecerse en el Depósito o a esta distancia en casillas: 1 (03 §7.1, resupplyRange).")]
+        [SerializeField] private int _resupplyRange;
+
+        /// <summary>Distancia máxima a un Depósito propio para equipar (03_Balance §4); falla si no se escribió en el .asset.</summary>
+        public int EquipRange => RequireRange(_equipRange, "equipRange");
+
+        /// <summary>Distancia máxima a un Depósito propio para abastecerse (03_Balance §7.1); falla si no se escribió en el .asset.</summary>
+        public int ResupplyRange => RequireRange(_resupplyRange, "resupplyRange");
+
+        // Sin valores por defecto en código: un 0 es un campo sin escribir (03 da 1 a los dos).
+        private int RequireRange(int value, string field)
+        {
+            if (value < 1)
+                throw new InvalidOperationException($"{name}: {field} debe ser al menos 1 (03_Balance da 1); tiene {value}.");
+            return value;
+        }
+
         /// <summary>
         /// Reserva y objetos iniciales del Depósito (03_Balance §7.4). Falla con un mensaje claro si un recurso o un objeto se repite,
         /// si un valor no es múltiplo de 0,25 o negativo, o si una cantidad de objetos no es mayor que cero.
