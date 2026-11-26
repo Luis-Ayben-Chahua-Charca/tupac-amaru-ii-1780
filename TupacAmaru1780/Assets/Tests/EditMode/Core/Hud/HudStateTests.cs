@@ -267,6 +267,22 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         [Test]
+        public void ConElEventoDeEquipo_Z4SeActualiza() // #32: UnitLoadoutChanged
+        {
+            var f = new Fixture();
+            Unit unit = f.Add(UnitIds.Comunero, Origin);
+            f.Select(unit);
+            unit.TryEquip(UnitTestCatalog.Spear);
+            Assert.IsNull(f.Hud.Selected.EquipmentId, "sin evento, el HUD no cambia");
+            int before = f.Changes;
+
+            f.Bus.Publish(new UnitLoadoutChanged(1, "Equipar", unit.Id));
+
+            Assert.AreEqual(UnitTestCatalog.Spear, f.Hud.Selected.EquipmentId);
+            Assert.Greater(f.Changes, before);
+        }
+
+        [Test]
         public void UnidadPropiaSinEquipo_NoMuestraNada()
         {
             var f = new Fixture();

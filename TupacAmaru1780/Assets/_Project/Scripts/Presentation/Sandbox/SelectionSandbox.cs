@@ -7,6 +7,7 @@ using TupacAmaru.Core.Messages;
 using TupacAmaru.Core.Selection;
 using TupacAmaru.Core.Turns;
 using TupacAmaru.Core.Vision;
+using TupacAmaru.Data.Buildings;
 using TupacAmaru.Data.Config;
 using TupacAmaru.Data.Economy;
 using TupacAmaru.Data.Items;
@@ -14,6 +15,7 @@ using TupacAmaru.Data.Map;
 using TupacAmaru.Data.Narrative;
 using TupacAmaru.Data.Units;
 using TupacAmaru.Domain.Actions;
+using TupacAmaru.Domain.Buildings;
 using TupacAmaru.Domain.Commands;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
@@ -107,10 +109,17 @@ namespace TupacAmaru.Presentation.Sandbox
         [Header("Textos (#138); opcional: sin catálogo las razones de rechazo se ven como ⟦clave⟧")]
         [SerializeField] private TextCatalog _textCatalog;
 
+        [Header("Equipar en el Depósito (#31, #32)")]
+        [Tooltip("Los BuildingDefinition del mapa (al menos el Depósito). Sin ellos, la casilla 7 no aparece y F9 no ofrece equipar.")]
+        [SerializeField] private BuildingDefinition[] _buildings = new BuildingDefinition[0];
+
         /// <summary>Tecla que muestra u oculta el panel de pruebas (F1–F3 son de las habilidades de líder).</summary>
         private const string TestPanelBinding = "<Keyboard>/f9";
 
         private UnitRoster _roster;
+        private UnitCatalog _catalog;
+        private DepotEquipping _equipping;
+        private EventBus _bus;
         private SelectionState _selection;
         private GUIStyle _labelStyle;
         private bool _movementWired;
@@ -133,7 +142,8 @@ namespace TupacAmaru.Presentation.Sandbox
             var professionRules = new List<ProfessionRules>();
             foreach (ProfessionDefinition profession in _professions) professionRules.Add(profession.ToRules());
 
-            _roster = new UnitRoster(new UnitCatalog(unitRules, equipmentRules, professionRules));
+            _catalog = new UnitCatalog(unitRules, equipmentRules, professionRules);
+            _roster = new UnitRoster(_catalog);
             foreach (TestUnit test in _testUnits) AddTestUnit(test);
 
             _selection = new SelectionState();
@@ -165,6 +175,7 @@ namespace TupacAmaru.Presentation.Sandbox
             foreach (TerrainDefinition terrain in _terrains) terrainRules.Add(terrain.ToRules());
 
             var bus = new EventBus();
+            _bus = bus;
             MovementCost cost = _balance.ToMovementCost(terrainRules);
             // Niebla (US-06): la visión real sustituye a «todo se ve» y alimenta al planificador, a las casillas y a las unidades.
             FactionVision vision = null;
@@ -210,12 +221,36 @@ namespace TupacAmaru.Presentation.Sandbox
                 return;
             }
 
-            var catalog = ActionCatalog.Default();
-            var context = new ActionContext(_roster, _mapView.Map.Grid, planner, vision);
+            var actions = new List<IUnitAction> { new MoveAction() };
+            _equipping = BuildEquipping();
+            if (_equipping != null) actions.Add(new EquipAction(_equipping));
+            var catalog = new ActionCatalog(actions);
+            var context = new ActionContext(_roster, _mapView.Map.Grid, planner, vision, _mapView.Map);
             _commandPanel.Configure(_roster, _selection, _playerSide, catalog, context, _moveController, _textCatalog);
             _commandPanelView.Configure(_commandPanel);
             _contextClick.Configure(_roster, _selection, _playerSide, new DefaultActionResolver(catalog), context, runner, _controller,
                 () => _turnRunner != null ? _turnRunner.Turn : 0, _textCatalog);
+        }
+
+        // Equipar (#32): Depósito propio a ≤ equipRange, 1 cambio por turno. Sin edificios o sin los valores del balance no se arma.
+        private DepotEquipping BuildEquipping()
+        {
+            if (_buildings.Length == 0)
+            {
+                Debug.LogWarning("SelectionSandbox: faltan los BuildingDefinition; no hay casilla 7 (Equipar) ni botones de equipar.", this);
+                return null;
+            }
+            try
+            {
+                var rules = new List<BuildingRules>();
+                foreach (BuildingDefinition building in _buildings) rules.Add(building.ToRules());
+                return new DepotEquipping(_catalog, new BuildingLocator(rules), _balance.EquipRange, _balance.EquipChangesPerTurn);
+            }
+            catch (InvalidOperationException exception)
+            {
+                Debug.LogWarning("SelectionSandbox: no se puede equipar: " + exception.Message, this);
+                return null;
+            }
         }
 
         private void OnEnable()
@@ -314,15 +349,55 @@ namespace TupacAmaru.Presentation.Sandbox
 
             if (!_showTestPanel) return;
 
-            GUILayout.BeginArea(new Rect(10f, Screen.height - 130f, 280f, 120f), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(10f, Screen.height - 330f, 300f, 320f), GUI.skin.box);
             GUILayout.Label(Describe());
             Unit selected = SelectedUnit();
             using (new GuiEnabled(selected != null))
             {
                 if (GUILayout.Button("Alternar «tiene órdenes»") && selected != null) selected.HasOrders = !selected.HasOrders;
+                if (GUILayout.Button("Alternar «Ocupada»") && selected != null) selected.IsBusy = !selected.IsBusy;
             }
+            DrawEquipPanel(selected);
             GUILayout.EndArea();
         }
+
+        // Selector mínimo de equipar (#32, decisión 26-11 P4): la lista definitiva del Depósito es de #33.
+        private void DrawEquipPanel(Unit unit)
+        {
+            if (_equipping == null || _stockpiles == null || unit == null || unit.Side != _playerSide) return;
+
+            Depot depot = _stockpiles.Get(_playerSide).Depot;
+            GUILayout.Label($"Equipo: {unit.Loadout.EquipmentId ?? "—"} · montura: {unit.Loadout.MountId ?? "—"}"
+                            + $" · cambios: {unit.EquipChangesThisTurn}/{_equipping.ChangesPerTurn}");
+            ValidationResult change = _equipping.CanChange(unit, _mapView.Map);
+            if (!change.IsValid) GUILayout.Label("No puede equipar: " + ResolveReason(change.ReasonKey));
+
+            foreach (KeyValuePair<string, int> item in depot.Items)
+            {
+                if (item.Value <= 0 || !_catalog.TryGetEquipment(item.Key, out _)) continue;
+                if (GUILayout.Button($"Equipar {item.Key} ({item.Value})"))
+                {
+                    ReportEquip(unit, _equipping.Equip(unit, _mapView.Map, depot, item.Key));
+                    break; // el Depósito cambió: no seguir recorriéndolo
+                }
+            }
+            if (unit.Loadout.EquipmentId != null && GUILayout.Button("Desequipar equipamiento"))
+                ReportEquip(unit, _equipping.Unequip(unit, _mapView.Map, depot, EquipmentSlot.Equipment));
+            if (unit.Loadout.MountId != null && GUILayout.Button("Desequipar montura o animal"))
+                ReportEquip(unit, _equipping.Unequip(unit, _mapView.Map, depot, EquipmentSlot.Mount));
+        }
+
+        private void ReportEquip(Unit unit, ValidationResult result)
+        {
+            if (!result.IsValid)
+            {
+                Debug.Log("SelectionSandbox: no se equipó: " + ResolveReason(result.ReasonKey), this);
+                return;
+            }
+            _bus?.Publish(new UnitLoadoutChanged(_turnRunner != null ? _turnRunner.Turn : 0, "Equipar en el Depósito", unit.Id));
+        }
+
+        private string ResolveReason(string key) => _textCatalog != null ? _textCatalog.Resolve(key) : key;
 
         private string Describe()
         {

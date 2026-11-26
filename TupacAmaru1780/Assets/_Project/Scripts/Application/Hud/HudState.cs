@@ -46,6 +46,7 @@ namespace TupacAmaru.Core.Hud
             {
                 bus.Subscribe<TurnStarted>(OnTurnStarted),
                 bus.Subscribe<UnitMoved>(OnUnitMoved),
+                bus.Subscribe<UnitLoadoutChanged>(OnUnitLoadoutChanged),
                 bus.Subscribe<VisibilityChanged>(OnVisibilityChanged),
                 bus.Subscribe<ResourcesChanged>(OnResourcesChanged)
             };
@@ -103,6 +104,11 @@ namespace TupacAmaru.Core.Hud
         private void OnUnitMoved(UnitMoved moved)
         {
             if (_selection.Selected == moved.Unit) Refresh();
+        }
+
+        private void OnUnitLoadoutChanged(UnitLoadoutChanged changed)
+        {
+            if (_selection.Selected == changed.Unit) Refresh();
         }
 
         private void OnVisibilityChanged(VisibilityChanged changed) => Refresh();
