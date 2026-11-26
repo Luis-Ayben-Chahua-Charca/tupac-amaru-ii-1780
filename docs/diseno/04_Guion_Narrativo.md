@@ -545,11 +545,29 @@ Fuente: `14_Diseno_de_IA` §12. Los mensajes de la IA solo llegan a Z5a cuando e
 
 `profession.<id>` se forma con el `_id` del `ProfessionDefinition` (`Data/Professions`). Se muestran en Z4 (decisión 26-11, #32).
 
-### 12.18 Equipar y fabricar (`craft.*`)
+### 12.18 Equipar y fabricar (`action.*`, `equip.*`, `building.*`, `craft.*`, `unit.busy`)
 
-| Clave | Texto |
-|---|---|
-| `craft.noWorker` | *"Hace falta un comunero en la casilla del taller"* |
-| `craft.tileOccupied` | *"Esa casilla ya tiene a alguien trabajando"* |
+| Clave | Texto | Parámetros |
+|---|---|---|
+| `craft.noWorker` | *"Hace falta un comunero en la casilla del taller"* | — |
+| `craft.tileOccupied` | *"Esa casilla ya tiene a alguien trabajando"* | — |
+| `action.equip` | *"Equipar"* | — |
+| `action.unequip` | *"Desequipar"* | — |
+| `action.craft` | *"Fabricar"* | — |
+| `equip.busy` | *"Está trabajando: primero deja el trabajo"* | — |
+| `equip.changeLimitReached` | *"Ya cambió de equipo este turno"* | — |
+| `equip.notInDepot` | *"No queda ese objeto en el Depósito"* | — |
+| `equip.alreadyEquipped` | *"Ya lleva un objeto: desequípalo primero"* | — |
+| `equip.slotEmpty` | *"No lleva nada que desequipar"* | — |
+| `building.outOfRange` | *"Debe estar a 1 casilla del edificio"* | — |
+| `building.notOwned` | *"Este edificio no es del ejército rebelde"* | — |
+| `craft.notHere` | *"Este edificio no fabrica ese objeto"* | — |
+| `craft.noResources` | *"Faltan recursos: {recursos}"* | `recursos` |
+| `craft.slotBusy` | *"El taller ya tiene una orden en curso"* | — |
+| `craft.workerBusy` | *"Ese artesano ya está ocupado"* | — |
+| `craft.readyIn` | *"Listo en {n} turnos"* | `n` |
+| `craft.cancel` | *"Cancelar orden"* | — |
+| `craft.cancelNoRefund` | *"Cancelar no devuelve los recursos"* | — |
+| `unit.busy` | *"Está ocupada: primero termina o cancela su trabajo"* | — |
 
-Razones con las que se rechaza una orden de fabricación (#32, decisión del humano, 26-11).
+Razones y rótulos de equipar y fabricar (#32, decisiones del humano, 26-11). `unit.busy`: cualquier orden de una unidad Ocupada (parte «Ocupada» de TC-CMD-02).

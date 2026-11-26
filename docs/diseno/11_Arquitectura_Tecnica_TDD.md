@@ -108,7 +108,7 @@ Carpeta `Scripts/Data/<Área>/`. Los `.asset` viven en `Assets/_Project/Data/` y
 | `ResourceDefinition` | `Data.Economy` | `type` (Comida, Madera, Metal, Pólvora, Textiles), `nameKey`, `icon`, `cap` | 5 assets |
 | `ResourceNodeDefinition` | `Data.Map` | `id` (**ids fijos, decisión 17-10 y 22-10:** `maiz`, `papa`, `quinua`, `trigo`, `ovejas`, `vacas`, `llamas_alpacas`, `vizcachas`, `frutales`), `nameKey` (`res.<id>` en toda definición; decisión 22-10), `workKind` (Cosecha: maiz, papa, quinua, trigo · Rebaño: ovejas, vacas, llamas_alpacas · Caza: vizcachas · **Recolección**: frutales), **`stock`** (0 = sin límite; frutales 12). En la casilla, `RemainingStock` es `Fixed4?`: **`null` = sin límite** y `0` = agotado (nunca 0 = sin límite en el estado), `icon`, `visualPrefab` | Fauna andina (DA-51) · **frutales** (capulí y molle, decisión 14-10) |
 | `ItemDefinition` / `EquipmentDefinition` | `Data.Items` | costo (recursos), `baseTurns`, `producedAt` (Herrería / Obraje), `slot` (Equipamiento / Montura / Animal), `grantsWork`, `grantsActions` (p. ej. Ocultarse del Equipo de explorador), `attack`, `defense`, `range`, `reloadTurns`, `movementMod`, `carryCapacity` | `EquipmentDefinition : ItemDefinition`. **Desde #32 (decisión 26-11):** existe la base `ItemDefinition` (`id`, costo, `baseTurns`, `producedAt` → `BuildingDefinition` con Fabrication); `EquipmentDefinition : ItemDefinition` añade la ranura y los campos de `03_Balance` §4. `montura` es un `ItemDefinition` sin ranura. |
-| `ProfessionDefinition` | `Data.Units` | `id`, `associatedTool`, bonos (% de rendimiento, −turnos de fabricación/extracción, +mov.), `factionOnly` | Agricultor, Pastor, Artesano, Constructor, Formación militar |
+| `ProfessionDefinition` | `Data.Units` | `id`, `associatedTool`, bonos (% de rendimiento, −turnos de fabricación/extracción, +mov.), `factionOnly`. `associatedTool` (03 §4.4) y `craftTurnReduction` desde #32 | Agricultor, Pastor, Artesano, Constructor, Formación militar |
 | `TalentDefinition` 🟡 | `Data.Units` | `id`, bonos | Estructura en el Núcleo, contenido 🟡 |
 | `UnitDefinition` | `Data.Units` | base del comunero (o de la tropa realista): `hp`, `attack`, `defense`, `movement`, `vision`, `faction`, `visualPrefab` | Ya no hay "tipos" fijos: la unidad se compone (§6.3) |
 | `LeaderDefinition` | `Data.Units` | `unitBase`, lista de `AbilityDefinition` (aura / activa / pasiva: `range`, `cooldownTurns`, `maxUses`, parámetros), `returnTurns` | Túpac Amaru, Micaela, Tomasa, Pumacahua, Avilés |
@@ -342,7 +342,7 @@ Unit
 ProductionOrder
 ├── Item        : ItemRules          (costo, baseTurns, producedAt)
 ├── Building    : BuildingId + ranura
-├── Worker      : UnitId (obligatorio, en la casilla del edificio; comunero, no líder; Artesano con martillo −1 turno; queda Busy hasta la entrega o la cancelación)
+├── Worker      : UnitId (obligatorio, en la casilla del edificio; comunero, no líder; Artesano con martillo −1 turno; queda Busy hasta la entrega o la cancelación; la exclusión de líderes entra con #62, S4)
 ├── TotalTurns  : int   ← UNA VEZ al crear: max(1, baseTurns − bonoArtesano − logisticsCraftTurnReduction + penalizaciónImprovisada)
 └── Remaining   : int   ← baja 1 en el paso 1c; en 0 entrega al Depósito y libera al trabajador
 ```
