@@ -277,6 +277,7 @@ Rendimiento fijado al iniciar cada ciclo (`yieldSnapshot`); si el trabajador se 
 | Arriero | carga **20**, movimiento **5** | `arrieroCapacity = 20`, `arrieroMovement = 5` |
 | *Repartir* | llena hasta **8** a las unidades adyacentes; 1 vez por turno; reinicia su abandono | `distributeFillTo = 8`, `distributePerTurn = 1` |
 | Reata | hasta **2** caballos, −1 movimiento | `reataMaxHorses = 2`, `reataMovePenalty = 1` |
+| Animales de carga iniciales (Corral de Tinta) | **2** (§7.4); en los datos de partida, como los caballos del Establo; tomarlos para formar el arriero es #35 | `initialPackAnimals = 2` [D] |
 | Captura de caballos | un caballo suelto **sin unidad rebelde a ≤ 1 casilla** es capturado si una unidad realista entra en su casilla: sale del mapa (la IA no lo usa en el Núcleo). En el Establo no se captura | `horseGuardRange = 1` |
 
 ### 7.7 Fabricación (`EquipmentDefinition.cost` / `.craftTurns`; Herrería salvo indicación)
@@ -294,7 +295,7 @@ Rendimiento fijado al iniciar cada ciclo (`yieldSnapshot`); si el trabajador se 
 | Montura | 2 Textil + 1 Metal + 1 Madera | 2 |
 | Equipo de explorador | 1 Textil | 1 (Obraje) |
 - `ProductionOrder` (DA-42): recursos descontados al iniciar; `totalTurns = max(1, base − Artesano − Micaela)` calculado **una vez**; sin reembolso al cancelar (DA-18).
-- Ranuras: Herrería **1** (`BuildingDefinition.slots = 1`); Herrería improvisada 🟡 **+1 turno** a todo (`craftTurnPenalty = 1`).
+- Ranuras: Herrería **1** (`BuildingDefinition.slots = 1`); Obraje **1** (`slots = 1`, decisión del humano, 26-11); Herrería improvisada 🟡 **+1 turno** a todo (`craftTurnPenalty = 1`).
 
 ### 7.8 Colocación de edificios (`BuildingDefinition.allowedTerrains` / `.allowedReliefs` / `.requiredResource`) [D] (decisión 17-10)
 La valida `PlacementValidator` (editor de mapa y `MapValidator`; construir en partida es 🟡). Reglas generales: **nada en montaña** (`ReliefRules[montaña].allowsBuilding = false`, I16), **nada en laguna** (intransitable) y **un edificio u obra por casilla** (TC-MAP-09). **Sin recursos ni edificios de producción en terreno Ciudad/pueblo** (decisión 26-11): la zona de ciudad es entorno.
