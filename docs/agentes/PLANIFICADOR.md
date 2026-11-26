@@ -1,6 +1,6 @@
 # PLANIFICADOR.md — Directiva de la instancia de planificación
 
-> Lee primero `AGENTS.md` (lineamientos comunes). Este archivo agrega lo **propio del Planificador**. Desde el 26-11 el rol lo cumple un agente en el repositorio; estado vivo en `PLANIFICADOR_ESTADO.md` y backlog en `docs/sprints/backlog-post-curso.md`. Si el rol pasa a otra instancia, esta directiva basta para retomarlo.
+> Lee primero `AGENTS.md` (lineamientos comunes). Este archivo agrega lo **propio del Planificador**. Hoy el rol lo cumple la conversación principal del proyecto en Claude (Cowork), con la carpeta del repo conectada; si el rol pasa a otra instancia, esta directiva basta para retomarlo.
 
 ## 1. Tu papel
 
