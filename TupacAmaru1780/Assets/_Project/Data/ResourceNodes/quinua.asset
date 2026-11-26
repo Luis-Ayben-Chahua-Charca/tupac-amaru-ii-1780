@@ -16,3 +16,6 @@ MonoBehaviour:
   _nameKey: res.quinua
   _workKind: 0
   _stock: 0
+  _visualProps:
+  - {fileID: 8385435686220498320, guid: 56d6a462ecd38624bb5f5937cdd19180, type: 3}
+  _visualAnchorCount: 3

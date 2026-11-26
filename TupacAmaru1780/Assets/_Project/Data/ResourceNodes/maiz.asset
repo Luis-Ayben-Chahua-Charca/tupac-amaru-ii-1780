@@ -16,3 +16,6 @@ MonoBehaviour:
   _nameKey: res.maiz
   _workKind: 0
   _stock: 0
+  _visualProps:
+  - {fileID: 434913978071249449, guid: a5081da72a5f82948851dae736b4574e, type: 3}
+  _visualAnchorCount: 3

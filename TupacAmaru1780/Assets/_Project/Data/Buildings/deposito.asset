@@ -28,3 +28,4 @@ MonoBehaviour:
     Slots: 0
     TurnPenalty: 0
     MaxLots: 0
+  _visualPrefab: {fileID: 2324952455481747158, guid: fa5754b83fb654544889a5cafef21732, type: 3}
