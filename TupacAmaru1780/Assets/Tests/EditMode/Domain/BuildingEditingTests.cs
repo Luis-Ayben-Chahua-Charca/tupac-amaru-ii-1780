@@ -122,6 +122,33 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         [Test]
+        public void TryPlace_CorralConOvejasEnZonaDePueblo_LoColocaYConservaElPueblo()
+        {
+            // El Corral de Tinta está en la zona de ciudad (02_LDD §4.1): la casilla de un pueblo no debe impedir colocarlo.
+            TileSpec[] tiles = NewTiles(TerrainIds.Valle, "ovejas");
+            tiles[Target].SettlementId = "tinta";
+            tiles[Target].Zone = ZoneKind.City;
+
+            ValidationResult result = Place(tiles, "corral");
+
+            Assert.IsTrue(result.IsValid, result.ReasonKey);
+            Assert.AreEqual("corral", tiles[Target].BuildingId);
+            Assert.AreEqual("tinta", tiles[Target].SettlementId);
+            Assert.AreEqual(ZoneKind.City, tiles[Target].Zone);
+        }
+
+        [Test]
+        public void TryPlace_CorralSinRebanoEnZonaDePueblo_SigueRechazandoPorRecurso() // TC-MAP-08
+        {
+            TileSpec[] tiles = NewTiles();
+            tiles[Target].SettlementId = "tinta";
+            tiles[Target].Zone = ZoneKind.Town;
+
+            Assert.AreEqual(PlacementValidator.MissingResource, Place(tiles, "corral").ReasonKey);
+            Assert.IsTrue(string.IsNullOrEmpty(tiles[Target].BuildingId));
+        }
+
+        [Test]
         public void Remove_QuitaElEdificioDeLasCasillas()
         {
             TileSpec[] tiles = NewTiles();

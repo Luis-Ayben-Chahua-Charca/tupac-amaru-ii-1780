@@ -24,7 +24,7 @@ namespace TupacAmaru.Tests.EditMode
 
         private static readonly BuildingRules Corral = new BuildingRules(
             "corral",
-            new[] { Valle, Pradera, Puna, Ciudad },          // 03_Balance §7.8
+            new[] { Valle, Pradera, Puna },                  // 03_Balance §7.8 (sin Ciudad/pueblo, decisión 26-11)
             new[] { Relief.Flat, Relief.Hill },              // 03_Balance §7.8
             WorkKind.Herd);                                  // 03_Balance §7.8
 
@@ -151,6 +151,24 @@ namespace TupacAmaru.Tests.EditMode
             Tile tile = NewTile(Pradera);
             tile.Resource = TestConfigBuilder.NodeOf(herd);
             Assert.IsTrue(NewValidator().CanPlace(Corral, tile).IsValid);
+        }
+
+        [TestCase(Valle, Relief.Flat)]
+        [TestCase(Pradera, Relief.Hill)]
+        [TestCase(Puna, Relief.Hill)]
+        public void CanPlace_CorralConRebanoEnTerrenoDeCampo_EsPermitido(string terrain, Relief relief) // TC-MAP-08
+        {
+            Tile tile = NewTile(terrain, relief);
+            tile.Resource = TestConfigBuilder.NodeOf("ovejas");
+            Assert.IsTrue(NewValidator().CanPlace(Corral, tile).IsValid);
+        }
+
+        [Test]
+        public void CanPlace_CorralEnCiudad_EsRechazadoPorTerreno() // TC-MAP-08 (decisión 26-11)
+        {
+            Tile tile = NewTile(Ciudad);
+            tile.Resource = TestConfigBuilder.NodeOf("ovejas");
+            Assert.AreEqual(PlacementValidator.TerrainNotAllowed, NewValidator().CanPlace(Corral, tile).ReasonKey);
         }
 
         [Test]

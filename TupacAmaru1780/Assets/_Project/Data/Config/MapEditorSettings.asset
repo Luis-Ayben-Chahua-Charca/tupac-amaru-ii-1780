@@ -34,7 +34,54 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f3af4814cade0fd4caa20fde31c77e14, type: 2}
   - {fileID: 11400000, guid: 810b7fb5c8e6a574c898162a8e997b28, type: 2}
   - {fileID: 11400000, guid: b8d6f579c6ba3df43b18c18554d58ebc, type: 2}
+  - {fileID: 11400000, guid: 4bafee631f2610549aa25ea81be1c0e5, type: 2}
+  _spawnUnits:
+  - UnitId: comunero
+    Side: 0
+    AllowedAsSpawn: 1
+  - UnitId: tupac_amaru
+    Side: 0
+    AllowedAsSpawn: 1
+  - UnitId: micaela
+    Side: 0
+    AllowedAsSpawn: 1
+  - UnitId: tomasa
+    Side: 0
+    AllowedAsSpawn: 1
+  - UnitId: caballo
+    Side: 0
+    AllowedAsSpawn: 1
+  - UnitId: animal_carga
+    Side: 0
+    AllowedAsSpawn: 1
+  - UnitId: soldado_linea
+    Side: 1
+    AllowedAsSpawn: 1
+  - UnitId: dragon
+    Side: 1
+    AllowedAsSpawn: 1
+  - UnitId: auxiliar_lanza
+    Side: 1
+    AllowedAsSpawn: 1
+  - UnitId: milicia
+    Side: 1
+    AllowedAsSpawn: 1
+  - UnitId: vigia
+    Side: 1
+    AllowedAsSpawn: 1
+  - UnitId: pumacahua
+    Side: 1
+    AllowedAsSpawn: 1
+  - UnitId: aviles
+    Side: 1
+    AllowedAsSpawn: 0
   _probeFrom: tungasuca
   _probeTo: cusco
   _plazaSettlement: cusco
   _probeMovements: 0200000003000000i
+  _probeMinTurns: 0
+  _probeMaxTurns: 0
+  _referenceImage: {fileID: 0}
+  _referenceOpacity: 0.5
+  _referenceWidth: 0
+  _referenceOffset: {x: 0, y: 0}

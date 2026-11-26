@@ -20,7 +20,13 @@ namespace TupacAmaru.Domain.Config
         /// <summary>Costo de entrar con relieve plano; no se usa si el terreno es intransitable.</summary>
         public Fixed4 MoveCost { get; }
 
-        public TerrainRules(string id, bool isImpassable, bool isWater, Fixed4 moveCost)
+        /// <summary>
+        /// No admite la capa de recurso (decisión 26-11: terreno Ciudad/pueblo). Pintar el terreno sobre un recurso sí se puede;
+        /// <c>MapValidator</c> informa el error en esa casilla.
+        /// </summary>
+        public bool RejectsResource { get; }
+
+        public TerrainRules(string id, bool isImpassable, bool isWater, Fixed4 moveCost, bool rejectsResource = false)
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentException("El terreno necesita un id.", nameof(id));
@@ -30,6 +36,7 @@ namespace TupacAmaru.Domain.Config
             IsImpassable = isImpassable;
             IsWater = isWater;
             MoveCost = moveCost;
+            RejectsResource = rejectsResource;
         }
     }
 }

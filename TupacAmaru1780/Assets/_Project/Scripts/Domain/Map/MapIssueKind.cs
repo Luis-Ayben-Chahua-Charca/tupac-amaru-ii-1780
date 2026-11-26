@@ -44,6 +44,8 @@ namespace TupacAmaru.Domain.Map
         /// <summary>Dos o más unidades empiezan en la misma casilla (I23); los marcadores no cuentan.</summary>
         SpawnOverlap,
         /// <summary>Una posición inicial usa un id que su bando no puede tener o que no se coloca al inicio.</summary>
-        SpawnNotAllowed
+        SpawnNotAllowed,
+        /// <summary>Una casilla de un terreno que no admite recurso (Ciudad/pueblo, decisión 26-11) tiene recurso.</summary>
+        ResourceNotAllowedOnTerrain
     }
 }

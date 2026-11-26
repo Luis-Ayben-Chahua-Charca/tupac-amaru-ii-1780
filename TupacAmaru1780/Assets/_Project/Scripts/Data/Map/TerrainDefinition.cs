@@ -41,6 +41,9 @@ namespace TupacAmaru.Data.Map
         [Tooltip("Es agua: no admite ríos en sus aristas (07 §6.1.8). Solo la laguna.")]
         [SerializeField] private bool _isWater;
 
+        [Tooltip("No admite recursos ni edificios que los exploten (decisión 26-11). Solo la ciudad/pueblo.")]
+        [SerializeField] private bool _rejectsResource;
+
         public string Id => _id;
         public Color PaletteColor => _paletteColor;
         public GameObject[] DetailProps => _detailProps;
@@ -49,7 +52,8 @@ namespace TupacAmaru.Data.Map
 
         /// <summary>Reglas inmutables del Dominio; falla si el costo no es múltiplo de 0,25.</summary>
         public TerrainRules ToRules() =>
-            new TerrainRules(_id, _impassable, _isWater, FixedConversion.FromFloat(_moveCost, name + ".moveCost"));
+            new TerrainRules(
+                _id, _impassable, _isWater, FixedConversion.FromFloat(_moveCost, name + ".moveCost"), _rejectsResource);
 
         private void OnValidate()
         {

@@ -166,7 +166,7 @@ Filtro (`Concealment`) que se evalúa **después** de la visión. Una unidad ocu
 | **Madera** | Astas, herramientas, monturas, construcción | Tala en bosque (stock finito) |
 | **Metal** | Puntas, herramientas, mosquetes, monturas, alforjas | **Casa del corregidor** (lotes limitados) + stock inicial |
 | **Pólvora** | Mosquetes | Stock inicial (cajón de Tinta **[B]**) + **encargo** del Tambo. **No se produce** |
-| **Textiles** | Huaracas, lazos, alforjas, monturas | **Obraje** y corrales de la ciudad |
+| **Textiles** | Huaracas, lazos, alforjas, monturas | **Obraje** y el **Corral de Tinta** (decisión 26-11) |
 
 - **Objetos** (armas, herramientas, monturas, alforjas) se guardan en el **Depósito** como inventario, no como recurso numérico.
 - Reserva inicial de Tinta y rendimientos: `03_Balance` §7.4 y §7.5. El metal y la pólvora son escasos a propósito: no alcanzan para armar a todos (el mosquete lo limita la pólvora, cierra DA-02).
@@ -182,7 +182,7 @@ No hay tipos de unidad fijos: **lo que lleva define lo que hace**. No se usa "in
 | Equipamiento | Trabajo / rol | Nivel |
 |---|---|---|
 | **Taclla** (chaquitaclla) | Cosechar chacras | 🟢 |
-| **Lazo** | Corrales y rebaños (textil solo en la ciudad) | 🟢 |
+| **Lazo** | Corrales y rebaños (textil solo en el Corral de Tinta) | 🟢 |
 | **Martillo** | Fabricar en la herrería | 🟢 |
 | **Hacha** | Talar bosque (§11.3) | 🟢 |
 | **Pico** | Desmantelar la casa del corregidor; construir 🟡 | 🟢 / 🟡 |
@@ -223,7 +223,7 @@ El caballo es una **entidad propia** que está **en el Establo**, **montado** o 
 - **Cría** en el Establo (cuesta comida, con tope). Los caballos **no consumen raciones**. Los realistas solo usan caballos y su IA no desmonta.
 
 ### 10.5 Arriero y encargos 🟢 — DA-22, DA-31
-- **Se forma con** comunero + **alforjas** + **animal de carga** (burro o mula del Corral, estético). José Gabriel Condorcanqui era arriero **[A]**; la carga en los Andes iba a lomo de mula y llama **[A: Sica; extrapolación: B]**.
+- **Se forma con** comunero + **alforjas** + **animal de carga** (burro o mula del Corral de Tinta, estético). José Gabriel Condorcanqui era arriero **[A]**; la carga en los Andes iba a lomo de mula y llama **[A: Sica; extrapolación: B]**.
 - Mucho movimiento y carga grande. **Repartir:** llena la carga de las unidades adyacentes, 1 vez por turno, y **reinicia su abandono**.
 - **Encargo de pólvora (Tambo):** el arriero acepta el encargo → sale del mapa → vuelve N turnos después con pólvora. **Un encargo a la vez por tambo.** Si la alerta realista supera un umbral, el encargo se retrasa (tensión sin azar). Los realistas no tienen arrieros.
 
@@ -234,7 +234,7 @@ El caballo es una **entidad propia** que está **en el Establo**, **montado** o 
 | Edificio | Habilidades | Nivel |
 |---|---|---|
 | Chacra | Trabajo en bucle (Comida; taclla) | 🟢 |
-| Corral | Trabajo en bucle (Comida + Textil en ciudad; lazo) · Entregar animal de carga | 🟢 |
+| Corral | Trabajo en bucle (Comida; + Textil solo en el Corral de Tinta; lazo) · Entregar animal de carga | 🟢 |
 | Rebaño / caza (recurso en casilla) | Trabajo en bucle (Comida; vizcachas: cualquier unidad, a su carga) | 🟢 |
 | Frutales (recurso en casilla: capulí y molle) | **Recolectar** (decisión 14-10): trabajo en bucle, cualquier unidad sin herramienta, Comida **a su carga**, stock finito por casilla; **no sube el abandono** (es trabajo, no forrajeo): alternativa al forrajeo para unidades desplegadas | 🟢 |
 | Bosque (cobertura) | Talar (hacha) | 🟢 |
@@ -504,6 +504,6 @@ StarCraft 1 y Age of Empires II son 2D isométricos (sprites); en 3D el mismo as
 | Arte 3D | Greybox con hijo `Visual` reemplazable; skins por prop en mano (`10_Plan`) |
 
 ## 21. Decisiones abiertas de este documento
-`DA-05` rol del jugador · `DA-08` fecha de entrega (P-03 fija el límite en el 30 nov) · `DA-15` guardado · `DA-16` dificultades · `DA-20` cinemáticas · `DA-56` objetivos v2 por fase · `DA-57` pueblos realistas y guarniciones [B] · `DA-58` valores de combate por equipamiento · `DA-59` ocultación (explorador, bosque, vigía; §7.5) · `DA-60` cámara perspectiva vs. ortográfica (§18.6) · `DA-61` panel de órdenes, clic derecho y atajos (§18.7). Cerradas por v2: DA-01, 02, 03, 04, 11, 12 y DA-21 a DA-55. Ver `00_INDICE.md`.
+`DA-05` rol del jugador · `DA-08` fecha de entrega (P-03 fija el límite en el 30 nov) · `DA-15` guardado · `DA-16` dificultades · `DA-20` cinemáticas · `DA-56` objetivos v2 por fase · `DA-57` pueblos realistas y guarniciones [B] · `DA-58` valores de combate por equipamiento · `DA-59` ocultación (explorador, bosque, vigía; §7.5), **parcial**: colocación de bosques cerrada (26-11); valores en playtest · `DA-60` cámara perspectiva vs. ortográfica (§18.6) · `DA-61` panel de órdenes, clic derecho y atajos (§18.7) · `DA-63` balance de comida con el mapa final (`03` §12). Cerradas por v2: DA-01, 02, 03, 04, 11, 12 y DA-21 a DA-55. Ver `00_INDICE.md`.
 
 **Changelog:** v1.1 → **v2.0 (30-09-2026)**: integra P-01 y P-02; reemplaza mapa de 36 hex, "sin límite de turnos", 3 actos/8 objetivos, tipos de unidad fijos, recursos y victoria/derrota antiguos. · **v2.1 (30-09-2026)**: integra P-03 (§7.4–§7.5 ocultación, §10.2 explorador, §13, §18.1–§18.7 cámara, panel de órdenes y pantallas, §19–§20 fechas).

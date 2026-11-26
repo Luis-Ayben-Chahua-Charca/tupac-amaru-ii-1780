@@ -327,6 +327,7 @@ Fuente de autor de los textos que el catálogo `TextCatalog` (ScriptableObject e
 | TT-01 | `tooltip.hide.noRations` | el de §6 |
 | TT-02 | `tooltip.forest` | el de §6 (parámetro `{n}`) |
 | TT-03…TT-08 | `placement.tileOccupied`, `placement.impassableTerrain`, `placement.reliefForbidsBuilding`, `placement.terrainNotAllowed`, `placement.reliefNotAllowed`, `placement.missingResource` | los de §6 |
+| — | `layer.noResource` | *"No se pueden poner recursos en terreno de ciudad o pueblo."* (editor de mapa y `MapValidator`, decisión 26-11, #154) |
 
 ### 12.4 Lugares (`place.*`)
 

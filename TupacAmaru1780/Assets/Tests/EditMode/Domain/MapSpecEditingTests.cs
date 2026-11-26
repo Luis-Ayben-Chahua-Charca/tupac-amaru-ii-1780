@@ -124,6 +124,22 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         [Test]
+        public void Apply_BosqueSobreBosque_SobrescribeElStockSinBorrarAntes()
+        {
+            // Repintar un bosque con otro stock lo cambia directamente; no hace falta borrar la cobertura antes.
+            TileSpec[] tiles = NewTiles();
+            tiles[Index(4, 1)].Cover = CoverType.Forest;
+            tiles[Index(4, 1)].WoodStockQuarters = Fixed4.FromUnits(30).Quarters;
+            int nuevo = Fixed4.FromUnits(18).Quarters;
+
+            BrushResult result = Paint(tiles, new[] { Index(4, 1) }, TileBrush.ForCover(CoverType.Forest, nuevo));
+
+            Assert.AreEqual(1, result.Painted);
+            Assert.AreEqual(CoverType.Forest, tiles[Index(4, 1)].Cover);
+            Assert.AreEqual(nuevo, tiles[Index(4, 1)].WoodStockQuarters);
+        }
+
+        [Test]
         public void Apply_SinCobertura_PonElStockEnCero()
         {
             TileSpec[] tiles = NewTiles();
