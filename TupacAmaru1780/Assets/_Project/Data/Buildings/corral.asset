@@ -17,7 +17,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 668d7e16687abe5498c405dc0396e4a1, type: 2}
   - {fileID: 11400000, guid: 3661adfb9a79a3b4393111e86bdfe99e, type: 2}
   - {fileID: 11400000, guid: bb08185242c811f4bb46c3bf039186cf, type: 2}
-  - {fileID: 11400000, guid: e51837afbf0f7964fa736d9d8d23b3d9, type: 2}
   _allowedReliefs: 0000000001000000i
   _requiresWorkKind: 1
   _requiredWorkKind: 1

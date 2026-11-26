@@ -20,3 +20,4 @@ MonoBehaviour:
   _moveCost: 1
   _impassable: 0
   _isWater: 0
+  _rejectsResource: 1
