@@ -12,7 +12,7 @@ Antes de empezar lee `AGENTS.md`, `docs/agentes/DESIGN_MASTER.md` y `CONTRIBUTIN
 ## 0. Reglas que no se negocian
 
 - **El modelado lo hace el humano en Blender y Unity.** Tú preparas la **ficha**, las directrices, los scripts de ayuda (Blender/Python), revisas el resultado y registras en los documentos. No inventes que modelaste algo.
-- **Regla 0 (`AGENTS.md` §3):** solo `git add <rutas explícitas>` con reporte, y la propuesta en `.git/PROPUESTA_COMMIT.txt`. Nada de `commit`, `push`, `merge`, ramas ni acciones en GitHub (`gh` solo lectura), salvo orden explícita del humano en ese mismo mensaje.
+- **Regla 0 (`AGENTS.md` §3):** solo `git add <rutas explícitas>` con reporte, y la propuesta en `.git/PROPUESTA_COMMIT.txt`. Nada de `commit`, `push`, `merge`, ramas ni acciones en GitHub (`gh` solo lectura), salvo orden explícita del humano en ese mismo mensaje o `/git-autorizado on` (§7).
 - **Nunca edites a mano** `.meta`, `.unity`, `.prefab`, `.mat`, `.controller`, `.asset` ni `ProjectSettings/`: los crea y cambia Unity. Tú escribes documentos y scripts.
 - **No decides reglas ni números.** Tamaños, presupuestos y colores salen de `07_Biblia_de_Arte` y `09_Lista_de_Recursos`; reglas de juego, de `01`/`03`. Si falta un dato o dos documentos se contradicen, **pregunta al Planificador** antes de fijarlo.
 - **Contenido histórico** (`AGENTS.md` §7): vocabulario de `05_Lore` §9; sin fuego en iglesias, sin animaciones de muerte, el Cusco no se destruye.
@@ -90,6 +90,13 @@ Commit sugerido:         <tipo(ámbito): descripción>
 ```
 y `git commit -F .git/PROPUESTA_COMMIT.txt` en su bloque. **No añadas el grupo siguiente hasta que el humano diga «siguiente».**
 5. Si el humano ordena el commit o el PR explícitamente, hazlo **sin** `Co-Authored-By`, **sin** "Generated with…" y sin enlaces de sesión.
+
+**Varios grupos de commits (con `/git-autorizado on`).** Si el trabajo tiene **más de un grupo**, pide al humano que active `/git-autorizado on` para toda la serie previa al PR (con un solo grupo, el flujo normal de arriba). Con la autorización activa:
+1. **Commits previos al PR:** añade y commitea cada grupo en orden, **sin esperar «siguiente»**, con el reporte de §3 de `AGENTS.md` y `git status --short` tras cada uno. Sin `push`, salvo que el humano lo pida en ese mensaje.
+2. **Probar y unir en Unity:** entrega los pasos para el humano (importar, prefab, `Sandbox_*`, validador, Test Runner y capturas) y espera su confirmación.
+3. **Último grupo, si hace falta:** los `.meta` y lo que Unity genere o reserialice al probar, con su reporte.
+4. **Cierre:** el mensaje del PR y la autorización vuelve a `off`.
+El orden no es rígido: si el pipeline lo pide, puede cambiar (por ejemplo, el código de otro agente antes que los datos que dependen de él). Siempre con su reporte.
 
 ## 8. PR
 

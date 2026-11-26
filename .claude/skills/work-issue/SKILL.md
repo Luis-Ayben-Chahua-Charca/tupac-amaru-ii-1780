@@ -12,7 +12,7 @@ Antes de empezar lee `AGENTS.md`, `docs/agentes/CODING_AGENT.md` y `CONTRIBUTING
 
 ## 0. Reglas que no se negocian
 
-- **Regla 0:** solo `git add <rutas explícitas>` con reporte. Nada de `commit`, `push`, `merge`, `rebase`, `reset`, `stash`, ramas ni acciones en GitHub (`gh` solo lectura), **salvo orden explícita del humano en ese mismo mensaje** (entonces: exactamente lo pedido, sin `Co-Authored-By`, sin "Generated with", sin enlaces de sesión).
+- **Regla 0:** solo `git add <rutas explícitas>` con reporte. Nada de `commit`, `push`, `merge`, `rebase`, `reset`, `stash`, ramas ni acciones en GitHub (`gh` solo lectura), **salvo orden explícita del humano en ese mismo mensaje o `/git-autorizado on` (§8)** (entonces: exactamente lo pedido, sin `Co-Authored-By`, sin "Generated with", sin enlaces de sesión).
 - Nunca editar a mano `.meta`, `.unity`, `.prefab`, `.asset`, `.mat`, `.controller`, `ProjectSettings/`: los crea y cambia el humano en Unity. Tú escribes scripts.
 - El Dominio es C# puro (netstandard2.1, C# 9): sin `UnityEngine`. Sin números de balance, datos históricos ni textos de jugador inventados: salen de `03_Balance`, `05_Biblia_de_Lore`, `04_Guion`.
 - No cierres una `DA-xx` ni decidas diseño: pregunta al Planificador.
@@ -101,6 +101,13 @@ Commit sugerido:         <tipo(ámbito): descripción>
 y `git commit -F .git/PROPUESTA_COMMIT.txt` en su bloque. Lista los grupos que quedan.
 4. **No añadas el grupo siguiente hasta que el humano diga "siguiente"** y `git log` muestre su commit. Si añadiste algo por error, quítalo con `git restore --staged` solo de tus rutas y díselo.
 5. Reporta decisiones internas, tamaño real (líneas de código) y lo no verificado.
+
+**Varios grupos de commits (con `/git-autorizado on`).** Si el trabajo tiene **más de un grupo**, pide al humano que active `/git-autorizado on` para toda la serie previa al PR (con un solo grupo, el flujo normal de arriba). Con la autorización activa:
+1. **Commits previos al PR:** añade y commitea cada grupo en orden, **sin esperar «siguiente»**, con el reporte de §3 de `AGENTS.md` y `git status --short` tras cada uno. Sin `push`, salvo que el humano lo pida en ese mensaje.
+2. **Probar y unir en Unity:** entrega los pasos para el humano (§9: `.meta`, `.asset`, escena, Test Runner, consola y pruebas `TC-*`) y espera su confirmación.
+3. **Último grupo, si hace falta:** los `.meta` y lo que Unity genere o reserialice al probar, con su reporte.
+4. **Cierre:** el mensaje del PR y la autorización vuelve a `off`.
+El orden no es rígido: si el pipeline lo pide, puede cambiar (por ejemplo, el código de otro agente antes que los datos que dependen de él). Siempre con su reporte.
 
 ## 9. Pasos para el humano en Unity
 
