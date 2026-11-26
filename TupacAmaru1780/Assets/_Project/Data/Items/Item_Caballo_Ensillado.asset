@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Item_Caballo_Ensillado
   m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Items.EquipmentDefinition
   _id: caballo_ensillado
+  _producedAt: {fileID: 0}
+  _cost: []
+  _baseTurns: 0
   _slot: 1
   _attackBonus: 0
   _defenseBonus: 0

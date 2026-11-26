@@ -135,6 +135,10 @@ namespace TupacAmaru.Presentation.Controllers
                 : $"{Resolve("ui.stat.movement")} {unit.Movement}");
             s.UnitLines.Add($"{Resolve("ui.stat.range")} {unit.Range}");
             if (unit.Vision.HasValue) s.UnitLines.Add($"{Resolve("ui.stat.vision")} {unit.Vision.Value}");
+            // Equipo de la unidad propia (#32, decisión 26-11 P6; 04 §12.16 y §12.17). Sin retrato: aún no hay icono de tipo de unidad.
+            if (unit.EquipmentId != null) s.UnitLines.Add(Resolve("item." + unit.EquipmentId));
+            if (unit.MountId != null) s.UnitLines.Add(Resolve("item." + unit.MountId));
+            if (unit.ProfessionId != null) s.UnitLines.Add(Resolve("profession." + unit.ProfessionId));
         }
 
         private void RebuildMessages()

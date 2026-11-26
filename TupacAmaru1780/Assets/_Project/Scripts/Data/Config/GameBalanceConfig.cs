@@ -124,13 +124,26 @@ namespace TupacAmaru.Data.Config
         [Tooltip("Abastecerse en el Depósito o a esta distancia en casillas: 1 (03 §7.1, resupplyRange).")]
         [SerializeField] private int _resupplyRange;
 
+        [Tooltip("Cambios de equipo por unidad y por turno: 1 (03 §4, equipChangesPerTurn; cambiar un objeto por otro cuenta como 1).")]
+        [SerializeField] private int _equipChangesPerTurn;
+
+        [Header("Fabricación (03_Balance §5 y §7.7)")]
+        [Tooltip("Turnos que resta el aura logística de Micaela al fabricar: 1 (03 §5, logisticsCraftTurnReduction; en S3 el aura se simula).")]
+        [SerializeField] private int _logisticsCraftTurnReduction;
+
         /// <summary>Distancia máxima a un Depósito propio para equipar (03_Balance §4); falla si no se escribió en el .asset.</summary>
         public int EquipRange => RequireRange(_equipRange, "equipRange");
 
         /// <summary>Distancia máxima a un Depósito propio para abastecerse (03_Balance §7.1); falla si no se escribió en el .asset.</summary>
         public int ResupplyRange => RequireRange(_resupplyRange, "resupplyRange");
 
-        // Sin valores por defecto en código: un 0 es un campo sin escribir (03 da 1 a los dos).
+        /// <summary>Cambios de equipo por unidad y por turno (03_Balance §4, decisión 26-11); falla si no se escribió en el .asset.</summary>
+        public int EquipChangesPerTurn => RequireRange(_equipChangesPerTurn, "equipChangesPerTurn");
+
+        /// <summary>Turnos que resta el aura logística al fabricar (03_Balance §5, decisión 26-11); falla si no se escribió en el .asset.</summary>
+        public int LogisticsCraftTurnReduction => RequireRange(_logisticsCraftTurnReduction, "logisticsCraftTurnReduction");
+
+        // Sin valores por defecto en código: un 0 es un campo sin escribir (03 da 1 a los cuatro).
         private int RequireRange(int value, string field)
         {
             if (value < 1)

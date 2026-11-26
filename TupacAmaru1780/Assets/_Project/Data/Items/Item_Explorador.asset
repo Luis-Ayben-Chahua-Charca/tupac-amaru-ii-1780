@@ -13,6 +13,11 @@ MonoBehaviour:
   m_Name: Item_Explorador
   m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Items.EquipmentDefinition
   _id: explorador
+  _producedAt: {fileID: 11400000, guid: cd75bc37ed0ddad499295d7cb70d3a15, type: 2}
+  _cost:
+  - Type: 4
+    Amount: 1
+  _baseTurns: 1
   _slot: 0
   _attackBonus: -1
   _defenseBonus: 0

@@ -46,6 +46,7 @@ namespace TupacAmaru.Core.Hud
             {
                 bus.Subscribe<TurnStarted>(OnTurnStarted),
                 bus.Subscribe<UnitMoved>(OnUnitMoved),
+                bus.Subscribe<UnitLoadoutChanged>(OnUnitLoadoutChanged),
                 bus.Subscribe<VisibilityChanged>(OnVisibilityChanged),
                 bus.Subscribe<ResourcesChanged>(OnResourcesChanged)
             };
@@ -105,6 +106,11 @@ namespace TupacAmaru.Core.Hud
             if (_selection.Selected == moved.Unit) Refresh();
         }
 
+        private void OnUnitLoadoutChanged(UnitLoadoutChanged changed)
+        {
+            if (_selection.Selected == changed.Unit) Refresh();
+        }
+
         private void OnVisibilityChanged(VisibilityChanged changed) => Refresh();
 
         // Solo importa la reserva del bando del jugador; la del otro bando no cambia nada en Z1.
@@ -137,7 +143,8 @@ namespace TupacAmaru.Core.Hud
             UnitStats stats = unit.Stats;
             return new SelectedUnitInfo(
                 unit.Id, unit.DefinitionId, unit.Side, isOwn, unit.Hp, stats.Hp, stats.Attack, stats.Defense, stats.Movement, stats.Range,
-                isOwn ? unit.MovementLeft : (Fixed4?)null, isOwn ? stats.Vision : (int?)null);
+                isOwn ? unit.MovementLeft : (Fixed4?)null, isOwn ? stats.Vision : (int?)null,
+                isOwn ? unit.Loadout.EquipmentId : null, isOwn ? unit.Loadout.MountId : null, isOwn ? unit.Loadout.ProfessionId : null);
         }
     }
 }

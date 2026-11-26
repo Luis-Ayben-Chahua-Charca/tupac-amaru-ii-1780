@@ -20,7 +20,15 @@ namespace TupacAmaru.Domain.Config
         /// <summary>La unidad no se queda recargando el mosquete (Formación militar).</summary>
         public bool IgnoresReload { get; }
 
-        public ProfessionRules(string id, int attackBonus, int defenseBonus, Fixed4 moveBonus, Faction? factionOnly, bool ignoresReload)
+        /// <summary>Herramienta con la que la profesión aplica sus bonos de trabajo (<c>associatedTool</c>, 03_Balance §4.4 y 11 §4: Artesano → martillo); <c>null</c> si no tiene.</summary>
+        public string AssociatedTool { get; }
+
+        /// <summary>Turnos que resta al fabricar si lleva su herramienta puesta (Artesano: <c>craftTurnReduction = 1</c>, 03_Balance §4.4).</summary>
+        public int CraftTurnReduction { get; }
+
+        public ProfessionRules(
+            string id, int attackBonus, int defenseBonus, Fixed4 moveBonus, Faction? factionOnly, bool ignoresReload,
+            string associatedTool = null, int craftTurnReduction = 0)
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentException("La profesión necesita un id.", nameof(id));
@@ -31,6 +39,14 @@ namespace TupacAmaru.Domain.Config
             MoveBonus = moveBonus;
             FactionOnly = factionOnly;
             IgnoresReload = ignoresReload;
+            if (craftTurnReduction < 0)
+                throw new ArgumentOutOfRangeException(nameof(craftTurnReduction), $"La profesión '{id}' no puede sumar turnos al fabricar.");
+            AssociatedTool = string.IsNullOrEmpty(associatedTool) ? null : associatedTool;
+            CraftTurnReduction = craftTurnReduction;
         }
+
+        /// <summary>Turnos que resta esta profesión al fabricar con ese equipo: solo si lleva su herramienta (decisión 26-11).</summary>
+        public int CraftReductionWith(string equipmentId) =>
+            CraftTurnReduction > 0 && AssociatedTool != null && equipmentId == AssociatedTool ? CraftTurnReduction : 0;
     }
 }

@@ -1,7 +1,9 @@
 using TupacAmaru.Data.Common;
+using TupacAmaru.Data.Items;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace TupacAmaru.Data.Units
 {
@@ -34,6 +36,14 @@ namespace TupacAmaru.Data.Units
         [Tooltip("La unidad no se queda recargando el mosquete (Formación militar).")]
         [SerializeField] private bool _ignoresReload;
 
+        [Header("Trabajo (03_Balance §4.4)")]
+        [Tooltip("Herramienta con la que aplica sus bonos de trabajo: Agricultor → taclla, Pastor → lazo, Artesano → martillo, Constructor → pico.")]
+        [FormerlySerializedAs("_tool")]
+        [SerializeField] private EquipmentDefinition _associatedTool;
+
+        [Tooltip("Turnos que resta al fabricar con la herramienta puesta (Artesano 1; el resto 0). craftTurnReduction.")]
+        [SerializeField] private int _craftTurnReduction;
+
         public string Id => _id;
 
         /// <summary>Reglas inmutables del Dominio; falla si el bono de movimiento no es múltiplo de 0,25.</summary>
@@ -43,6 +53,8 @@ namespace TupacAmaru.Data.Units
             _defenseBonus,
             FixedConversion.FromFloat(_moveBonus, name + ".moveBonus"),
             _restrictedToFaction ? _factionOnly : (Faction?)null,
-            _ignoresReload);
+            _ignoresReload,
+            _associatedTool != null ? _associatedTool.Id : null,
+            _craftTurnReduction);
     }
 }

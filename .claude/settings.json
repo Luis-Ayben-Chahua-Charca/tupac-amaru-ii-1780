@@ -40,13 +40,30 @@
       "Bash(git add .:*)",
       "Bash(git add -A:*)",
       "Bash(git add --all:*)",
-      "Bash(git add -u:*)"
+      "Bash(git add -u:*)",
+      "Edit(**/*.mat)",
+      "Edit(**/*.controller)"
     ],
     "allow": [
       "Bash(git add:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
-      "Bash(git log:*)"
+      "Bash(git log:*)",
+      "Bash(dotnet test:*)",
+      "Bash(dotnet build:*)",
+      "Bash(git fetch:*)",
+      "Bash(git show:*)",
+      "Bash(git branch --show-current)",
+      "Bash(git branch --list:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(gh issue view:*)",
+      "Bash(gh issue list:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr diff:*)",
+      "Edit(.git/PROPUESTA_COMMIT.txt)",
+      "Edit(**/*.asset)",
+      "Write(.git/PROPUESTA_COMMIT.txt)"
     ]
   }
 }

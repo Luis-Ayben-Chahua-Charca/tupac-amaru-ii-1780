@@ -13,6 +13,13 @@ MonoBehaviour:
   m_Name: Item_Alforjas
   m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Items.EquipmentDefinition
   _id: alforjas
+  _producedAt: {fileID: 11400000, guid: 339a047f5ebe0d24c94726ac09e676e3, type: 2}
+  _cost:
+  - Type: 4
+    Amount: 2
+  - Type: 2
+    Amount: 1
+  _baseTurns: 1
   _slot: 0
   _attackBonus: -2
   _defenseBonus: 0

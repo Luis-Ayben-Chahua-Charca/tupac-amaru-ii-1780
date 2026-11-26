@@ -512,3 +512,62 @@ Razones con las que el editor de mapa rechaza el renombrado de un pueblo (#146).
 | `leader.retreat` | *"{lider} se retira a {pueblo} para reponerse. Volverá en 3 turnos."* | `lider`, `pueblo` |
 
 Fuente: `14_Diseno_de_IA` §12. Los mensajes de la IA solo llegan a Z5a cuando el jugador puede saberlo: `ai.townAligned` al ver el pueblo; `ai.rumor.column` siempre (es un rumor); `ai.lastStand.realist` cuando el jugador tiene una unidad en la zona de ciudad (ahí lo ve).
+
+### 12.16 Objetos (`item.*`)
+
+| Clave | Texto |
+|---|---|
+| `item.taclla` | *"Taclla"* |
+| `item.lazo` | *"Lazo"* |
+| `item.martillo` | *"Martillo"* |
+| `item.pico` | *"Pico"* |
+| `item.hacha` | *"Hacha"* |
+| `item.lanza` | *"Lanza"* |
+| `item.huaraca` | *"Huaraca"* |
+| `item.mosquete` | *"Mosquete"* |
+| `item.alforjas` | *"Alforjas"* |
+| `item.montura` | *"Montura"* |
+| `item.explorador` | *"Equipo de explorador"* |
+| `item.caballo_ensillado` | *"Caballo ensillado"* |
+| `item.animal_carga` | *"Animal de carga"* |
+
+`item.<id>` se forma con el `_id` del `ItemDefinition` (`Data/Items`); `montura` es la silla del inventario (decisión 26-11, #32). Se muestran en Z4 (equipamiento y montura o animal de la unidad).
+
+### 12.17 Profesiones (`profession.*`)
+
+| Clave | Texto |
+|---|---|
+| `profession.agricultor` | *"Agricultor"* |
+| `profession.pastor` | *"Pastor"* |
+| `profession.artesano` | *"Artesano"* |
+| `profession.constructor` | *"Constructor"* |
+| `profession.formacion_militar` | *"Formación militar"* |
+
+`profession.<id>` se forma con el `_id` del `ProfessionDefinition` (`Data/Professions`). Se muestran en Z4 (decisión 26-11, #32).
+
+### 12.18 Equipar y fabricar (`action.*`, `equip.*`, `building.*`, `craft.*`, `unit.busy`)
+
+| Clave | Texto | Parámetros |
+|---|---|---|
+| `craft.noWorker` | *"Hace falta un comunero en la casilla del taller"* | — |
+| `craft.tileOccupied` | *"Esa casilla ya tiene a alguien trabajando"* | — |
+| `action.equip` | *"Equipar"* | — |
+| `action.unequip` | *"Desequipar"* | — |
+| `action.craft` | *"Fabricar"* | — |
+| `equip.busy` | *"Está trabajando: primero deja el trabajo"* | — |
+| `equip.changeLimitReached` | *"Ya cambió de equipo este turno"* | — |
+| `equip.notInDepot` | *"No queda ese objeto en el Depósito"* | — |
+| `equip.alreadyEquipped` | *"Ya lleva ese objeto"* | — |
+| `equip.slotEmpty` | *"No lleva nada que desequipar"* | — |
+| `building.outOfRange` | *"Debe estar a 1 casilla del edificio"* | — |
+| `building.notOwned` | *"Este edificio no es del ejército rebelde"* | — |
+| `craft.notHere` | *"Este edificio no fabrica ese objeto"* | — |
+| `craft.unknownItem` | *"Ese objeto no se fabrica"* | — |
+| `craft.noResources` | *"Faltan recursos: {recursos}"* | `recursos` |
+| `craft.slotBusy` | *"El taller ya tiene una orden en curso"* | — |
+| `craft.readyIn` | *"Listo en {n} turnos"* | `n` |
+| `craft.cancel` | *"Cancelar orden"* | — |
+| `craft.cancelNoRefund` | *"Cancelar no devuelve los recursos"* | — |
+| `unit.busy` | *"Está ocupada: primero termina o cancela su trabajo"* | — |
+
+Razones y rótulos de equipar y fabricar (#32, decisiones del humano, 26-11). `unit.busy`: cualquier orden de una unidad Ocupada (parte «Ocupada» de TC-CMD-02). El parámetro `{recursos}` de `craft.noResources` lo rellena la interfaz (#33): el Dominio solo devuelve la clave.

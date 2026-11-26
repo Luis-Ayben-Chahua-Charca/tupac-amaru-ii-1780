@@ -1,0 +1,86 @@
+# PLANIFICADOR_ESTADO.md — Estado vivo del Planificador
+
+> Lo mantiene el Planificador (`PLANIFICADOR.md`). Se actualiza **al final de cada sesión**: decisiones del día y pendientes. Es memoria de trabajo, no fuente de verdad: si algo de aquí contradice a `docs/diseno/`, gana la documentación y se corrige este archivo.
+> Backlog post-curso: `docs/sprints/backlog-post-curso.md` (no `10` §11). Orden de trabajo: `docs/sprints/sprint-03.md`.
+
+**Última actualización:** 26-11-2026 (traspaso del rol desde Cowork al repositorio).
+
+---
+
+## 1. Calendario
+
+- **Entrega: lunes 30-11.** El docente acepta el avance hasta donde se llegue y valora sobre todo el proceso.
+- **Arte congelado desde el 22-11.**
+- Sprint 3 en curso desde el 5-11 (arrastre), en el orden de la tabla «Orden de trabajo» de `sprint-03.md`.
+
+## 2. Issues en curso
+
+### #154 — Capa de recursos (Design Master)
+- Registrado: Corral de Tinta como **variante de datos**; Ciudad/pueblo **sin recursos**; **40 cultivos** con solo **9 chacras construidas** (los 31 restantes, decorativos hasta E2).
+- **85 bosques, todos «Bosque»** (ocultan, +1 de movimiento, stock 30), por decisión del humano (26-11, `02` §4). Es el **primer punto del playtest**. La propuesta de Bosque/Arboleda del Planificador no se adoptó.
+- **Regla (humano, 26-11): lo pintado en `Mapa_Cerco_Cusco.asset` manda.** Si un documento no coincide con el mapa, se corrige el documento.
+- TC-MAP-14 (a): **8 turnos** ✅.
+- **Falta TC-3D-05 antes del PR.**
+
+### «Ciudad sin recursos» en código (decisión 26-11, la registra el agente de código)
+- `TerrainDefinition.rejectsResource`.
+- Clave `layer.noResource`.
+- Pintar Ciudad sobre un recurso → error del validador.
+- TC-MAP-24 nuevo y TC-MAP-08 actualizado.
+- El rendimiento del corral va en **#9**.
+
+### #31 — Edificios con lista de habilidades (agente de código; decisiones del humano, 26-11)
+- **P1:** solo los parámetros de 11 §6.8. Herrería `Fabrication(slots 1, turnPenalty 0)`; Obraje `Fabrication(slots 1)`; Casa del corregidor `Extraction(maxLots 6)`. El rendimiento y el ciclo de Production van en #9; la cría y el encargo, en #34 y #35.
+- **P2:** «propio» = el bando que controla el pueblo de la casilla (`Settlement.Control`). Fuera de una zona, el edificio no tiene dueño.
+- **P3:** ids `deposito`, `herreria`, `establo`, `obraje`, `casa_corregidor`, `iglesia`, `base_mando` (lista vacía), junto a `chacra`, `corral`, `corral_tinta` y `tambo`. El Pueblo es un `Settlement`, no un edificio.
+- **P4:** `equipRange = 1` (03 §4) y `resupplyRange = 1` (03 §7.1) en `GameBalanceConfig`. TC-BLD-01 nuevo para #31; TC-UNIT-03 pasa a #32.
+- **P5:** habilidad `PackAnimals` solo en `corral_tinta`, sin lógica en #31. El stock inicial de 2 animales va en los datos de partida y #35 implementa tomarlos.
+- Lo registra el agente de código en `feat/31-edificios`: 12 (TC-BLD-01), sprint-03 (filas US-14 y US-15), 11 §6.8 y 03 §7.6/§7.7.
+
+### #32 — Equipar y fabricar objetos (agente de código; decisiones del humano, 26-11)
+- **P1:** `ProductionOrder` y TC-PROD-01…05, 07, 08 pasan de #9 a #32 (#32 sube a L); #9 se queda con `TileWork`.
+- **P2:** se crea la base `ItemDefinition`; `montura` es `ItemDefinition` sin ranura (cumple F2 del backlog).
+- **P3:** `producedAt` apunta a un `BuildingDefinition` con la habilidad `Fabrication`.
+- **P4:** #32 hace el Dominio y la casilla 7 con su razón; la lista de objetos va en #33.
+- **P5 (regla nueva):** equipar no gasta movimiento ni termina el turno; **1 cambio por unidad y por turno** (`equipChangesPerTurn = 1`); una unidad *Ocupada* no equipa. TC-UNIT-05 nuevo.
+- **P6:** claves `item.<id>` y `profession.<id>` nuevas en 04 §12 y `TextCatalog`; retrato = icono del tipo de unidad o vacío.
+- **P7:** `grantsWork` y «desmantelar» van en #9.
+- Lo registra el agente de código en `feat/32-equipar-fabricar`: sprint-03, 03 §4, 11 §4, 12 y 04 §12.
+- **ProductionOrder (26-11):** Q2 `logisticsCraftTurnReduction = 1` (sin id de líder en el código), aura simulada por booleano. Q3 se fabrica solo en un edificio propio (rebelde); otros obrajes → backlog E8. Q4 textos de `equip.*`, `craft.*`, `building.*` aprobados. **Q1 (B):** toda orden necesita un trabajador **en la casilla** del edificio: cualquier comunero rebelde (no líderes); Artesano con martillo −1 turno; queda *Ocupado* hasta la entrega y solo se libera cancelando (sin reembolso); en el Obraje, un trabajador por casilla: trabajo en bucle **o** fabricar. TC-PROD-09 nuevo.
+- **Notas del agente (26-11):** hasta S4 vale cualquier unidad rebelde como trabajador (la exclusión de líderes entra con #62); el bloqueo de órdenes de una unidad *Ocupada* (parte «Ocupada» de TC-CMD-02, razón `unit.busy`) pasa de #9 a #32; `ProfessionDefinition` gana `associatedTool` y `craftTurnReduction`.
+
+### IA
+- Diseño en `docs/diseno/14_Diseno_de_IA.md` (D-05, #36).
+- **#59 (US-20)** es el núcleo, con **TC-AI-12** (mínimo de 4 en el Cusco).
+- **#157** trae la alineación de pueblos, las columnas y las habilidades de Pumacahua y Micaela.
+
+### Mapa
+- Se congela al cerrar **#148** (prueba de recorrido ampliada: casos b, c y d).
+
+## 3. Decisiones abiertas que vigilar
+
+| DA | Qué | Cuándo |
+|---|---|---|
+| DA-63 | Balance de comida con el mapa final | Playtest |
+| DA-59 | Colocación cerrada (85 bosques); quedan los valores de ocultación (explorador, vigía) | Playtest |
+| DA-56 | Objetivos v2 por fase | Alta |
+| DA-57 | Guarniciones **[B]** | Alta |
+
+## 4. Arte (vigente)
+
+- `buildingVisualScale` = **0,24**.
+- Edificios: ranura 1 de alineación sobre tela, cerámica o piezas pintadas; **nunca metal ni techo**. La iglesia **no lleva ranura 1**.
+- Celdas nuevas de paleta: **Naranja fuego** (solo superficies pequeñas) y **Marrón madera**.
+- Hijo opcional `Activo` en los edificios que producen.
+- Texturas pintadas a mano en la herrería: rama aparte, **sin fusionar antes del 30-11** (backlog G8).
+
+## 5. Pendientes del Planificador
+
+- [ ] Playtest: ocultación con 85 bosques (DA-59, valores) y balance de comida (DA-63).
+- [x] Cifras de #154 (26-11): el `.asset` tiene 40 cultivos (20 maíz, 10 papa, 6 quinua, 4 trigo), 9 chacras, 2 corrales y 85 bosques. `02`, `03`, `00_INDICE` y `sprint-03` ya coincidían; se corrigieron el backlog (E2, G7) y este archivo.
+
+## 6. Registro de sesiones
+
+| Fecha | Decisiones | Pendientes que deja |
+|---|---|---|
+| 26-11 | Traspaso del rol de Planificador al repositorio (rama `docs/planificador-traspaso`): este archivo, el backlog post-curso registrado y `PLANIFICADOR.md` actualizado. Lo pintado en el mapa manda sobre los documentos; las cifras de #154 se alinearon con el `.asset`. #31: P1–P5 decididas (§2), con Obraje a 1 ranura. #32: P1–P7 decididas (§2), con 1 cambio de equipo por turno. El revert de #164 fue un error: los tres archivos se restauran en `feat/32-equipar-fabricar` | §5 · registro de #31 y #32 por el agente de código |

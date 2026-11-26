@@ -1,5 +1,6 @@
 using System;
 using TupacAmaru.Domain.Grid;
+using TupacAmaru.Domain.Map;
 using TupacAmaru.Domain.Pathfinding;
 using TupacAmaru.Domain.Units;
 using TupacAmaru.Domain.Vision;
@@ -13,12 +14,14 @@ namespace TupacAmaru.Domain.Actions
     /// </summary>
     public sealed class ActionContext
     {
-        public ActionContext(UnitRoster roster, MapGrid grid, MovePlanner planner, IVisibilityQuery visibility = null)
+        public ActionContext(
+            UnitRoster roster, MapGrid grid, MovePlanner planner, IVisibilityQuery visibility = null, MapData map = null)
         {
             Roster = roster ?? throw new ArgumentNullException(nameof(roster));
             Grid = grid ?? throw new ArgumentNullException(nameof(grid));
             Planner = planner ?? throw new ArgumentNullException(nameof(planner));
             Visibility = visibility ?? VisibilityQueries.AllVisible;
+            Map = map;
         }
 
         public UnitRoster Roster { get; }
@@ -29,5 +32,8 @@ namespace TupacAmaru.Domain.Actions
 
         /// <summary>Qué casillas ve cada bando: el clic derecho solo decide con lo que el bando ve.</summary>
         public IVisibilityQuery Visibility { get; }
+
+        /// <summary>Mapa con sus pueblos: decide qué edificios son propios (Equipar, #32). <c>null</c> si la partida aún no lo pasa.</summary>
+        public MapData Map { get; }
     }
 }

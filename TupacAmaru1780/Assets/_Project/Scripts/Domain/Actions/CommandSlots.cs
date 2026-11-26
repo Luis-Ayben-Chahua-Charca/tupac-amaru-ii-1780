@@ -31,7 +31,7 @@ namespace TupacAmaru.Domain.Actions
             // Fila 2 · acciones de toda unidad
             new CommandSlot(5, "5", "5", CommandSlotKind.Action),
             new CommandSlot(6, "6", "6", CommandSlotKind.Action),
-            new CommandSlot(7, "7", "7", CommandSlotKind.Action),
+            new CommandSlot(7, "7", "7", CommandSlotKind.Action, UnitActionId.Equip),
             new CommandSlot(8, "8", "8", CommandSlotKind.Free),
 
             // Fila 3 · acciones condicionadas

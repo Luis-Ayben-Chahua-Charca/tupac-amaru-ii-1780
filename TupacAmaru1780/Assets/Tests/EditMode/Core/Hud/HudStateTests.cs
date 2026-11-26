@@ -250,6 +250,64 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         [Test]
+        public void UnidadPropia_MuestraSuEquipoYProfesion() // Z4 (#32, decisión 26-11 P6)
+        {
+            var f = new Fixture();
+            Unit unit = f.Add(UnitIds.Comunero, Origin);
+            Assert.IsTrue(unit.TryEquip(UnitTestCatalog.Spear).IsValid);
+            Assert.IsTrue(unit.TryEquip(UnitTestCatalog.PackAnimal).IsValid);
+            Assert.IsTrue(unit.TryAssignProfession(UnitTestCatalog.Craftsman).IsValid);
+
+            f.Select(unit);
+
+            SelectedUnitInfo info = f.Hud.Selected;
+            Assert.AreEqual(UnitTestCatalog.Spear, info.EquipmentId);
+            Assert.AreEqual(UnitTestCatalog.PackAnimal, info.MountId);
+            Assert.AreEqual(UnitTestCatalog.Craftsman, info.ProfessionId);
+        }
+
+        [Test]
+        public void ConElEventoDeEquipo_Z4SeActualiza() // #32: UnitLoadoutChanged
+        {
+            var f = new Fixture();
+            Unit unit = f.Add(UnitIds.Comunero, Origin);
+            f.Select(unit);
+            unit.TryEquip(UnitTestCatalog.Spear);
+            Assert.IsNull(f.Hud.Selected.EquipmentId, "sin evento, el HUD no cambia");
+            int before = f.Changes;
+
+            f.Bus.Publish(new UnitLoadoutChanged(1, "Equipar", unit.Id));
+
+            Assert.AreEqual(UnitTestCatalog.Spear, f.Hud.Selected.EquipmentId);
+            Assert.Greater(f.Changes, before);
+        }
+
+        [Test]
+        public void UnidadPropiaSinEquipo_NoMuestraNada()
+        {
+            var f = new Fixture();
+            Unit unit = f.Add(UnitIds.Comunero, Origin);
+
+            f.Select(unit);
+
+            Assert.IsNull(f.Hud.Selected.EquipmentId);
+            Assert.IsNull(f.Hud.Selected.MountId);
+            Assert.IsNull(f.Hud.Selected.ProfessionId);
+        }
+
+        [Test]
+        public void EnemigoVisible_NoExponeSuEquipo() // 13 §4: solo estadísticas
+        {
+            var f = new Fixture();
+            Unit enemy = f.Add(UnitIds.LineSoldier, Neighbor); // nace con mosquete y Formación militar
+
+            f.Select(enemy);
+
+            Assert.IsNull(f.Hud.Selected.EquipmentId);
+            Assert.IsNull(f.Hud.Selected.ProfessionId);
+        }
+
+        [Test]
         public void EnemigoOculto_NoSeExpone() // TC-HUD-05
         {
             var f = new Fixture();

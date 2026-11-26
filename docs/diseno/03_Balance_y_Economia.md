@@ -87,6 +87,7 @@ El ataque base 3 representa piedras, garrotes y armas improvisadas **[A: armamen
 Campos: `EquipmentDefinition.attackBonus`, `.defenseBonus`, `.range`, `.workType`, `.cost`, `.craftTurns`, `.craftBuilding`.
 
 **Ataque a distancia:** quien ataca a rango 2 **no recibe contraataque** salvo que el defensor también tenga rango ≥ 2. Equipar/desequipar: en el Depósito o a 1 casilla (`GameBalanceConfig.equipRange = 1`).
+Equipar o desequipar no gasta movimiento ni termina el turno de la unidad; 1 cambio por unidad y por turno (`GameBalanceConfig.equipChangesPerTurn = 1`; cambiar un objeto por otro cuenta como 1). Una unidad Ocupada no puede equipar: primero deja el trabajo (decisión del humano, 26-11).
 
 ### 4.3 Monturas y animales (`EquipmentDefinition`, `slot = Mount`)
 | Montura | Movimiento | Visión | Combate | Notas |
@@ -135,7 +136,7 @@ Reglas comunes: unidades únicas, no cuentan en el tope; las auras se evalúan *
 | Líder | PV | Atq | Def | Mov | Vis | Habilidades [D] |
 |---|---:|---:|---:|---:|---:|---|
 | **Túpac Amaru II** | 12 | 4 | 2 | 3 | 3 | **A pie — Defensor acérrimo:** +1 ataque y +1 defensa a unidades a ≤ 1 (`footAuraAttack = 1`, `footAuraDefense = 1`, `footAuraRange = 1`). **A caballo — Líder carismático:** +1 movimiento a unidades a ≤ 2 (`mountedAuraMove = 1`, `mountedAuraRange = 2`). **Tomar la plaza** (vía A, DA-38): en la Plaza de Armas con < 2 realistas en la zona de ciudad (`plazaMaxRealists = 1`) |
-| **Micaela Bastidas** | 10 | 2 | 1 | 3 | 3 | Un modo a la vez, alcance **2** (`modeRange = 2`); cambiar de modo consume su acción. **Maestra logística:** −1 turno en herrería, obraje y casa del corregidor (mín. 1). **Maestra de la recolección:** +1 del recurso por ciclo en chacras y corrales. **Maestra de suministros:** unidades militares consumen **0,5** (como en la ciudad) y su abandono **no sube** |
+| **Micaela Bastidas** | 10 | 2 | 1 | 3 | 3 | Un modo a la vez, alcance **2** (`modeRange = 2`); cambiar de modo consume su acción. **Maestra logística:** −1 turno en herrería, obraje y casa del corregidor (mín. 1); `logisticsCraftTurnReduction = 1`; en S3 el aura se simula. **Maestra de la recolección:** +1 del recurso por ciclo en chacras y corrales. **Maestra de suministros:** unidades militares consumen **0,5** (como en la ciudad) y su abandono **no sube** |
 | **Tomasa Tito Condemayta** 🟢 | 10 | 3 | 1 | **5** | **4** | **Convocar** en un pueblo neutral: recluta **2** comuneros de su cupo y lo vuelve **aliado**; recarga **3** turnos (`convokeCount = 2`, `convokeCooldown = 3`). Posición inicial: Acos (`02_LDD`) |
 | **Mateo Pumacahua** (IA) | 12 | 5 | 2 | 3 | 3 | **Movilización:** si hay **≤ 2** realistas en la zona de ciudad del Cusco, aparecen **2** auxiliares de Chinchero; recarga **8**; **máx. 3 usos** (`mobilizeCount = 2`, `mobilizeTrigger = 2`, `mobilizeCooldown = 8`, `mobilizeMaxUses = 3`). **Lealtad a la corona:** +1 defensa a realistas en la zona de ciudad (`cityDefenseAura = 1`) |
 | **Gabriel de Avilés** (IA) | 12 | 6 | 3 | 3 | 3 | **Comandante del ejército realista:** +3 ataque a realistas en la zona de ciudad (`cityAttackAura = 3`; probar +5). Llega en 2,5·L |
@@ -247,7 +248,7 @@ Forrajear **siempre** suma +1 al abandono. `armedForageFactor = 0.5`.
 |---:|---:|---:|---:|---:|
 | 40 | 10 | 6 | 12 | 6 |
 Campo: `GameBalanceConfig.initialReserve`. Base: en Tinta se obtuvieron fusiles, un cajón de pólvora y mulas **[B]**.
-**Objetos iniciales (stock total):** 3 mosquetes, 4 lanzas, 4 huaracas, 2 tacllas, 1 lazo, 1 martillo, 2 monturas, 2 alforjas, 1 equipo de explorador. De ese stock salen el equipo de los profesionales y la montura del caballo ensillado (abajo); **quedan en el Depósito** (`GameBalanceConfig.initialDepotItems`): **3 mosquetes, 4 lanzas, 4 huaracas, 1 montura (id `montura`; la silla del inventario, distinta de `caballo_ensillado`), 2 alforjas, 1 equipo de explorador** [D].
+**Objetos iniciales (stock total):** 3 mosquetes, 4 lanzas, 4 huaracas, 2 tacllas, 1 lazo, 1 martillo, 2 monturas, 2 alforjas, 1 equipo de explorador. De ese stock salen el equipo de los profesionales y la montura del caballo ensillado (abajo); **quedan en el Depósito** (`GameBalanceConfig.initialDepotItems`): **3 mosquetes, 4 lanzas, 4 huaracas, 1 montura (id `montura`; la silla del inventario, distinta de `caballo_ensillado`; ItemDefinition sin ranura: se gasta al ensillar en el Establo (#34)), 2 alforjas, 1 equipo de explorador** [D].
 **Unidades iniciales** (`MapDefinition.initialUnits`; posiciones en `02_LDD` §5.1) [D]:
 - **7 comuneros en Tinta:** 2 Agricultores **con taclla**, 1 Pastor **con lazo**, 1 Artesano **con martillo** (pueden trabajar desde T1) y **3 sin profesión ni equipamiento** (enseñan a equipar en el Depósito: objetivo 1.1).
 - **Líderes** (no cuentan en el tope): Túpac Amaru (Tungasuca), Micaela Bastidas (Tinta), **Tomasa Tito Condemayta (Acos)**.
@@ -295,6 +296,7 @@ Rendimiento fijado al iniciar cada ciclo (`yieldSnapshot`); si el trabajador se 
 | Montura | 2 Textil + 1 Metal + 1 Madera | 2 |
 | Equipo de explorador | 1 Textil | 1 (Obraje) |
 - `ProductionOrder` (DA-42): recursos descontados al iniciar; `totalTurns = max(1, base − Artesano − Micaela)` calculado **una vez**; sin reembolso al cancelar (DA-18).
+- Se fabrica solo en un edificio propio (`Settlement.Control` rebelde). Toda orden necesita un trabajador en la casilla del edificio: cualquier comunero rebelde (no un líder); un Artesano con martillo resta 1 turno. El trabajador queda Ocupado hasta la entrega; solo se libera cancelando la orden (sin reembolso). Un trabajador por casilla: en el Obraje, trabajo en bucle o fabricación (decisión del humano, 26-11).
 - Ranuras: Herrería **1** (`BuildingDefinition.slots = 1`); Obraje **1** (`slots = 1`, decisión del humano, 26-11); Herrería improvisada 🟡 **+1 turno** a todo (`craftTurnPenalty = 1`).
 
 ### 7.8 Colocación de edificios (`BuildingDefinition.allowedTerrains` / `.allowedReliefs` / `.requiredResource`) [D] (decisión 17-10)
