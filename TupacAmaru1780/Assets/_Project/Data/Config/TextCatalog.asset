@@ -249,3 +249,79 @@ MonoBehaviour:
     _text: "San Jer\xF3nimo"
   - _key: place.saylla
     _text: Saylla
+  - _key: item.taclla
+    _text: "Taclla"
+  - _key: item.lazo
+    _text: "Lazo"
+  - _key: item.martillo
+    _text: "Martillo"
+  - _key: item.pico
+    _text: "Pico"
+  - _key: item.hacha
+    _text: "Hacha"
+  - _key: item.lanza
+    _text: "Lanza"
+  - _key: item.huaraca
+    _text: "Huaraca"
+  - _key: item.mosquete
+    _text: "Mosquete"
+  - _key: item.alforjas
+    _text: "Alforjas"
+  - _key: item.montura
+    _text: "Montura"
+  - _key: item.explorador
+    _text: "Equipo de explorador"
+  - _key: item.caballo_ensillado
+    _text: "Caballo ensillado"
+  - _key: item.animal_carga
+    _text: "Animal de carga"
+  - _key: profession.agricultor
+    _text: "Agricultor"
+  - _key: profession.pastor
+    _text: "Pastor"
+  - _key: profession.artesano
+    _text: "Artesano"
+  - _key: profession.constructor
+    _text: "Constructor"
+  - _key: profession.formacion_militar
+    _text: "Formaci\xF3n militar"
+  - _key: craft.noWorker
+    _text: "Hace falta un comunero en la casilla del taller"
+  - _key: craft.tileOccupied
+    _text: "Esa casilla ya tiene a alguien trabajando"
+  - _key: action.equip
+    _text: "Equipar"
+  - _key: action.unequip
+    _text: "Desequipar"
+  - _key: action.craft
+    _text: "Fabricar"
+  - _key: equip.busy
+    _text: "Est\xE1 trabajando: primero deja el trabajo"
+  - _key: equip.changeLimitReached
+    _text: "Ya cambi\xF3 de equipo este turno"
+  - _key: equip.notInDepot
+    _text: "No queda ese objeto en el Dep\xF3sito"
+  - _key: equip.alreadyEquipped
+    _text: "Ya lleva ese objeto"
+  - _key: equip.slotEmpty
+    _text: "No lleva nada que desequipar"
+  - _key: building.outOfRange
+    _text: "Debe estar a 1 casilla del edificio"
+  - _key: building.notOwned
+    _text: "Este edificio no es del ej\xE9rcito rebelde"
+  - _key: craft.notHere
+    _text: "Este edificio no fabrica ese objeto"
+  - _key: craft.unknownItem
+    _text: "Ese objeto no se fabrica"
+  - _key: craft.noResources
+    _text: "Faltan recursos: {recursos}"
+  - _key: craft.slotBusy
+    _text: "El taller ya tiene una orden en curso"
+  - _key: craft.readyIn
+    _text: "Listo en {n} turnos"
+  - _key: craft.cancel
+    _text: "Cancelar orden"
+  - _key: craft.cancelNoRefund
+    _text: "Cancelar no devuelve los recursos"
+  - _key: unit.busy
+    _text: "Est\xE1 ocupada: primero termina o cancela su trabajo"
