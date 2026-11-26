@@ -130,7 +130,7 @@ Capas según `01_GDD` §7.2. Costos (`03_Balance` §6), defensa (§9) y forrajeo
 | **Puna** | Altiplanos: este (Pitumarca, Ccatcca), sur (Pomacanchi–Acomayo), oeste (Paruro, Colcha) | ~140 |
 | **Colina** (relieve) | Laderas del corredor; cerros entre el corredor y la zona B; **Picchu**, **Sacsayhuamán**, colina del vigía de Urcos | ~70 |
 | **Montaña** (relieve) | **Pachatusan** (bloque de 3–4 casillas al norte de Oropesa–Saylla), **Ausangate** (esquina NE), cordón entre Urcos y Acos, bordes | ~40 |
-| **Bosque** (cobertura) | Manchas pequeñas en quebradas y laderas (queñuales / alisos **[B]**; nada de eucalipto, que es posterior) | 6–8 casillas, **stock 30** de madera c/u; **ocultan unidades** (ver abajo) |
+| **Bosque** (cobertura) | Manchas pequeñas en quebradas y laderas (queñuales / alisos **[B]**; nada de eucalipto, que es posterior) | **7** casillas, **stock 30** de madera c/u; **ocultan unidades** (ver abajo) |
 | **Laguna** (intransitable) | **Pomacanchi** (3–4 casillas); **Huacarpay** (1–2); Acopía y Pampamarca (1 c/u, opcional **[B]**) | 6–8 |
 | **Río** (en **aristas**, no en casillas) | Vilcanota: de Tinta al noroeste junto al camino hasta Huacarpay; luego al norte hacia Pisac **[B]**. Pitumarca: afluente corto. Se **pinta en las aristas** entre casillas a lo largo del Vilcanota; las casillas a ambos lados siguen siendo valle, pueblo, etc. **Ambas deben permitir río** (`ReliefRules.allowsRiver`) y no ser laguna (decisión 15-10, `07` §6.1.8): hasta el S5 solo el plano (el cauce va por el fondo del valle); desde ART-T20 también colina y montaña (quebradas) | ≈ 25 aristas [D: recontar al pintar] |
 | **Camino real** | Tungasuca – Tinta – Combapata – Checacupe – Cusipata – Quiquijana – Urcos – Huaro – Andahuaylillas – Oropesa – Saylla – San Jerónimo – San Sebastián – Cusco (ruta 3S) | ~22 |
@@ -140,20 +140,23 @@ Capas según `01_GDD` §7.2. Costos (`03_Balance` §6), defensa (§9) y forrajeo
 - **Río (en aristas):** cruzar una arista con río cuesta +1 (`03_Balance` §6.1); atacar **a través de** ella da −2 al atacante (DA-43). El camino real cruza en **puentes o vados** (arista con río + camino real, sin recargo); Checacupe como puente principal **[B]**. No bloquea la visión y puede terminar en una laguna (Huacarpay).
 - **Montaña:** transitable pero lenta, sin construcción, forrajeo 0; **bloquea la visión** de quien está abajo y da visión +2 a quien está en la cima. Colocar el Pachatusan de modo que **oculte Saylla desde Andahuaylillas**: obliga a explorar.
 - **Bosque (P-03, `🔶 DA-59`):** toda unidad en bosque queda **oculta** para el enemigo salvo con un enemigo adyacente o tras atacar (`01_GDD` §7.5; valores en `03_Balance` §6.4). Por eso **dónde** se pinta cada mancha decide las **emboscadas de ambos bandos**: un bosque junto al camino real o a una ruta de patrulla es un escondite rebelde y también un lugar donde la IA realista puede esperar. Evitar bosques pegados a Tinta o a la Plaza de Armas; preferir quebradas y laderas del corredor y de las rutas de senderos (§2.4).
+  - **Colocación (decisión 26-11, #154):** 7 bosques. (1) 4–5 junto al camino real y a las rutas de patrulla, en quebradas y laderas (**colina, no montaña**): emboscada para ambos bandos. (2) 2–3 en la ruta alternativa por Acomayo y Paruro: cobertura para los exploradores. (3) Al menos uno a ≤ 2 casillas del vigía P1 (colina de Urcos). (4) Ninguno dentro de una zona de asentamiento ni a menos de 2 casillas del anillo del Cusco (si no, el cerco final se vuelve trivial).
+  - **DA-59, parte de colocación: cerrada 26-11 con la captura de #154; valores de ocultación (explorador, vigía) abiertos hasta el playtest.**
   - **Nota histórica [B]:** no conocemos combates en bosques en esta campaña (el cerco se peleó en valles, laderas, alturas y pueblos: Sangarará, Saylla, el Picchu); verificar que no haya ninguno registrado. Los bosques de la sierra eran pequeños (queñuales, alisos) y **no había eucaliptos** (llegaron en el siglo XIX). El bosque que oculta es una **abstracción de la cobertura** (bosquecillos, quebradas, matorrales) [D].
 - **Asentamientos** siempre en plano, salvo Sacsayhuamán (colina + fortificación). El tambo admite colina (+1 visión).
 
 ### 4.1 Recursos (capa recurso)
 | Recurso | Dónde | Cant. |
 |---|---|---:|
-| **Cultivos (chacra: maíz, papa, quinua, trigo)** | Valle: Tinta 2, Pampamarca 1, Combapata 1, Checacupe 1, Cusipata 2, Huaro 1, San Jerónimo 1, Acomayo 2 | 11 |
+| **Cultivos (chacra: maíz, papa, quinua, trigo)** | Valle o pradera llana, nunca puna (`03` §7.8, TC-MAP-07): Tinta 2, Pampamarca 1, Combapata 1, Checacupe 1, Cusipata 2, Andahuaylillas 1, San Jerónimo 1, Acomayo 2. **Cultivo:** maíz en el valle bajo (Tinta, Combapata, Checacupe, Cusipata, San Jerónimo, Andahuaylillas); papa y quinua en las zonas altas (Pampamarca, Acomayo); trigo **[B]** en 1–2 chacras. El cultivo es un dato visual y educativo, **sin efecto en el rendimiento** (`03` §7.5, decisión 22-10) | 11 |
 | **Corral** | Tinta (zona de ciudad: da comida + textil) | 1 |
 | **Ovejas** | Acopía, Sangarará, Marcaconga, Surimana | 4 |
 | **Vacas** | Combapata, Andahuaylillas | 2 |
-| **Llamas / alpacas** | Punas de Pitumarca, Ccatcca, Pomacanchi | 3–4 |
-| **Vizcachas** (caza) | Colinas rocosas: laderas de Urcos, Picchu, alrededores de Acos y Paruro | 4–5 |
-| **Frutales** (capulí y molle; recolección) | Valles junto a pueblos del corredor, **fuera** de las zonas de ciudad y pueblo; propuesta: cerca de Checacupe, Cusipata, Huaro y Urcos 🔶 (se fija en el editor) | 4 |
-| **Bosque maderable** | §4, stock 30 c/u (DA-47) | 6–8 |
+| **Llamas / alpacas** | Punas de Pitumarca (2), Ccatcca, Pomacanchi | 4 |
+| **Vizcachas** (caza) | Colinas rocosas: laderas de Urcos, Picchu, alrededores de Acos y Paruro | 5 |
+| **Frutales** (capulí y molle; recolección) | Valles junto a pueblos del corredor, **fuera** de las zonas de ciudad y pueblo; cerca de Checacupe, Cusipata, Quiquijana y Urcos (decisión 26-11: Huaro quedó fuera del mapa) | 4 |
+| **Bosque maderable** | §4, stock 30 c/u (DA-47) | 7 |
+- **Construidos en el editor (decisión 26-11):** las 11 chacras y el Corral de Tinta se colocan **construidos** en el editor sobre su recurso (construir en partida es 🟡, `03` §7.8). Rebaños fuera de la ciudad, vizcachas, frutales y bosques: **solo recurso**. La chacra de Huaro pasó a Andahuaylillas (Huaro quedó fuera del mapa, decisión 04-11).
 Rendimientos y ciclos: `03_Balance` §7.5 (ej.: chacra, ciclo 3 turnos, +8 Comida).
 
 ## 5. Posiciones iniciales 🟢 [D] (composición en `03_Balance` §7.4 y §10.1; estadísticas en §4–§5)
@@ -304,4 +307,4 @@ Estado inicial: rebeldes = zona A; aliado = Acos; realistas = Cusco, Sacsayhuam�
 
 ## 12. Decisiones de este documento
 - **Cerradas aquí o por v2:** DA-11 (pueblos y cupos: §3, valores en `03_Balance` §8.1), DA-53 (escala), DA-54 (colores), DA-55 (refuerzos), DA-03/DA-12 (reemplazadas por las 2 vías y los 3 finales), DA-04 (hitos en fracciones de fase).
-- **Abiertas:** `🔶 DA-56` (objetivos v2, §7; condición de "tomar un pueblo", §3; Tomasa desde T1 o al contacto) · `🔶 DA-57` (control inicial y guarniciones de 1780 **[B]**, `05_Lore`) · `🔶 DA-59` (ocultación: ubicación de bosques y emboscadas, §4; vigía, §8) · `DA-10` (verificaciones [B]: Checacupe, casa del corregidor en Tinta, obraje de Pomacanchi, Saylla, cura de Urcos, vegetación).
+- **Abiertas:** `🔶 DA-56` (objetivos v2, §7; condición de "tomar un pueblo", §3; Tomasa desde T1 o al contacto) · `🔶 DA-57` (control inicial y guarniciones de 1780 **[B]**, `05_Lore`) · `🔶 DA-59` **parcial**: colocación de bosques cerrada (26-11, §4); valores de ocultación y vigía (§8) en playtest · `DA-10` (verificaciones [B]: Checacupe, casa del corregidor en Tinta, obraje de Pomacanchi, Saylla, cura de Urcos, vegetación).
