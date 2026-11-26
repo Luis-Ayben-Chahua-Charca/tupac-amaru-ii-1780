@@ -72,7 +72,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-MAP-05 | Colocar Tambo en **colina** | Permitido (`allowedReliefs` incluye Colina) | P0 | S2 |
 | TC-MAP-06 | Colocar cualquier edificio en **montaña** | Rechazado con razón | P0 | S2 |
 | TC-MAP-07 | Colocar Chacra en Puna / en Valle con maíz | Puna: rechazado con razón · Valle: permitido | P0 | S2 |
-| TC-MAP-08 | Colocar Corral sin rebaño en la casilla | Rechazado con razón (falta recurso requerido) | P0 | S2 |
+| TC-MAP-08 | Colocar Corral sin rebaño en la casilla | Rechazado con razón (falta recurso requerido). El corral se acepta en Valle, Pradera y Puna (plano o colina) sobre un rebaño; en Ciudad/pueblo se rechaza (decisión 26-11). | P0 | S2 |
 | TC-MAP-09 | Colocar un edificio en casilla con edificio u obra | Rechazado con razón | P1 | S2 |
 | TC-MAP-10 | Zonas del mapa | `IsInZone(Cusco)` correcto; hay **una** Plaza de Armas y está dentro de la zona del Cusco | P0 | S2 |
 | TC-MAP-11 | `MapValidator` sobre mapas con errores (sin plaza, plaza fuera del Cusco, edificio inválido, sin ruta Tungasuca → Cusco; dos plazas es imposible por modelo, decisión 22-10) | Informa cada error con su casilla; el mapa del escenario pasa sin errores | P0 | S2 |
@@ -88,6 +88,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-MAP-21 | Pueblos y zonas, un caso por regla: (a) dos zonas que se solapan; (b) la Plaza de Armas fuera de la zona del Cusco; (c) pintar `DefenseBonus` sobre una casilla de agua | (a) `MapValidator` informa error; (b) error con la casilla de la plaza; (c) el pincel rechaza con razón y `MapValidator` informa la casilla y la capa | P1 | S3 |
 | TC-MAP-22 | Renombrar el id de un pueblo (`SettlementEditing.TryRename`): (a) conserva el conjunto de casillas, su `Zone` y los campos del pueblo (cupo, indestructible, control inicial); (b) genera `place.<nuevoId>`; (c) id nuevo repetido, vacío, de pueblo inexistente o con formato no válido; (d) mismo id; (e) cambio solo de mayúsculas | (a) las mismas casillas pasan al id nuevo y las demás quedan intactas; (b) `NameKey` = `place.<nuevoId>` y la lista de pueblos conserva su orden; (c) se rechaza con `settlement.idDuplicated`, `settlement.idEmpty`, `settlement.unknown` o `settlement.idInvalid` y nada cambia; (d) sin cambios; (e) permitido (comparación ordinal) | P1 | S4 |
 | TC-MAP-23 | Pincel de recurso sobre una casilla con edificio: (a) cambiar o borrar el recurso que el edificio pide (`requiredWorkKind`); (b) pintar un recurso compatible; (c) casilla sin edificio | (a) se rechaza con la razón `placement.missingResource` y la casilla no cambia; (b) y (c) se aplica | P1 | S3 |
+| TC-MAP-24 | (a) Pincel de recurso sobre terreno Ciudad/pueblo; (b) pintar Ciudad sobre una casilla con recurso | (a) Se rechaza con `layer.noResource`; (b) se pinta y MapValidator da un error en esa casilla | P1 | S3 |
 
 ### 4.2 Movimiento y pathfinding (TC-MOV)
 | ID | Caso | Esperado | Prio | Sprint |
@@ -404,7 +405,7 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 | Sprint | Casos |
 |---|---|
 | **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-16 · TC-MOV-01 … TC-MOV-13, TC-MOV-15 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-BUS-01 … TC-BUS-03 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11, TC-3D-12, TC-3D-13, TC-3D-14 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-HUD-01 … TC-HUD-05 · TC-CAM-01 … TC-CAM-07 |
-| **S3 — Economía y logística** (15 – 28 oct) | TC-MAP-17 … TC-MAP-21, TC-MAP-23 · TC-MOV-16, TC-MOV-17 · TC-3D-17 · TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-14 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
+| **S3 — Economía y logística** (15 – 28 oct) | TC-MAP-17 … TC-MAP-21, TC-MAP-23, TC-MAP-24 · TC-MOV-16, TC-MOV-17 · TC-3D-17 · TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-14 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
 | **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-MOV-14 · TC-COMB-01 … TC-COMB-18 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-12 · TC-REC-05 · TC-AI-10 · TC-AI-12 … TC-AI-24 · TC-3D-02, TC-3D-03 · TC-MAP-22 |
 | **S5 — Campaña, finales y entrega** (12 – 30 nov) | TC-3D-15, TC-3D-16 · TC-TURN-09 … TC-TURN-14 · TC-END-01 … TC-END-11 · TC-CTRL-03 · TC-OBJ-01 … TC-OBJ-04 · TC-PROD-06 🟡 · TC-3D-06, TC-3D-07 · TC-INV-04 · SIM-01 … SIM-13 |
 
