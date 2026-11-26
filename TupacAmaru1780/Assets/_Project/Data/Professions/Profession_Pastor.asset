@@ -19,3 +19,5 @@ MonoBehaviour:
   _restrictedToFaction: 0
   _factionOnly: 0
   _ignoresReload: 0
+  _associatedTool: {fileID: 11400000, guid: b9fa9c7a470188543a8ff111cb9eac75, type: 2}
+  _craftTurnReduction: 0

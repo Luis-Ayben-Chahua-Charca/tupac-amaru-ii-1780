@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Item_Animal_Carga
   m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Items.EquipmentDefinition
   _id: animal_carga
+  _producedAt: {fileID: 0}
+  _cost: []
+  _baseTurns: 0
   _slot: 2
   _attackBonus: 0
   _defenseBonus: 0

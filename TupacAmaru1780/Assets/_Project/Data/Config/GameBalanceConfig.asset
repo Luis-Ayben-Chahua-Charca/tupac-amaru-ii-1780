@@ -75,3 +75,5 @@ MonoBehaviour:
     Quantity: 1
   _equipRange: 1
   _resupplyRange: 1
+  _equipChangesPerTurn: 1
+  _logisticsCraftTurnReduction: 1

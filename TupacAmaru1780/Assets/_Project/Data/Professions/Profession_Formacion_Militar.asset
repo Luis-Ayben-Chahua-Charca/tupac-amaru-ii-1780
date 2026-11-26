@@ -19,3 +19,5 @@ MonoBehaviour:
   _restrictedToFaction: 1
   _factionOnly: 1
   _ignoresReload: 1
+  _associatedTool: {fileID: 0}
+  _craftTurnReduction: 0

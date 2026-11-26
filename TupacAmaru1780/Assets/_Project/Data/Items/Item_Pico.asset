@@ -13,6 +13,13 @@ MonoBehaviour:
   m_Name: Item_Pico
   m_EditorClassIdentifier: TupacAmaru.Data::TupacAmaru.Data.Items.EquipmentDefinition
   _id: pico
+  _producedAt: {fileID: 11400000, guid: 339a047f5ebe0d24c94726ac09e676e3, type: 2}
+  _cost:
+  - Type: 1
+    Amount: 1
+  - Type: 2
+    Amount: 2
+  _baseTurns: 2
   _slot: 0
   _attackBonus: 1
   _defenseBonus: 0
