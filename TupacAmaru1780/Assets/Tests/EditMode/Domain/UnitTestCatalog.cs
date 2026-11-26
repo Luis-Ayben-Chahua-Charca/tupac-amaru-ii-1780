@@ -72,7 +72,7 @@ namespace TupacAmaru.Tests.EditMode
         {
             new ProfessionRules(Farmer, 0, 0, Fixed4.Zero, null, false),                  // §4.4: solo rendimiento (S3)
             new ProfessionRules(Shepherd, 0, 0, Fixed4.Zero, null, false),                // §4.4: solo rendimiento (S3)
-            new ProfessionRules(Craftsman, 0, 0, Fixed4.Zero, null, false),               // §4.4: solo turnos de fabricación (S3)
+            new ProfessionRules(Craftsman, 0, 0, Fixed4.Zero, null, false, Hammer, 1),   // §4.4: −1 turno al fabricar con martillo (craftTurnReduction)
             new ProfessionRules(Builder, 0, 0, Fixed4.Zero, null, false),                 // §4.4: solo turnos de obra (S3)
             // §4.4: Formación militar +1 Atq, +1 Def, sin recarga; solo realistas
             new ProfessionRules(MilitaryTraining, 1, 1, Fixed4.Zero, Faction.Realist, true)
