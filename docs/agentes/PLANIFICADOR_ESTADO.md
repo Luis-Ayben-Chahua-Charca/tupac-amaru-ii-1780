@@ -16,8 +16,9 @@
 ## 2. Issues en curso
 
 ### #154 — Capa de recursos (Design Master)
-- Registrado: Corral de Tinta como **variante de datos**; Ciudad/pueblo **sin recursos**; cultivos con solo **9 chacras construidas** (el resto, decorativo hasta E2).
-- **84 bosques** por decisión del humano. Es el **primer punto del playtest**. Recomendación del Planificador: 7–10 «Bosque» y el resto «Arboleda», sin ocultar unidades. **No resuelto.**
+- Registrado: Corral de Tinta como **variante de datos**; Ciudad/pueblo **sin recursos**; **40 cultivos** con solo **9 chacras construidas** (los 31 restantes, decorativos hasta E2).
+- **85 bosques, todos «Bosque»** (ocultan, +1 de movimiento, stock 30), por decisión del humano (26-11, `02` §4). Es el **primer punto del playtest**. La propuesta de Bosque/Arboleda del Planificador no se adoptó.
+- **Regla (humano, 26-11): lo pintado en `Mapa_Cerco_Cusco.asset` manda.** Si un documento no coincide con el mapa, se corrige el documento.
 - TC-MAP-14 (a): **8 turnos** ✅.
 - **Falta TC-3D-05 antes del PR.**
 
@@ -41,7 +42,7 @@
 | DA | Qué | Cuándo |
 |---|---|---|
 | DA-63 | Balance de comida con el mapa final | Playtest |
-| DA-59 | Colocación de bosques (afectada por los 84); los valores | Playtest |
+| DA-59 | Colocación cerrada (85 bosques); quedan los valores de ocultación (explorador, vigía) | Playtest |
 | DA-56 | Objetivos v2 por fase | Alta |
 | DA-57 | Guarniciones **[B]** | Alta |
 
@@ -55,11 +56,11 @@
 
 ## 5. Pendientes del Planificador
 
-- [ ] Resolver con el humano los 84 bosques (Bosque/Arboleda) antes o durante el playtest.
-- [ ] **Contradicción de cifras de #154 a aclarar con el humano:** el traspaso y `backlog-post-curso.md` E2 dicen **36 cultivos / 84 bosques**; `sprint-03.md` (Review de #154) dice **40 cultivos / 85 bosques** y `00_INDICE` DA-63 dice **40 cultivos**. Fijar la cifra real (la del `.asset`) y corregir los documentos.
+- [ ] Playtest: ocultación con 85 bosques (DA-59, valores) y balance de comida (DA-63).
+- [x] Cifras de #154 (26-11): el `.asset` tiene 40 cultivos (20 maíz, 10 papa, 6 quinua, 4 trigo), 9 chacras, 2 corrales y 85 bosques. `02`, `03`, `00_INDICE` y `sprint-03` ya coincidían; se corrigieron el backlog (E2, G7) y este archivo.
 
 ## 6. Registro de sesiones
 
 | Fecha | Decisiones | Pendientes que deja |
 |---|---|---|
-| 26-11 | Traspaso del rol de Planificador al repositorio (rama `docs/planificador-traspaso`): este archivo, el backlog post-curso registrado y `PLANIFICADOR.md` actualizado | §5 |
+| 26-11 | Traspaso del rol de Planificador al repositorio (rama `docs/planificador-traspaso`): este archivo, el backlog post-curso registrado y `PLANIFICADOR.md` actualizado. Lo pintado en el mapa manda sobre los documentos; las cifras de #154 se alinearon con el `.asset` | §5 · respuesta a #31 (P1–P5) pendiente de confirmar por el humano |
