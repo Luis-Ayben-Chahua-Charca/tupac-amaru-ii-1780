@@ -47,6 +47,7 @@
 - **P7:** `grantsWork` y «desmantelar» van en #9.
 - Lo registra el agente de código en `feat/32-equipar-fabricar`: sprint-03, 03 §4, 11 §4, 12 y 04 §12.
 - **ProductionOrder (26-11):** Q2 `logisticsCraftTurnReduction = 1` (sin id de líder en el código), aura simulada por booleano. Q3 se fabrica solo en un edificio propio (rebelde); otros obrajes → backlog E8. Q4 textos de `equip.*`, `craft.*`, `building.*` aprobados. **Q1 (B):** toda orden necesita un trabajador **en la casilla** del edificio: cualquier comunero rebelde (no líderes); Artesano con martillo −1 turno; queda *Ocupado* hasta la entrega y solo se libera cancelando (sin reembolso); en el Obraje, un trabajador por casilla: trabajo en bucle **o** fabricar. TC-PROD-09 nuevo.
+- **Notas del agente (26-11):** hasta S4 vale cualquier unidad rebelde como trabajador (la exclusión de líderes entra con #62); el bloqueo de órdenes de una unidad *Ocupada* (parte «Ocupada» de TC-CMD-02, razón `unit.busy`) pasa de #9 a #32; `ProfessionDefinition` gana `associatedTool` y `craftTurnReduction`.
 
 ### IA
 - Diseño en `docs/diseno/14_Diseno_de_IA.md` (D-05, #36).
