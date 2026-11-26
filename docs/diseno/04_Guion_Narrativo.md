@@ -512,3 +512,35 @@ Razones con las que el editor de mapa rechaza el renombrado de un pueblo (#146).
 | `leader.retreat` | *"{lider} se retira a {pueblo} para reponerse. Volverá en 3 turnos."* | `lider`, `pueblo` |
 
 Fuente: `14_Diseno_de_IA` §12. Los mensajes de la IA solo llegan a Z5a cuando el jugador puede saberlo: `ai.townAligned` al ver el pueblo; `ai.rumor.column` siempre (es un rumor); `ai.lastStand.realist` cuando el jugador tiene una unidad en la zona de ciudad (ahí lo ve).
+
+### 12.16 Objetos (`item.*`)
+
+| Clave | Texto |
+|---|---|
+| `item.taclla` | *"Taclla"* |
+| `item.lazo` | *"Lazo"* |
+| `item.martillo` | *"Martillo"* |
+| `item.pico` | *"Pico"* |
+| `item.hacha` | *"Hacha"* |
+| `item.lanza` | *"Lanza"* |
+| `item.huaraca` | *"Huaraca"* |
+| `item.mosquete` | *"Mosquete"* |
+| `item.alforjas` | *"Alforjas"* |
+| `item.montura` | *"Montura"* |
+| `item.explorador` | *"Equipo de explorador"* |
+| `item.caballo_ensillado` | *"Caballo ensillado"* |
+| `item.animal_carga` | *"Animal de carga"* |
+
+`item.<id>` se forma con el `_id` del `ItemDefinition` (`Data/Items`); `montura` es la silla del inventario (decisión 26-11, #32). Se muestran en Z4 (equipamiento y montura o animal de la unidad).
+
+### 12.17 Profesiones (`profession.*`)
+
+| Clave | Texto |
+|---|---|
+| `profession.agricultor` | *"Agricultor"* |
+| `profession.pastor` | *"Pastor"* |
+| `profession.artesano` | *"Artesano"* |
+| `profession.constructor` | *"Constructor"* |
+| `profession.formacion_militar` | *"Formación militar"* |
+
+`profession.<id>` se forma con el `_id` del `ProfessionDefinition` (`Data/Professions`). Se muestran en Z4 (decisión 26-11, #32).
