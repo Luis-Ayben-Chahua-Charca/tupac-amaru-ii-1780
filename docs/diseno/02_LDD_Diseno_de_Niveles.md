@@ -150,7 +150,7 @@ Capas según `01_GDD` §7.2. Costos (`03_Balance` §6), defensa (§9) y forrajeo
 | Recurso | Dónde | Cant. |
 |---|---|---:|
 | **Cultivos (chacra: maíz, papa, quinua, trigo)** | Valle o pradera llana, nunca puna (`03` §7.8, TC-MAP-07): Tinta 2, Pampamarca 1, Combapata 1, Checacupe 1, Cusipata 2, Andahuaylillas 1, San Jerónimo 1, Acomayo 2. **Cultivo:** maíz en el valle bajo (Tinta, Combapata, Checacupe, Cusipata, San Jerónimo, Andahuaylillas); papa y quinua en las zonas altas (Pampamarca, Acomayo); trigo **[B]** en 1–2 chacras. El cultivo es un dato visual y educativo, **sin efecto en el rendimiento** (`03` §7.5, decisión 22-10) | 11 |
-| **Corral** | **Corral de Tinta** en (31,22), junto a la zona de ciudad y fuera de ella: variante de datos con Comida + Textil (decisión 26-11). Un corral más en Marcaconga [D, humano] | 2 |
+| **Corral** | **Corral de Tinta** en (31,21), junto a la zona de ciudad y fuera de ella: variante de datos con Comida + Textil (decisión 26-11; **posición: decisión del humano, 26-11, #31**: pasó de (31,22) a (31,21) para no saturar la ciudad, y en (31,22), ahora dentro de la zona de Tinta, va el Depósito). Un corral más en Marcaconga [D, humano] | 2 |
 | **Ovejas** | Acopía, Sangarará, Marcaconga, Surimana y Tinta (bajo el corral) | 5 |
 | **Vacas** | Combapata, Andahuaylillas | 2 |
 | **Llamas / alpacas** | Punas de Pitumarca, Ccatcca, Pomacanchi y una más (decisión del humano, 26-11) | 5 |
@@ -160,6 +160,7 @@ Capas según `01_GDD` §7.2. Costos (`03_Balance` §6), defensa (§9) y forrajeo
 - **Mapa final (#154, 26-11; decisión del humano, aceptada por el Planificador):** **40 cultivos** (20 maíz, 10 papa, 6 quinua y 4 trigo **[B]**), **9 chacras construidas** (no 11: alcanzan, 2 chacras y 1 corral sostienen a 10 unidades), 2 corrales, 5 ovejas, 2 vacas, 5 llamas/alpacas, 5 vizcachas, 4 frutales y 85 bosques. **Los cultivos sin chacra son decorativos hasta que exista construir (E2).** La tabla de arriba es el reparto guía; el balance de comida con estas cantidades es `DA-63` (`03` §12).
 - **Sin recursos en terreno Ciudad/pueblo (decisión 26-11):** la zona de ciudad es entorno; ni recursos ni edificios de producción (`03` §7.8).
 - **Construidos en el editor (decisión 26-11):** las chacras y el Corral de Tinta se colocan **construidos** en el editor sobre su recurso (construir en partida es 🟡, `03` §7.8). Rebaños fuera de la ciudad, vizcachas, frutales y bosques: **solo recurso**. La chacra de Huaro pasó a Andahuaylillas (Huaro quedó fuera del mapa, decisión 04-11).
+- **Edificios de asentamiento (#31, decisión del humano, 26-11):** Tinta: Depósito (31,22), Herrería (32,22), Casa del corregidor (32,23) y Establo (31,24); Base de mando en Tungasuca (25,23); Obraje en Pomacanchi (19,20); iglesias (visuales) en Oropesa, Urcos, Andahuaylillas, Sangarará, Checacupe y Pomacanchi. Para no saturar la ciudad, el Corral de Tinta queda fuera de la zona, en (31,21), y la casilla (31,22) pasa a la zona de Tinta.
 Rendimientos y ciclos: `03_Balance` §7.5 (ej.: chacra, ciclo 3 turnos, +8 Comida).
 
 ## 5. Posiciones iniciales 🟢 [D] (composición en `03_Balance` §7.4 y §10.1; estadísticas en §4–§5)
