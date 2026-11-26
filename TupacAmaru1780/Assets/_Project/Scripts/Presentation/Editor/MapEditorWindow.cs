@@ -582,6 +582,7 @@ namespace TupacAmaru.Presentation.EditorTools
                 case RiverRules.OutsideMap: return "Esa arista da hacia fuera del mapa.";
                 case MapSpecEditing.PlazaOutsideMap: return "La Plaza de Armas debe estar dentro del mapa.";
                 case TerrainLayerRules.Water: return "esa casilla es agua y solo admite terreno.";
+                case TerrainLayerRules.NoResource: return "No se pueden poner recursos en terreno de ciudad o pueblo."; // 04 §12.3
                 case SettlementEditing.IdEmpty: return "el pueblo necesita un id.";
                 case SettlementEditing.IdDuplicated: return "ya existe un pueblo con ese id.";
                 case SettlementEditing.IdInvalid: return "Id no válido: usa solo minúsculas sin tildes, dígitos y _."; // 04 §12.14

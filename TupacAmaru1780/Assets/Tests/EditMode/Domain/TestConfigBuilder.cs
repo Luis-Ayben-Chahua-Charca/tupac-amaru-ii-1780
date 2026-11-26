@@ -35,7 +35,7 @@ namespace TupacAmaru.Tests.EditMode
             new TerrainRules(TerrainIds.Pradera, false, false, Fixed4.One),          // 03_Balance §6.1
             new TerrainRules(TerrainIds.Puna, false, false, Fixed4.FromUnits(2)),    // 03_Balance §6.1
             new TerrainRules(TerrainIds.Laguna, true, true, Fixed4.Zero),            // 03_Balance §6.1: intransitable; 07 §6.1.8: agua
-            new TerrainRules(TerrainIds.Ciudad, false, false, Fixed4.One)            // 03_Balance §6.1
+            new TerrainRules(TerrainIds.Ciudad, false, false, Fixed4.One, true)      // 03_Balance §6.1; sin recurso (decisión 26-11)
         };
 
         /// <summary>Los 3 relieves: movimiento (03_Balance §6.1) y si admiten construir (03_Balance §7.8, I16).</summary>
@@ -79,7 +79,7 @@ namespace TupacAmaru.Tests.EditMode
                 new[] { Relief.Flat },                                                                 // 03_Balance §7.8
                 WorkKind.Harvest),                                                                     // 03_Balance §7.8: maíz = Cosecha
             new BuildingRules("corral",
-                new[] { TerrainIds.Valle, TerrainIds.Pradera, TerrainIds.Puna, TerrainIds.Ciudad },    // 03_Balance §7.8
+                new[] { TerrainIds.Valle, TerrainIds.Pradera, TerrainIds.Puna },                       // 03_Balance §7.8 (sin Ciudad, decisión 26-11)
                 new[] { Relief.Flat, Relief.Hill },                                                    // 03_Balance §7.8
                 WorkKind.Herd),                                                                        // 03_Balance §7.8: rebaño
             new BuildingRules("tambo",

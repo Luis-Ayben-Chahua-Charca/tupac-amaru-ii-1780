@@ -185,6 +185,29 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         [Test]
+        public void Validate_RecursoEnTerrenoCiudad_InformaConSuCasilla() // TC-MAP-24 (b), decisión 26-11
+        {
+            MapSpec spec = NewSpec(out TileSpec[] tiles);
+            tiles[Index(4, 4)].Terrain = TerrainIds.Ciudad;
+            tiles[Index(4, 4)].ResourceId = "maiz";
+
+            MapIssue issue = Single(Validate(spec), MapIssueKind.ResourceNotAllowedOnTerrain);
+
+            Assert.AreEqual(Hex(4, 4), issue.Coord);
+            Assert.AreEqual(MapLayer.Resource, issue.Layer);
+        }
+
+        [Test]
+        public void Validate_CiudadSinRecursoYValleConRecurso_NoInforman()
+        {
+            MapSpec spec = NewSpec(out TileSpec[] tiles);
+            tiles[Index(4, 4)].Terrain = TerrainIds.Ciudad;
+            tiles[Index(5, 4)].ResourceId = "maiz";
+
+            Assert.AreEqual(0, Validate(spec).Count);
+        }
+
+        [Test]
         public void Validate_EdificioSinDefinicion_Informa()
         {
             MapSpec spec = NewSpec(out TileSpec[] tiles);

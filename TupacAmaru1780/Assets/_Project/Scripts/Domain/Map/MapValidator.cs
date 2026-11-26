@@ -61,6 +61,7 @@ namespace TupacAmaru.Domain.Map
                 Tile tile = map.Grid.Tiles[i];
                 CheckZone(tile, issues);
                 CheckWaterLayers(map, tile, issues);
+                CheckResourceTerrain(tile, issues);
                 CheckBuilding(tile, issues);
                 CheckRiver(map.Grid, tile, issues);
             }
@@ -225,6 +226,16 @@ namespace TupacAmaru.Domain.Map
             if (tile.SettlementId.HasValue || tile.Zone != ZoneKind.None) AddLayerIssue(tile, MapLayer.Settlement, issues);
             if (map.PlazaDeArmas.HasValue && map.PlazaDeArmas.Value == tile.Coord) AddLayerIssue(tile, MapLayer.Plaza, issues);
             if (tile.DefenseBonus != 0) AddLayerIssue(tile, MapLayer.Defense, issues);
+        }
+
+        // Un terreno con rejectsResource (Ciudad/pueblo, decisión 26-11) no admite recurso; el agua ya lo informa CheckWaterLayers.
+        private void CheckResourceTerrain(Tile tile, List<MapIssue> issues)
+        {
+            if (tile.Resource == null || _layers.IsWater(tile.Terrain) || !_layers.RejectsResource(tile.Terrain)) return;
+
+            issues.Add(new MapIssue(MapIssueKind.ResourceNotAllowedOnTerrain, tile.Coord, null,
+                $"La casilla {Format(tile.Coord)} es de terreno '{tile.Terrain}' y no admite recurso: bórralo o cambia el terreno.",
+                MapLayer.Resource));
         }
 
         private static void AddLayerIssue(Tile tile, MapLayer layer, List<MapIssue> issues)
