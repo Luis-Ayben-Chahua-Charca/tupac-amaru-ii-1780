@@ -239,14 +239,14 @@ La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: ter
 #### 6.1.1 Terreno base (color de la tapa + detalles; ya no es una malla)
 | Terreno base | Color de la tapa (`paletteColor`) | Detalles (props, §6.1.1b) | Nota |
 |---|---|---|---|
-| Valle (cultivable) | Verde valle | Matorral **[D]** | Los **surcos de maíz pertenecen al recurso o a la chacra** (§6.1.5, §6.2), no al valle |
+| Valle (cultivable) | Verde valle | Matorral **[D]** | Las **plantas de cultivo son props del recurso** (§6.1.5) y los surcos, de la chacra (§6.2); nada de eso es del valle |
 | Pradera / pajonal | **Verde pradera `#8DB275`** (decisión 25-10) | Mata de ichu | Condición: en la captura en grises, **Puna** debe distinguirse de pradera y valle (cuesta 2 de movimiento); valle y pradera pueden parecerse (reglas casi iguales). Comprobado con la luminancia (Rec. 601): pradera 160, valle 152, puna 125 → puna se separa 35 puntos de la pradera |
 | Puna | Verde puna | Mata de ichu + piedras | Más piedra que la pradera **[D]** |
 | Laguna (agua) | Azul laguna | — | **Casilla completa, pieza propia** (`terr_laguna_01`): **solo agua, sin orilla**, con la superficie ~0,05 m **por debajo de la tapa del plano** (~0,15 m); **intransitable**. La orilla la forman las **laderas** (ranura 1, gris piedra) de las casillas de tierra vecinas. Solo terreno: sin relieve, camino, recurso, bosque ni edificio (decisión 22-10). Decisión de planificación 13-10 |
 | Ciudad | Ocre + adobe | — | Suelo de ciudad bajo el kit del Cusco o del pueblo |
 
 - Qué detalles usa cada terreno es un dato **[D]** (no código).
-- **Cuántos `anchor_decor` se llenan por terreno** (`TerrainDefinition.detailAnchorCount`, decisión 19-10, valores iniciales [D] que se ajustan con TC-3D-05, ≤ 300 k triángulos, decisión 25-10): Valle **2** · Pradera/pajonal **2** · Puna **3** · Ciudad **0** · Laguna **0**. Con bosque, los árboles van en `anchor_tree` aparte (3–4).
+- **Cuántos `anchor_decor` se llenan por terreno** (`TerrainDefinition.detailAnchorCount`, decisión 19-10, valores iniciales [D] que se ajustan con TC-3D-05, ≤ 300 k triángulos, decisión 25-10): Valle **2** · Pradera/pajonal **2** · Puna **3** · Ciudad **0** · Laguna **0**. Con bosque, los árboles van en `anchor_tree` aparte (3–4). **Casilla con recurso de cultivo** (maíz, papa, quinua, trigo): el prop del cultivo ocupa **3** `anchor_decor` (`anchor_decor_01…03`) en lugar de los detalles del terreno **[D]**, valor visual provisional que se ajusta con TC-3D-05 (se baja si cae de 60 FPS o pasa de 300 k tris; Planificador, 26-11, #49).
 - **Ciudad sin prefab propio todavía:** la casilla de ciudad usa la forma de relieve con la tapa teñida **Ocre** hasta que exista el kit de pueblo/Cusco (ART-T07).
 - **Celda de la tapa [D, revisado por planificación 07-10]:** la tapa apunta a la celda **blanca "Tapa" (fila 2, col 3)**, que ya existe en blanco en la textura de `ART-P01` (§3.3), **no** a Crema: el tinte multiplica el color de la celda, y sobre Crema todos los terrenos saldrían más cálidos y apagados. Así el color final de la tapa es exactamente `TerrainDefinition.paletteColor`.
 - **Dos ranuras de material en cada forma de relieve:** ranura 0 = **tapa**, ranura 1 = **laderas** (ambas con `mat_palette`). `TileView` aplica el `MaterialPropertyBlock` **solo a la ranura 0** (`renderer.SetPropertyBlock(mpb, 0)`); las laderas en gris piedra no se tiñen. En Blender: dos *material slots* (`0_Tapa` y `1_Laderas`) y las caras de la tapa asignadas al primero. **Antes de exportar: `Edit Mode → Mesh → Sort Elements → Material`** (las caras de la tapa deben ir **primero** en la malla): Unity numera las ranuras en el orden en que aparecen las caras, no por el índice del material, y sin ordenar la tapa puede quedar como ranura 1 (hallazgo del 14-10 con `TerrainTintTest`). Esto **cierra la duda** del color de la tapa: una sola malla por relieve, tapa tintable.
@@ -316,7 +316,7 @@ Cada forma de relieve lleva estos `Empty`, con **estos nombres exactos**:
 #### 6.1.5 Recursos (fauna y cultivos) como props pequeños (DA-51)
 | Recurso | Prop | Nota |
 |---|---|---|
-| Maíz | Surcos con plantas (parte de la chacra; **no** del terreno valle) | — |
+| Maíz, papa, quinua, trigo | **Prop del cultivo** (plantas), uno por recurso, que `TileView` coloca en los `anchor_decor` de la casilla según su `ResourceNodeDefinition`, como los frutales (§6.1.3). Se ve **con o sin chacra**; no es parte del terreno valle ni de la chacra | (decisión del humano, 26-11, #49). ART-T23 y ART-T24 |
 | Ovejas | 3–4 ovejas | Introducidas en la Colonia, presentes en 1780 **[A]** |
 | Vacas | 2 vacas | Ídem **[A]** |
 | Llamas / alpacas | 2–3 animales; **una malla, dos texturas de paleta** | Identidad andina **[A: fauna; B: uso en 1780]** |
@@ -353,7 +353,7 @@ Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesia
 | Edificio | Forma clave | Nivel |
 |---|---|---|
 | Base de mando (Tungasuca) | Casa de adobe mayor + estandarte rebelde | 🟢 |
-| Chacra | Campo con surcos de maíz | 🟢 |
+| Chacra | Surcos, cerca pequeña, costales (ranura 1) y choza de guardián **[D]**. **Sin plantas:** las pone el prop del cultivo (§6.1.5) (decisión del humano, 26-11, #49). **Distribución [D]:** los props de cultivo caen en `anchor_decor_01…03`, a 0,50 m del centro y **dentro** de la huella de la chacra (~1,08 m en el juego). Por eso, dentro de un radio de ~0,6 m del juego (≈ 2,5 m reales) solo van surcos bajos; la choza, los costales y la cerca, en las esquinas y el borde (r ≈ 0,6–0,76 m), y el centro queda libre para la unidad | 🟢 |
 | Corral | Cerco de piedra + ovejas/llamas (props de §6.1.5) | 🟢 |
 | **Depósito** (almacén + despensa) | Galpón con costales y cajas visibles | 🟢 |
 | **Herrería** | Fragua con chimenea y yunque; hijo opcional `Activo` del prefab (en la herrería, la brasa), que el código activa con una orden en curso; el contador de turnos es ART-B08 | 🟢 |

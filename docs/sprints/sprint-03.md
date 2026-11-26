@@ -39,7 +39,7 @@
 | 4 | #52 ART-B09 depósito · #53 ART-B03 herrería | Design Master | — | Los dos edificios que necesitan #31 y #32 para probar equipar y fabricar |
 | 5 | #154 pintar la capa de recursos (02 §4.1) | Design Master | #27 ✅ (el pincel ya existe) | Puede empezar ya; #149 solo añade la protección de los edificios |
 | 6 | #31 US-14 edificios | 🤖 Agente → Tú (.asset, colocar en el mapa) | #10, #29 ✅ | Aporta los lugares y las habilidades que usan #32, #9, #30, #34 y #35 |
-| 7 | #49 ART-B02 chacra · #54 ART-B13 corral · #55 ART-B10 obraje | Design Master | 4 | Siguen el estilo de depósito y herrería, y acompañan al trabajo en bucle |
+| 7 | #49 ART-B02 chacra · #54 ART-B13 corral · #55 ART-B10 obraje | Design Master | 4 | Siguen el estilo de depósito y herrería, y acompañan al trabajo en bucle. Incluye los props de cultivo (ART-T23, subido a P0) y su colocación por código en TileView, que la hace el agente de código en la misma rama (decisión del humano, 26-11) |
 | 8 | #32 US-15 equipar y fabricar | 🤖 Agente | #10, #31 | La taclla, el hacha y las alforjas tienen que existir antes del trabajo y del arriero |
 | 9 | #37 ART-U11 · #38 ART-U13 · #39 ART-U15 | Design Master | #21 ✅ | Las props que se equipan desde #32 |
 | 10 | #9 US-09 producción y trabajo en bucle | 🤖 Agente | #10, #31, #32, #154 | Lo más largo del sprint. Usa una aura de Micaela simulada; la integración real llega con #62. Usa el bloqueo de Ocupada de #32. Incluye el rendimiento del corral (03 §7.5): corral de Tinta (variante de datos) +4 Comida y +2 Textil por ciclo; rebaño fuera de la ciudad +4 Comida (decisión 26-11). Usa ProductionOrder de #32 (decisión 26-11) |
