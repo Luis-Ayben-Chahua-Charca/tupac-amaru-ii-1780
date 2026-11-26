@@ -113,12 +113,17 @@ namespace TupacAmaru.Presentation.Sandbox
         [Tooltip("Los BuildingDefinition del mapa (al menos el Depósito). Sin ellos, la casilla 7 no aparece y F9 no ofrece equipar.")]
         [SerializeField] private BuildingDefinition[] _buildings = new BuildingDefinition[0];
 
+        [Tooltip("Los ItemDefinition con receta (03 §7.7). Sin ellos, F9 no ofrece fabricar.")]
+        [SerializeField] private ItemDefinition[] _items = new ItemDefinition[0];
+
         /// <summary>Tecla que muestra u oculta el panel de pruebas (F1–F3 son de las habilidades de líder).</summary>
         private const string TestPanelBinding = "<Keyboard>/f9";
 
         private UnitRoster _roster;
         private UnitCatalog _catalog;
         private DepotEquipping _equipping;
+        private ProductionSystem _production;
+        private bool _logisticsAura;
         private EventBus _bus;
         private SelectionState _selection;
         private GUIStyle _labelStyle;
@@ -253,6 +258,30 @@ namespace TupacAmaru.Presentation.Sandbox
             }
         }
 
+        // Fabricar (#32): taller propio, trabajador en la casilla. Para probar el Obraje de Pomacanchi, dale control rebelde en el mapa.
+        private ProductionSystem BuildProduction()
+        {
+            if (_items.Length == 0 || _buildings.Length == 0 || _stockpiles == null)
+            {
+                Debug.LogWarning("SelectionSandbox: faltan ItemDefinition, BuildingDefinition o la reserva; F9 no ofrece fabricar.", this);
+                return null;
+            }
+            try
+            {
+                var items = new List<ItemRules>();
+                foreach (ItemDefinition item in _items) items.Add(item.ToItemRules());
+                var buildings = new List<BuildingRules>();
+                foreach (BuildingDefinition building in _buildings) buildings.Add(building.ToRules());
+                return new ProductionSystem(
+                    items, buildings, _mapView.Map, _roster, _catalog, _stockpiles, _balance.LogisticsCraftTurnReduction);
+            }
+            catch (InvalidOperationException exception)
+            {
+                Debug.LogWarning("SelectionSandbox: no se puede fabricar: " + exception.Message, this);
+                return null;
+            }
+        }
+
         private void OnEnable()
         {
             _toggleTestPanel = new InputAction("ToggleSandboxPanel", InputActionType.Button, TestPanelBinding);
@@ -289,6 +318,9 @@ namespace TupacAmaru.Presentation.Sandbox
             var pipeline = new TurnPipeline(calendar, new CalendarState());
             pipeline.AddHandler(new UnitRefreshHandler(_roster));
             if (_visionSystem != null) pipeline.AddHandler(new VisionRefreshHandler(_visionSystem));
+            _stockpiles ??= BuildStockpiles();
+            _production = BuildProduction();
+            if (_production != null) pipeline.AddHandler(_production); // paso 1c: entrega de lo fabricado
 
             _turnRunner = new TurnRunner(pipeline, _roster, bus);
             WireHud(calendar, bus);
@@ -306,7 +338,7 @@ namespace TupacAmaru.Presentation.Sandbox
                 return;
             }
 
-            _stockpiles = BuildStockpiles();
+            _stockpiles ??= BuildStockpiles();
             _hudState = new HudState(calendar, _roster, _selection, bus, _playerSide, _fogQuery, _stockpiles);
             _messageLog = new MessageLog(bus);
             _hudController.Configure(_hudState, _messageLog, _textCatalog, _resourceDefinitions);
@@ -349,7 +381,7 @@ namespace TupacAmaru.Presentation.Sandbox
 
             if (!_showTestPanel) return;
 
-            GUILayout.BeginArea(new Rect(10f, Screen.height - 330f, 300f, 320f), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(10f, Screen.height - 470f, 320f, 460f), GUI.skin.box);
             GUILayout.Label(Describe());
             Unit selected = SelectedUnit();
             using (new GuiEnabled(selected != null))
@@ -358,6 +390,7 @@ namespace TupacAmaru.Presentation.Sandbox
                 if (GUILayout.Button("Alternar «Ocupada»") && selected != null) selected.IsBusy = !selected.IsBusy;
             }
             DrawEquipPanel(selected);
+            DrawCraftPanel(selected);
             GUILayout.EndArea();
         }
 
@@ -385,6 +418,39 @@ namespace TupacAmaru.Presentation.Sandbox
                 ReportEquip(unit, _equipping.Unequip(unit, _mapView.Map, depot, EquipmentSlot.Equipment));
             if (unit.Loadout.MountId != null && GUILayout.Button("Desequipar montura o animal"))
                 ReportEquip(unit, _equipping.Unequip(unit, _mapView.Map, depot, EquipmentSlot.Mount));
+        }
+
+        // Selector mínimo de fabricar (#32): la unidad seleccionada está en la casilla del taller. El panel definitivo es de #33.
+        private void DrawCraftPanel(Unit unit)
+        {
+            if (_production == null) return;
+
+            _logisticsAura = GUILayout.Toggle(_logisticsAura, "Aura logística a alcance (simulada)");
+            if (unit != null && unit.Side == _playerSide && _mapView.Map.Grid.TryGet(unit.Position, out Tile tile) && tile.Building != null)
+            {
+                foreach (ItemDefinition item in _items)
+                {
+                    ValidationResult preview = _production.Preview(_playerSide, unit.Position, item.Id, _logisticsAura, out int turns);
+                    if (preview.ReasonKey == ProductionSystem.WrongBuilding || preview.ReasonKey == ProductionSystem.UnknownItem) continue;
+                    string label = preview.IsValid ? $"Fabricar {item.Id} (listo en {turns} t)" : $"{item.Id}: {ResolveReason(preview.ReasonKey)}";
+                    using (new GuiEnabled(preview.IsValid))
+                    {
+                        if (!GUILayout.Button(label)) continue;
+                    }
+                    int turn = _turnRunner != null ? _turnRunner.Turn : 0;
+                    ValidationResult started = _production.TryStart(_playerSide, unit.Position, item.Id, _logisticsAura, turn, out _);
+                    if (!started.IsValid) Debug.Log("SelectionSandbox: no se fabricó: " + ResolveReason(started.ReasonKey), this);
+                    else _bus?.Publish(new ResourcesChanged(turn, "Orden de fabricación", _playerSide));
+                    break;
+                }
+            }
+
+            foreach (ProductionOrder order in _production.Orders)
+            {
+                if (!GUILayout.Button($"Cancelar {order.ItemId} (faltan {order.Remaining}/{order.TotalTurns}; sin reembolso)")) continue;
+                _production.Cancel(order.Id);
+                break;
+            }
         }
 
         private void ReportEquip(Unit unit, ValidationResult result)
