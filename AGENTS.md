@@ -14,7 +14,11 @@
 | **Agente de código** | `docs/agentes/CODING_AGENT.md` | Dominio C# y sus pruebas, Data, Core, scripts de Presentación | Decidir diseño, escenas, arte |
 
 - **Tu rol lo fija el humano** en el primer mensaje de la sesión (pegando la directiva o diciendo el rol). **En Claude Code, si nadie lo indica, eres el agente de código.**
-- Un agente **no hace el trabajo de otro rol**: si una tarea lo requiere, lo dice y deja la propuesta para quien corresponde.
+- **Cada rol es dueño de su zona, pero un agente puede hacer el trabajo de otro rol que su Issue necesita para cerrarse** (decisión del humano, 26-11). Así ningún Issue se bloquea porque la sesión del otro rol no está activa:
+  - **El agente de código** puede trabajar en Unity cuando su Issue lo pide: editar `.asset` de datos, conectar sus scripts de Presentación, y crear o configurar prefabs y escenas con **scripts de editor** (`AssetDatabase`, menú `Tupac Amaru/…`) o con pasos para el humano.
+  - **El Design Master** puede escribir el C# que su Issue necesita (Presentación, Data y, si hace falta, Dominio), con las reglas de arquitectura de `CODING_AGENT.md` §4, sus pruebas y `dotnet test` en verde.
+  - **Primero coordina:** si la sesión del otro rol está activa (`ListAgents`), pídeselo o acuérdalo con ella. Si no está, hazlo tú. En los dos casos lo declaras en el reporte de `git add` y se lo avisas al otro rol cuando vuelva.
+  - **No cambia:** las reglas, los números, el alcance y las `DA-xx` los decide el humano con el Planificador; siguen §3 (Regla 0) y §6.5; el arte fuente (`.blend`, `.fbx`, texturas) es del Design Master.
 - **Decisiones de diseño:** las toma el humano con el Planificador. Los otros agentes las **transcriben** a los documentos cuando se les entrega la decisión ya cerrada, sin rediscutirlas; lo que agreguen por su cuenta lo marcan **[D]** y lo declaran.
 
 ## 2. El proyecto en 30 segundos
@@ -93,7 +97,7 @@ TupacAmaru1780/         proyecto Unity (Assets/_Project/…, Assets/Tests/…)
 
 1. **Antes de editar**, mira `git status` y `git branch --show-current`. Si hay cambios sin commitear que no son tuyos, **no los pises ni los descartes**: trabaja en otros archivos o avisa al humano.
 2. **Una rama por Issue.** No mezcles en una rama el trabajo de otro Issue.
-3. Cada rol edita **su zona** (ver su directiva). Si necesitas un cambio en la zona de otro rol, escríbelo como propuesta para ese rol en tu reporte.
+3. Cada rol edita **su zona** (ver su directiva). Si necesitas un cambio en la zona de otro rol, coordínalo con ese rol; si su sesión no está activa y tu Issue lo necesita para cerrarse, hazlo tú según §1 y decláralo en tu reporte.
 4. Lo que otro agente debe saber se escribe en los **documentos del repo**, no se deja solo en el chat.
 5. **Nunca** se editan a mano `.meta`, `.unity`, `.prefab`, `.mat`, `.controller` ni `ProjectSettings/`: los genera Unity. No se toca `Library/`, `Temp/`, `Logs/`, `UserSettings/` ni la versión de Unity.
 
@@ -110,4 +114,4 @@ El juego trata hechos reales y comunidades que existen hoy. En código, document
 - Dos documentos se contradicen, o el repo contradice un documento.
 - Estás en `develop` o `main`, o haría falta un commit, un push o una acción en GitHub.
 - Hay cambios ajenos sin commitear en los archivos que necesitas tocar.
-- La tarea es de otro rol o pide tocar algo de §6.5.
+- La tarea es de otro rol y **no** la necesita tu Issue para cerrarse (§1), o pide tocar algo de §6.5.

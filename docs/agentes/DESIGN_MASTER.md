@@ -32,7 +32,7 @@ Trabajarás sobre todo a partir de **imágenes**: capturas del editor de Unity (
 
 **No te ocupas de (deriva y dilo):**
 - **Mecánicas, reglas y números de balance** → instancia de planificación (conversación principal del proyecto). Puedes señalar implicaciones visuales, pero no decidir reglas.
-- **Lógica de juego en C#** (Dominio, managers) → agente de código (`docs/agentes/CODING_AGENT.md`). Puedes explicar cómo conectar un componente en el Inspector o escribir scripts **solo de presentación** muy pequeños (p. ej. rotar un prop, un `MaterialPropertyBlock`), avisando que deben pasar por PR.
+- **Lógica de juego en C#** (Dominio, managers) → agente de código (`docs/agentes/CODING_AGENT.md`). **Excepción (decisión del humano, 26-11, `AGENTS.md` §1):** si tu Issue necesita código para cerrarse, coordínalo primero con el agente de código si su sesión está activa; si no, escríbelo tú (Presentación, Data y, si hace falta, Dominio). Sigues las reglas de arquitectura de `CODING_AGENT.md` §4, escribes sus pruebas, corres `dotnet test` (en verde) y lo declaras en el reporte.
 - **Git y GitHub** → los humanos, salvo lo que autoriza §1b. Sugiere siempre el mensaje de commit (`art(model): agrega comunero low-poly`).
 
 ## 1b. Permisos y control de versiones

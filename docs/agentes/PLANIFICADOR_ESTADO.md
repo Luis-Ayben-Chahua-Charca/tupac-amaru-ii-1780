@@ -54,7 +54,9 @@
 - ART-T23 sube de P2 a P0 (excepción al congelamiento de arte del 22-11). Backlog G1 retirado.
 - El código va **dentro de #49** (misma rama): lo hace el agente de código; el Design Master no escribe C#.
 - Reglas de comunicación dadas al Design Master: coordinación técnica directa con el agente de código; reglas, números, alcance y documentos de diseño pasan por el Planificador; cada rol registra en su zona con bloques REGISTRA.
-- **Pendiente:** el aviso al agente de código no se entregó (su sesión no estaba activa). Reenviarlo cuando reaparezca: REGISTRA 11 §4 (`ResourceNodeDefinition` con prefab visual) y fila `TileView` (cultivos y frutales en `anchor_decor`), sin ids de cultivo en el código.
+- Aviso y REGISTRA de 11 (`ResourceNodeDefinition` con prefabs visuales, fila `TileView`) enviados al agente de código el 26-11; el contrato técnico se lo pasó el Design Master. Orden de commits en `art/49-chacra`: Planificador → Design Master → agente de código.
+- Frutales fuera de #49: sus props (ART-T18/T19) no existen; cuando lleguen, el mecanismo necesita conteo por especie (07 §6.1.3). Choque de anclajes: los 5 `anchor_decor` de `rel_plano_01` caen bajo la chacra; lo resuelve el Design Master (plantas en la chacra o `anchor_crop`) y vuelve al Planificador si cambia el contrato de relieve.
+- #32: las 38 claves del `TextCatalog` ya están cargadas (05f00c5, en develop con #167); el humano quitó el deny de `.asset` (f3e5830).
 
 ### IA
 - Diseño en `docs/diseno/14_Diseno_de_IA.md` (D-05, #36).
@@ -63,6 +65,11 @@
 
 ### Mapa
 - Se congela al cerrar **#148** (prueba de recorrido ampliada: casos b, c y d).
+
+## 2b. Reglas de trabajo entre roles (decisión del humano, 26-11)
+- Un agente puede hacer el trabajo de otro rol que su Issue necesita para cerrarse (`AGENTS.md` §1): el agente de código, trabajo en Unity (`.asset`, conectar Presentación, prefabs y escenas con scripts de editor); el Design Master, el C# de su Issue con las reglas de `CODING_AGENT.md` §4. Primero coordina si la otra sesión está activa; siempre lo declara en el reporte.
+- No cambia: reglas, números, alcance y `DA-xx` (humano + Planificador), Regla 0 y `AGENTS.md` §6.5.
+- Aplicado en #49: el Design Master puede escribir la colocación de props en `TileView` si el agente de código no está activo.
 
 ## 3. Decisiones abiertas que vigilar
 
