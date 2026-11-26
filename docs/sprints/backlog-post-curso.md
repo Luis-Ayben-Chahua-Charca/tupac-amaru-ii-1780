@@ -85,7 +85,7 @@
 ## G. Arte (si no entra en el S5)
 | # | Mejora | Origen | Nota |
 |---|---|---|---|
-| G1 | ART-T23: props por cultivo (papa, quinua, trigo) | #27, 22-10 | P2 del S5 |
+| G1 | ~~ART-T23: props por cultivo (papa, quinua, trigo)~~ | #27, 22-10 | **Entra en el MVP con #49** (decisión del humano, 26-11): props del recurso en `anchor_decor`; se retira del backlog |
 | G2 | ART-T21 (niebla por shader) y ART-T22 (variantes de camino), si se cayeron en la planning del 12 nov | 16 y 19-10 | Respaldo: la regla de aristas del río ya está en US-06 (29-10) |
 | G3 | Cinemáticas CIN-01…03 y el resto de P2 del S5 que no se haya hecho | `09` §9.4 | — |
 | G4 | **Tela del poncho**: degradado de pesos hombro–pecho con 1–2 anillos de cortes (+60–80 tris) para que no se estire "como un ala" al levantar el brazo; si se quiere movimiento, 2–4 huesos de resorte en el bajo. Sin Rigidbody ni Cloth de Unity | #21, 25-10 | En el MVP se acepta el poncho como está (276 tris) |

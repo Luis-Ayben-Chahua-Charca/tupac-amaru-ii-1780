@@ -49,6 +49,13 @@
 - **ProductionOrder (26-11):** Q2 `logisticsCraftTurnReduction = 1` (sin id de líder en el código), aura simulada por booleano. Q3 se fabrica solo en un edificio propio (rebelde); otros obrajes → backlog E8. Q4 textos de `equip.*`, `craft.*`, `building.*` aprobados. **Q1 (B):** toda orden necesita un trabajador **en la casilla** del edificio: cualquier comunero rebelde (no líderes); Artesano con martillo −1 turno; queda *Ocupado* hasta la entrega y solo se libera cancelando (sin reembolso); en el Obraje, un trabajador por casilla: trabajo en bucle **o** fabricar. TC-PROD-09 nuevo.
 - **Notas del agente (26-11):** hasta S4 vale cualquier unidad rebelde como trabajador (la exclusión de líderes entra con #62); el bloqueo de órdenes de una unidad *Ocupada* (parte «Ocupada» de TC-CMD-02, razón `unit.busy`) pasa de #9 a #32; `ProfessionDefinition` gana `associatedTool` y `craftTurnReduction`.
 
+### #49 — Chacra y props de cultivo (Design Master + agente de código; decisión del humano, 26-11)
+- Plantas de cultivo = **prop del recurso** (maíz, papa, quinua, trigo) en `anchor_decor` vía `ResourceNodeDefinition`, como los frutales; se ven con o sin chacra. La chacra: surcos, cerca, costales (ranura 1), choza [D].
+- ART-T23 sube de P2 a P0 (excepción al congelamiento de arte del 22-11). Backlog G1 retirado.
+- El código va **dentro de #49** (misma rama): lo hace el agente de código; el Design Master no escribe C#.
+- Reglas de comunicación dadas al Design Master: coordinación técnica directa con el agente de código; reglas, números, alcance y documentos de diseño pasan por el Planificador; cada rol registra en su zona con bloques REGISTRA.
+- **Pendiente:** el aviso al agente de código no se entregó (su sesión no estaba activa). Reenviarlo cuando reaparezca: REGISTRA 11 §4 (`ResourceNodeDefinition` con prefab visual) y fila `TileView` (cultivos y frutales en `anchor_decor`), sin ids de cultivo en el código.
+
 ### IA
 - Diseño en `docs/diseno/14_Diseno_de_IA.md` (D-05, #36).
 - **#59 (US-20)** es el núcleo, con **TC-AI-12** (mínimo de 4 en el Cusco).
