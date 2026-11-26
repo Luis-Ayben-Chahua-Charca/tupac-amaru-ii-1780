@@ -6,13 +6,14 @@ namespace TupacAmaru.Core.Hud
     /// <summary>
     /// Lo que el panel Z4 muestra de la unidad seleccionada (13_Wireframes §4): una foto en el momento del cambio. De una unidad propia
     /// trae todo; de una enemiga visible, <b>solo estadísticas</b> (tipo, bando, PV, ataque, defensa, movimiento y alcance): el movimiento
-    /// restante y la visión quedan en <c>null</c> para que la vista no pueda mostrarlos por error.
+    /// restante, la visión y el equipo quedan en <c>null</c> para que la vista no pueda mostrarlos por error. El equipo (equipamiento,
+    /// montura o animal y profesión) llega con #32 (decisión 26-11, P6): sus nombres son <c>item.&lt;id&gt;</c> y <c>profession.&lt;id&gt;</c>.
     /// </summary>
     public sealed class SelectedUnitInfo
     {
         public SelectedUnitInfo(
             UnitId id, string definitionId, Faction side, bool isOwn, int hp, int maxHp, int attack, int defense, Fixed4 movement,
-            int range, Fixed4? movementLeft, int? vision)
+            int range, Fixed4? movementLeft, int? vision, string equipmentId = null, string mountId = null, string professionId = null)
         {
             Id = id;
             DefinitionId = definitionId;
@@ -26,6 +27,9 @@ namespace TupacAmaru.Core.Hud
             Range = range;
             MovementLeft = movementLeft;
             Vision = vision;
+            EquipmentId = equipmentId;
+            MountId = mountId;
+            ProfessionId = professionId;
         }
 
         public UnitId Id { get; }
@@ -56,5 +60,14 @@ namespace TupacAmaru.Core.Hud
 
         /// <summary>Visión en casillas; <c>null</c> en una unidad enemiga.</summary>
         public int? Vision { get; }
+
+        /// <summary>Equipamiento que lleva (<c>item.&lt;id&gt;</c>); <c>null</c> si no lleva o si es enemiga.</summary>
+        public string EquipmentId { get; }
+
+        /// <summary>Montura o animal de carga (<c>item.&lt;id&gt;</c>); <c>null</c> si no lleva o si es enemiga.</summary>
+        public string MountId { get; }
+
+        /// <summary>Profesión (<c>profession.&lt;id&gt;</c>); <c>null</c> si no tiene o si es enemiga.</summary>
+        public string ProfessionId { get; }
     }
 }

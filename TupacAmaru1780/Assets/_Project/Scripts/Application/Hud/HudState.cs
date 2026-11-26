@@ -137,7 +137,8 @@ namespace TupacAmaru.Core.Hud
             UnitStats stats = unit.Stats;
             return new SelectedUnitInfo(
                 unit.Id, unit.DefinitionId, unit.Side, isOwn, unit.Hp, stats.Hp, stats.Attack, stats.Defense, stats.Movement, stats.Range,
-                isOwn ? unit.MovementLeft : (Fixed4?)null, isOwn ? stats.Vision : (int?)null);
+                isOwn ? unit.MovementLeft : (Fixed4?)null, isOwn ? stats.Vision : (int?)null,
+                isOwn ? unit.Loadout.EquipmentId : null, isOwn ? unit.Loadout.MountId : null, isOwn ? unit.Loadout.ProfessionId : null);
         }
     }
 }

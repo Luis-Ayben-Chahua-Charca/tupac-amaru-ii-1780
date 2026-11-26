@@ -124,13 +124,19 @@ namespace TupacAmaru.Data.Config
         [Tooltip("Abastecerse en el Depósito o a esta distancia en casillas: 1 (03 §7.1, resupplyRange).")]
         [SerializeField] private int _resupplyRange;
 
+        [Tooltip("Cambios de equipo por unidad y por turno: 1 (03 §4, equipChangesPerTurn; cambiar un objeto por otro cuenta como 1).")]
+        [SerializeField] private int _equipChangesPerTurn;
+
         /// <summary>Distancia máxima a un Depósito propio para equipar (03_Balance §4); falla si no se escribió en el .asset.</summary>
         public int EquipRange => RequireRange(_equipRange, "equipRange");
 
         /// <summary>Distancia máxima a un Depósito propio para abastecerse (03_Balance §7.1); falla si no se escribió en el .asset.</summary>
         public int ResupplyRange => RequireRange(_resupplyRange, "resupplyRange");
 
-        // Sin valores por defecto en código: un 0 es un campo sin escribir (03 da 1 a los dos).
+        /// <summary>Cambios de equipo por unidad y por turno (03_Balance §4, decisión 26-11); falla si no se escribió en el .asset.</summary>
+        public int EquipChangesPerTurn => RequireRange(_equipChangesPerTurn, "equipChangesPerTurn");
+
+        // Sin valores por defecto en código: un 0 es un campo sin escribir (03 da 1 a los tres).
         private int RequireRange(int value, string field)
         {
             if (value < 1)

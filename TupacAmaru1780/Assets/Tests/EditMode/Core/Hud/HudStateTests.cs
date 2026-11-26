@@ -250,6 +250,48 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         [Test]
+        public void UnidadPropia_MuestraSuEquipoYProfesion() // Z4 (#32, decisión 26-11 P6)
+        {
+            var f = new Fixture();
+            Unit unit = f.Add(UnitIds.Comunero, Origin);
+            Assert.IsTrue(unit.TryEquip(UnitTestCatalog.Spear).IsValid);
+            Assert.IsTrue(unit.TryEquip(UnitTestCatalog.PackAnimal).IsValid);
+            Assert.IsTrue(unit.TryAssignProfession(UnitTestCatalog.Craftsman).IsValid);
+
+            f.Select(unit);
+
+            SelectedUnitInfo info = f.Hud.Selected;
+            Assert.AreEqual(UnitTestCatalog.Spear, info.EquipmentId);
+            Assert.AreEqual(UnitTestCatalog.PackAnimal, info.MountId);
+            Assert.AreEqual(UnitTestCatalog.Craftsman, info.ProfessionId);
+        }
+
+        [Test]
+        public void UnidadPropiaSinEquipo_NoMuestraNada()
+        {
+            var f = new Fixture();
+            Unit unit = f.Add(UnitIds.Comunero, Origin);
+
+            f.Select(unit);
+
+            Assert.IsNull(f.Hud.Selected.EquipmentId);
+            Assert.IsNull(f.Hud.Selected.MountId);
+            Assert.IsNull(f.Hud.Selected.ProfessionId);
+        }
+
+        [Test]
+        public void EnemigoVisible_NoExponeSuEquipo() // 13 §4: solo estadísticas
+        {
+            var f = new Fixture();
+            Unit enemy = f.Add(UnitIds.LineSoldier, Neighbor); // nace con mosquete y Formación militar
+
+            f.Select(enemy);
+
+            Assert.IsNull(f.Hud.Selected.EquipmentId);
+            Assert.IsNull(f.Hud.Selected.ProfessionId);
+        }
+
+        [Test]
         public void EnemigoOculto_NoSeExpone() // TC-HUD-05
         {
             var f = new Fixture();
