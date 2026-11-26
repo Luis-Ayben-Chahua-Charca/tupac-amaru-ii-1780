@@ -30,7 +30,11 @@ namespace TupacAmaru.Domain.Map.Authoring
             ValidationResult allowed = layers.CanHold(tiles[index].Terrain, MapLayer.Building);
             if (!allowed.IsValid) return allowed;
 
-            var single = new MapSpec(1, 1, new[] { tiles[index] }, null, null);
+            // Se evalúa una copia sin pueblo: el mapa de 1 × 1 no trae los pueblos y MapData rechazaría la casilla de una
+            // zona de pueblo. PlacementValidator no mira el pueblo, así que el resultado no cambia.
+            TileSpec probe = tiles[index];
+            probe.SettlementId = string.Empty;
+            var single = new MapSpec(1, 1, new[] { probe }, null, null);
             ValidationResult placement = validator.CanPlace(rules, MapLoader.Load(single, resources).Grid.Tiles[0]);
             if (!placement.IsValid) return placement;
 
