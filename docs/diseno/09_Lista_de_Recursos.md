@@ -59,7 +59,7 @@
 | ID | Recurso | Descripción | Prio | Nivel | Horas est. | Sprint | Estado | Resp. | Origen/Licencia |
 |---|---|---|---|---|---:|---|---|---|---|
 | ART-B01 | Base de mando (Tungasuca) | Casa de adobe mayor + estandarte rebelde + icono. Placeholder: ART-B15 | P0 | 🟢 | 3 | S5 | ⬜ | — | Propio |
-| ART-B02 | Chacra | Surcos, cerca pequeña, costales (ranura 1) y choza de guardián; sin plantas (ART-T23/T24, `07` §6.2) | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
+| ART-B02 | Chacra | Surcos, cerca pequeña, costales (ranura 1) y choza de guardián; sin plantas (ART-T23/T24, `07` §6.2); **incluye `anchor_crop_NN`** para las plantas del cultivo (#49) | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
 | ART-B03 | Herrería | Fragua, chimenea, yunque; hijo opcional `Activo` del prefab (la brasa), que el código activa con una orden en curso; el contador de turnos es ART-B08. *Antes "taller/herrería"* | P0 | 🟢 | 3 | S3 | ✅ | — | Propio |
 | ART-B04 | Pueblo | Casas de adobe + plaza + capilla simple; hasta 3 casillas (2 variantes de conjunto) | P0 | 🟢 | 3.5 | S3 | ⬜ | — | Propio |
 | ART-B05 | Iglesia / capilla | Campanario; **solo visual**, sin fuego jamás. Placeholder: la capilla de ART-B04 | P0 | 🟢 | 2.5 | S5 | ⬜ | — | Propio |

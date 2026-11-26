@@ -292,6 +292,9 @@ Cada forma de relieve lleva estos `Empty`, con **estos nombres exactos**:
 | `anchor_center` | 1 | Unidad o edificio |
 | `anchor_decor_01 … 05` | 5 | Detalles del terreno base (§6.1.1b) |
 | `anchor_tree_01 … 04` | 4 | Árboles del bosque, **hacia el borde** del hex |
+| `anchor_crop_01 … NN` | **[D]** (la chacra trae 30; hasta 31, numerados sin huecos; ajustable con TC-3D-05) | **Solo en el prefab de la chacra:** plantas del cultivo de la casilla. Van en los surcos, sin tapar `anchor_center`; el código compensa la escala 0,24 del `Visual` (#49) |
+
+- **Edificios en el mapa (decisión del humano, 26-11, #49):** cada edificio con `BuildingDefinition.visualPrefab` se instancia en `anchor_center` **mirando a +Z del mapa, sin girar con el relieve**. Una casilla **con edificio no llena `anchor_decor`** (ni detalles del terreno ni props del recurso): en la chacra, las plantas van en sus `anchor_crop_NN`.
 
 - Los `Empty` se posan sobre la **superficie de la tapa** (siguen la loma de la colina). `TileView` solo instancia árboles donde la cobertura es bosque (nunca en montaña ni laguna, §6.1.3).
 - En Blender: `Add → Empty → Plain Axes`, nombrar exactamente, y en la exportación FBX incluir el tipo de objeto **Empty** además de **Mesh** (`Object Types`). En Unity aparecen como hijos del modelo.
@@ -353,7 +356,7 @@ Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesia
 | Edificio | Forma clave | Nivel |
 |---|---|---|
 | Base de mando (Tungasuca) | Casa de adobe mayor + estandarte rebelde | 🟢 |
-| Chacra | Surcos, cerca pequeña, costales (ranura 1) y choza de guardián **[D]**. **Sin plantas:** las pone el prop del cultivo (§6.1.5) (decisión del humano, 26-11, #49). **Distribución [D]:** los props de cultivo caen en `anchor_decor_01…03`, a 0,50 m del centro y **dentro** de la huella de la chacra (~1,08 m en el juego). Por eso, dentro de un radio de ~0,6 m del juego (≈ 2,5 m reales) solo van surcos bajos; la choza, los costales y la cerca, en las esquinas y el borde (r ≈ 0,6–0,76 m), y el centro queda libre para la unidad | 🟢 |
+| Chacra | Surcos, cerca pequeña, costales (ranura 1) y choza de guardián **[D]**. **Sin plantas:** las pone el prop del cultivo (§6.1.5) (decisión del humano, 26-11, #49). Las plantas van en los `anchor_crop_NN` de la propia chacra (§6.1.2b), no en los `anchor_decor` de la casilla; la choza, los costales y la cerca se reparten libremente **[D]**, con el centro libre para la unidad | 🟢 |
 | Corral | Cerco de piedra + ovejas/llamas (props de §6.1.5) | 🟢 |
 | **Depósito** (almacén + despensa) | Galpón con costales y cajas visibles | 🟢 |
 | **Herrería** | Fragua con chimenea y yunque; hijo opcional `Activo` del prefab (en la herrería, la brasa), que el código activa con una orden en curso; el contador de turnos es ART-B08 | 🟢 |
