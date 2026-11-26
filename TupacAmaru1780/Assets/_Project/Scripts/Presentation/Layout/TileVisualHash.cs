@@ -34,6 +34,12 @@ namespace TupacAmaru.Presentation.Layout
         /// <summary>Giro en pasos de 60° del detalle del anclaje <c>anchor_decor_NN</c>: <c>StreamDecorYawBase + NN</c>.</summary>
         public const int StreamDecorYawBase = 32;
 
+        /// <summary>Prop del recurso (cultivo, #49) del anclaje <c>anchor_decor_NN</c>: <c>StreamResourcePropBase + NN</c>.</summary>
+        public const int StreamResourcePropBase = 64;
+
+        /// <summary>Giro en pasos de 60° del prop del recurso del anclaje <c>anchor_decor_NN</c>: <c>StreamResourceYawBase + NN</c>.</summary>
+        public const int StreamResourceYawBase = 80;
+
         // Constantes de q y r del TDD §6.20 y de SplitMix64 (Steele, Lea y Flood, 2014).
         private const long QPrime = 73856093L;
         private const long RPrime = 19349663L;

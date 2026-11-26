@@ -34,8 +34,12 @@ namespace TupacAmaru.Presentation.Views
         [Tooltip("Los 5 terrenos (valle, pradera, puna, laguna, ciudad); se buscan por id.")]
         [SerializeField] private TerrainDefinition[] _terrains = new TerrainDefinition[0];
 
+        [Tooltip("Recursos de casilla con props visuales (los cultivos, #49); se buscan por id. Los que falten no muestran props.")]
+        [SerializeField] private ResourceNodeDefinition[] _resources = new ResourceNodeDefinition[0];
+
         private readonly Dictionary<HexCoord, Slot> _slots = new Dictionary<HexCoord, Slot>();
         private readonly Dictionary<string, TerrainDefinition> _terrainById = new Dictionary<string, TerrainDefinition>();
+        private readonly Dictionary<string, ResourceNodeDefinition> _resourceById = new Dictionary<string, ResourceNodeDefinition>();
 
         private MapData _map;
         private Transform _tilesRoot;
@@ -61,6 +65,7 @@ namespace TupacAmaru.Presentation.Views
             _map = map;
             Layout = new HexLayout(_settings.HexRadius);
             IndexTerrains();
+            IndexResources();
 
             foreach (Tile tile in map.Grid.Tiles)
                 _slots.Add(tile.Coord, CreateSlot(tile));
@@ -111,7 +116,7 @@ namespace TupacAmaru.Presentation.Views
             RiverView river = CreateChild<RiverView>(tileObject.transform, "River");
             river.Initialize(Layout, _heights, _settings);
 
-            tileView.Refresh(tile, TerrainOf(tile), TileLayers.Terrain | TileLayers.Relief | TileLayers.Cover);
+            tileView.Refresh(tile, TerrainOf(tile), ResourceOf(tile), TileLayers.Terrain | TileLayers.Relief | TileLayers.Cover);
             road.Refresh(tile);
             river.Refresh(tile);
             return new Slot { Tile = tileView, Road = road, River = river };
@@ -129,8 +134,8 @@ namespace TupacAmaru.Presentation.Views
             if (!_slots.TryGetValue(change.Coord, out Slot slot)) return;
             Tile tile = _map.Grid.Get(change.Coord);
 
-            if (change.Affects(TileLayers.Terrain | TileLayers.Relief | TileLayers.Cover))
-                slot.Tile.Refresh(tile, TerrainOf(tile), change.Layers);
+            if (change.Affects(TileLayers.Terrain | TileLayers.Relief | TileLayers.Cover | TileLayers.Resource))
+                slot.Tile.Refresh(tile, TerrainOf(tile), ResourceOf(tile), change.Layers);
 
             // El camino y el río dependen de las vecinas (máscaras y aristas propias): se redibujan juntas.
             if (change.Affects(TileLayers.Road))
@@ -157,6 +162,26 @@ namespace TupacAmaru.Presentation.Views
         {
             _terrainById.TryGetValue(tile.Terrain, out TerrainDefinition terrain);
             return terrain;
+        }
+
+        private ResourceNodeDefinition ResourceOf(Tile tile)
+        {
+            if (tile.Resource == null) return null;
+            _resourceById.TryGetValue(tile.Resource.Id, out ResourceNodeDefinition resource);
+            return resource;
+        }
+
+        private void IndexResources()
+        {
+            _resourceById.Clear();
+            foreach (ResourceNodeDefinition resource in _resources)
+            {
+                if (resource == null) continue;
+                if (_resourceById.ContainsKey(resource.Id))
+                    Debug.LogWarning($"MapView: el recurso '{resource.Id}' está repetido; se usa el primero.", this);
+                else
+                    _resourceById.Add(resource.Id, resource);
+            }
         }
 
         private void IndexTerrains()

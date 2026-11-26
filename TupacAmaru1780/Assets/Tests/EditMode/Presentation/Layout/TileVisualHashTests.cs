@@ -59,6 +59,26 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         [Test]
+        public void StreamsDeRecurso_NoSeSolapanConLosDeDetallesNiCamino() // #49
+        {
+            // Cada anclaje anchor_decor_01…05 suma su número al stream base: los rangos no deben compartir ningún valor.
+            int[] bases =
+            {
+                TileVisualHash.StreamDecorBase, TileVisualHash.StreamDecorYawBase, TileVisualHash.StreamRoadRayBase,
+                TileVisualHash.StreamResourcePropBase, TileVisualHash.StreamResourceYawBase
+            };
+            var used = new System.Collections.Generic.HashSet<int>
+            {
+                TileVisualHash.StreamVariant, TileVisualHash.StreamRotation, TileVisualHash.StreamTreeCount,
+                TileVisualHash.StreamRoadCenter
+            };
+            for (int i = 1; i <= 4; i++) Assert.IsTrue(used.Add(TileVisualHash.StreamTreeSpeciesBase + i));
+            foreach (int streamBase in bases)
+            for (int i = 0; i <= 5; i++)
+                Assert.IsTrue(used.Add(streamBase + i), $"El stream {streamBase + i} se repite.");
+        }
+
+        [Test]
         public void Pick_EnUnMapaDe30Por15_ReparteLasTresVariantes()
         {
             var counts = new int[3];

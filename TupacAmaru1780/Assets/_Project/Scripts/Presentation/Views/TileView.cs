@@ -10,8 +10,8 @@ using UnityEngine;
 namespace TupacAmaru.Presentation.Views
 {
     /// <summary>
-    /// Vista de una casilla: la forma de relieve (hijo <c>Visual</c>), el tinte de la tapa, los detalles y los
-    /// árboles en los anclajes del modelo. Solo lee datos; nunca modifica el estado de juego. La
+    /// Vista de una casilla: la forma de relieve (hijo <c>Visual</c>), el tinte de la tapa, los detalles (o los props del
+    /// recurso, #49) y los árboles en los anclajes del modelo. Solo lee datos; nunca modifica el estado de juego. La
     /// crea <see cref="MapView"/>. Reemplazar el contenido de <c>Visual</c> por otro modelo con los mismos
     /// anclajes no requiere cambios de código (TC-3D-10). Es el único escritor del <c>MaterialPropertyBlock</c> de la casilla:
     /// combina el tinte de la tapa con la niebla (US-06; 07 §5.4). En «no explorado» apaga detalles y árboles. Ver 11_TDD §6.20 y 07 §6.1.
@@ -41,6 +41,7 @@ namespace TupacAmaru.Presentation.Views
         private Transform _visual;
         private MaterialPropertyBlock _block;
         private float _surfaceHeight;
+        private bool _canDecorate;
         private Color _capTint = Color.white;
         private VisibilityState _fogState = VisibilityState.Visible;
         private FogVisualSettings _fog;
@@ -73,24 +74,30 @@ namespace TupacAmaru.Presentation.Views
             _visual.SetParent(transform, false);
         }
 
-        /// <summary>Redibuja lo que cambió. Las capas de camino y río las dibujan sus propias vistas.</summary>
-        public void Refresh(Tile tile, TerrainDefinition terrain, TileLayers layers)
+        /// <summary>
+        /// Redibuja lo que cambió. <paramref name="resource"/> es la definición del recurso de la casilla (o <c>null</c>): si tiene
+        /// props, ocupan los <c>anchor_decor</c> en lugar de los detalles del terreno (#49). Las capas de camino y río las dibujan
+        /// sus propias vistas.
+        /// </summary>
+        public void Refresh(Tile tile, TerrainDefinition terrain, ResourceNodeDefinition resource, TileLayers layers)
         {
             const TileLayers shapeLayers = TileLayers.Terrain | TileLayers.Relief;
             if ((layers & shapeLayers) != TileLayers.None)
             {
                 RebuildShape(tile, terrain);
+                RebuildDecor(tile, terrain, resource);
                 RebuildTrees(tile, terrain);
             }
-            else if ((layers & TileLayers.Cover) != TileLayers.None)
+            else
             {
-                RebuildTrees(tile, terrain);
+                if ((layers & TileLayers.Resource) != TileLayers.None) RebuildDecor(tile, terrain, resource);
+                if ((layers & TileLayers.Cover) != TileLayers.None) RebuildTrees(tile, terrain);
             }
 
             ApplyFog();
         }
 
-        /// <summary>Estado de niebla de la casilla (US-06): tiñe la forma, los detalles y los árboles y, si no está explorada, oculta los detalles y los árboles.</summary>
+        /// <summary>Estado de niebla de la casilla (US-06): tiñe la forma, los detalles y los árboles y, si no está explorada, oculta los detalles (también los props del recurso, 07 §6.1.1) y los árboles.</summary>
         public void SetFog(VisibilityState state, FogVisualSettings fog)
         {
             _fogState = state;
@@ -108,6 +115,7 @@ namespace TupacAmaru.Presentation.Views
             _detailRenderers.Clear();
             _treeRenderers.Clear();
             _capTint = Color.white;
+            _canDecorate = false;
             _surfaceHeight = _heights.TopOf(tile.Relief);
 
             if (terrain != null && terrain.VisualPrefab != null)
@@ -136,7 +144,7 @@ namespace TupacAmaru.Presentation.Views
                 return;
             }
             TintCap(shape, terrain.PaletteColor);
-            PlaceDetails(terrain, tile.Coord);
+            _canDecorate = true;
         }
 
         private void TintCap(GameObject shape, Color color)
@@ -152,21 +160,42 @@ namespace TupacAmaru.Presentation.Views
             }
         }
 
-        private void PlaceDetails(TerrainDefinition terrain, HexCoord coord)
+        // Los anchor_decor llevan los props del recurso si los tiene (cultivos, #49) o, si no, los detalles del terreno. Nunca
+        // anchor_center. La pieza propia (laguna, ciudad) no lleva ninguno.
+        private void RebuildDecor(Tile tile, TerrainDefinition terrain, ResourceNodeDefinition resource)
         {
-            GameObject[] props = terrain.DetailProps;
+            foreach (GameObject detail in _details)
+            {
+                if (detail == null) continue;
+                detail.transform.SetParent(null);
+                Destroy(detail);
+            }
+            _details.Clear();
+            _detailRenderers.Clear();
+            if (!_canDecorate || terrain == null) return;
+
+            if (resource != null && resource.HasVisualProps)
+                PlaceDecor(resource.VisualProps, resource.VisualAnchorCount, tile.Coord,
+                    TileVisualHash.StreamResourcePropBase, TileVisualHash.StreamResourceYawBase);
+            else
+                PlaceDecor(terrain.DetailProps, terrain.DetailAnchorCount, tile.Coord,
+                    TileVisualHash.StreamDecorBase, TileVisualHash.StreamDecorYawBase);
+        }
+
+        private void PlaceDecor(GameObject[] props, int anchorCount, HexCoord coord, int propStream, int yawStream)
+        {
             if (props == null || props.Length == 0) return;
 
-            for (int i = 1; i <= terrain.DetailAnchorCount; i++)
+            for (int i = 1; i <= anchorCount; i++)
             {
                 if (!_anchors.TryGetValue($"{DecorAnchorPrefix}{i:00}", out Transform anchor)) continue;
-                GameObject prop = props[TileVisualHash.Pick(coord, props.Length, TileVisualHash.StreamDecorBase + i)];
+                GameObject prop = props[TileVisualHash.Pick(coord, props.Length, propStream + i)];
                 if (prop == null) continue;
 
                 GameObject instance = Instantiate(prop, anchor);
                 _details.Add(instance);
                 _detailRenderers.AddRange(instance.GetComponentsInChildren<Renderer>());
-                int yawSteps = TileVisualHash.Pick(coord, HexDirections.Count, TileVisualHash.StreamDecorYawBase + i);
+                int yawSteps = TileVisualHash.Pick(coord, HexDirections.Count, yawStream + i);
                 instance.transform.localRotation = Quaternion.Euler(0f, 60f * yawSteps, 0f);
             }
         }
