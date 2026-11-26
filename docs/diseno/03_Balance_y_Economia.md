@@ -260,7 +260,7 @@ Rendimiento fijado al iniciar cada ciclo (`yieldSnapshot`); si el trabajador se 
 | Fuente | Herramienta | Ciclo (`cycleTurns`) | Rinde (`yield`) | ≈ /turno | Bonus |
 |---|---|---:|---|---:|---|
 | Chacra (maíz) | Taclla | 3 | +8 Comida | 2,7 | Agricultor ×1,5 (12 → 4/turno) · Micaela +1 · rinde igual cualquiera sea el cultivo (decisión 22-10) |
-| Corral (en ciudad) | Lazo | 2 | +4 Comida y +2 Textil | 2 / 1 | Pastor ×1,5 · Micaela +1 |
+| Corral de Tinta (junto a la zona de ciudad; variante de datos, decisión 26-11) | Lazo | 2 | +4 Comida y +2 Textil | 2 / 1 | Pastor ×1,5 · Micaela +1 |
 | Rebaño fuera de la ciudad (ovejas, vacas, llamas/alpacas) | Lazo | 2 | +4 Comida (sin textil) | 2 | Pastor ×1,5 |
 | Vizcachas (caza) | cualquiera | 2 | +3 Comida **a su carga** | 1,5 | — |
 | Frutales (recolección; capulí y molle) | cualquiera, sin herramienta | 2 | +4 Comida **a su carga** · stock **12** por casilla (3 cosechas), sin regeneración; **no sube el abandono** | 2 | Sin bonus de profesión ni de Micaela · `ResourceNodeDefinition[frutales]`: `cycleTurns = 2`, `yield = 4`, `stock = 12` 🔶 |
@@ -297,12 +297,12 @@ Rendimiento fijado al iniciar cada ciclo (`yieldSnapshot`); si el trabajador se 
 - Ranuras: Herrería **1** (`BuildingDefinition.slots = 1`); Herrería improvisada 🟡 **+1 turno** a todo (`craftTurnPenalty = 1`).
 
 ### 7.8 Colocación de edificios (`BuildingDefinition.allowedTerrains` / `.allowedReliefs` / `.requiredResource`) [D] (decisión 17-10)
-La valida `PlacementValidator` (editor de mapa y `MapValidator`; construir en partida es 🟡). Reglas generales: **nada en montaña** (`ReliefRules[montaña].allowsBuilding = false`, I16), **nada en laguna** (intransitable) y **un edificio u obra por casilla** (TC-MAP-09).
+La valida `PlacementValidator` (editor de mapa y `MapValidator`; construir en partida es 🟡). Reglas generales: **nada en montaña** (`ReliefRules[montaña].allowsBuilding = false`, I16), **nada en laguna** (intransitable) y **un edificio u obra por casilla** (TC-MAP-09). **Sin recursos ni edificios de producción en terreno Ciudad/pueblo** (decisión 26-11): la zona de ciudad es entorno.
 
 | Edificio | `allowedTerrains` | `allowedReliefs` | `requiredWorkKind` (recurso en la casilla) | Nota |
 |---|---|---|---|---|
 | **Chacra** | Valle, Pradera/pajonal | Plano | Cosecha (`maiz`, `papa`, `quinua`, `trigo`) | "Valle admite chacra" (§6.1); la papa y la quinua van en valles altos y praderas (decisión 22-10); en Puna sigue rechazada; TC-MAP-07 |
-| **Corral** | Valle, Pradera/pajonal, Puna, Ciudad/pueblo | Plano, Colina | Rebaño (`ovejas`, `vacas` o `llamas_alpacas`) | En la zona de ciudad da Comida + Textil (§7.5); TC-MAP-08 |
+| **Corral** | Valle, Pradera/pajonal, Puna | Plano, Colina | Rebaño (`ovejas`, `vacas` o `llamas_alpacas`) | Sin Ciudad/pueblo (decisión 26-11). Solo el **Corral de Tinta**, una variante de datos junto a la zona de ciudad, da Comida + Textil (§7.5); TC-MAP-08 |
 | **Tambo** | Valle, Pradera/pajonal, Puna, Ciudad/pueblo | Plano, Colina | — | En colina gana +1 de visión por la regla general (§6.1); TC-MAP-04, TC-MAP-05 |
 | Edificios de asentamiento (Base de mando, Depósito, Herrería, Establo, Obraje, Casa del corregidor, iglesia/capilla) | Ciudad/pueblo, Valle | Plano, Colina | — | Solo se colocan en el editor; se afinan si el mapa lo pide |
 
@@ -467,6 +467,7 @@ Las fracciones de L siguen la misma convención que los avisos del calendario (r
 | 13 | `earlyEndMinUnits` | 3 | ¿Evita partidas vacías sin cortar remontadas? |
 | 14 | `healSupplied` / `healFortified` | 2 / 1 | ¿Volver a la ciudad a recuperarse es una decisión con peso? |
 | 15 | 🔶 `vigiaHiddenDetectRange` · `rangedAttackRevealTurns` · movimiento del explorador (§4.2, §4.4) | 2 · 1 · +1/+1 | ¿Ocultarse y el bosque permiten explorar sin volver invisible al jugador? ¿El vigía es un contrajuego justo? (DA-59) |
+| 16 | 🔶 **DA-63** Balance de comida con el mapa final (9 chacras, Corral de Tinta, rebaños y 40 cultivos, decisión 26-11) | `deployedConsumption` · chacra `yield` · reserva inicial | 1 · 8 · 40 | ¿Con este mapa la comida deja de presionar? Perillas en este orden: consumo desplegado, rendimiento de la chacra, reserva inicial |
 
 Otras preguntas: ¿un jugador que no se prepara en la fase 1 sobrevive a la fase 2? (debería costarle) · ¿El cerco sin asalto (esperar a que se vacíe la ciudad) es demasiado seguro?
 
@@ -480,6 +481,7 @@ Otras preguntas: ¿un jugador que no se prepara en la fase 1 sobrevive a la fase
 | 17-10-2026 | Colocación de edificios (§7.8) | — → tabla nueva | Pedido del Issue #1 (US-01): Chacra, Corral, Tambo y edificios de asentamiento. Recurso requerido expresado por `workKind`; ids de recurso fijados en `11_TDD` §4.1 |
 | 04-11-2026 | `royalRoadFactor` | 0,5 → **0,75** | Decisión del Planificador tras la prueba de recorrido del #29: con 0,5 / 0,75 el caso (a) dio 9 turnos con movimiento 2 y 6 con movimiento 3 (< 7). El comunero conserva movimiento 3; `trailFactor` 1,0 queda en reserva (caso (c)). Medición con 0,75 / 0,75 (herramienta, mapa 33 × 25 con Saylla, San Sebastián y San Jerónimo): **9 turnos con movimiento 3** (costo total 23,5) y 15 con movimiento 2; dentro de 7–10, queda así |
 | 04-11-2026 | Cupos totales (§8.1) | 46 → 45 | Huaro queda fuera del mapa (demasiado cerca de Andahuaylillas) |
+| 26-11-2026 | Corral (§7.5, §7.8) | Ciudad/pueblo permitido → prohibido | Decisión del Planificador (#154): sin recursos ni edificios de producción en terreno Ciudad/pueblo. El Corral de Tinta pasa a una variante de datos junto a la zona (+4 Comida y +2 Textil); los demás corrales, sin textil. Abre DA-63 (balance de comida) |
 | — | — | — | (se llena durante las pruebas) |
 
 ## 14. Decisiones abiertas de este documento

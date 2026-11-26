@@ -71,6 +71,7 @@
 | **DA-57** | Qué pueblos eran realistas en 1780 y sus guarniciones **[B]** | Mapa con Cusco, Oropesa, Paruro y Chinchero como realistas hasta verificar | 02, 03, 05 | Alta |
 | **DA-58** | Valores de combate v2 por equipamiento | Propuesta [D] en `03_Balance` §4 y §9, a validar en playtest | 03, 12 | Media |
 | **DA-62** | Escalabilidad a escenarios y campaña (otros mapas, líneas contrafactuales) | **Diferida (post-curso)**: `ScenarioDefinition` y `CampaignDefinition` en `10` §11. Antes del 30 nov, solo lo que evita deuda (decisión 23-10): ningún id de contenido en el código, `isSupplyBase`, `SettlementCaptured` y un validador por datos | 10, 11, 05 | Diferida |
+| **DA-63** | Balance de comida con el mapa final (9 chacras, Corral de Tinta, rebaños y 40 cultivos, #154) | Playtest: ¿la comida deja de presionar? Perillas en orden: `deployedConsumption`, `yield` de la chacra (8), reserva inicial (40); `03` §12 (decisión 26-11) | 02, 03, 12 | Media |
 
 **Orden sugerido:** DA-56 → DA-10/DA-57 → DA-58 → resto.
 
