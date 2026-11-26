@@ -342,13 +342,14 @@ Unit
 ProductionOrder
 ├── Item        : ItemRules          (costo, baseTurns, producedAt)
 ├── Building    : BuildingId + ranura
-├── Worker      : UnitId?            (Artesano con martillo si la receta lo pide; queda Busy)
-├── TotalTurns  : int   ← UNA VEZ al crear: max(1, baseTurns − bonoArtesano − bonoMicaelaLogística + penalizaciónImprovisada)
+├── Worker      : UnitId (obligatorio, en la casilla del edificio; comunero, no líder; Artesano con martillo −1 turno; queda Busy hasta la entrega o la cancelación)
+├── TotalTurns  : int   ← UNA VEZ al crear: max(1, baseTurns − bonoArtesano − logisticsCraftTurnReduction + penalizaciónImprovisada)
 └── Remaining   : int   ← baja 1 en el paso 1c; en 0 entrega al Depósito y libera al trabajador
 ```
 - Recursos **descontados al iniciar**; sin recursos → orden rechazada con razón. Cancelar: sin reembolso (coherente con DA-18, que sigue 🔶 abierta).
 - `TotalTurns` es **inmutable** (I12): si Micaela se aleja o llega después, la orden no cambia.
 - Ranuras: Herrería 1; 🟡 herrería improvisada = otra ranura con +1 turno. 🟢 Una orden por ranura; cola encadenada 🟡.
+- El trabajador comparte con `TileWork` la regla de **un trabajador por casilla** (I11): en el Obraje, trabajo en bucle de Textil o fabricación, nunca las dos cosas (decisión 26-11).
 - Una orden creada en T con `TotalTurns = N` entrega al inicio de **T+N** (nunca antes, I7). La previsualización "Listo en N turnos" usa la misma función.
 - `ActionQueue` de v1 desaparece como concepto de juego; `ProductionOrder`, `TileWork`, `Construction`, `Errand` y la cría comparten internamente un contador `TurnCountdown`.
 

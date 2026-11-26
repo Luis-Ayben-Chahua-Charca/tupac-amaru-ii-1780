@@ -226,6 +226,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-PROD-06 | 🟡 Herrería improvisada | +1 turno y una ranura más en paralelo | P2 | S5 |
 | TC-PROD-07 | Cancelar una orden | Sin reembolso (DA-18 🔶: confirmar antes de cerrar el caso) | P1 | S3 |
 | TC-PROD-08 | Previsualización "Listo en N turnos" | N = `totalTurns` de la orden creada | P1 | S3 |
+| TC-PROD-09 | Orden en la Herrería con un comunero en la casilla / con un Artesano con martillo / sin nadie en la casilla / en un edificio de otro bando; en el Obraje, fabricar con su casilla ya en trabajo en bucle | Comunero: turnos base y queda Ocupado hasta la entrega · Artesano: −1 turno (mín. 1) · sin nadie: rechazada con razón · otro bando: rechazada con razón · Obraje ocupado: rechazada con razón | P0 | S3 |
 
 ### 4.12 Caballos (TC-HORSE)
 | ID | Caso | Esperado | Prio | Sprint |
@@ -407,7 +408,7 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 | Sprint | Casos |
 |---|---|
 | **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-16 · TC-MOV-01 … TC-MOV-13, TC-MOV-15 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-BUS-01 … TC-BUS-03 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11, TC-3D-12, TC-3D-13, TC-3D-14 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-HUD-01 … TC-HUD-05 · TC-CAM-01 … TC-CAM-07 |
-| **S3 — Economía y logística** (15 – 28 oct) | TC-MAP-17 … TC-MAP-21, TC-MAP-23, TC-MAP-24 · TC-MOV-16, TC-MOV-17 · TC-3D-17 · TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-14 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03, TC-UNIT-05 · TC-BLD-01 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
+| **S3 — Economía y logística** (15 – 28 oct) | TC-MAP-17 … TC-MAP-21, TC-MAP-23, TC-MAP-24 · TC-MOV-16, TC-MOV-17 · TC-3D-17 · TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-14 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08, TC-PROD-09 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03, TC-UNIT-05 · TC-BLD-01 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
 | **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-MOV-14 · TC-COMB-01 … TC-COMB-18 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-12 · TC-REC-05 · TC-AI-10 · TC-AI-12 … TC-AI-24 · TC-3D-02, TC-3D-03 · TC-MAP-22 |
 | **S5 — Campaña, finales y entrega** (12 – 30 nov) | TC-3D-15, TC-3D-16 · TC-TURN-09 … TC-TURN-14 · TC-END-01 … TC-END-11 · TC-CTRL-03 · TC-OBJ-01 … TC-OBJ-04 · TC-PROD-06 🟡 · TC-3D-06, TC-3D-07 · TC-INV-04 · SIM-01 … SIM-13 |
 

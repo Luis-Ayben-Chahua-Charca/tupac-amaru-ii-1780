@@ -544,3 +544,12 @@ Fuente: `14_Diseno_de_IA` §12. Los mensajes de la IA solo llegan a Z5a cuando e
 | `profession.formacion_militar` | *"Formación militar"* |
 
 `profession.<id>` se forma con el `_id` del `ProfessionDefinition` (`Data/Professions`). Se muestran en Z4 (decisión 26-11, #32).
+
+### 12.18 Equipar y fabricar (`craft.*`)
+
+| Clave | Texto |
+|---|---|
+| `craft.noWorker` | *"Hace falta un comunero en la casilla del taller"* |
+| `craft.tileOccupied` | *"Esa casilla ya tiene a alguien trabajando"* |
+
+Razones con las que se rechaza una orden de fabricación (#32, decisión del humano, 26-11).
