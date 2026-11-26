@@ -24,7 +24,7 @@ namespace TupacAmaru.Domain.Economy
         public const string UnknownItem = "craft.unknownItem";
 
         /// <summary>En esa casilla no hay un taller donde se haga ese objeto (con Fabrication y su receta).</summary>
-        public const string WrongBuilding = "craft.wrongBuilding";
+        public const string NotHere = "craft.notHere";
 
         /// <summary>No hay un comunero del bando en la casilla del taller.</summary>
         public const string NoWorker = "craft.noWorker";
@@ -33,10 +33,10 @@ namespace TupacAmaru.Domain.Economy
         public const string TileOccupied = "craft.tileOccupied";
 
         /// <summary>El taller ya usa todas sus ranuras.</summary>
-        public const string SlotsFull = "craft.slotsFull";
+        public const string SlotBusy = "craft.slotBusy";
 
-        /// <summary>La reserva no alcanza para el costo.</summary>
-        public const string NotEnoughResources = "craft.notEnoughResources";
+        /// <summary>La reserva no alcanza para el costo. El texto lleva el parámetro <c>recursos</c> (04 §12.18), que pone la interfaz.</summary>
+        public const string NoResources = "craft.noResources";
 
         private readonly Dictionary<string, ItemRules> _items = new Dictionary<string, ItemRules>();
         private readonly Dictionary<string, BuildingRules> _buildings = new Dictionary<string, BuildingRules>();
@@ -98,7 +98,7 @@ namespace TupacAmaru.Domain.Economy
             order = null;
             ValidationResult result = Check(faction, building, itemId, out ItemRules item, out BuildingAbility workshop, out Unit worker);
             if (!result.IsValid) return result;
-            if (!_stockpiles.Get(faction).Resources.TrySpend(item.Cost)) return ValidationResult.Fail(NotEnoughResources);
+            if (!_stockpiles.Get(faction).Resources.TrySpend(item.Cost)) return ValidationResult.Fail(NoResources);
 
             order = new ProductionOrder(
                 _nextId++, item.Id, item.ProducedAt, building, worker.Id, faction, turn, TotalTurnsFor(item, workshop, worker, logisticsAura));
@@ -147,10 +147,10 @@ namespace TupacAmaru.Domain.Economy
             if (!_map.Grid.TryGet(building, out Tile tile) || tile.Building == null
                 || !_buildings.TryGetValue(tile.Building.DefinitionId, out BuildingRules rules)
                 || !item.CanBeMadeAt(rules) || !rules.TryGet(BuildingAbilityKind.Fabrication, out workshop))
-                return ValidationResult.Fail(WrongBuilding);
+                return ValidationResult.Fail(NotHere);
 
             if (BuildingLocator.OwnerOf(_map, tile) != faction) return ValidationResult.Fail(BuildingLocator.NotOwned);
-            if (ActiveOrdersAt(building) >= workshop.Slots) return ValidationResult.Fail(SlotsFull);
+            if (ActiveOrdersAt(building) >= workshop.Slots) return ValidationResult.Fail(SlotBusy);
 
             if (!_roster.TryGetAt(building, out worker) || worker.Side != faction)
             {
@@ -159,7 +159,7 @@ namespace TupacAmaru.Domain.Economy
             }
             if (worker.IsBusy) return ValidationResult.Fail(TileOccupied);
 
-            return _stockpiles.Get(faction).Resources.CanAfford(item.Cost) ? ValidationResult.Ok : ValidationResult.Fail(NotEnoughResources);
+            return _stockpiles.Get(faction).Resources.CanAfford(item.Cost) ? ValidationResult.Ok : ValidationResult.Fail(NoResources);
         }
 
         private int TotalTurnsFor(ItemRules item, BuildingAbility workshop, Unit worker, bool logisticsAura)

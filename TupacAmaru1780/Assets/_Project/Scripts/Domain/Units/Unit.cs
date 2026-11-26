@@ -43,6 +43,9 @@ namespace TupacAmaru.Domain.Units
         /// </summary>
         public bool IsBusy { get; set; }
 
+        /// <summary>Razón con la que se rechaza cualquier orden de una unidad Ocupada (parte «Ocupada» de TC-CMD-02; 04 §12.18).</summary>
+        public const string BusyReason = "unit.busy";
+
         /// <summary>Cambios de equipo hechos este turno (03_Balance §4: <c>equipChangesPerTurn</c>); vuelve a 0 al empezar el turno.</summary>
         public int EquipChangesThisTurn { get; private set; }
 

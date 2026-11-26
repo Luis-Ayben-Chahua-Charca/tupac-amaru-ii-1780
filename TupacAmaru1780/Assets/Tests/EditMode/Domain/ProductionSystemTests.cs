@@ -194,7 +194,7 @@ namespace TupacAmaru.Tests.EditMode
 
             ValidationResult result = _production.TryStart(Faction.Rebel, Forge, UnitTestCatalog.Musket, false, 1, out ProductionOrder order);
 
-            Assert.AreEqual(ProductionSystem.NotEnoughResources, result.ReasonKey);
+            Assert.AreEqual(ProductionSystem.NoResources, result.ReasonKey);
             Assert.IsNull(order);
             Assert.AreEqual(Fixed4.FromUnits(10), Reserve.Get(ResourceType.Wood));
             Assert.IsFalse(worker.IsBusy);
@@ -245,7 +245,7 @@ namespace TupacAmaru.Tests.EditMode
 
             ValidationResult result = _production.TryStart(Faction.Rebel, Forge, UnitTestCatalog.Taclla, false, 1, out _);
 
-            Assert.AreEqual(ProductionSystem.SlotsFull, result.ReasonKey);
+            Assert.AreEqual(ProductionSystem.SlotBusy, result.ReasonKey);
         }
 
         [Test]
@@ -335,8 +335,8 @@ namespace TupacAmaru.Tests.EditMode
         {
             Worker(Mill);
 
-            Assert.AreEqual(ProductionSystem.WrongBuilding, _production.CanStart(Faction.Rebel, Mill, UnitTestCatalog.Musket).ReasonKey);
-            Assert.AreEqual(ProductionSystem.WrongBuilding, _production.CanStart(Faction.Rebel, Hex(5, 0), UnitTestCatalog.Taclla).ReasonKey);
+            Assert.AreEqual(ProductionSystem.NotHere, _production.CanStart(Faction.Rebel, Mill, UnitTestCatalog.Musket).ReasonKey);
+            Assert.AreEqual(ProductionSystem.NotHere, _production.CanStart(Faction.Rebel, Hex(5, 0), UnitTestCatalog.Taclla).ReasonKey);
         }
 
         [Test]

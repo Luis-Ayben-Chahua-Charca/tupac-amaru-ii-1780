@@ -3,6 +3,7 @@ using TupacAmaru.Data.Items;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace TupacAmaru.Data.Units
 {
@@ -37,7 +38,8 @@ namespace TupacAmaru.Data.Units
 
         [Header("Trabajo (03_Balance §4.4)")]
         [Tooltip("Herramienta con la que aplica sus bonos de trabajo: Agricultor → taclla, Pastor → lazo, Artesano → martillo, Constructor → pico.")]
-        [SerializeField] private EquipmentDefinition _tool;
+        [FormerlySerializedAs("_tool")]
+        [SerializeField] private EquipmentDefinition _associatedTool;
 
         [Tooltip("Turnos que resta al fabricar con la herramienta puesta (Artesano 1; el resto 0). craftTurnReduction.")]
         [SerializeField] private int _craftTurnReduction;
@@ -52,7 +54,7 @@ namespace TupacAmaru.Data.Units
             FixedConversion.FromFloat(_moveBonus, name + ".moveBonus"),
             _restrictedToFaction ? _factionOnly : (Faction?)null,
             _ignoresReload,
-            _tool != null ? _tool.Id : null,
+            _associatedTool != null ? _associatedTool.Id : null,
             _craftTurnReduction);
     }
 }

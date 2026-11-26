@@ -48,6 +48,7 @@ namespace TupacAmaru.Domain.Pathfinding
             if (unit == null) throw new ArgumentNullException(nameof(unit));
             if (!_grid.TryGet(destination, out Tile target)) return MovePlan.Rejected(OutsideMap);
             if (destination == unit.Position) return MovePlan.Rejected(SameTile);
+            if (unit.IsBusy) return MovePlan.Rejected(Unit.BusyReason); // Ocupada: trabaja o fabrica (TC-CMD-02, #32)
             if (unit.MovementLeft <= Fixed4.Zero) return MovePlan.Rejected(NoMovementLeft);
             if (_cost.IsImpassable(target)) return MovePlan.Rejected(Impassable);
 

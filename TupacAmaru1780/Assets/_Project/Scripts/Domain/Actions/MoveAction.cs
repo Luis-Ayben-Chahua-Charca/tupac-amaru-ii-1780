@@ -19,6 +19,7 @@ namespace TupacAmaru.Domain.Actions
         public ValidationResult CanExecute(Unit unit, ActionContext context)
         {
             if (unit == null) throw new ArgumentNullException(nameof(unit));
+            if (unit.IsBusy) return ValidationResult.Fail(Unit.BusyReason); // TC-CMD-02 «Ocupada» (#32)
             return unit.MovementLeft > Fixed4.Zero ? ValidationResult.Ok : ValidationResult.Fail(MovePlanner.NoMovementLeft);
         }
 

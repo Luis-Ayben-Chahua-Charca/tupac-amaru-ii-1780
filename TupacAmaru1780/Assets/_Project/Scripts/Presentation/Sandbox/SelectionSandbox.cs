@@ -431,7 +431,7 @@ namespace TupacAmaru.Presentation.Sandbox
                 foreach (ItemDefinition item in _items)
                 {
                     ValidationResult preview = _production.Preview(_playerSide, unit.Position, item.Id, _logisticsAura, out int turns);
-                    if (preview.ReasonKey == ProductionSystem.WrongBuilding || preview.ReasonKey == ProductionSystem.UnknownItem) continue;
+                    if (preview.ReasonKey == ProductionSystem.NotHere || preview.ReasonKey == ProductionSystem.UnknownItem) continue;
                     string label = preview.IsValid ? $"Fabricar {item.Id} (listo en {turns} t)" : $"{item.Id}: {ResolveReason(preview.ReasonKey)}";
                     using (new GuiEnabled(preview.IsValid))
                     {
