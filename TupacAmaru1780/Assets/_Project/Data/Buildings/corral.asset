@@ -20,3 +20,8 @@ MonoBehaviour:
   _allowedReliefs: 0000000001000000i
   _requiresWorkKind: 1
   _requiredWorkKind: 1
+  _abilities:
+  - Kind: 0
+    Slots: 0
+    TurnPenalty: 0
+    MaxLots: 0

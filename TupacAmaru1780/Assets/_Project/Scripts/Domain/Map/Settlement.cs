@@ -32,6 +32,12 @@ namespace TupacAmaru.Domain.Map
         /// <summary>Control al empezar la partida.</summary>
         public SettlementControl InitialControl { get; }
 
+        /// <summary>
+        /// Control actual: decide qué edificios son propios de cada bando (11_TDD §6.8, decisión 26-11). Hoy es el inicial;
+        /// lo cambiará <c>TerritorySystem</c> (S4, 11_TDD §6.16).
+        /// </summary>
+        public SettlementControl Control { get; }
+
         /// <summary>Casillas del pueblo, en orden de índice del mapa.</summary>
         public IReadOnlyList<HexCoord> Zone => _zone;
 
@@ -52,6 +58,7 @@ namespace TupacAmaru.Domain.Map
             IsIndestructible = isIndestructible;
             NeutralQuota = neutralQuota;
             InitialControl = initialControl;
+            Control = initialControl;
         }
 
         internal void AddToZone(HexCoord coord) => _zone.Add(coord);

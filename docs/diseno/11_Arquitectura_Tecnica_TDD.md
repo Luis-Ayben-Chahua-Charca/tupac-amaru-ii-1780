@@ -367,9 +367,9 @@ TileWork (vive en la CASILLA, no en la unidad)
 - Rendimientos y ciclos: `03_Balance` §7.5 (ej.: chacra ciclo 3, +8 Comida).
 
 ### 6.8 Edificios y obras (DA-27, DA-31, DA-33)
-- `BuildingDefinition` = restricciones de colocación (§5.5) + **lista de habilidades** (`Production`, `Fabrication(slots, turnPenalty)`, `Equip`, `Resupply`, `Stable`, `Errand`, `Extraction(batches)`, vacía para la iglesia) + prefab. Agregar una habilidad a un edificio = agregar un elemento a la lista.
+- `BuildingDefinition` = restricciones de colocación (§5.5) + **lista de habilidades** (`Production`, `Fabrication(slots, turnPenalty)`, `Equip`, `Resupply`, `Stable`, `Errand`, `Extraction(maxLots)`, `PackAnimals` (solo `corral_tinta`, sin lógica en #31: tomar un animal para formar el arriero es #35; decisión 26-11), vacía para la iglesia y la base de mando) + prefab. Agregar una habilidad a un edificio = agregar un elemento a la lista.
 - `Construction { def, remainingTurns, builder }` avanza en 1d y se convierte en `Building`. 🟢 La estructura existe (los edificios iniciales se cargan como `Building`); construir durante la partida es 🟡 (herrería improvisada, tambos, senderos con el Constructor).
-- Edificios 🟢: Chacra, Corral, Depósito, Herrería, Establo, Obraje, Casa del corregidor, Tambo, Iglesia (solo visual), Pueblo, Base de mando.
+- Edificios 🟢: Chacra, Corral, Depósito, Herrería, Establo, Obraje, Casa del corregidor, Tambo, Iglesia (solo visual), Pueblo, Base de mando. **El Pueblo no es un `BuildingDefinition`: se modela como `Settlement`** (decisión 26-11). Un edificio es **propio** si su bando controla el pueblo de la casilla (`Settlement.Control`); fuera de toda zona no tiene dueño (decisión 26-11).
 
 ### 6.9 Caballos (DA-34)
 ```text

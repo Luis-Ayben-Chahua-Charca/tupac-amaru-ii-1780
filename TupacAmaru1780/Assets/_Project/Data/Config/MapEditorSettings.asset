@@ -35,6 +35,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 810b7fb5c8e6a574c898162a8e997b28, type: 2}
   - {fileID: 11400000, guid: b8d6f579c6ba3df43b18c18554d58ebc, type: 2}
   - {fileID: 11400000, guid: 4bafee631f2610549aa25ea81be1c0e5, type: 2}
+  - {fileID: 11400000, guid: f70206e8363981540bbad02101d42636, type: 2}
+  - {fileID: 11400000, guid: 31eb77b66c14efa4a85b72566319130a, type: 2}
+  - {fileID: 11400000, guid: e5506316817689546b2cbbc0e29fa911, type: 2}
+  - {fileID: 11400000, guid: 27675f89eb53ac0458d9259f45827f99, type: 2}
+  - {fileID: 11400000, guid: 339a047f5ebe0d24c94726ac09e676e3, type: 2}
+  - {fileID: 11400000, guid: d7eadfe1a9db5364e94c0b7784b7a64e, type: 2}
+  - {fileID: 11400000, guid: cd75bc37ed0ddad499295d7cb70d3a15, type: 2}
   _spawnUnits:
   - UnitId: comunero
     Side: 0
