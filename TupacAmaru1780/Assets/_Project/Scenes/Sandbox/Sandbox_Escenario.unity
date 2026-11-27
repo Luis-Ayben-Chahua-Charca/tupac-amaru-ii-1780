@@ -1080,6 +1080,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 515e4cb7bc330c147bdfad9b138b5268, type: 2}
   - {fileID: 11400000, guid: ca160bc569c013a43a8d4f4abcf49a65, type: 2}
   - {fileID: 11400000, guid: 63af6b2493adc954ea24a8dac6018cfb, type: 2}
+  _resourceNodes:
+  - {fileID: 11400000, guid: 309368e2f98473d439224b73ae05f3cf, type: 2}
+  - {fileID: 11400000, guid: 5ef8fcb2a75469d4da2f73542c0e8b23, type: 2}
+  - {fileID: 11400000, guid: 0c84ee705ae75104c98f00669e86215b, type: 2}
+  - {fileID: 11400000, guid: 64c5c645b9e1c1b4c84cb37b42f2bcb5, type: 2}
+  - {fileID: 11400000, guid: 9224fdbd1de70d447a067238d9723e01, type: 2}
+  - {fileID: 11400000, guid: 0d29077e6f5c8794eb294f452937abdd, type: 2}
+  - {fileID: 11400000, guid: 6739ba6c065056e47a34f0bb03e2facb, type: 2}
+  - {fileID: 11400000, guid: 5a656f40cfc23ca438f818d75b7a2869, type: 2}
+  - {fileID: 11400000, guid: 98a74b2009541544786fd8e880e4ae2e, type: 2}
 --- !u!4 &1991994754
 Transform:
   m_ObjectHideFlags: 0

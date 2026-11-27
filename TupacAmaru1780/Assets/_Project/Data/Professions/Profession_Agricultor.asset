@@ -21,3 +21,4 @@ MonoBehaviour:
   _ignoresReload: 0
   _associatedTool: {fileID: 11400000, guid: 63af6b2493adc954ea24a8dac6018cfb, type: 2}
   _craftTurnReduction: 0
+  _yieldMultiplier: 1.5

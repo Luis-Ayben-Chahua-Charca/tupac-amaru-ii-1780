@@ -29,3 +29,5 @@ MonoBehaviour:
   _fixesVision: 0
   _fixedVision: 0
   _canHide: 0
+  _grantsWork: 1
+  _workKind: 1

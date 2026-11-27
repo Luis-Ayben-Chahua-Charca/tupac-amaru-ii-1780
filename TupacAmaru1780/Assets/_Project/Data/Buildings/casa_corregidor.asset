@@ -24,3 +24,10 @@ MonoBehaviour:
     Slots: 0
     TurnPenalty: 0
     MaxLots: 6
+    Work:
+      CycleTurns: 2
+      Yield:
+      - Type: 2
+        Amount: 3
+      ToCarry: 0
+  _visualPrefab: {fileID: 0}

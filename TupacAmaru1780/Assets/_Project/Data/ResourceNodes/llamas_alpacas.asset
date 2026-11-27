@@ -16,3 +16,11 @@ MonoBehaviour:
   _nameKey: res.llamas_alpacas
   _workKind: 1
   _stock: 0
+  _work:
+    CycleTurns: 2
+    Yield:
+    - Type: 0
+      Amount: 4
+    ToCarry: 0
+  _visualProps: []
+  _visualAnchorCount: 0
