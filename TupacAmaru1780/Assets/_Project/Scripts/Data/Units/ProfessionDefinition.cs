@@ -44,6 +44,10 @@ namespace TupacAmaru.Data.Units
         [Tooltip("Turnos que resta al fabricar con la herramienta puesta (Artesano 1; el resto 0). craftTurnReduction.")]
         [SerializeField] private int _craftTurnReduction;
 
+        [Tooltip("Rendimiento del trabajo en bucle con la herramienta puesta: Agricultor y Pastor 1,5 (03 §4.4, yieldMultiplier). " +
+                 "0 o 1 = sin bono.")]
+        [SerializeField] private float _yieldMultiplier;
+
         public string Id => _id;
 
         /// <summary>Reglas inmutables del Dominio; falla si el bono de movimiento no es múltiplo de 0,25.</summary>
@@ -55,6 +59,15 @@ namespace TupacAmaru.Data.Units
             _restrictedToFaction ? _factionOnly : (Faction?)null,
             _ignoresReload,
             _associatedTool != null ? _associatedTool.Id : null,
-            _craftTurnReduction);
+            _craftTurnReduction,
+            YieldPercent());
+
+        // 1,5 → 150; 0 (campo sin escribir) o 1 → 100. Solo múltiplos de 0,25, como el resto de valores fraccionarios.
+        private int YieldPercent()
+        {
+            if (_yieldMultiplier == 0f) return 100;
+            Fixed4 multiplier = FixedConversion.FromFloat(_yieldMultiplier, name + ".yieldMultiplier");
+            return multiplier.Quarters * 25;
+        }
     }
 }

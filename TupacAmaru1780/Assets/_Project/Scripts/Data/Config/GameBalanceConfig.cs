@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TupacAmaru.Data.Common;
+using TupacAmaru.Data.Economy;
 using TupacAmaru.Data.Narrative;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
@@ -58,6 +59,9 @@ namespace TupacAmaru.Data.Config
 
             [Tooltip("Suma al costo de entrar: ninguna 0, bosque 1 (03_Balance §6.1). Múltiplo de 0,25.")]
             public float MoveCostAdd;
+
+            [Tooltip("Solo bosque: la tala, 2 turnos / Madera 5 del stock de la casilla (03_Balance §7.5, #9). Ninguna: ciclo 0.")]
+            public WorkYieldEntry Work;
         }
 
         /// <summary>Cantidad inicial de un recurso de la reserva tal como se escribe en el Inspector.</summary>
@@ -131,6 +135,13 @@ namespace TupacAmaru.Data.Config
         [Tooltip("Turnos que resta el aura logística de Micaela al fabricar: 1 (03 §5, logisticsCraftTurnReduction; en S3 el aura se simula).")]
         [SerializeField] private int _logisticsCraftTurnReduction;
 
+        [Header("Trabajo en bucle (03_Balance §5 y §7.1, #9)")]
+        [Tooltip("Comida que suma Micaela de la recolección por ciclo en chacras y corrales: 1 (03 §5; en S3 el aura se simula).")]
+        [SerializeField] private float _harvestAuraFood;
+
+        [Tooltip("Carga máxima de raciones por unidad: 8 (03 §7.1, rationCapacity). La llenan la caza y la recolección.")]
+        [SerializeField] private float _rationCapacity;
+
         /// <summary>Distancia máxima a un Depósito propio para equipar (03_Balance §4); falla si no se escribió en el .asset.</summary>
         public int EquipRange => RequireRange(_equipRange, "equipRange");
 
@@ -142,6 +153,21 @@ namespace TupacAmaru.Data.Config
 
         /// <summary>Turnos que resta el aura logística al fabricar (03_Balance §5, decisión 26-11); falla si no se escribió en el .asset.</summary>
         public int LogisticsCraftTurnReduction => RequireRange(_logisticsCraftTurnReduction, "logisticsCraftTurnReduction");
+
+        /// <summary>
+        /// Valores del trabajo en bucle (#9): reducción logística, Comida de la recolección y carga máxima. Falla si no se escribieron en el
+        /// .asset (03_Balance §5: 1 y 1; §7.1: 8).
+        /// </summary>
+        public WorkSettings ToWorkSettings()
+        {
+            Fixed4 harvest = FixedConversion.FromFloat(_harvestAuraFood, name + ".harvestAuraFood");
+            Fixed4 capacity = FixedConversion.FromFloat(_rationCapacity, name + ".rationCapacity");
+            if (!(harvest > Fixed4.Zero))
+                throw new InvalidOperationException($"{name}: harvestAuraFood debe ser mayor que 0 (03_Balance §5 da 1); tiene {_harvestAuraFood}.");
+            if (!(capacity > Fixed4.Zero))
+                throw new InvalidOperationException($"{name}: rationCapacity debe ser mayor que 0 (03_Balance §7.1 da 8); tiene {_rationCapacity}.");
+            return new WorkSettings(LogisticsCraftTurnReduction, harvest, capacity);
+        }
 
         // Sin valores por defecto en código: un 0 es un campo sin escribir (03 da 1 a los cuatro).
         private int RequireRange(int value, string field)
@@ -189,7 +215,9 @@ namespace TupacAmaru.Data.Config
             {
                 if (!seen.Add(entry.Cover))
                     throw new InvalidOperationException($"GameBalanceConfig repite la cobertura {entry.Cover}.");
-                rules.Add(new CoverRules(entry.Cover, FixedConversion.FromFloat(entry.MoveCostAdd, name + "." + entry.Cover + ".moveCostAdd")));
+                rules.Add(new CoverRules(
+                    entry.Cover, FixedConversion.FromFloat(entry.MoveCostAdd, name + "." + entry.Cover + ".moveCostAdd"),
+                    entry.Work.ToWorkYield(name + "." + entry.Cover + ".work")));
             }
 
             foreach (CoverType cover in (CoverType[])Enum.GetValues(typeof(CoverType)))

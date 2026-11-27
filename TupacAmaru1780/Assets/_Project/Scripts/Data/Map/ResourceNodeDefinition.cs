@@ -1,4 +1,5 @@
 using TupacAmaru.Data.Common;
+using TupacAmaru.Data.Economy;
 using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Economy;
 using UnityEngine;
@@ -26,6 +27,11 @@ namespace TupacAmaru.Data.Map
         [Tooltip("Stock inicial. 0 = sin límite; frutales 12 (03_Balance §7.5). Múltiplo de 0,25.")]
         [SerializeField] private float _stock;
 
+        [Header("Trabajo sin edificio (03_Balance §7.5, #9)")]
+        [Tooltip("Solo lo que se trabaja suelto: frutales 2 / Comida 4 a la carga; vizcachas 2 / Comida 3 a la carga; ovejas, vacas y " +
+                 "llamas_alpacas 2 / Comida 4 (rebaño fuera de la ciudad). Cultivos: ciclo 0 (solo se cosechan en una Chacra, 02 §4.1).")]
+        [SerializeField] private WorkYieldEntry _work;
+
         [Header("Vista (07 §6.1.1, #49)")]
         [Tooltip("Props del recurso (PF_Res_<Cultivo>_NN). Vacía: la casilla muestra los detalles del terreno. Se eligen por coordenada, sin azar.")]
         [SerializeField] private GameObject[] _visualProps = new GameObject[0];
@@ -47,7 +53,7 @@ namespace TupacAmaru.Data.Map
 
         /// <summary>Reglas inmutables del Dominio (11_TDD §4.2); stock 0 en la definición significa sin límite.</summary>
         public ResourceRules ToRules() =>
-            new ResourceRules(_id, _workKind, FixedConversion.FromFloat(_stock, name + ".stock"));
+            new ResourceRules(_id, _workKind, FixedConversion.FromFloat(_stock, name + ".stock"), _work.ToWorkYield(name + ".work"));
 
         private void OnValidate()
         {
