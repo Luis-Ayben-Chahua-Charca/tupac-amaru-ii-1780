@@ -325,3 +325,15 @@ MonoBehaviour:
     _text: "Cancelar no devuelve los recursos"
   - _key: unit.busy
     _text: "Est\xE1 ocupada: primero termina o cancela su trabajo"
+  - _key: action.work
+    _text: "Trabajar"
+  - _key: action.stopWork
+    _text: "Dejar el trabajo"
+  - _key: work.noTool
+    _text: "Le falta la herramienta: {herramienta}"
+  - _key: work.notWorkable
+    _text: "Aqu\xED no hay nada que trabajar"
+  - _key: work.tileOccupied
+    _text: "Esa casilla ya tiene a alguien trabajando"
+  - _key: work.depleted
+    _text: "Ya no queda nada que recoger aqu\xED"
