@@ -9,7 +9,7 @@ namespace TupacAmaru.Domain.Grid
     /// Casilla por capas (DA-48): terreno, relieve, cobertura, recurso, camino y ríos en aristas.
     /// El "tipo" de casilla es la combinación de capas, no una subclase. No guarda unidades
     /// (una unidad por casilla, I23): las ubica el estado de juego.
-    /// Pueblo (<c>SettlementId</c>) y trabajo en bucle (<c>TileWork</c>) llegan en sprints posteriores.
+    /// Lleva además el pueblo (<c>SettlementId</c>) y el trabajo en bucle (<c>Work</c>, #9).
     /// Ver 11_TDD §5.2.
     /// </summary>
     public sealed class Tile
@@ -54,6 +54,12 @@ namespace TupacAmaru.Domain.Grid
 
         /// <summary>Obra en curso; ocupa la casilla igual que un edificio (TC-MAP-09).</summary>
         public Construction Construction { get; set; }
+
+        /// <summary>
+        /// Trabajo en bucle de la casilla (11_TDD §6.7, #9): el progreso vive en la casilla, no en la unidad. <c>null</c> si nadie trabaja.
+        /// Lo cambia solo <c>WorkSystem</c>.
+        /// </summary>
+        public Economy.TileWork Work { get; internal set; }
 
         /// <summary>Pueblo al que pertenece la casilla, si alguno; lo pinta el editor de mapa.</summary>
         public SettlementId? SettlementId { get; set; }

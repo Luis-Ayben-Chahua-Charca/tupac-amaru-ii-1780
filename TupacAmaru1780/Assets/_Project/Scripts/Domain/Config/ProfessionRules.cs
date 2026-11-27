@@ -26,10 +26,19 @@ namespace TupacAmaru.Domain.Config
         /// <summary>Turnos que resta al fabricar si lleva su herramienta puesta (Artesano: <c>craftTurnReduction = 1</c>, 03_Balance §4.4).</summary>
         public int CraftTurnReduction { get; }
 
+        /// <summary>
+        /// Rendimiento del trabajo en bucle en porcentaje si lleva su herramienta (Agricultor y Pastor: <c>yieldMultiplier = 1.5</c> → 150;
+        /// 03_Balance §4.4). 100 = sin bono.
+        /// </summary>
+        public int YieldPercent { get; }
+
         public ProfessionRules(
             string id, int attackBonus, int defenseBonus, Fixed4 moveBonus, Faction? factionOnly, bool ignoresReload,
-            string associatedTool = null, int craftTurnReduction = 0)
+            string associatedTool = null, int craftTurnReduction = 0, int yieldPercent = 100)
         {
+            if (yieldPercent < 100)
+                throw new ArgumentOutOfRangeException(nameof(yieldPercent), $"La profesión '{id}' no puede bajar el rendimiento.");
+            YieldPercent = yieldPercent;
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentException("La profesión necesita un id.", nameof(id));
 
@@ -48,5 +57,9 @@ namespace TupacAmaru.Domain.Config
         /// <summary>Turnos que resta esta profesión al fabricar con ese equipo: solo si lleva su herramienta (decisión 26-11).</summary>
         public int CraftReductionWith(string equipmentId) =>
             CraftTurnReduction > 0 && AssociatedTool != null && equipmentId == AssociatedTool ? CraftTurnReduction : 0;
+
+        /// <summary>Porcentaje de rendimiento con ese equipo: <see cref="YieldPercent"/> solo si lleva su herramienta; si no, 100.</summary>
+        public int YieldPercentWith(string equipmentId) =>
+            AssociatedTool != null && equipmentId == AssociatedTool ? YieldPercent : 100;
     }
 }

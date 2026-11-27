@@ -49,6 +49,12 @@ namespace TupacAmaru.Domain.Units
         /// <summary>Cambios de equipo hechos este turno (03_Balance §4: <c>equipChangesPerTurn</c>); vuelve a 0 al empezar el turno.</summary>
         public int EquipChangesThisTurn { get; private set; }
 
+        /// <summary>
+        /// Raciones que lleva consigo (su carga), con tope <c>rationCapacity</c> (8, 03_Balance §7.1). En #9 solo la llenan la caza y la
+        /// recolección; el consumo y el abandono llegan con #30 (decisión del humano, 26-11).
+        /// </summary>
+        public Fixed4 Rations { get; internal set; }
+
         /// <summary>Si conserva todo su movimiento: es la condición de <c>minOneTileMove</c> (decisión 22-10).</summary>
         public bool HasFullMovement => MovementLeft == Stats.Movement;
 

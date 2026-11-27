@@ -1,5 +1,6 @@
 using System;
 using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Economy;
 using TupacAmaru.Domain.Grid;
 
 namespace TupacAmaru.Domain.Config
@@ -14,8 +15,12 @@ namespace TupacAmaru.Domain.Config
 
         public Fixed4 MoveCostAdd { get; }
 
-        public CoverRules(CoverType cover, Fixed4 moveCostAdd)
+        /// <summary>Ciclo y rendimiento de la tala (bosque: 2 turnos, +5 Madera del stock; 03_Balance §7.5, #9); <c>null</c> si no se tala.</summary>
+        public WorkYield Work { get; }
+
+        public CoverRules(CoverType cover, Fixed4 moveCostAdd, WorkYield work = null)
         {
+            Work = work;
             if (moveCostAdd.IsNegative)
                 throw new ArgumentException("El costo de la cobertura no puede ser negativo.", nameof(moveCostAdd));
             Cover = cover;

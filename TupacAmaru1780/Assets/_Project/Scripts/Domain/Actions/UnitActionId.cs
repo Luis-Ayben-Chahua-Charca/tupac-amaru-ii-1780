@@ -10,6 +10,9 @@ namespace TupacAmaru.Domain.Actions
         Move = 1,
 
         /// <summary>Equipar material (casilla 7): equipar o desequipar en el Depósito propio (#32).</summary>
-        Equip = 2
+        Equip = 2,
+
+        /// <summary>Trabajar en bucle ⇄ Dejar el trabajo (casilla 11; #9).</summary>
+        Work = 3
     }
 }

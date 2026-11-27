@@ -1,5 +1,6 @@
 using System;
 using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Economy;
 
 namespace TupacAmaru.Domain.Config
 {
@@ -32,10 +33,17 @@ namespace TupacAmaru.Domain.Config
         /// <summary>Concede la habilidad Ocultarse (Equipo de explorador, <c>03_Balance</c> §6.4).</summary>
         public bool CanHide { get; }
 
+        /// <summary>
+        /// Trabajo que permite (<c>grantsWork</c>, 11_TDD §6.7): taclla → Cosecha, lazo → Rebaño, hacha → Tala, pico y martillo →
+        /// Desmantelar; <c>null</c> si no es herramienta (#9).
+        /// </summary>
+        public WorkKind? GrantsWork { get; }
+
         public EquipmentRules(
             string id, EquipmentSlot slot, int attackBonus, int defenseBonus, int range, Fixed4 moveBonus,
-            Fixed4? fixedMovement, int visionBonus, int? fixedVision, bool canHide)
+            Fixed4? fixedMovement, int visionBonus, int? fixedVision, bool canHide, WorkKind? grantsWork = null)
         {
+            GrantsWork = grantsWork;
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentException("El objeto necesita un id.", nameof(id));
             if (range < 0)

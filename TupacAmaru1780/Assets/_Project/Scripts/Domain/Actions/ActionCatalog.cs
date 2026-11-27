@@ -43,7 +43,8 @@ namespace TupacAmaru.Domain.Actions
 
             var result = new List<AvailableAction>(_actions.Count);
             foreach (IUnitAction action in _actions)
-                result.Add(new AvailableAction(action, action.CanExecute(unit, context)));
+                result.Add(new AvailableAction(
+                    action, action.CanExecute(unit, context), (action as IUnitActionLabel)?.NameKeyFor(unit)));
             return result;
         }
     }

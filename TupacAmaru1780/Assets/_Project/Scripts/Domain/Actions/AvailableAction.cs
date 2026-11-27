@@ -9,11 +9,16 @@ namespace TupacAmaru.Domain.Actions
     /// </summary>
     public readonly struct AvailableAction
     {
-        public AvailableAction(IUnitAction action, ValidationResult availability)
+        /// <param name="nameKey">Clave del nombre; <c>null</c> = <c>action.&lt;id&gt;</c> (<see cref="ActionTextKeys.NameOf"/>).</param>
+        public AvailableAction(IUnitAction action, ValidationResult availability, string nameKey = null)
         {
             Action = action ?? throw new ArgumentNullException(nameof(action));
             Availability = availability;
+            NameKey = nameKey ?? ActionTextKeys.NameOf(action.Id);
         }
+
+        /// <summary>Clave del nombre del botón: la de la acción o, si cambia con la unidad, la de ahora (Dejar el trabajo, #9).</summary>
+        public string NameKey { get; }
 
         public IUnitAction Action { get; }
 
