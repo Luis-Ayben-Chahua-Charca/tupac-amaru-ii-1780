@@ -1006,8 +1006,8 @@ MonoBehaviour:
     Row: 22
     HasOrders: 0
   - Definition: {fileID: 11400000, guid: 0bfcdf2460da4954c83a3915145ffc4f, type: 2}
-    Col: 26
-    Row: 23
+    Col: 17
+    Row: 21
     HasOrders: 0
   - Definition: {fileID: 11400000, guid: 772095c6cc1cb914d9e0041c84406dde, type: 2}
     Col: 7
