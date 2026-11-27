@@ -23,7 +23,7 @@ namespace TupacAmaru.Presentation.Controllers
         /// <summary>Una casilla del panel con lo que la vista necesita para dibujarla.</summary>
         public readonly struct Entry
         {
-            public Entry(CommandSlot slot, bool hasAction, UnitActionId action, bool enabled, string reasonKey, bool isActive)
+            public Entry(CommandSlot slot, bool hasAction, UnitActionId action, bool enabled, string reasonKey, bool isActive, string nameKey = null)
             {
                 Slot = slot;
                 HasAction = hasAction;
@@ -31,7 +31,11 @@ namespace TupacAmaru.Presentation.Controllers
                 Enabled = enabled;
                 ReasonKey = reasonKey;
                 IsActive = isActive;
+                NameKey = nameKey ?? (hasAction ? ActionTextKeys.NameOf(action) : null);
             }
+
+            /// <summary>Clave del nombre del botón (Trabajar ⇄ Dejar el trabajo cambia con la unidad, #9).</summary>
+            public string NameKey { get; }
 
             public CommandSlot Slot { get; }
 
@@ -128,16 +132,17 @@ namespace TupacAmaru.Presentation.Controllers
                     continue;
                 }
 
-                _entries.Add(new Entry(slot, true, action.Id, action.IsEnabled, action.ReasonKey, IsActive(action.Id)));
+                _entries.Add(new Entry(slot, true, action.Id, action.IsEnabled, action.ReasonKey, IsActive(action.Id), action.NameKey));
             }
             return _entries;
         }
 
         /// <summary>Nombre de la acción de una casilla, del catálogo de textos.</summary>
-        public string NameOf(Entry entry) => Texts.Resolve(ActionTextKeys.NameOf(entry.Action));
+        public string NameOf(Entry entry) => Texts.Resolve(entry.NameKey ?? ActionTextKeys.NameOf(entry.Action));
 
         /// <summary>Tooltip de la casilla: «nombre · atajo» o «nombre · atajo · razón» (13_Wireframes §6).</summary>
-        public string TooltipOf(Entry entry) => ActionTooltip.Build(Texts, entry.Action, entry.Slot.Label, entry.ReasonKey);
+        public string TooltipOf(Entry entry) =>
+            ActionTooltip.Build(Texts, entry.NameKey ?? ActionTextKeys.NameOf(entry.Action), entry.Slot.Label, entry.ReasonKey);
 
         /// <summary>
         /// El botón o el atajo de una casilla. Disponible: inicia la orden (o la cancela si ya espera objetivo). Deshabilitada: no hace
@@ -153,11 +158,10 @@ namespace TupacAmaru.Presentation.Controllers
             IReadOnlyList<AvailableAction> available = _catalog.GetAvailableActions(unit, _context);
             if (!TryFind(available, slot.Action.Value, out AvailableAction action)) return;
 
-            var entry = new Entry(slot, true, action.Id, action.IsEnabled, action.ReasonKey, IsActive(action.Id));
+            var entry = new Entry(slot, true, action.Id, action.IsEnabled, action.ReasonKey, IsActive(action.Id), action.NameKey);
             if (!action.IsEnabled)
             {
-                _feedback = TooltipOf(entry);
-                _feedbackUntil = Time.unscaledTime + _feedbackSeconds;
+                ShowFeedback(TooltipOf(entry));
                 return;
             }
 
@@ -167,7 +171,21 @@ namespace TupacAmaru.Presentation.Controllers
                     if (_move.IsActive) _move.Cancel();
                     else _move.BeginMove();
                     break;
+                case UnitActionId.Work:
+                    // Trabajar ⇄ Dejar el trabajo (#9): no espera objetivo, se aplica sobre la casilla de la unidad.
+                    if (action.Action is WorkAction work)
+                    {
+                        ValidationResult result = work.Toggle(unit);
+                        if (!result.IsValid) ShowFeedback(Texts.Resolve(result.ReasonKey));
+                    }
+                    break;
             }
+        }
+
+        private void ShowFeedback(string text)
+        {
+            _feedback = text;
+            _feedbackUntil = Time.unscaledTime + _feedbackSeconds;
         }
 
         private ITextProvider Texts => _texts ?? NoTexts;

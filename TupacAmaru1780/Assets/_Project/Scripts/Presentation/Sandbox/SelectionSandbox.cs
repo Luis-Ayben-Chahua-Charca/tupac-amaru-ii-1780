@@ -116,6 +116,10 @@ namespace TupacAmaru.Presentation.Sandbox
         [Tooltip("Los ItemDefinition con receta (03 §7.7). Sin ellos, F9 no ofrece fabricar.")]
         [SerializeField] private ItemDefinition[] _items = new ItemDefinition[0];
 
+        [Header("Trabajo en bucle (#9)")]
+        [Tooltip("Los ResourceNodeDefinition del mapa (los 9). Sin ellos no hay casilla 11 (Trabajar).")]
+        [SerializeField] private ResourceNodeDefinition[] _resourceNodes = new ResourceNodeDefinition[0];
+
         /// <summary>Tecla que muestra u oculta el panel de pruebas (F1–F3 son de las habilidades de líder).</summary>
         private const string TestPanelBinding = "<Keyboard>/f9";
 
@@ -124,6 +128,8 @@ namespace TupacAmaru.Presentation.Sandbox
         private DepotEquipping _equipping;
         private ProductionSystem _production;
         private bool _logisticsAura;
+        private WorkSystem _work;
+        private readonly SimulatedWorkAuras _workAuras = new SimulatedWorkAuras();
         private EventBus _bus;
         private SelectionState _selection;
         private GUIStyle _labelStyle;
@@ -229,6 +235,9 @@ namespace TupacAmaru.Presentation.Sandbox
             var actions = new List<IUnitAction> { new MoveAction() };
             _equipping = BuildEquipping();
             if (_equipping != null) actions.Add(new EquipAction(_equipping));
+            _stockpiles ??= BuildStockpiles();
+            _work = BuildWork();
+            if (_work != null) actions.Add(new WorkAction(_work)); // casilla 11: Trabajar ⇄ Dejar el trabajo (#9)
             var catalog = new ActionCatalog(actions);
             var context = new ActionContext(_roster, _mapView.Map.Grid, planner, vision, _mapView.Map);
             _commandPanel.Configure(_roster, _selection, _playerSide, catalog, context, _moveController, _textCatalog);
@@ -282,6 +291,30 @@ namespace TupacAmaru.Presentation.Sandbox
             }
         }
 
+        // Trabajo en bucle (#9): edificios, recursos de casilla y coberturas con su ciclo; aura de Micaela simulada desde F9.
+        private WorkSystem BuildWork()
+        {
+            if (_buildings.Length == 0 || _resourceNodes.Length == 0 || _stockpiles == null)
+            {
+                Debug.LogWarning("SelectionSandbox: faltan BuildingDefinition, ResourceNodeDefinition o la reserva; no hay casilla 11 (Trabajar).", this);
+                return null;
+            }
+            try
+            {
+                var buildings = new List<BuildingRules>();
+                foreach (BuildingDefinition building in _buildings) buildings.Add(building.ToRules());
+                var resources = new List<ResourceRules>();
+                foreach (ResourceNodeDefinition resource in _resourceNodes) resources.Add(resource.ToRules());
+                return new WorkSystem(_mapView.Map, _roster, _catalog, buildings, resources, _balance.ToCoverRules(), _stockpiles,
+                    _workAuras, _balance.ToWorkSettings());
+            }
+            catch (InvalidOperationException exception)
+            {
+                Debug.LogWarning("SelectionSandbox: no se puede trabajar en bucle: " + exception.Message, this);
+                return null;
+            }
+        }
+
         private void OnEnable()
         {
             _toggleTestPanel = new InputAction("ToggleSandboxPanel", InputActionType.Button, TestPanelBinding);
@@ -321,6 +354,7 @@ namespace TupacAmaru.Presentation.Sandbox
             _stockpiles ??= BuildStockpiles();
             _production = BuildProduction();
             if (_production != null) pipeline.AddHandler(_production); // paso 1c: entrega de lo fabricado
+            if (_work != null) pipeline.AddHandler(_work);             // paso 1d: trabajo en bucle
 
             _turnRunner = new TurnRunner(pipeline, _roster, bus);
             WireHud(calendar, bus);
@@ -391,7 +425,22 @@ namespace TupacAmaru.Presentation.Sandbox
             }
             DrawEquipPanel(selected);
             DrawCraftPanel(selected);
+            DrawWorkPanel(selected);
             GUILayout.EndArea();
+        }
+
+        // Estado mínimo del trabajo en bucle (#9): aura de Micaela simulada, carga de la unidad y progreso del ciclo. El panel es de #33.
+        private void DrawWorkPanel(Unit unit)
+        {
+            if (_work == null) return;
+
+            _workAuras.Harvest = GUILayout.Toggle(_workAuras.Harvest, "Micaela de la recolección a alcance (simulada)");
+            _workAuras.Logistics = _logisticsAura;
+            if (unit == null) return;
+            string work = _mapView.Map.Grid.TryGet(unit.Position, out Tile tile) && tile.Work != null && tile.Work.Worker == unit.Id
+                ? $" · ciclo {tile.Work.Progress}/{tile.Work.CycleTurns}"
+                : string.Empty;
+            GUILayout.Label($"Carga: {unit.Rations}{work}");
         }
 
         // Selector mínimo de equipar (#32, decisión 26-11 P4): la lista definitiva del Depósito es de #33.
