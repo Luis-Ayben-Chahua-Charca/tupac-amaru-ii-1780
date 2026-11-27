@@ -86,6 +86,7 @@
 - `buildingVisualScale` = **0,24**.
 - Edificios: ranura 1 de alineación sobre tela, cerámica o piezas pintadas; **nunca metal ni techo**. La iglesia **no lleva ranura 1**.
 - Celdas nuevas de paleta: **Naranja fuego** (solo superficies pequeñas) y **Marrón madera**.
+- Celda **Flor de papa** `#660BF0` (decisión del humano, 26-11, #49): parecida al índigo realista; solo en superficies pequeñas (flores de la papa), nunca en áreas grandes ni cerca del borde de zona; revisar en grises y con simulación de daltonismo.
 - Hijo opcional `Activo` en los edificios que producen.
 - Texturas pintadas a mano en la herrería: rama aparte, **sin fusionar antes del 30-11** (backlog G8).
 
