@@ -31,12 +31,13 @@ dotnet test tools/DomainTests/Tests/TupacAmaru.Domain.Tests.csproj
 - `docs/**`, `CHANGELOG.md` — **solo** cuando la tarea lo pide o tu código cambia algo documentado; las reglas y los números no los decides tú.
 
 ### 🟡 Con cuidado (explícalo y deja pasos para el humano)
-- `Assets/_Project/Scripts/Presentation/**` — MonoBehaviours y vistas. Escribe el script; **no** lo conectes a escenas. Lista qué debe asignar el humano en el Inspector.
+- **Trabajo en Unity que tu Issue necesita para cerrarse** (`AGENTS.md` §1, decisión del humano, 26-11): editar `.asset` de datos (valores de `03`, ids que ya existen), conectar tus scripts de Presentación y crear o configurar prefabs y escenas con **scripts de editor** (`Assets/_Project/Scripts/Editor/**`, `AssetDatabase`) o con pasos para el humano. Si la sesión del Design Master está activa, coordínalo con ella primero. Decláralo en el reporte.
+- `Assets/_Project/Scripts/Presentation/**` — MonoBehaviours y vistas. Escribe el script. Si tu Issue necesita que quede conectado, conéctalo como dice el punto anterior; si no, lista qué debe asignar el humano en el Inspector.
 - Archivos `.asmdef` — solo si la tarea lo requiere; respeta el grafo de §4.
 - `Packages/manifest.json` — nunca por tu cuenta; propón el paquete.
 
 ### 🔴 Nunca
-- Lo de `AGENTS.md` §6.5 (`.meta`, escenas, prefabs, `.asset`, `.mat`, `ProjectSettings/`…), `art-source/`, `.fbx`, `.blend`, imágenes o audio.
+- Editar **a mano** lo de `AGENTS.md` §6.5 (`.meta`, `.unity`, `.prefab`, `.mat`, `.controller`, `ProjectSettings/`): se cambian desde el editor o con scripts de editor. Tampoco `art-source/`, `.fbx`, `.blend`, imágenes o audio.
 - Inventar números de balance, datos históricos, nombres de personas o textos para el jugador.
 - Cerrar una decisión abierta (`DA-xx`) por tu cuenta.
 

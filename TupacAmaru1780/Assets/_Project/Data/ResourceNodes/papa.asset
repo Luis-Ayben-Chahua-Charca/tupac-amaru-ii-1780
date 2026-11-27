@@ -16,3 +16,6 @@ MonoBehaviour:
   _nameKey: res.papa
   _workKind: 0
   _stock: 0
+  _visualProps:
+  - {fileID: 8309473858860436428, guid: f528af30274b6494d86d193e260929b0, type: 3}
+  _visualAnchorCount: 3

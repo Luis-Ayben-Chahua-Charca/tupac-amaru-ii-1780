@@ -51,14 +51,15 @@
 | ART-T20 | Faja plana para ríos en colina y montaña | Rehacer `rel_colina_01` y `rel_montana_01` con una **faja plana de ~0,2 m** en el borde antes de la loma o la masa rocosa (contrato de `07` §6.1.2, punto 6), para que el río pase por colinas y montañas; las variantes de ART-T16/T17 ya nacen con ella. Después: `allowsRiver = true` en sus reglas (dato) | P1 | 🟢 | 1.5 | S5 | ⬜ | — | Propio |
 | ART-T21 | Shader de niebla por posición (opción B) | Shader Graph (URP) para terreno, props, ríos y laguna que lee una textura global de niebla por posición XZ: desaturación real, oscurecido, bordes suaves, sin costuras en ríos y sin MPB de niebla (decisión 16-10, `07` §5.4). Código asociado: `FogTextureWriter` (agente de código). Punto de control **mié 18 nov**; si no, opción A en ART-T09. TC-3D-16 | P1 | 🟢 | 6 | S5 | ⬜ | — | Propio |
 | ART-T22 | Variantes de piezas de camino | 2–3 variantes de centro y de rayo por nivel (sendero, camino real) que `RoadView` elige por coordenada (opción A, decisión 19-10, `07` §6.1.4); sin cambio de código (lista en `GridVisualSettings`) | P1 | 🟢 | 1.5 | S5 | ⬜ | — | Propio |
-| ART-T23 | Props por cultivo (papa, quinua, trigo) | Variantes de los surcos de la chacra; en el MVP se distinguen por el icono | P2 | 🔵 | 1.5 | S5 | ⬜ | — | Propio |
+| ART-T23 | Props por cultivo (papa, quinua, trigo) | Prop de plantas por cultivo en `anchor_decor`, colocado por `TileView` según el recurso, con o sin chacra (`07` §6.1.5). **Sube de P2/S5 🔵 a P0 y entra en #49** (decisión del humano, 26-11, #49); excepción al congelamiento del 22-11 | P0 | 🟢 | 1.5 | S3 | ✅ | DM | Propio |
+| ART-T24 | Prop de maíz | Igual que ART-T23, para el maíz (antes era parte de la chacra). Entra en #49 (decisión del humano, 26-11, #49) | P0 | 🟢 | 0.5 [D] | S3 | ✅ | DM | Propio |
 
 ## 2. Arte 3D — Casillas-edificio
 
 | ID | Recurso | Descripción | Prio | Nivel | Horas est. | Sprint | Estado | Resp. | Origen/Licencia |
 |---|---|---|---|---|---:|---|---|---|---|
 | ART-B01 | Base de mando (Tungasuca) | Casa de adobe mayor + estandarte rebelde + icono. Placeholder: ART-B15 | P0 | 🟢 | 3 | S5 | ⬜ | — | Propio |
-| ART-B02 | Chacra | Campo con surcos de maíz | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
+| ART-B02 | Chacra | Surcos, cerca pequeña, costales (ranura 1) y choza de guardián; sin plantas (ART-T23/T24, `07` §6.2); **incluye `anchor_crop_NN`** para las plantas del cultivo (#49) | P0 | 🟢 | 2 | S3 | ✅ | DM | Propio |
 | ART-B03 | Herrería | Fragua, chimenea, yunque; hijo opcional `Activo` del prefab (la brasa), que el código activa con una orden en curso; el contador de turnos es ART-B08. *Antes "taller/herrería"* | P0 | 🟢 | 3 | S3 | ✅ | — | Propio |
 | ART-B04 | Pueblo | Casas de adobe + plaza + capilla simple; hasta 3 casillas (2 variantes de conjunto) | P0 | 🟢 | 3.5 | S3 | ⬜ | — | Propio |
 | ART-B05 | Iglesia / capilla | Campanario; **solo visual**, sin fuego jamás. Placeholder: la capilla de ART-B04 | P0 | 🟢 | 2.5 | S5 | ⬜ | — | Propio |
@@ -362,6 +363,7 @@ Cusco, caminos, bordes, niebla, fauna, edificios restantes y las 3 ilustraciones
 | ART-T20 | `art(terreno): faja plana para ríos en colina y montaña` | 1.5 | P1 |
 | ART-T21 | `art(mapa): shader de niebla por posición` | 6 | P1 |
 | ART-T22 | `art(mapa): variantes de piezas de camino` | 1.5 | P1 |
+| ART-T23 · ART-T24 | `art(terreno): props de cultivo` (en #49) | 2 | P0 |
 | ART-B14 | `art(edificios): herrería improvisada` | 1.5 | P2 |
 | ANI-H08 | `art(anim): humano lookout` | 1 | P2 |
 | ANI-C05 | `art(anim): caballo gallop` | 2 | P2 |

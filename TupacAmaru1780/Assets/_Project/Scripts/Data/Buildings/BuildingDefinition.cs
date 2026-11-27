@@ -34,7 +34,14 @@ namespace TupacAmaru.Data.Buildings
         [Tooltip("Qué permite hacer (11 §6.8). Vacía para la iglesia y la base de mando. Fabrication usa Slots y TurnPenalty; Extraction, MaxLots.")]
         [SerializeField] private BuildingAbilityEntry[] _abilities = new BuildingAbilityEntry[0];
 
+        [Tooltip("Prefab del edificio (PF_Bld_<id>_NN, Visual a 0,24). TileView lo pone en anchor_center mirando a +Z (#49). " +
+                 "La chacra trae anchor_crop_01…NN para las plantas del cultivo.")]
+        [SerializeField] private GameObject _visualPrefab;
+
         public string Id => _id;
+
+        /// <summary>Prefab visual del edificio en el mapa, o <c>null</c> si todavía no tiene (#49).</summary>
+        public GameObject VisualPrefab => _visualPrefab;
 
         /// <summary>
         /// Reglas inmutables del Dominio (11_TDD §4.2): colocación y habilidades. Falla con el nombre del asset si algún terreno está

@@ -16,3 +16,6 @@ MonoBehaviour:
   _nameKey: res.trigo
   _workKind: 0
   _stock: 0
+  _visualProps:
+  - {fileID: 7654443309814783075, guid: c25f4ea54b139d84dbe54335d44fc6e7, type: 3}
+  _visualAnchorCount: 3

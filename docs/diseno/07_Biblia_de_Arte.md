@@ -94,11 +94,13 @@ Cuadrícula de **8 × 8 celdas de 32 px** (se usan 26 de 64; el resto queda libr
 | **0** | Ocre | Terracota | Verde valle | Verde puna | Azul laguna | Gris piedra | Índigo | Crema |
 | **1** | Marrón tinta | Ámbar | Carmín apagado | Adobe | Teja | Gris de borde | Terracota claro | Ocre dorado |
 | **2** | Piel 1 | Piel 2 | Piel 3 | **Tapa (blanco, tintable)** | Ichu semiseco `#93884D` [D] | Roca parda `#7A6652` [D] | Verde oscuro `#4B6340` [D] | Fruto oscuro `#5B2335` [D] |
-| **3** | Verde pradera `#8DB275` [D] | Negro `#000000` [D] | Gris oscuro `#4B4842` [D] | Naranja fuego `#F13C14` [D] | Marrón madera `#8B5A2B` [D] | *(libre)* | *(libre)* | *(libre)* |
+| **3** | Verde pradera `#8DB275` [D] | Negro `#000000` [D] | Gris oscuro `#4B4842` [D] | Naranja fuego `#F13C14` [D] | Marrón madera `#8B5A2B` [D] | Flor de papa `#660BF0` | *(libre)* | *(libre)* |
 
 **Celdas añadidas en `ART-U01` (24-10)**, sin cambiar ninguna de las 23 anteriores (se comprobó celda por celda contra la paleta de `ART-P01`): **Verde pradera** (fila 3, col 0: u 0,0625 · v 0,5625) es el verde del terreno *pradera*, que hasta ahora no tenía celda propia (había Verde valle y Verde puna); **Negro** (fila 3, col 1: u 0,1875 · v 0,5625) y **Gris oscuro** (fila 3, col 2: u 0,3125 · v 0,5625) los usa el comunero: **Negro** para las **ojotas** y **Gris oscuro** para el **pantalón** (reutilizables en otras unidades y elementos). Los nombres de las dos últimas son **[D]**. **Decisión 25-10:** **Verde pradera** es el `paletteColor` de la pradera, y **Negro** y **Gris oscuro** quedan aprobados.
 
 **Celdas añadidas en `ART-B03` (12-11)**, sin cambiar ninguna de las anteriores (se comprobó celda por celda contra la textura del repositorio: solo cambiaron celdas que estaban en blanco) [D]: **Naranja fuego** (`#F13C14`, fila 3, col 3: u 0,4375 · v 0,5625; se aviva a un tono más rojo que el aprobado `#F16414` porque se mezclaba con el Adobe; el Planificador queda informado) es la brasa del horno de la herrería y el hijo `Activo` de los edificios que producen; **Marrón madera** (fila 3, col 4: u 0,5625 · v 0,5625; ocupa la celda del Gris metal, que no se aprobó, para no dejar un hueco) es la madera de la estructura y del mobiliario. **Regla del Naranja fuego:** solo en superficies pequeñas; no se usa como color de bando ni de alerta. El carbón y las piezas de metal de la herrería usan el **Gris oscuro** que ya existía (fila 3, col 2).
+
+**Celda añadida en `ART-T23` (26-11, #49)**, sin cambiar ninguna de las anteriores (se comprobó celda por celda contra la textura del repositorio: solo cambió la fila 3, col 5): **Flor de papa `#660BF0`** (fila 3, col 5: u 0,6875 · v 0,5625), para la flor del prop de papa. **Decisión del humano (26-11).** Aviso del Design Master: es un violeta azulado cercano al índigo de las fuerzas realistas; se usa solo en la flor (pocas caras) y el humano lo aceptó así. El Planificador queda informado.
 
 La celda "Ichu semiseco" (fila 2, col 4: u 0,5625 · v 0,6875) es la mezcla a partes iguales de Ocre y Verde puna; la usa la variante intermedia del ichu (§6.1.1b, T02).
 
@@ -239,14 +241,14 @@ La casilla se dibuja **por capas**, igual que se pinta en el editor de mapa: ter
 #### 6.1.1 Terreno base (color de la tapa + detalles; ya no es una malla)
 | Terreno base | Color de la tapa (`paletteColor`) | Detalles (props, §6.1.1b) | Nota |
 |---|---|---|---|
-| Valle (cultivable) | Verde valle | Matorral **[D]** | Los **surcos de maíz pertenecen al recurso o a la chacra** (§6.1.5, §6.2), no al valle |
+| Valle (cultivable) | Verde valle | Matorral **[D]** | Las **plantas de cultivo son props del recurso** (§6.1.5) y los surcos, de la chacra (§6.2); nada de eso es del valle |
 | Pradera / pajonal | **Verde pradera `#8DB275`** (decisión 25-10) | Mata de ichu | Condición: en la captura en grises, **Puna** debe distinguirse de pradera y valle (cuesta 2 de movimiento); valle y pradera pueden parecerse (reglas casi iguales). Comprobado con la luminancia (Rec. 601): pradera 160, valle 152, puna 125 → puna se separa 35 puntos de la pradera |
 | Puna | Verde puna | Mata de ichu + piedras | Más piedra que la pradera **[D]** |
 | Laguna (agua) | Azul laguna | — | **Casilla completa, pieza propia** (`terr_laguna_01`): **solo agua, sin orilla**, con la superficie ~0,05 m **por debajo de la tapa del plano** (~0,15 m); **intransitable**. La orilla la forman las **laderas** (ranura 1, gris piedra) de las casillas de tierra vecinas. Solo terreno: sin relieve, camino, recurso, bosque ni edificio (decisión 22-10). Decisión de planificación 13-10 |
 | Ciudad | Ocre + adobe | — | Suelo de ciudad bajo el kit del Cusco o del pueblo |
 
 - Qué detalles usa cada terreno es un dato **[D]** (no código).
-- **Cuántos `anchor_decor` se llenan por terreno** (`TerrainDefinition.detailAnchorCount`, decisión 19-10, valores iniciales [D] que se ajustan con TC-3D-05, ≤ 300 k triángulos, decisión 25-10): Valle **2** · Pradera/pajonal **2** · Puna **3** · Ciudad **0** · Laguna **0**. Con bosque, los árboles van en `anchor_tree` aparte (3–4).
+- **Cuántos `anchor_decor` se llenan por terreno** (`TerrainDefinition.detailAnchorCount`, decisión 19-10, valores iniciales [D] que se ajustan con TC-3D-05, ≤ 300 k triángulos, decisión 25-10): Valle **2** · Pradera/pajonal **2** · Puna **3** · Ciudad **0** · Laguna **0**. Con bosque, los árboles van en `anchor_tree` aparte (3–4). **Casilla con recurso de cultivo** (maíz, papa, quinua, trigo): el prop del cultivo ocupa **3** `anchor_decor` (`anchor_decor_01…03`) en lugar de los detalles del terreno **[D]**, valor visual provisional que se ajusta con TC-3D-05 (se baja si cae de 60 FPS o pasa de 300 k tris; Planificador, 26-11, #49).
 - **Ciudad sin prefab propio todavía:** la casilla de ciudad usa la forma de relieve con la tapa teñida **Ocre** hasta que exista el kit de pueblo/Cusco (ART-T07).
 - **Celda de la tapa [D, revisado por planificación 07-10]:** la tapa apunta a la celda **blanca "Tapa" (fila 2, col 3)**, que ya existe en blanco en la textura de `ART-P01` (§3.3), **no** a Crema: el tinte multiplica el color de la celda, y sobre Crema todos los terrenos saldrían más cálidos y apagados. Así el color final de la tapa es exactamente `TerrainDefinition.paletteColor`.
 - **Dos ranuras de material en cada forma de relieve:** ranura 0 = **tapa**, ranura 1 = **laderas** (ambas con `mat_palette`). `TileView` aplica el `MaterialPropertyBlock` **solo a la ranura 0** (`renderer.SetPropertyBlock(mpb, 0)`); las laderas en gris piedra no se tiñen. En Blender: dos *material slots* (`0_Tapa` y `1_Laderas`) y las caras de la tapa asignadas al primero. **Antes de exportar: `Edit Mode → Mesh → Sort Elements → Material`** (las caras de la tapa deben ir **primero** en la malla): Unity numera las ranuras en el orden en que aparecen las caras, no por el índice del material, y sin ordenar la tapa puede quedar como ranura 1 (hallazgo del 14-10 con `TerrainTintTest`). Esto **cierra la duda** del color de la tapa: una sola malla por relieve, tapa tintable.
@@ -292,6 +294,9 @@ Cada forma de relieve lleva estos `Empty`, con **estos nombres exactos**:
 | `anchor_center` | 1 | Unidad o edificio |
 | `anchor_decor_01 … 05` | 5 | Detalles del terreno base (§6.1.1b) |
 | `anchor_tree_01 … 04` | 4 | Árboles del bosque, **hacia el borde** del hex |
+| `anchor_crop_01 … NN` | **[D]** (la chacra trae 30; hasta 31, numerados sin huecos; ajustable con TC-3D-05) | **Solo en el prefab de la chacra:** plantas del cultivo de la casilla. Van en los surcos, sin tapar `anchor_center`; el código compensa la escala 0,24 del `Visual` (#49) |
+
+- **Edificios en el mapa (decisión del humano, 26-11, #49):** cada edificio con `BuildingDefinition.visualPrefab` se instancia en `anchor_center` **mirando a +Z del mapa, sin girar con el relieve**. Una casilla **con edificio no llena `anchor_decor`** (ni detalles del terreno ni props del recurso): en la chacra, las plantas van en sus `anchor_crop_NN`. **Orientación (decisión del humano, 26-11):** cada modelo conserva su propio frente; no se exige que todos miren al mismo lado (la herrería, por ejemplo, mira al revés que el depósito y la chacra). El jugador gira la cámara y los edificios girados dan variedad. Que cada edificio gire al azar en una de las 6 direcciones queda como propuesta para el backlog del Planificador.
 
 - Los `Empty` se posan sobre la **superficie de la tapa** (siguen la loma de la colina). `TileView` solo instancia árboles donde la cobertura es bosque (nunca en montaña ni laguna, §6.1.3).
 - En Blender: `Add → Empty → Plain Axes`, nombrar exactamente, y en la exportación FBX incluir el tipo de objeto **Empty** además de **Mesh** (`Object Types`). En Unity aparecen como hijos del modelo.
@@ -316,7 +321,7 @@ Cada forma de relieve lleva estos `Empty`, con **estos nombres exactos**:
 #### 6.1.5 Recursos (fauna y cultivos) como props pequeños (DA-51)
 | Recurso | Prop | Nota |
 |---|---|---|
-| Maíz | Surcos con plantas (parte de la chacra; **no** del terreno valle) | — |
+| Maíz, papa, quinua, trigo | **Prop del cultivo** (plantas), uno por recurso, que `TileView` coloca en los `anchor_decor` de la casilla según su `ResourceNodeDefinition`, como los frutales (§6.1.3). Se ve **con o sin chacra**; no es parte del terreno valle ni de la chacra | (decisión del humano, 26-11, #49). ART-T23 y ART-T24 |
 | Ovejas | 3–4 ovejas | Introducidas en la Colonia, presentes en 1780 **[A]** |
 | Vacas | 2 vacas | Ídem **[A]** |
 | Llamas / alpacas | 2–3 animales; **una malla, dos texturas de paleta** | Identidad andina **[A: fauna; B: uso en 1780]** |
@@ -353,7 +358,7 @@ Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesia
 | Edificio | Forma clave | Nivel |
 |---|---|---|
 | Base de mando (Tungasuca) | Casa de adobe mayor + estandarte rebelde | 🟢 |
-| Chacra | Campo con surcos de maíz | 🟢 |
+| Chacra | Surcos, cerca pequeña, costales (ranura 1) y choza de guardián **[D]**. **Sin plantas:** las pone el prop del cultivo (§6.1.5) (decisión del humano, 26-11, #49). Las plantas van en los `anchor_crop_NN` de la propia chacra (§6.1.2b), no en los `anchor_decor` de la casilla; la choza, los costales y la cerca se reparten libremente **[D]**, con el centro libre para la unidad | 🟢 |
 | Corral | Cerco de piedra + ovejas/llamas (props de §6.1.5) | 🟢 |
 | **Depósito** (almacén + despensa) | Galpón con costales y cajas visibles | 🟢 |
 | **Herrería** | Fragua con chimenea y yunque; hijo opcional `Activo` del prefab (en la herrería, la brasa), que el código activa con una orden en curso; el contador de turnos es ART-B08 | 🟢 |

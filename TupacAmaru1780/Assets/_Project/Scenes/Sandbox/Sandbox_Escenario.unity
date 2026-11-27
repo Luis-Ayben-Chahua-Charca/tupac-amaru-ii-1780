@@ -729,6 +729,17 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3661adfb9a79a3b4393111e86bdfe99e, type: 2}
   - {fileID: 11400000, guid: bb08185242c811f4bb46c3bf039186cf, type: 2}
   - {fileID: 11400000, guid: 668d7e16687abe5498c405dc0396e4a1, type: 2}
+  _resources:
+  - {fileID: 11400000, guid: 0c84ee705ae75104c98f00669e86215b, type: 2}
+  - {fileID: 11400000, guid: 9224fdbd1de70d447a067238d9723e01, type: 2}
+  - {fileID: 11400000, guid: 0d29077e6f5c8794eb294f452937abdd, type: 2}
+  - {fileID: 11400000, guid: 6739ba6c065056e47a34f0bb03e2facb, type: 2}
+  _buildings:
+  - {fileID: 11400000, guid: 810b7fb5c8e6a574c898162a8e997b28, type: 2}
+  - {fileID: 11400000, guid: e5506316817689546b2cbbc0e29fa911, type: 2}
+  - {fileID: 11400000, guid: 27675f89eb53ac0458d9259f45827f99, type: 2}
+  - {fileID: 11400000, guid: 339a047f5ebe0d24c94726ac09e676e3, type: 2}
+  - {fileID: 11400000, guid: f3af4814cade0fd4caa20fde31c77e14, type: 2}
 --- !u!1 &1745658109
 GameObject:
   m_ObjectHideFlags: 0

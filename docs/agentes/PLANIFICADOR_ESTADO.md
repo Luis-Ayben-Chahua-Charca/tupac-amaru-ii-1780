@@ -49,6 +49,16 @@
 - **ProductionOrder (26-11):** Q2 `logisticsCraftTurnReduction = 1` (sin id de líder en el código), aura simulada por booleano. Q3 se fabrica solo en un edificio propio (rebelde); otros obrajes → backlog E8. Q4 textos de `equip.*`, `craft.*`, `building.*` aprobados. **Q1 (B):** toda orden necesita un trabajador **en la casilla** del edificio: cualquier comunero rebelde (no líderes); Artesano con martillo −1 turno; queda *Ocupado* hasta la entrega y solo se libera cancelando (sin reembolso); en el Obraje, un trabajador por casilla: trabajo en bucle **o** fabricar. TC-PROD-09 nuevo.
 - **Notas del agente (26-11):** hasta S4 vale cualquier unidad rebelde como trabajador (la exclusión de líderes entra con #62); el bloqueo de órdenes de una unidad *Ocupada* (parte «Ocupada» de TC-CMD-02, razón `unit.busy`) pasa de #9 a #32; `ProfessionDefinition` gana `associatedTool` y `craftTurnReduction`.
 
+### #49 — Chacra y props de cultivo (Design Master + agente de código; decisión del humano, 26-11)
+- Plantas de cultivo = **prop del recurso** (maíz, papa, quinua, trigo) en `anchor_decor` vía `ResourceNodeDefinition`, como los frutales; se ven con o sin chacra. La chacra: surcos, cerca, costales (ranura 1), choza [D].
+- ART-T23 sube de P2 a P0 (excepción al congelamiento de arte del 22-11). Backlog G1 retirado.
+- El código va **dentro de #49** (misma rama): lo hace el agente de código; el Design Master no escribe C#.
+- Reglas de comunicación dadas al Design Master: coordinación técnica directa con el agente de código; reglas, números, alcance y documentos de diseño pasan por el Planificador; cada rol registra en su zona con bloques REGISTRA.
+- Aviso y REGISTRA de 11 (`ResourceNodeDefinition` con prefabs visuales, fila `TileView`) enviados al agente de código el 26-11; el contrato técnico se lo pasó el Design Master. Orden de commits en `art/49-chacra`: Planificador → Design Master → agente de código.
+- Frutales fuera de #49: sus props (ART-T18/T19) no existen; cuando lleguen, el mecanismo necesita conteo por especie (07 §6.1.3). Choque de anclajes: los 5 `anchor_decor` de `rel_plano_01` caen bajo la chacra; lo resuelve el Design Master (plantas en la chacra o `anchor_crop`) y vuelve al Planificador si cambia el contrato de relieve.
+- **Vista de edificios en el mapa dentro de #49 (decisión del humano, 26-11, opción A):** `BuildingDefinition.visualPrefab`; `TileView` instancia el edificio en `anchor_center` mirando a +Z, con componente `BuildingView` mínimo; plantas en `anchor_crop_NN` de la chacra; casilla con edificio sin props en `anchor_decor`. TC-3D-18 nuevo. Hasta ahora ningún Issue dibujaba edificios. Niebla: en «no explorado» se ocultan los edificios fuera de zona de asentamiento (07 §5.4), también en #49.
+- #32: las 38 claves del `TextCatalog` ya están cargadas (05f00c5, en develop con #167); el humano quitó el deny de `.asset` (f3e5830).
+
 ### IA
 - Diseño en `docs/diseno/14_Diseno_de_IA.md` (D-05, #36).
 - **#59 (US-20)** es el núcleo, con **TC-AI-12** (mínimo de 4 en el Cusco).
@@ -56,6 +66,11 @@
 
 ### Mapa
 - Se congela al cerrar **#148** (prueba de recorrido ampliada: casos b, c y d).
+
+## 2b. Reglas de trabajo entre roles (decisión del humano, 26-11)
+- Un agente puede hacer el trabajo de otro rol que su Issue necesita para cerrarse (`AGENTS.md` §1): el agente de código, trabajo en Unity (`.asset`, conectar Presentación, prefabs y escenas con scripts de editor); el Design Master, el C# de su Issue con las reglas de `CODING_AGENT.md` §4. Primero coordina si la otra sesión está activa; siempre lo declara en el reporte.
+- No cambia: reglas, números, alcance y `DA-xx` (humano + Planificador), Regla 0 y `AGENTS.md` §6.5.
+- Aplicado en #49: el Design Master puede escribir la colocación de props en `TileView` si el agente de código no está activo.
 
 ## 3. Decisiones abiertas que vigilar
 
