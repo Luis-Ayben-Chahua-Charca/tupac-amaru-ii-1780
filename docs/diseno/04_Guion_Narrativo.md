@@ -571,3 +571,16 @@ Fuente: `14_Diseno_de_IA` §12. Los mensajes de la IA solo llegan a Z5a cuando e
 | `unit.busy` | *"Está ocupada: primero termina o cancela su trabajo"* | — |
 
 Razones y rótulos de equipar y fabricar (#32, decisiones del humano, 26-11). `unit.busy`: cualquier orden de una unidad Ocupada (parte «Ocupada» de TC-CMD-02). El parámetro `{recursos}` de `craft.noResources` lo rellena la interfaz (#33): el Dominio solo devuelve la clave.
+
+### 12.19 Trabajo en bucle (`action.work`, `action.stopWork`, `work.*`)
+
+| Clave | Texto | Parámetros |
+|---|---|---|
+| `action.work` | *"Trabajar"* | — |
+| `action.stopWork` | *"Dejar el trabajo"* | — |
+| `work.noTool` | *"Le falta la herramienta: {herramienta}"* | `herramienta` |
+| `work.notWorkable` | *"Aquí no hay nada que trabajar"* | — |
+| `work.tileOccupied` | *"Esa casilla ya tiene a alguien trabajando"* | — |
+| `work.depleted` | *"Ya no queda nada que recoger aquí"* | — |
+
+Razones y rótulos del trabajo en bucle (#9, decisiones del humano, 26-11). La casilla 11 del panel muestra `action.work` si la unidad está libre y `action.stopWork` si está trabajando (convención `action.<id>` de §12.8). Un edificio de otro bando reutiliza `building.notOwned` (§12.18). `work.tileOccupied` tiene el mismo texto que `craft.tileOccupied`: son claves distintas a propósito. El parámetro `{herramienta}` de `work.noTool` lo rellena la interfaz con el nombre del objeto (`item.*`): el Dominio solo devuelve la clave.
