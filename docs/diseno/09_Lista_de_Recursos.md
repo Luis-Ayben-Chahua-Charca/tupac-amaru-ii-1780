@@ -67,7 +67,7 @@
 | ART-B07 | Marcador de posición realista | Destacamento descubierto | P0 | 🟢 | 1 | S5 | ⬜ | — | Propio |
 | ART-B08 | Indicador de progreso | Contador de turnos restantes (ProductionOrder, TileWork, obra) | P0 | 🟢 | 1 | S5 | ⬜ | — | Propio |
 | ART-B09 | Depósito | Galpón con costales y cajas; equipar y reabastecer a 1 casilla | P0 | 🟢 | 2.5 | S3 | ✅ | — | Propio |
-| ART-B10 | Obraje | Casa larga con telares visibles. Placeholder: ART-B15 | P0 | 🟢 | 2.5 | S3 | ⬜ | — | Propio |
+| ART-B10 | Obraje | Casa larga con telares visibles. Placeholder: ART-B15 | P0 | 🟢 | 2.5 | S3 | ✅ | DM | Propio |
 | ART-B11 | Casa del corregidor | Casa colonial con portón; 2 estados (intacta / desmantelada por lotes), sin fuego. Placeholder: ART-B15 | P0 | 🟢 | 2.5 | S3 | ⬜ | — | Propio |
 | ART-B12 | Establo | Techo de teja sobre corral con pesebre. Placeholder: ART-B15 | P0 | 🟢 | 2.5 | S4 | ⬜ | — | Propio |
 | ART-B13 | Corral | Cerco de piedra + fauna de §3 (ART-U23/U25) | P0 | 🟢 | 1.5 | S3 | ⬜ | — | Propio |
