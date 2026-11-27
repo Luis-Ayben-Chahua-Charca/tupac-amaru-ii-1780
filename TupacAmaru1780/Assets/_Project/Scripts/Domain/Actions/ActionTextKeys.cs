@@ -18,6 +18,9 @@ namespace TupacAmaru.Domain.Actions
         /// <summary>Pista del clic derecho con una previsualización activa: «Clic derecho otra vez para confirmar · Esc cancela». Reemplaza a <see cref="PickTarget"/>.</summary>
         public const string ConfirmTarget = "ui.order.confirmTarget";
 
+        /// <summary>Nombre de la casilla 11 cuando la unidad ya trabaja: «Dejar el trabajo» (04 §12.19, #9).</summary>
+        public const string StopWork = "action.stopWork";
+
         private const string NamePrefix = "action.";
 
         /// <summary>Clave del nombre de una acción: <c>action.move</c> para <see cref="UnitActionId.Move"/>.</summary>

@@ -40,8 +40,18 @@ MonoBehaviour:
   _covers:
   - Cover: 0
     MoveCostAdd: 0
+    Work:
+      CycleTurns: 0
+      Yield: []
+      ToCarry: 0
   - Cover: 1
     MoveCostAdd: 1
+    Work:
+      CycleTurns: 2
+      Yield:
+      - Type: 1
+        Amount: 5
+      ToCarry: 0
   _royalRoadPercent: 75
   _trailPercent: 75
   _minMoveCost: 0.5
@@ -77,3 +87,5 @@ MonoBehaviour:
   _resupplyRange: 1
   _equipChangesPerTurn: 1
   _logisticsCraftTurnReduction: 1
+  _harvestAuraFood: 1
+  _rationCapacity: 8

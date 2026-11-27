@@ -59,7 +59,7 @@ namespace TupacAmaru.Data.Buildings
             var abilities = new List<BuildingAbility>(_abilities.Length);
             foreach (BuildingAbilityEntry entry in _abilities)
             {
-                try { abilities.Add(entry.ToAbility()); }
+                try { abilities.Add(entry.ToAbility(name)); }
                 catch (ArgumentException exception)
                 {
                     throw new InvalidOperationException($"El edificio '{name}', habilidad {entry.Kind}: {exception.Message}", exception);

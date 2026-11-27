@@ -17,8 +17,15 @@ namespace TupacAmaru.Domain.Config
         /// <summary>Stock de la definición: cero significa sin límite.</summary>
         public Fixed4 Stock { get; }
 
-        public ResourceRules(string id, WorkKind workKind, Fixed4 stock)
+        /// <summary>
+        /// Ciclo y rendimiento si el recurso se trabaja sin edificio (frutales, vizcachas, rebaños fuera de la ciudad; 03_Balance §7.5,
+        /// #9); <c>null</c> si no (los cultivos solo se trabajan en una Chacra, 02 §4.1).
+        /// </summary>
+        public WorkYield Work { get; }
+
+        public ResourceRules(string id, WorkKind workKind, Fixed4 stock, WorkYield work = null)
         {
+            Work = work;
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentException("El recurso necesita un id.", nameof(id));
             if (stock.IsNegative)

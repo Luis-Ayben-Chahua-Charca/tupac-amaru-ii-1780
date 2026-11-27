@@ -136,7 +136,7 @@ Reglas comunes: unidades únicas, no cuentan en el tope; las auras se evalúan *
 | Líder | PV | Atq | Def | Mov | Vis | Habilidades [D] |
 |---|---:|---:|---:|---:|---:|---|
 | **Túpac Amaru II** | 12 | 4 | 2 | 3 | 3 | **A pie — Defensor acérrimo:** +1 ataque y +1 defensa a unidades a ≤ 1 (`footAuraAttack = 1`, `footAuraDefense = 1`, `footAuraRange = 1`). **A caballo — Líder carismático:** +1 movimiento a unidades a ≤ 2 (`mountedAuraMove = 1`, `mountedAuraRange = 2`). **Tomar la plaza** (vía A, DA-38): en la Plaza de Armas con < 2 realistas en la zona de ciudad (`plazaMaxRealists = 1`) |
-| **Micaela Bastidas** | 10 | 2 | 1 | 3 | 3 | Un modo a la vez, alcance **2** (`modeRange = 2`); cambiar de modo consume su acción. **Maestra logística:** −1 turno en herrería, obraje y casa del corregidor (mín. 1); `logisticsCraftTurnReduction = 1`; en S3 el aura se simula. **Maestra de la recolección:** +1 del recurso por ciclo en chacras y corrales. **Maestra de suministros:** unidades militares consumen **0,5** (como en la ciudad) y su abandono **no sube** |
+| **Micaela Bastidas** | 10 | 2 | 1 | 3 | 3 | Un modo a la vez, alcance **2** (`modeRange = 2`); cambiar de modo consume su acción. **Maestra logística:** −1 turno en herrería, obraje y casa del corregidor (mín. 1); `logisticsCraftTurnReduction = 1`; en S3 el aura se simula. **Maestra de la recolección:** +1 Comida por ciclo en chacras y corrales; se suma después del bono de profesión (decisión del humano, 26-11). **Maestra de suministros:** unidades militares consumen **0,5** (como en la ciudad) y su abandono **no sube** |
 | **Tomasa Tito Condemayta** 🟢 | 10 | 3 | 1 | **5** | **4** | **Convocar** en un pueblo neutral: recluta **2** comuneros de su cupo y lo vuelve **aliado**; recarga **3** turnos (`convokeCount = 2`, `convokeCooldown = 3`). Posición inicial: Acos (`02_LDD`) |
 | **Mateo Pumacahua** (IA) | 12 | 5 | 2 | 3 | 3 | **Movilización:** si hay **≤ 2** realistas en la zona de ciudad del Cusco, aparecen **2** auxiliares de Chinchero; recarga **8**; **máx. 3 usos** (`mobilizeCount = 2`, `mobilizeTrigger = 2`, `mobilizeCooldown = 8`, `mobilizeMaxUses = 3`). **Lealtad a la corona:** +1 defensa a realistas en la zona de ciudad (`cityDefenseAura = 1`) |
 | **Gabriel de Avilés** (IA) | 12 | 6 | 3 | 3 | 3 | **Comandante del ejército realista:** +3 ataque a realistas en la zona de ciudad (`cityAttackAura = 3`; probar +5). Llega en 2,5·L |
@@ -268,6 +268,8 @@ Rendimiento fijado al iniciar cada ciclo (`yieldSnapshot`); si el trabajador se 
 | Bosque (talar) | Hacha | 2 | +5 Madera del stock (30) | 2,5 | — |
 | Obraje | — | 2 | +3 Textil | 1,5 | Micaela logística −1 turno |
 | Casa del corregidor | Pico o martillo | 2 | +3 Metal · **máx. 6 lotes** (`maxLots = 6`) → 18 | 1,5 | Constructor −1 turno |
+
+Bonos: primero la profesión (×1,5, a todo lo que rinde, redondeo hacia abajo), después Micaela (+1 Comida). Un edificio con dueño solo lo trabaja su bando; uno sin dueño (fuera de zona), cualquiera (decisión del humano, 26-11).
 
 ### 7.6 Tambo, Establo, Arriero y caballos
 | Elemento | Valor | Campo |

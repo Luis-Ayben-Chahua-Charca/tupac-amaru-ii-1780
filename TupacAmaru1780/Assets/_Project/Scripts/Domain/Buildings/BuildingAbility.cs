@@ -1,11 +1,13 @@
 using System;
+using TupacAmaru.Domain.Economy;
 
 namespace TupacAmaru.Domain.Buildings
 {
     /// <summary>
     /// Una habilidad de un edificio con sus parámetros (11_TDD §6.8; decisión 26-11): solo <see cref="BuildingAbilityKind.Fabrication"/>
     /// (<see cref="Slots"/>, <see cref="TurnPenalty"/>) y <see cref="BuildingAbilityKind.Extraction"/> (<see cref="MaxLots"/>) llevan
-    /// parámetros; en las demás valen 0. Valor inmutable.
+    /// parámetros; en las demás valen 0. <see cref="BuildingAbilityKind.Production"/> y <see cref="BuildingAbilityKind.Extraction"/> llevan
+    /// además su ciclo y rendimiento (<see cref="Work"/>, #9). Valor inmutable.
     /// </summary>
     public sealed class BuildingAbility
     {
@@ -20,12 +22,19 @@ namespace TupacAmaru.Domain.Buildings
         /// <summary>Lotes que se pueden extraer en toda la partida (Casa del corregidor 6; 03 §7.5).</summary>
         public int MaxLots { get; }
 
-        private BuildingAbility(BuildingAbilityKind kind, int slots, int turnPenalty, int maxLots)
+        /// <summary>
+        /// Ciclo y rendimiento del trabajo en bucle (Production y Extraction; 03_Balance §7.5, #9); <c>null</c> si el edificio no se
+        /// trabaja o en las demás habilidades.
+        /// </summary>
+        public WorkYield Work { get; }
+
+        private BuildingAbility(BuildingAbilityKind kind, int slots, int turnPenalty, int maxLots, WorkYield work = null)
         {
             Kind = kind;
             Slots = slots;
             TurnPenalty = turnPenalty;
             MaxLots = maxLots;
+            Work = work;
         }
 
         /// <summary>Habilidad sin parámetros. Para Fabricar y Desmantelar usa <see cref="Fabrication"/> y <see cref="Extraction"/>.</summary>
@@ -47,12 +56,17 @@ namespace TupacAmaru.Domain.Buildings
             return new BuildingAbility(BuildingAbilityKind.Fabrication, slots, turnPenalty, 0);
         }
 
-        public static BuildingAbility Extraction(int maxLots)
+        /// <summary>Desmantelar por lotes: <paramref name="maxLots"/> ciclos en toda la partida, cada uno con <paramref name="work"/>.</summary>
+        public static BuildingAbility Extraction(int maxLots, WorkYield work = null)
         {
             if (maxLots < 1)
                 throw new ArgumentOutOfRangeException(nameof(maxLots), maxLots, "Desmantelar necesita al menos un lote.");
-            return new BuildingAbility(BuildingAbilityKind.Extraction, 0, 0, maxLots);
+            return new BuildingAbility(BuildingAbilityKind.Extraction, 0, 0, maxLots, work);
         }
+
+        /// <summary>Trabajo en bucle (Chacra, Corral, Obraje) con su ciclo y rendimiento (03_Balance §7.5, #9).</summary>
+        public static BuildingAbility Production(WorkYield work) =>
+            new BuildingAbility(BuildingAbilityKind.Production, 0, 0, 0, work ?? throw new ArgumentNullException(nameof(work)));
 
         public override string ToString() => Kind.ToString();
     }

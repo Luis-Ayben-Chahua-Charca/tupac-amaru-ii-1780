@@ -13,11 +13,15 @@ namespace TupacAmaru.Domain.Actions
     {
         /// <param name="shortcutLabel">La tecla como se muestra (<c>1</c>, <c>-</c>, <c>F1</c>…).</param>
         /// <param name="reasonKey">Clave de la razón de la deshabilitación; <c>null</c> si la acción está disponible.</param>
-        public static string Build(ITextProvider texts, UnitActionId action, string shortcutLabel, string reasonKey)
+        public static string Build(ITextProvider texts, UnitActionId action, string shortcutLabel, string reasonKey) =>
+            Build(texts, ActionTextKeys.NameOf(action), shortcutLabel, reasonKey);
+
+        /// <summary>Igual, con la clave del nombre ya elegida (acciones cuyo nombre cambia, <see cref="IUnitActionLabel"/>).</summary>
+        public static string Build(ITextProvider texts, string nameKey, string shortcutLabel, string reasonKey)
         {
             if (texts == null) throw new ArgumentNullException(nameof(texts));
 
-            var name = new TextArg("accion", texts.Resolve(ActionTextKeys.NameOf(action)));
+            var name = new TextArg("accion", texts.Resolve(nameKey));
             var shortcut = new TextArg("atajo", shortcutLabel);
             if (string.IsNullOrEmpty(reasonKey)) return texts.Resolve(ActionTextKeys.TooltipEnabled, name, shortcut);
 

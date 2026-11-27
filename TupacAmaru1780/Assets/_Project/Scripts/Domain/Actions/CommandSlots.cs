@@ -37,7 +37,7 @@ namespace TupacAmaru.Domain.Actions
             // Fila 3 · acciones condicionadas
             new CommandSlot(9, "9", "9", CommandSlotKind.Action),
             new CommandSlot(10, "0", "0", CommandSlotKind.Action),
-            new CommandSlot(11, "minus", "-", CommandSlotKind.Action),
+            new CommandSlot(11, "minus", "-", CommandSlotKind.Action, UnitActionId.Work),
             new CommandSlot(12, "equals", "=", CommandSlotKind.Reserved),
 
             // Habilidades de líder

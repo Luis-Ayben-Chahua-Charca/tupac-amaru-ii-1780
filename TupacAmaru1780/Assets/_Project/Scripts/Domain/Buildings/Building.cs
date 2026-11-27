@@ -10,6 +10,9 @@ namespace TupacAmaru.Domain.Buildings
     {
         public string DefinitionId { get; }
 
+        /// <summary>Lotes ya extraídos al desmantelar (Casa del corregidor); con <c>maxLots</c> ya no rinde (03_Balance §7.5, #9).</summary>
+        public int LotsTaken { get; internal set; }
+
         public Building(string definitionId)
         {
             if (string.IsNullOrEmpty(definitionId))
