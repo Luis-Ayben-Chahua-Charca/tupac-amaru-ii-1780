@@ -37,6 +37,7 @@ namespace TupacAmaru.Presentation.Views
         private readonly List<Renderer> _shapeRenderers = new List<Renderer>();
         private readonly List<Renderer> _detailRenderers = new List<Renderer>();
         private readonly List<Renderer> _treeRenderers = new List<Renderer>();
+        private readonly List<Renderer> _buildingRenderers = new List<Renderer>();
         private readonly List<Material> _materials = new List<Material>();
 
         private ReliefVisualSet _reliefSet;
@@ -110,7 +111,7 @@ namespace TupacAmaru.Presentation.Views
             ApplyFog();
         }
 
-        /// <summary>Estado de niebla de la casilla (US-06): tiñe la forma, los detalles y los árboles y, si no está explorada, oculta los detalles (también los props del recurso, 07 §6.1.1), los árboles y el edificio fuera de zona de asentamiento (07 §5.4).</summary>
+        /// <summary>Estado de niebla de la casilla (US-06): tiñe la forma, los detalles, los árboles y el edificio y, si no está explorada, oculta los detalles (también los props del recurso, 07 §6.1.1), los árboles y el edificio fuera de zona de asentamiento (07 §5.4).</summary>
         public void SetFog(VisibilityState state, FogVisualSettings fog)
         {
             _fogState = state;
@@ -187,6 +188,7 @@ namespace TupacAmaru.Presentation.Views
             }
             _details.Clear();
             _detailRenderers.Clear();
+            _buildingRenderers.Clear();
             if (_building != null)
             {
                 _building.transform.SetParent(null);
@@ -235,6 +237,9 @@ namespace TupacAmaru.Presentation.Views
             _building = instance.GetComponent<BuildingView>();
             if (_building == null) _building = instance.AddComponent<BuildingView>();
             _building.Initialize(building, tile.Coord);
+            // 07 §5.4: la niebla tiñe todos los renderers de la casilla, también el edificio. Las plantas de anchor_crop van aparte
+            // (son detalles); se toman antes de colocarlas para no pintarlas dos veces.
+            _buildingRenderers.AddRange(instance.GetComponentsInChildren<Renderer>(true));
             // 07 §5.4: el edificio de un asentamiento (zona de pueblo o ciudad) se ve aun sin explorar; el resto se oculta.
             _buildingInSettlement = tile.Zone != ZoneKind.None || tile.SettlementId.HasValue;
         }
@@ -325,6 +330,9 @@ namespace TupacAmaru.Presentation.Views
             Paint(_shapeRenderers, factor, _capTint);
             Paint(_detailRenderers, factor, Color.white);
             Paint(_treeRenderers, factor, Color.white);
+            // El edificio usa mat_palette en sus dos ranuras: _BaseColor es solo el multiplicador. Si llega el tinte de bando en la
+            // ranura 1 (alineación, S4), se multiplicará aquí por el factor, igual que la tapa con su tinte.
+            Paint(_buildingRenderers, factor, Color.white);
         }
 
         private static void SetActive(List<GameObject> objects, bool active)
