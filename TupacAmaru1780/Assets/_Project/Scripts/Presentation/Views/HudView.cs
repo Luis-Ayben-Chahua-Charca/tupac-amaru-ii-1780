@@ -1,5 +1,7 @@
 using System;
+using TupacAmaru.Core.Hud;
 using TupacAmaru.Core.Messages;
+using TupacAmaru.Presentation.Config;
 using TupacAmaru.Presentation.Controllers;
 using UnityEngine;
 
@@ -24,6 +26,10 @@ namespace TupacAmaru.Presentation.Views
         private const float DetailHeight = 52f;
         private const float UnitPanelWidth = 280f;
         private const float UnitPanelHeight = 150f;
+        private const float SupplyHeight = 74f;          // ración, abandono y estados (#30)
+        private const float RationBarWidth = 120f;
+        private const float RationBarHeight = 12f;
+        private const float MarkSize = 10f;
         private const float OrdersPanelHalfWidth = 128f; // mitad del panel de órdenes (CommandPanelView) más su margen
 
         private static readonly Color WarningColor = new Color(1f, 0.82f, 0.35f);
@@ -124,9 +130,10 @@ namespace TupacAmaru.Presentation.Views
         // Z4: la unidad seleccionada. Sin selección, el aviso breve (13 §3).
         private void DrawUnit(HudSnapshot s)
         {
+            float height = UnitPanelHeight + (s.HasUnit && s.HasSupply ? SupplyHeight : 0f);
             var panel = new Rect(
-                Screen.width * 0.5f - OrdersPanelHalfWidth - UnitPanelWidth - 2f * Margin, Screen.height - UnitPanelHeight - Margin,
-                UnitPanelWidth, UnitPanelHeight);
+                Screen.width * 0.5f - OrdersPanelHalfWidth - UnitPanelWidth - 2f * Margin, Screen.height - height - Margin,
+                UnitPanelWidth, height);
             GUI.Box(panel, GUIContent.none);
 
             if (!s.HasUnit)
@@ -143,6 +150,56 @@ namespace TupacAmaru.Presentation.Views
                 GUI.Label(new Rect(panel.x + 8f, y, panel.width - 16f, 18f), line, _label);
                 y += 16f;
             }
+            if (s.HasSupply) DrawSupply(s, panel.x + 8f, panel.y + UnitPanelHeight - 4f, panel.width - 16f);
+        }
+
+        // Ración, abandono y estados (13 §4, #30): la barra mide la carga y su color dice el margen; junto al color van los turnos («3 t»,
+        // con tooltip) y el texto del estado (no solo color). El abandono son marcas 0–límite pegadas a la barra, con ⚑ un turno antes.
+        private void DrawSupply(HudSnapshot s, float x, float y, float width)
+        {
+            RationBarSettings colors = _controller.RationBar;
+            GUI.Label(new Rect(x, y, width, 18f), s.RationText, _label);
+
+            var bar = new Rect(x, y + 20f, RationBarWidth, RationBarHeight);
+            DrawRect(bar, colors.Background);
+            if (s.RationBand == RationBand.Empty) DrawBorder(bar, colors.EmptyBorder, 2f);
+            else DrawRect(new Rect(bar.x, bar.y, bar.width * Mathf.Clamp01(s.RationFill), bar.height), colors.ColorOf(s.RationBand));
+            GUI.Label(new Rect(bar.xMax + 6f, y + 16f, 50f, 18f), new GUIContent(s.RationTurnsText, s.RationTurnsTooltip), _label);
+            GUI.Label(new Rect(bar.xMax + 56f, y + 16f, width - RationBarWidth - 56f, 18f), s.SupplyStateText, _label);
+
+            // Marcas de abandono pegadas a la barra: llenas hasta el abandono actual. Solo si es mayor que 0 (13 §4).
+            float markY = y + 36f;
+            if (s.Abandonment > 0)
+            {
+                GUI.Label(new Rect(x, markY, 70f, 16f), s.AbandonmentLabel, _label);
+                for (int i = 0; i < s.DesertionLimit; i++)
+                {
+                    var mark = new Rect(x + 72f + i * (MarkSize + 3f), markY + 3f, MarkSize, MarkSize);
+                    if (i < s.Abandonment) DrawRect(mark, colors.EmptyBorder);
+                    else DrawBorder(mark, colors.EmptyBorder, 1f);
+                }
+                if (s.AbandonmentWarning)
+                    GUI.Label(new Rect(x + 76f + s.DesertionLimit * (MarkSize + 3f), markY, 20f, 16f), "⚑", _label);
+            }
+
+            if (s.Statuses.Count > 0)
+                GUI.Label(new Rect(x, markY + 18f, width, 16f), string.Join(" · ", s.Statuses), _label);
+        }
+
+        private static void DrawRect(Rect rect, Color color)
+        {
+            Color previous = GUI.color;
+            GUI.color = color;
+            GUI.DrawTexture(rect, Texture2D.whiteTexture);
+            GUI.color = previous;
+        }
+
+        private static void DrawBorder(Rect rect, Color color, float thickness)
+        {
+            DrawRect(new Rect(rect.x, rect.y, rect.width, thickness), color);
+            DrawRect(new Rect(rect.x, rect.yMax - thickness, rect.width, thickness), color);
+            DrawRect(new Rect(rect.x, rect.y, thickness, rect.height), color);
+            DrawRect(new Rect(rect.xMax - thickness, rect.y, thickness, rect.height), color);
         }
 
         private void EnsureStyles()
