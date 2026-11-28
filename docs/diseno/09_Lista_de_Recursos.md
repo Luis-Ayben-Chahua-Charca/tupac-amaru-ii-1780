@@ -71,7 +71,7 @@
 | ART-B11 | Casa del corregidor | Casa colonial con portón; 2 estados (intacta / desmantelada por lotes), sin fuego. Placeholder: ART-B15 | P0 | 🟢 | 2.5 | S3 | ⬜ | — | Propio |
 | ART-B12 | Establo | Techo de teja sobre corral con pesebre. Placeholder: ART-B15 | P0 | 🟢 | 2.5 | S4 | ⬜ | — | Propio |
 | ART-B13 | Corral | Cerco de piedra + fauna de §3 (ART-U23/U25) | P0 | 🟢 | 1.5 | S3 | ✅ | DM | Propio |
-| ART-B13b | Corral de Tinta | Variante visual de `corral_tinta` a partir del corral: vellones, tendal o telar de cintura y estaca con alforjas; ≤ 1 k tris; sin animales (G10). En #54 (decisión del humano, 28-11) | P0 | 🟢 | 1 [D] | S3 | ⬜ | DM | Propio |
+| ART-B13b | Corral de Tinta | Variante visual de `corral_tinta` a partir del corral: vellones, tendal o telar de cintura y estaca con alforjas; ≤ 1 k tris; sin animales (G10). En #54 (decisión del humano, 28-11) | P0 | 🟢 | 1 [D] | S3 | ✅ | DM | Propio |
 | ART-B14 | Herrería improvisada | Fragua bajo toldo (reusa piezas de ART-B03) | P2 | 🟡 | 1.5 | S5 | ⬜ | — | Propio |
 | ART-B15 | Casa colonial genérica | Adobe + teja, 2 variantes; **placeholder** de Base de mando, Obraje, Casa del corregidor, Tambo y Establo (con su icono) | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
 
