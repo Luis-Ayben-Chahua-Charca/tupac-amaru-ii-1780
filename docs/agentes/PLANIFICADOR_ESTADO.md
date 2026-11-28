@@ -59,6 +59,22 @@
 - **Vista de edificios en el mapa dentro de #49 (decisión del humano, 26-11, opción A):** `BuildingDefinition.visualPrefab`; `TileView` instancia el edificio en `anchor_center` mirando a +Z, con componente `BuildingView` mínimo; plantas en `anchor_crop_NN` de la chacra; casilla con edificio sin props en `anchor_decor`. TC-3D-18 nuevo. Hasta ahora ningún Issue dibujaba edificios. Niebla: en «no explorado» se ocultan los edificios fuera de zona de asentamiento (07 §5.4), también en #49.
 - #32: las 38 claves del `TextCatalog` ya están cargadas (05f00c5, en develop con #167); el humano quitó el deny de `.asset` (f3e5830).
 
+### #9 — Producción y trabajo en bucle (agente de código; decisiones del humano, 26-11)
+- Carga de la unidad (tope 8) entra en #9; consumo y abandono en #30 (TC-WORK-14 y TC-ACT-07 pasan a #30).
+- Ciclos y rendimientos junto a su fuente (edificio, recurso, cobertura; manda el edificio). La cosecha solo en Chacra (02 §4.1).
+- Bonos: profesión ×1,5 (redondeo hacia abajo) y después Micaela +1 **solo Comida** (Agricultor 13; Pastor en Corral de Tinta 7 Comida + 3 Textil). Micaela logística −1 turno en Obraje y Casa del corregidor.
+- Casilla 11: Trabajar ⇄ Dejar el trabajo. Claves `action.work`, `action.stopWork` (convención `action.<id>`) y razones `work.*`.
+- Edificio con dueño: solo su bando; sin dueño (chacras, Corral de Tinta): cualquiera. Contador de lotes `maxLots`.
+
+### #37 — Armas en la mano y escala visual (Design Master + agente de código; decisiones del humano, 28-11)
+- El arma equipada se ve en la mano dentro de #37 (`_handProp`, hueso de la mano, `UnitView.SetHandProp`); TC-3D-19.
+- Escala visual en un solo dato: `unitVisualScale` (UnitVisualSettings) y `buildingVisualScale` (GridVisualSettings); la vista la aplica al Visual y los prefabs van a 1; las armas heredan la escala de la unidad. `faunaVisualScale` entra con G10.
+
+### Arte y backlog (26–28-11)
+- Celda de paleta **Flor de papa `#660BF0`** (decisión del humano, 07 §3.3): se parece al índigo realista; solo en superficies pequeñas (flores), revisar en escala de grises y daltonismo.
+- Edificios sin girar (todos a +Z, decisión del humano); el giro al azar va al backlog (G11).
+- **Flocking al final del Sprint 3** (decisión del humano, 28-11, a pedido del profesor): primero G10 (fauna), después G9 (unidades en grupo) si queda tiempo. Falta el Issue (lo crea el humano), su alcance y su fila en `sprint-03`.
+
 ### IA
 - Diseño en `docs/diseno/14_Diseno_de_IA.md` (D-05, #36).
 - **#59 (US-20)** es el núcleo, con **TC-AI-12** (mínimo de 4 en el Cusco).
