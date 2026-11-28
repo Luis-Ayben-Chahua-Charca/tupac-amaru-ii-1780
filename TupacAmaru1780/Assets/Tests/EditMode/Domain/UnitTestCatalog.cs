@@ -34,8 +34,8 @@ namespace TupacAmaru.Tests.EditMode
 
         public static UnitRules[] Units() => new[]
         {
-            // 03_Balance §4.1: comunero base PV 10, Atq 3, Def 1, Mov 3, Vis 2, Rango 1
-            new UnitRules(UnitIds.Comunero, Faction.Rebel, 10, 3, 1, Fixed4.FromUnits(3), 2, 1, true),
+            // 03_Balance §4.1: comunero base PV 10, Atq 3, Def 1, Mov 3, Vis 2, Rango 1; consume raciones (decisión del humano, 28-11)
+            new UnitRules(UnitIds.Comunero, Faction.Rebel, 10, 3, 1, Fixed4.FromUnits(3), 2, 1, true, consumesRations: true),
             // 03_Balance §4.6: base + mosquete + Formación militar
             new UnitRules(UnitIds.LineSoldier, Faction.Realist, 10, 3, 1, Fixed4.FromUnits(3), 2, 1, true, Musket, null, MilitaryTraining),
             // 03_Balance §4.6: base + sable (= lanza, +2) + caballo + Formación militar

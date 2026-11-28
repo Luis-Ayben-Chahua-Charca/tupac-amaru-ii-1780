@@ -33,6 +33,12 @@ namespace TupacAmaru.Domain.Map
         public SettlementControl InitialControl { get; }
 
         /// <summary>
+        /// Base de abastecimiento (Tinta en este escenario; 11_TDD §5.4 y §6.4, #30): en su zona, las unidades del bando que lo controla
+        /// están Abastecidas y comen de la reserva.
+        /// </summary>
+        public bool IsSupplyBase { get; }
+
+        /// <summary>
         /// Control actual: decide qué edificios son propios de cada bando (11_TDD §6.8, decisión 26-11). Hoy es el inicial;
         /// lo cambiará <c>TerritorySystem</c> (S4, 11_TDD §6.16).
         /// </summary>
@@ -49,7 +55,7 @@ namespace TupacAmaru.Domain.Map
 
         public Settlement(
             SettlementId id, string nameKey, bool isIndestructible,
-            int neutralQuota = 0, SettlementControl initialControl = SettlementControl.Neutral)
+            int neutralQuota = 0, SettlementControl initialControl = SettlementControl.Neutral, bool isSupplyBase = false)
         {
             if (string.IsNullOrEmpty(nameKey))
                 throw new ArgumentException("El pueblo necesita la clave de su nombre.", nameof(nameKey));
@@ -59,6 +65,7 @@ namespace TupacAmaru.Domain.Map
             NeutralQuota = neutralQuota;
             InitialControl = initialControl;
             Control = initialControl;
+            IsSupplyBase = isSupplyBase;
         }
 
         internal void AddToZone(HexCoord coord) => _zone.Add(coord);

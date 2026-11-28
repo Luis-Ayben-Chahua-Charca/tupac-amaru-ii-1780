@@ -32,9 +32,12 @@ namespace TupacAmaru.Domain.Config
         /// <summary>Si quien observa desde este relieve ve por encima de lo que bloquea: la cima de la montaña.</summary>
         public bool SeesOverBlockers { get; }
 
+        /// <summary>Forrajeo que reemplaza al del terreno (montaña: 0, 03_Balance §7.3); <c>null</c> = el del terreno.</summary>
+        public Fixed4? ForageOverride { get; }
+
         public ReliefRules(
             Relief relief, bool allowsBuilding, bool allowsRiver, MoveMode moveMode, Fixed4 moveValue,
-            int visionBonus, bool blocksLineOfSight, bool seesOverBlockers)
+            int visionBonus, bool blocksLineOfSight, bool seesOverBlockers, Fixed4? forageOverride = null)
         {
             if (moveValue.IsNegative)
                 throw new ArgumentException("El costo de movimiento del relieve no puede ser negativo.", nameof(moveValue));
@@ -48,6 +51,9 @@ namespace TupacAmaru.Domain.Config
             VisionBonus = visionBonus;
             BlocksLineOfSight = blocksLineOfSight;
             SeesOverBlockers = seesOverBlockers;
+            if (forageOverride.HasValue && forageOverride.Value.IsNegative)
+                throw new ArgumentException("El forrajeo del relieve no puede ser negativo.", nameof(forageOverride));
+            ForageOverride = forageOverride;
         }
     }
 }

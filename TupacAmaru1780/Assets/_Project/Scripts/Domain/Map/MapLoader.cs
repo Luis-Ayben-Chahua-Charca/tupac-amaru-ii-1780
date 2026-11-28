@@ -50,7 +50,7 @@ namespace TupacAmaru.Domain.Map
             var settlements = new List<Settlement>(specs.Length);
             foreach (SettlementSpec data in specs)
                 settlements.Add(new Settlement(
-                    new SettlementId(data.Id), data.NameKey, data.IsIndestructible, data.NeutralQuota, data.InitialControl));
+                    new SettlementId(data.Id), data.NameKey, data.IsIndestructible, data.NeutralQuota, data.InitialControl, data.IsSupplyBase));
             return settlements;
         }
 

@@ -23,6 +23,9 @@ namespace TupacAmaru.Domain.Pathfinding
         public const string NoPath = "move.noPath";
         public const string OutOfRange = "move.outOfRange";
 
+        /// <summary>Está forrajeando: no puede moverse ese turno (11_TDD §6.4, #30).</summary>
+        public const string Foraging = "move.foraging";
+
         private readonly MapGrid _grid;
         private readonly MovementCost _cost;
         private readonly UnitRoster _roster;
@@ -49,11 +52,20 @@ namespace TupacAmaru.Domain.Pathfinding
             if (!_grid.TryGet(destination, out Tile target)) return MovePlan.Rejected(OutsideMap);
             if (destination == unit.Position) return MovePlan.Rejected(SameTile);
             if (unit.IsBusy) return MovePlan.Rejected(Unit.BusyReason); // Ocupada: trabaja o fabrica (TC-CMD-02, #32)
+            if (unit.IsForaging) return MovePlan.Rejected(Foraging);
             if (unit.MovementLeft <= Fixed4.Zero) return MovePlan.Rejected(NoMovementLeft);
             if (_cost.IsImpassable(target)) return MovePlan.Rejected(Impassable);
 
             var constraints = new UnitPathConstraints(_roster, unit, _visibility);
             if (!constraints.CanEndAt(destination)) return MovePlan.Rejected(Occupied);
+
+            // Sin víveres al empezar el turno: 1 casilla vecina transitable, cualquiera sea su costo, y gasta todo (03 §6.2, TC-RAT-03).
+            if (unit.StartedTurnStarving)
+            {
+                if (unit.Position.DistanceTo(destination) != 1) return MovePlan.Rejected(OutOfRange);
+                var single = new List<HexCoord> { unit.Position, destination };
+                return MovePlan.Valid(single, DirectCost(unit.Position, destination), unit.MovementLeft, Fixed4.Zero);
+            }
 
             // Alcance: la misma consulta que el panel usa para resaltar casillas, con minOneTileMove incluido.
             ReachableSet reachable = _pathfinder.Reachable(unit.Position, unit.MovementLeft, constraints, unit.HasFullMovement);

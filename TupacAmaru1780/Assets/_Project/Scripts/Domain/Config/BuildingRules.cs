@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TupacAmaru.Domain.Buildings;
+using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Economy;
 using TupacAmaru.Domain.Grid;
 
@@ -26,12 +27,19 @@ namespace TupacAmaru.Domain.Config
         /// <summary>Habilidades del edificio, en el orden de los datos; vacía para la iglesia y la base de mando.</summary>
         public IReadOnlyList<BuildingAbility> Abilities => _abilities;
 
+        /// <summary>
+        /// Comida que da forrajear en el edificio a un trabajador (chacra y corral, 03_Balance §7.3; decisión 28-11); reemplaza al del
+        /// terreno. <c>null</c> = el edificio no cambia el forrajeo.
+        /// </summary>
+        public Fixed4? ForageWorker { get; }
+
         public BuildingRules(
             string id,
             IEnumerable<string> allowedTerrains,
             IEnumerable<Relief> allowedReliefs,
             WorkKind? requiredWorkKind = null,
-            IEnumerable<BuildingAbility> abilities = null)
+            IEnumerable<BuildingAbility> abilities = null,
+            Fixed4? forageWorker = null)
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentException("El edificio necesita un id.", nameof(id));
@@ -39,6 +47,9 @@ namespace TupacAmaru.Domain.Config
             _allowedTerrains = new HashSet<string>(allowedTerrains ?? throw new ArgumentNullException(nameof(allowedTerrains)));
             _allowedReliefs = new HashSet<Relief>(allowedReliefs ?? throw new ArgumentNullException(nameof(allowedReliefs)));
             RequiredWorkKind = requiredWorkKind;
+            if (forageWorker.HasValue && forageWorker.Value.IsNegative)
+                throw new ArgumentException($"El edificio '{id}' no puede tener forrajeo negativo.", nameof(forageWorker));
+            ForageWorker = forageWorker;
             if (abilities == null) return;
             foreach (BuildingAbility ability in abilities)
             {

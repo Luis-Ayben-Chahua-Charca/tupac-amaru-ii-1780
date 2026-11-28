@@ -20,5 +20,8 @@ namespace TupacAmaru.Domain.Map
 
         /// <summary>Control al empezar la partida; el valor por defecto es <see cref="SettlementControl.Neutral"/>.</summary>
         public SettlementControl InitialControl;
+
+        /// <summary>Base de abastecimiento: en su zona, las unidades del bando que lo controla están Abastecidas (Tinta; 11_TDD §5.4, #30).</summary>
+        public bool IsSupplyBase;
     }
 }

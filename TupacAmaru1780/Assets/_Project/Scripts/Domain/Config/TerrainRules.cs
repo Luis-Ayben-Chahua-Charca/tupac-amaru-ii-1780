@@ -26,7 +26,14 @@ namespace TupacAmaru.Domain.Config
         /// </summary>
         public bool RejectsResource { get; }
 
-        public TerrainRules(string id, bool isImpassable, bool isWater, Fixed4 moveCost, bool rejectsResource = false)
+        /// <summary>
+        /// Comida que da forrajear aquí a un trabajador (03_Balance §7.3); el armado recibe ×<c>armedForageFactor</c>. <c>null</c> = no se
+        /// forrajea (Ciudad/pueblo: ahí se come de la reserva).
+        /// </summary>
+        public Fixed4? ForageWorker { get; }
+
+        public TerrainRules(
+            string id, bool isImpassable, bool isWater, Fixed4 moveCost, bool rejectsResource = false, Fixed4? forageWorker = null)
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentException("El terreno necesita un id.", nameof(id));
@@ -37,6 +44,9 @@ namespace TupacAmaru.Domain.Config
             IsWater = isWater;
             MoveCost = moveCost;
             RejectsResource = rejectsResource;
+            if (forageWorker.HasValue && forageWorker.Value.IsNegative)
+                throw new ArgumentException($"El terreno '{id}' no puede tener forrajeo negativo.", nameof(forageWorker));
+            ForageWorker = forageWorker;
         }
     }
 }
