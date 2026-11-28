@@ -608,7 +608,6 @@ Razones y rótulos del trabajo en bucle (#9, decisiones del humano, 26-11). La c
 | `resupply.noReserve` | *"No queda Comida en la reserva"* | — |
 | `march.noRations` | *"Faltan raciones: la marcha forzada cuesta 2"* | — |
 | `march.used` | *"Ya hizo una marcha forzada este turno"* | — |
-| `march.alreadyMoved` | *"Solo antes de moverse en este turno"* | — |
 | `move.foraging` | *"Está forrajeando: no puede moverse este turno"* | — |
 | `status.supplied` | *"Abastecida"* | — |
 | `status.deployed` | *"Desplegada"* | — |

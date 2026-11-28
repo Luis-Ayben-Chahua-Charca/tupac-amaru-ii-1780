@@ -185,7 +185,7 @@ Costo de entrar = **terreno base** (si el relieve es plano) + **relieve** + **co
 ### 6.2 Reglas de movimiento
 | Regla | Valor | Campo |
 |---|---|---|
-| Marcha forzada | cuesta **2 raciones** de la carga → **+50 %** de movimiento ese turno (redondeo abajo). 1 vez por turno, solo antes de moverse y con carga ≥ 2; si la carga queda en 0, el +50 % vale ese turno y la unidad termina Sin víveres. El límite de Sin víveres (1 casilla) se aplica solo si la unidad ya lo estaba al empezar el turno; no se recalcula a mitad de turno salvo al abastecerse (decisión del humano, 28-11) | `forcedMarchCost = 2`, `forcedMarchBonus = 0.5` |
+| Marcha forzada | cuesta **2 raciones** de la carga → **+50 %** de movimiento ese turno (redondeo abajo). 1 vez por turno y con carga ≥ 2, también después de moverse: el +50 % se suma a lo que le queda (decisión del humano, 28-11, que reemplaza «solo antes de moverse»); si la carga queda en 0, el +50 % vale ese turno y la unidad termina Sin víveres. El límite de Sin víveres (1 casilla) se aplica solo si la unidad ya lo estaba al empezar el turno; no se recalcula a mitad de turno salvo al abastecerse (decisión del humano, 28-11) | `forcedMarchCost = 2`, `forcedMarchBonus = 0.5` |
 | Sin víveres | **1 casilla** por turno, cualquiera sea su costo (si es transitable) | `starvingMoveTiles = 1` |
 | Movimiento mínimo | con el movimiento completo puede entrar a 1 casilla vecina transitable aunque cueste más; gasta todo (decisión 22-10) | `minOneTileMove = true` |
 | Reclutados en marcha | **+2** de movimiento hacia Tinta (IA) | `recruitMarchBonus = 2` |

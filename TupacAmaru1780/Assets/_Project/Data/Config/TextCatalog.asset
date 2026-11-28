@@ -365,8 +365,6 @@ MonoBehaviour:
     _text: "Faltan raciones: la marcha forzada cuesta 2"
   - _key: march.used
     _text: "Ya hizo una marcha forzada este turno"
-  - _key: march.alreadyMoved
-    _text: "Solo antes de moverse en este turno"
   - _key: move.foraging
     _text: "Est\xE1 forrajeando: no puede moverse este turno"
   - _key: status.supplied

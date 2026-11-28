@@ -7,8 +7,9 @@ namespace TupacAmaru.Domain.Logistics
     /// <summary>
     /// Marcha forzada (03_Balance §6.2; 11_TDD §6.4; TC-RAT-09; casilla 8, decisión 28-11): cuesta <c>forcedMarchCost</c> raciones de la
     /// carga y suma ese turno el <c>forcedMarchBonus</c> del movimiento total, redondeado hacia abajo a la unidad (Q7a: con 3 da +1, con 5
-    /// da +2). 1 vez por turno, solo antes de moverse y con carga ≥ 2 (Q7b). Si deja la carga en 0, el bono vale todo el turno: el límite
-    /// de Sin víveres solo mira cómo empezó el turno (Q13), y el abandono sube en el 1f siguiente (decisiones del humano, 28-11).
+    /// da +2). 1 vez por turno y con carga ≥ 2, también después de moverse: el bono se suma a lo que le queda (decisión del humano, 28-11,
+    /// que reemplaza «solo antes de moverse» de Q7b). Si deja la carga en 0, el bono vale todo el turno: el límite de Sin víveres solo mira
+    /// cómo empezó el turno (Q13), y el abandono sube en el 1f siguiente.
     /// </summary>
     public sealed class ForcedMarch
     {
@@ -17,9 +18,6 @@ namespace TupacAmaru.Domain.Logistics
 
         /// <summary>Ya hizo marcha forzada este turno.</summary>
         public const string Used = "march.used";
-
-        /// <summary>Ya se movió este turno: la marcha es solo antes de moverse.</summary>
-        public const string AlreadyMoved = "march.alreadyMoved";
 
         private readonly SupplyRules _supply;
 
@@ -36,7 +34,7 @@ namespace TupacAmaru.Domain.Logistics
             return Fixed4.FromUnits(quarters / Fixed4.One.Quarters);
         }
 
-        /// <summary>En este orden: no consume, Ocupada, Forrajeando, ya la usó, ya se movió y raciones de la carga.</summary>
+        /// <summary>En este orden: no consume, Ocupada, Forrajeando, ya la usó y raciones de la carga.</summary>
         public ValidationResult CanUse(Unit unit)
         {
             if (unit == null) throw new ArgumentNullException(nameof(unit));
@@ -44,7 +42,6 @@ namespace TupacAmaru.Domain.Logistics
             if (unit.IsBusy) return ValidationResult.Fail(Unit.BusyReason);
             if (unit.IsForaging) return ValidationResult.Fail(ForageSystem.Already);
             if (unit.ForcedMarchThisTurn) return ValidationResult.Fail(Used);
-            if (!unit.HasFullMovement) return ValidationResult.Fail(AlreadyMoved);
             if (unit.Rations < _supply.Settings.ForcedMarchCost) return ValidationResult.Fail(NoRations);
             return ValidationResult.Ok;
         }

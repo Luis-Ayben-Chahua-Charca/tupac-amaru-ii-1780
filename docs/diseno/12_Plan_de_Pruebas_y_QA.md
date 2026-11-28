@@ -173,7 +173,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-RAT-06 | Desplegada comiendo de la carga que dio el mando | El abandono **no** sube | P0 | S3 |
 | TC-RAT-07 | Abandono llega a 4 | Se retira en 1f; cupo de su pueblo −1 permanente; ninguna unidad queda con abandono ≥ 4 tras 1f | P0 | S3 |
 | TC-RAT-08 | Reinicio del abandono | Depósito, Repartir del arriero o Micaela → 0 · forrajear o cazar → no se reinicia | P0 | S3 |
-| TC-RAT-09 | Marcha forzada con carga ≥ 2 / con carga < 2 | −2 raciones y +50 % de movimiento ese turno / rechazada con razón · con carga 2: −2, +50 % ese turno, termina Sin víveres · tras moverse o por 2.ª vez: rechazada con razón | P0 | S3 |
+| TC-RAT-09 | Marcha forzada con carga ≥ 2 / con carga < 2 | −2 raciones y +50 % de movimiento ese turno / rechazada con razón · con carga 2: −2, +50 % ese turno, termina Sin víveres · por 2.ª vez: rechazada con razón · tras moverse: permitida, el +50 % se suma a lo que le queda (decisión del humano, 28-11) | P0 | S3 |
 | TC-RAT-10 | Forrajeo, caza o Repartir que superaría la capacidad | Carga = 8 (arriero 20), nunca más | P0 | S3 |
 | TC-RAT-11 | Reserva insuficiente para todas las unidades Abastecidas | Se atienden por orden de id; las demás pasan a Sin víveres; la reserva nunca es negativa | P1 | S3 |
 

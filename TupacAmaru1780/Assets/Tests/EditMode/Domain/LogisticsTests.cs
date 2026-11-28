@@ -657,16 +657,24 @@ namespace TupacAmaru.Tests.EditMode
             Assert.AreEqual(U(2), _march.BonusFor(unit));
         }
 
-        [Test] // TC-RAT-09: carga < 2, 2.ª vez, tras moverse
+        [Test] // TC-RAT-09: carga < 2 y 2.ª vez
         public void ForcedMarch_Rejections()
         {
             Assert.AreEqual(ForcedMarch.NoRations, _march.CanUse(Add(Open, 1)).ReasonKey);
             Unit twice = Add(Hex(5, 1), 6);
             Assert.IsTrue(_march.TryUse(twice).IsValid);
             Assert.AreEqual(ForcedMarch.Used, _march.CanUse(twice).ReasonKey);
-            Unit moved = Add(Hex(7, 1), 6);
-            Walk(moved, Hex(8, 1));
-            Assert.AreEqual(ForcedMarch.AlreadyMoved, _march.CanUse(moved).ReasonKey);
+        }
+
+        [Test] // TC-RAT-09 tras moverse (decisión del humano, 28-11): el bono se suma a lo que le queda
+        public void ForcedMarch_AfterMoving_AddsBonusToWhatIsLeft()
+        {
+            Unit unit = Add(Hex(1, 1), 6);
+            Walk(unit, Hex(4, 1));                                                  // 3 casillas de valle: gasta todo
+            Assert.AreEqual(Fixed4.Zero, unit.MovementLeft);
+            Assert.IsTrue(_march.TryUse(unit).IsValid);
+            Assert.AreEqual(U(1), unit.MovementLeft);                              // +floor(1,5) = 1
+            Walk(unit, Hex(5, 1));
         }
 
         [Test] // TC-RAT-09 con carga 2 (Q13): +50 % ese turno aunque quede en 0; termina Sin víveres
