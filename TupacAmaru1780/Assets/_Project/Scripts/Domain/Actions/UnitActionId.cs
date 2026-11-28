@@ -13,6 +13,10 @@ namespace TupacAmaru.Domain.Actions
         Equip = 2,
 
         /// <summary>Trabajar en bucle ⇄ Dejar el trabajo (casilla 11; #9).</summary>
-        Work = 3
+        Work = 3,
+        /// <summary>Forrajear ⇄ Abastecerse (casilla 5; #30): Abastecerse cuando hay un Depósito propio a su alcance.</summary>
+        Forage = 4,
+        /// <summary>Marcha forzada (casilla 8; #30, decisión 28-11).</summary>
+        ForcedMarch = 5
     }
 }

@@ -3,6 +3,7 @@ using TupacAmaru.Core.Events;
 using TupacAmaru.Core.Selection;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Economy;
+using TupacAmaru.Domain.Logistics;
 using TupacAmaru.Domain.State;
 using TupacAmaru.Domain.Turns;
 using TupacAmaru.Domain.Units;
@@ -24,11 +25,12 @@ namespace TupacAmaru.Core.Hud
         private readonly Faction _playerSide;
         private readonly IVisibilityQuery _visibility;
         private readonly FactionStockpiles _stockpiles;
+        private readonly SupplyRules _supply;
         private readonly IDisposable[] _subscriptions;
 
         public HudState(
             Calendar calendar, UnitRoster roster, SelectionState selection, EventBus bus, Faction playerSide,
-            IVisibilityQuery visibility = null, FactionStockpiles stockpiles = null)
+            IVisibilityQuery visibility = null, FactionStockpiles stockpiles = null, SupplyRules supply = null)
         {
             _calendar = calendar ?? throw new ArgumentNullException(nameof(calendar));
             _roster = roster ?? throw new ArgumentNullException(nameof(roster));
@@ -37,6 +39,7 @@ namespace TupacAmaru.Core.Hud
             _playerSide = playerSide;
             _visibility = visibility ?? VisibilityQueries.AllVisible;
             _stockpiles = stockpiles;
+            _supply = supply;
 
             SetTurn(0);
             Selected = Describe();
@@ -48,7 +51,9 @@ namespace TupacAmaru.Core.Hud
                 bus.Subscribe<UnitMoved>(OnUnitMoved),
                 bus.Subscribe<UnitLoadoutChanged>(OnUnitLoadoutChanged),
                 bus.Subscribe<VisibilityChanged>(OnVisibilityChanged),
-                bus.Subscribe<ResourcesChanged>(OnResourcesChanged)
+                bus.Subscribe<ResourcesChanged>(OnResourcesChanged),
+                bus.Subscribe<UnitSupplyChanged>(OnUnitSupplyChanged),
+                bus.Subscribe<UnitRetired>(OnUnitRetired)
             };
         }
 
@@ -113,6 +118,18 @@ namespace TupacAmaru.Core.Hud
 
         private void OnVisibilityChanged(VisibilityChanged changed) => Refresh();
 
+        // Ración, abandono o estado de la unidad seleccionada (#30).
+        private void OnUnitSupplyChanged(UnitSupplyChanged changed)
+        {
+            if (_selection.Selected == changed.Unit) Refresh();
+        }
+
+        // La unidad seleccionada se retiró: Z4 vuelve al aviso de «sin selección» (Describe ya no la encuentra).
+        private void OnUnitRetired(UnitRetired retired)
+        {
+            if (_selection.Selected == retired.Unit) Refresh();
+        }
+
         // Solo importa la reserva del bando del jugador; la del otro bando no cambia nada en Z1.
         private void OnResourcesChanged(ResourcesChanged changed)
         {
@@ -144,7 +161,18 @@ namespace TupacAmaru.Core.Hud
             return new SelectedUnitInfo(
                 unit.Id, unit.DefinitionId, unit.Side, isOwn, unit.Hp, stats.Hp, stats.Attack, stats.Defense, stats.Movement, stats.Range,
                 isOwn ? unit.MovementLeft : (Fixed4?)null, isOwn ? stats.Vision : (int?)null,
-                isOwn ? unit.Loadout.EquipmentId : null, isOwn ? unit.Loadout.MountId : null, isOwn ? unit.Loadout.ProfessionId : null);
+                isOwn ? unit.Loadout.EquipmentId : null, isOwn ? unit.Loadout.MountId : null, isOwn ? unit.Loadout.ProfessionId : null,
+                isOwn ? DescribeSupply(unit) : null);
+        }
+
+        // Solo de una unidad propia que consume raciones (13 §4: la enemiga, sin ración, abandono ni estados internos).
+        private SupplyInfo DescribeSupply(Unit unit)
+        {
+            if (_supply == null || !_supply.Consumes(unit)) return null;
+            LogisticsSettings settings = _supply.Settings;
+            return new SupplyInfo(
+                unit.Rations, settings.RationCapacity, settings.DeployedConsumption, unit.Abandonment, settings.DesertionLimit,
+                _supply.StateOf(unit), unit.IsForaging, unit.IsBusy);
         }
     }
 }

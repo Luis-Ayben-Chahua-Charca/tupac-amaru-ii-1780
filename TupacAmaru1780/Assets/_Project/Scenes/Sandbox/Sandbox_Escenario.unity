@@ -927,6 +927,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3717e95373c87fe4ea4177becc7b342f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Controllers.HudController
+  _rationBar: {fileID: 11400000, guid: 170b14b2e69a25c42b2bb7be6934dfff, type: 2}
 --- !u!4 &1968633963
 Transform:
   m_ObjectHideFlags: 0

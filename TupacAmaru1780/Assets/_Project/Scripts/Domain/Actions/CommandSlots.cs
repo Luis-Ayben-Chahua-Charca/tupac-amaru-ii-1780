@@ -6,8 +6,8 @@ namespace TupacAmaru.Domain.Actions
     /// Las 12 casillas fijas del panel de órdenes más las 3 de líder, con su atajo (decisión 22-10; 01_GDD §18.7; 13_Wireframes §6).
     /// Cada orden va siempre en el mismo lugar. Hoy solo <i>Mover</i> tiene casilla asignada (decisión 31-10); las demás quedan vacías
     /// en su posición y cada historia asigna la suya: 2 Atacar · 3 Fortificar · 5 Forrajear ⇄ Abastecerse · 6 Montar/Desmontar ·
-    /// 7 Equipar material · 9 Ocultarse · 10 Repartir carga · 11 Trabajar. Las casillas 4 (Patrullar) y 12 (Construir) están reservadas
-    /// y ocultas, y la 8 está libre.
+    /// 7 Equipar material · 8 Marcha forzada (decisión 28-11) · 9 Ocultarse · 10 Repartir carga · 11 Trabajar. Las casillas 4 (Patrullar)
+    /// y 12 (Construir) están reservadas y ocultas.
     /// </summary>
     public static class CommandSlots
     {
@@ -29,10 +29,10 @@ namespace TupacAmaru.Domain.Actions
             new CommandSlot(4, "4", "4", CommandSlotKind.Reserved),
 
             // Fila 2 · acciones de toda unidad
-            new CommandSlot(5, "5", "5", CommandSlotKind.Action),
+            new CommandSlot(5, "5", "5", CommandSlotKind.Action, UnitActionId.Forage),
             new CommandSlot(6, "6", "6", CommandSlotKind.Action),
             new CommandSlot(7, "7", "7", CommandSlotKind.Action, UnitActionId.Equip),
-            new CommandSlot(8, "8", "8", CommandSlotKind.Free),
+            new CommandSlot(8, "8", "8", CommandSlotKind.Action, UnitActionId.ForcedMarch),
 
             // Fila 3 · acciones condicionadas
             new CommandSlot(9, "9", "9", CommandSlotKind.Action),

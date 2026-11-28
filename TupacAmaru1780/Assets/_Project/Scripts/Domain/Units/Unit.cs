@@ -50,10 +50,42 @@ namespace TupacAmaru.Domain.Units
         public int EquipChangesThisTurn { get; private set; }
 
         /// <summary>
-        /// Raciones que lleva consigo (su carga), con tope <c>rationCapacity</c> (8, 03_Balance §7.1). En #9 solo la llenan la caza y la
-        /// recolección; el consumo y el abandono llegan con #30 (decisión del humano, 26-11).
+        /// Raciones que lleva consigo (su carga), con tope <c>rationCapacity</c> (8, 03_Balance §7.1). La llenan la caza, la recolección, el
+        /// forrajeo y el abastecimiento del mando; la gastan el consumo Desplegado (paso 1e) y la marcha forzada (#30).
         /// </summary>
         public Fixed4 Rations { get; internal set; }
+
+        /// <summary>Abandono acumulado (03_Balance §7.2): sube en el paso 1f y vuelve a 0 solo con raciones del mando (#30).</summary>
+        public int Abandonment { get; internal set; }
+
+        /// <summary>Pueblo de origen: pierde cupo si la unidad se retira (I8, TC-ACT-07). <c>null</c> = se retira sin tocar ningún cupo.</summary>
+        public SettlementId? OriginSettlement { get; set; }
+
+        /// <summary>Forrajeando este turno (11_TDD §6.3): no puede moverse; se resuelve en el paso 3 y se limpia en 1h.</summary>
+        public bool IsForaging { get; internal set; }
+
+        /// <summary>Terminó el turno anterior forrajeando: +1 de abandono en el paso 1f (11_TDD §6.1).</summary>
+        public bool ForagedLastTurn { get; internal set; }
+
+        /// <summary>Terminó el turno anterior Sin víveres: +1 de abandono en el paso 1f.</summary>
+        public bool StarvedLastTurn { get; internal set; }
+
+        /// <summary>Ya se abasteció en el Depósito este turno (1 vez por turno, 03_Balance §7.1).</summary>
+        public bool ResuppliedThisTurn { get; internal set; }
+
+        /// <summary>Ya hizo marcha forzada este turno.</summary>
+        public bool ForcedMarchThisTurn { get; internal set; }
+
+        /// <summary>
+        /// En el paso 1e la reserva no alcanzó para alimentarla aunque estaba en la base (TC-RAT-11): este turno cuenta como Sin víveres.
+        /// </summary>
+        public bool ShortOfReserve { get; internal set; }
+
+        /// <summary>
+        /// Empezó el turno Sin víveres (se fija en el paso 1e): solo entonces se mueve 1 casilla por turno. No se recalcula a mitad de turno,
+        /// salvo al Abastecerse (03_Balance §6.2, decisión del humano, 28-11, Q13).
+        /// </summary>
+        public bool StartedTurnStarving { get; internal set; }
 
         /// <summary>Si conserva todo su movimiento: es la condición de <c>minOneTileMove</c> (decisión 22-10).</summary>
         public bool HasFullMovement => MovementLeft == Stats.Movement;
@@ -79,6 +111,9 @@ namespace TupacAmaru.Domain.Units
             MovementLeft = Stats.Movement;
             HasOrders = false;
             EquipChangesThisTurn = 0;
+            IsForaging = false;
+            ResuppliedThisTurn = false;
+            ForcedMarchThisTurn = false;
         }
 
         public UnitStats Stats => UnitStatsCalculator.Compute(_catalog.GetUnit(DefinitionId), Loadout, _catalog);

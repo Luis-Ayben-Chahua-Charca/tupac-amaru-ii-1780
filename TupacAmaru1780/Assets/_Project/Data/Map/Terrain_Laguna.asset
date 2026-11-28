@@ -20,3 +20,5 @@ MonoBehaviour:
   _moveCost: 0
   _impassable: 1
   _isWater: 1
+  _canForage: 0
+  _forageWorker: 0

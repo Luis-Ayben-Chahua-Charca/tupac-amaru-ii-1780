@@ -59,12 +59,27 @@ namespace TupacAmaru.Presentation.Controllers
             Mouse mouse = Mouse.current;
             if (_picker == null || mouse == null) return;
 
-            UpdateHover(mouse.position.ReadValue());
+            Vector2 position = mouse.position.ReadValue();
+            // Sobre un panel de la interfaz el clic es del panel: el mapa no lo recibe ni resalta la casilla de debajo (#30).
+            if (ScreenBlockers.Shared.Contains(Time.frameCount, position.x, Screen.height - position.y))
+            {
+                ClearHover();
+                return;
+            }
+
+            UpdateHover(position);
             if (!_hovered.HasValue) return;
 
             if (mouse.leftButton.wasPressedThisFrame) HexClicked?.Invoke(_hovered.Value, PointerButton.Left);
             if (mouse.rightButton.wasPressedThisFrame) HexClicked?.Invoke(_hovered.Value, PointerButton.Right);
             if (mouse.middleButton.wasPressedThisFrame) HexClicked?.Invoke(_hovered.Value, PointerButton.Middle);
+        }
+
+        private void ClearHover()
+        {
+            if (!_hovered.HasValue) return;
+            _hovered = null;
+            HexHovered?.Invoke(null);
         }
 
         private void UpdateHover(Vector2 screenPosition)

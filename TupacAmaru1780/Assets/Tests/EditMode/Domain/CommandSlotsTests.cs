@@ -68,18 +68,19 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         [Test]
-        public void All_LaCasillaOchoEstaLibreYNoResponde()
+        public void All_LaCasillaOchoEsMarchaForzada() // decisión 28-11 (#30): la 8 deja de estar libre
         {
-            CommandSlot free = CommandSlots.All[7];
+            CommandSlot march = CommandSlots.All[7];
 
-            Assert.AreEqual(CommandSlotKind.Free, free.Kind);
-            Assert.IsFalse(free.Responds);
+            Assert.AreEqual(CommandSlotKind.Action, march.Kind);
+            Assert.AreEqual(UnitActionId.ForcedMarch, march.Action);
+            Assert.IsTrue(march.Responds);
         }
 
         [Test]
-        public void All_HoyMoverEquiparYTrabajarTienenCasilla_LasDemasQuedanVacias() // decisión 31-10; Equipar en la 7 (#32); Trabajar en la 11 (#9)
+        public void All_HoyMoverForrajearMarchaEquiparYTrabajarTienenCasilla_LasDemasQuedanVacias() // decisión 31-10; 7 (#32); 11 (#9); 5 y 8 (#30)
         {
-            CollectionAssert.AreEqual(new[] { 1, 7, 11 }, CommandSlots.All.Where(s => s.Responds).Select(s => s.Number).ToArray());
+            CollectionAssert.AreEqual(new[] { 1, 5, 7, 8, 11 }, CommandSlots.All.Where(s => s.Responds).Select(s => s.Number).ToArray());
         }
 
         [Test]

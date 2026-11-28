@@ -41,6 +41,10 @@ namespace TupacAmaru.Data.Units
         [Tooltip("Apagado = no se coloca como posición inicial en el mapa (p. ej. tropas que llegan por evento).")]
         [SerializeField] private bool _allowedAsSpawn = true;
 
+        [Header("Logística (#30)")]
+        [Tooltip("Consume raciones y acumula abandono. En el MVP solo el comunero rebelde; líderes y realistas no (decisión del humano, 28-11).")]
+        [SerializeField] private bool _consumesRations;
+
         [Header("Composición por defecto (solo los tipos que nacen equipados)")]
         [SerializeField] private EquipmentDefinition _defaultEquipment;
         [SerializeField] private EquipmentDefinition _defaultMount;
@@ -67,7 +71,8 @@ namespace TupacAmaru.Data.Units
             _allowedAsSpawn,
             _defaultEquipment != null ? _defaultEquipment.Id : null,
             _defaultMount != null ? _defaultMount.Id : null,
-            _defaultProfession != null ? _defaultProfession.Id : null);
+            _defaultProfession != null ? _defaultProfession.Id : null,
+            _consumesRations);
 
         /// <summary>
         /// Fila de la tabla de bandos del editor de mapa para esta unidad (decisión 23-10). Líderes y marcadores

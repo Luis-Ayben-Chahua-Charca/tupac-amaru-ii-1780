@@ -33,6 +33,7 @@ namespace TupacAmaru.Presentation.Views
         private UnitRoster _roster;
         private IDisposable _subscription;
         private IDisposable _loadoutSubscription;
+        private IDisposable _retiredSubscription;
         private IDisposable _fogSubscription;
         private IVisibilityQuery _visibility;
         private Faction _player;
@@ -65,6 +66,15 @@ namespace TupacAmaru.Presentation.Views
             foreach (Unit unit in roster.Units) CreateView(unit);
             _subscription = bus.Subscribe<UnitMoved>(OnUnitMoved);
             _loadoutSubscription = bus.Subscribe<UnitLoadoutChanged>(OnUnitLoadoutChanged);
+            _retiredSubscription = bus.Subscribe<UnitRetired>(OnUnitRetired);
+        }
+
+        // Se retiró a su pueblo (#30): sale del mapa sin animación de muerte (05 §9, AGENTS §7).
+        private void OnUnitRetired(UnitRetired retired)
+        {
+            if (!_views.TryGetValue(retired.Unit, out UnitView view)) return;
+            _views.Remove(retired.Unit);
+            if (view != null) Destroy(view.gameObject);
         }
 
         // Id del objeto → prefab de la mano, de los datos (sin ids en el código). Los que no tienen _handProp no entran.
@@ -153,6 +163,7 @@ namespace TupacAmaru.Presentation.Views
             _subscription?.Dispose();
             _fogSubscription?.Dispose();
             _loadoutSubscription?.Dispose();
+            _retiredSubscription?.Dispose();
         }
 
         private void Clear()
@@ -161,6 +172,8 @@ namespace TupacAmaru.Presentation.Views
             _subscription = null;
             _loadoutSubscription?.Dispose();
             _loadoutSubscription = null;
+            _retiredSubscription?.Dispose();
+            _retiredSubscription = null;
             _fogSubscription?.Dispose();
             _fogSubscription = null;
             foreach (UnitView view in _views.Values)

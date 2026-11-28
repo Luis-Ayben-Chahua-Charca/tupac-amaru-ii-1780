@@ -1,4 +1,5 @@
 using TupacAmaru.Data.Common;
+using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
 using UnityEngine;
 
@@ -44,6 +45,13 @@ namespace TupacAmaru.Data.Map
         [Tooltip("No admite recursos ni edificios que los exploten (decisión 26-11). Solo la ciudad/pueblo.")]
         [SerializeField] private bool _rejectsResource;
 
+        [Header("Forrajeo (03_Balance §7.3, #30)")]
+        [Tooltip("Se puede forrajear aquí. Apagado solo en la ciudad/pueblo (ahí se come de la reserva) y en la laguna.")]
+        [SerializeField] private bool _canForage;
+
+        [Tooltip("Comida para un trabajador: valle 1, pradera 1, puna 0,5. El armado recibe × armedForageFactor. Múltiplo de 0,25.")]
+        [SerializeField] private float _forageWorker;
+
         public string Id => _id;
         public Color PaletteColor => _paletteColor;
         public GameObject[] DetailProps => _detailProps;
@@ -53,7 +61,8 @@ namespace TupacAmaru.Data.Map
         /// <summary>Reglas inmutables del Dominio; falla si el costo no es múltiplo de 0,25.</summary>
         public TerrainRules ToRules() =>
             new TerrainRules(
-                _id, _impassable, _isWater, FixedConversion.FromFloat(_moveCost, name + ".moveCost"), _rejectsResource);
+                _id, _impassable, _isWater, FixedConversion.FromFloat(_moveCost, name + ".moveCost"), _rejectsResource,
+                _canForage ? FixedConversion.FromFloat(_forageWorker, name + ".forageWorker") : (Fixed4?)null);
 
         private void OnValidate()
         {

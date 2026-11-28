@@ -167,13 +167,13 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 |---|---|---|---|---|
 | TC-RAT-01 | Unidad en la zona de Tinta (Abastecido) | Consume 0,5 de la reserva; su carga no cambia | P0 | S3 |
 | TC-RAT-02 | Unidad fuera con carga (Desplegado) | Consume 1 de su carga | P0 | S3 |
-| TC-RAT-03 | Carga 0 fuera de la ciudad (Sin víveres) | Solo puede moverse 1 casilla por turno | P0 | S3 |
+| TC-RAT-03 | Carga 0 fuera de la ciudad (Sin víveres) | Solo puede moverse 1 casilla por turno (si ya estaba Sin víveres al empezar el turno) | P0 | S3 |
 | TC-RAT-04 | Terminó el turno Sin víveres | +1 de abandono en el paso 1f del turno siguiente | P0 | S3 |
 | TC-RAT-05 | Forrajear en valle (trabajador / armado) y en montaña | Valle: +1 / +0,5 a la carga · montaña: 0; no puede moverse ese turno; +1 abandono en el siguiente 1f | P0 | S3 |
 | TC-RAT-06 | Desplegada comiendo de la carga que dio el mando | El abandono **no** sube | P0 | S3 |
 | TC-RAT-07 | Abandono llega a 4 | Se retira en 1f; cupo de su pueblo −1 permanente; ninguna unidad queda con abandono ≥ 4 tras 1f | P0 | S3 |
 | TC-RAT-08 | Reinicio del abandono | Depósito, Repartir del arriero o Micaela → 0 · forrajear o cazar → no se reinicia | P0 | S3 |
-| TC-RAT-09 | Marcha forzada con carga ≥ 2 / con carga < 2 | −2 raciones y +50 % de movimiento ese turno / rechazada con razón | P0 | S3 |
+| TC-RAT-09 | Marcha forzada con carga ≥ 2 / con carga < 2 | −2 raciones y +50 % de movimiento ese turno / rechazada con razón · con carga 2: −2, +50 % ese turno, termina Sin víveres · por 2.ª vez: rechazada con razón · tras moverse: permitida, el +50 % se suma a lo que le queda (decisión del humano, 28-11) | P0 | S3 |
 | TC-RAT-10 | Forrajeo, caza o Repartir que superaría la capacidad | Carga = 8 (arriero 20), nunca más | P0 | S3 |
 | TC-RAT-11 | Reserva insuficiente para todas las unidades Abastecidas | Se atienden por orden de id; las demás pasan a Sin víveres; la reserva nunca es negativa | P1 | S3 |
 

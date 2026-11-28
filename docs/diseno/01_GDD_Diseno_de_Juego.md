@@ -464,7 +464,7 @@ StarCraft 1 y Age of Empires II son 2D isométricos (sprites); en 3D el mismo as
 | Fila | Casillas (atajo) |
 |---|---|
 | **1 · Movimiento y ataque** | `1` Mover · `2` Atacar (icono distinto si es a distancia o cuerpo a cuerpo) · `3` Fortificar · `4` *Patrullar* (**reservada**, ver abajo) |
-| **2 · Acciones de toda unidad** | `5` Forrajear ⇄ **Abastecerse** · `6` Montar / Desmontar · `7` Equipar material (submenú) · `8` libre (reservada) |
+| **2 · Acciones de toda unidad** | `5` Forrajear ⇄ **Abastecerse** · `6` Montar / Desmontar · `7` Equipar material (submenú) · `8`: Marcha forzada (decisión 28-11) |
 | **3 · Acciones condicionadas** | `9` Ocultarse (explorador) · `0` Repartir carga (arriero) · `-` Trabajar (el **icono cambia según el trabajo**, solo por variedad visual; la regla es la misma) · `=` *Construir* (**reservada**, 🟡) |
 | **Líder** (solo los líderes la tienen) | `F1` `F2` `F3`: habilidades activables; si no se activan, el slot cambia de icono según su estado y efectos |
 

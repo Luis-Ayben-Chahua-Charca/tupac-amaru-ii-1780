@@ -80,6 +80,7 @@ namespace TupacAmaru.Presentation.EditorTools
             EditorGUILayout.PropertyField(element.FindPropertyRelative("NeutralQuota"), new GUIContent("Cupo neutral"));
             EditorGUILayout.PropertyField(element.FindPropertyRelative("InitialControl"), new GUIContent("Control inicial"));
             EditorGUILayout.PropertyField(element.FindPropertyRelative("IsIndestructible"), new GUIContent("No se destruye (Cusco)"));
+            EditorGUILayout.PropertyField(element.FindPropertyRelative("IsSupplyBase"), new GUIContent("Base de abastecimiento (Tinta)"));
             using (new EditorGUI.DisabledScope(true))
                 EditorGUILayout.PropertyField(element.FindPropertyRelative("NameKey"), new GUIContent("Clave del nombre"));
             if (EditorGUI.EndChangeCheck())

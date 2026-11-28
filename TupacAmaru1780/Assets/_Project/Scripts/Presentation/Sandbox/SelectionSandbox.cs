@@ -21,6 +21,7 @@ using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Economy;
 using TupacAmaru.Domain.Grid;
+using TupacAmaru.Domain.Logistics;
 using TupacAmaru.Domain.Pathfinding;
 using TupacAmaru.Domain.State;
 using TupacAmaru.Domain.Turns;
@@ -130,6 +131,11 @@ namespace TupacAmaru.Presentation.Sandbox
         private bool _logisticsAura;
         private WorkSystem _work;
         private readonly SimulatedWorkAuras _workAuras = new SimulatedWorkAuras();
+        private SupplyRules _supply;
+        private RationSystem _rations;
+        private AbandonmentSystem _abandonment;
+        private ForageSystem _forage;
+        private QuotaLedger _quotas;
         private EventBus _bus;
         private SelectionState _selection;
         private GUIStyle _labelStyle;
@@ -143,6 +149,7 @@ namespace TupacAmaru.Presentation.Sandbox
         private InputAction _toggleTestPanel;
         private bool _showTestPanel;
         private MessageLog _messageLog;
+        private IDisposable _retiredSubscription;
 
         private void Start()
         {
@@ -217,6 +224,7 @@ namespace TupacAmaru.Presentation.Sandbox
             _pathPreview.Configure(_mapView, _visualSettings, view, _textCatalog);
             _pointerInput.UseUnitPicking(_unitViews);
             _moveController.Configure(_roster, _selection, _playerSide, planner, runner, () => _turnRunner != null ? _turnRunner.Turn : 0, _textCatalog);
+            AssignOrigins();
             WireCommands(planner, runner, vision);
             WireTurn(bus);
             _movementWired = true;
@@ -238,10 +246,12 @@ namespace TupacAmaru.Presentation.Sandbox
             _stockpiles ??= BuildStockpiles();
             _work = BuildWork();
             if (_work != null) actions.Add(new WorkAction(_work)); // casilla 11: Trabajar ⇄ Dejar el trabajo (#9)
+            BuildLogistics(actions);                                // casillas 5 (Forrajear ⇄ Abastecerse) y 8 (Marcha forzada), #30
             var catalog = new ActionCatalog(actions);
             var context = new ActionContext(_roster, _mapView.Map.Grid, planner, vision, _mapView.Map);
             _commandPanel.Configure(_roster, _selection, _playerSide, catalog, context, _moveController, _textCatalog);
             _commandPanelView.Configure(_commandPanel);
+            _commandPanel.Applied += OnOrderApplied;
             _contextClick.Configure(_roster, _selection, _playerSide, new DefaultActionResolver(catalog), context, runner, _controller,
                 () => _turnRunner != null ? _turnRunner.Turn : 0, _textCatalog);
         }
@@ -315,6 +325,49 @@ namespace TupacAmaru.Presentation.Sandbox
             }
         }
 
+        // Raciones, abandono, forrajeo, Abastecerse y marcha forzada (#30). Sin reserva o sin edificios no se arma.
+        private void BuildLogistics(List<IUnitAction> actions)
+        {
+            if (_stockpiles == null || _buildings.Length == 0)
+            {
+                Debug.LogWarning("SelectionSandbox: faltan la reserva o los BuildingDefinition; no hay raciones ni casillas 5 y 8.", this);
+                return;
+            }
+            try
+            {
+                var buildings = new List<BuildingRules>();
+                foreach (BuildingDefinition building in _buildings) buildings.Add(building.ToRules());
+                var terrains = new List<TerrainRules>();
+                foreach (TerrainDefinition terrain in _terrains) terrains.Add(terrain.ToRules());
+
+                _supply = new SupplyRules(_mapView.Map, _catalog, _workAuras, _balance.ToLogisticsSettings());
+                _quotas = new QuotaLedger(_mapView.Map);
+                _rations = new RationSystem(_roster, _stockpiles, _supply);
+                _abandonment = new AbandonmentSystem(_roster, _mapView.Map, _supply, _quotas);
+                _forage = new ForageSystem(_roster, _mapView.Map, _catalog, _supply, terrains, _balance.ToReliefRules(), buildings);
+                var resupply = new DepotResupply(_mapView.Map, new BuildingLocator(buildings), _stockpiles, _supply);
+                actions.Add(new ForageAction(_forage, resupply));
+                actions.Add(new ForcedMarchAction(new ForcedMarch(_supply)));
+            }
+            catch (InvalidOperationException exception)
+            {
+                Debug.LogWarning("SelectionSandbox: no hay raciones: " + exception.Message, this);
+                _supply = null;
+            }
+        }
+
+        // Forrajear, Abastecerse o marcha forzada cambiaron la carga, el abandono o la reserva: el Dominio no publica, lo hace la escena.
+        private void OnOrderApplied(Unit unit, UnitActionId action)
+        {
+            if (_bus == null) return;
+            int turn = _turnRunner != null ? _turnRunner.Turn : 0;
+            _bus.Publish(new UnitSupplyChanged(turn, TurnStep.PlayerPhase, "Orden de la unidad", unit.Id));
+            if (action == UnitActionId.Forage) _bus.Publish(new ResourcesChanged(turn, "Abastecerse", unit.Side));
+        }
+
+        // Una unidad se retiró (#30): si estaba seleccionada, la selección se limpia.
+        private void OnUnitRetired(UnitRetired retired) => _selection?.OnUnitRemoved(retired.Unit);
+
         private void OnEnable()
         {
             _toggleTestPanel = new InputAction("ToggleSandboxPanel", InputActionType.Button, TestPanelBinding);
@@ -335,6 +388,8 @@ namespace TupacAmaru.Presentation.Sandbox
             _visionSystem?.Dispose();
             _hudState?.Dispose();
             _messageLog?.Dispose();
+            _retiredSubscription?.Dispose();
+            if (_commandPanel != null) _commandPanel.Applied -= OnOrderApplied;
         }
 
         // Turno (US-08): el calendario de los datos, el pipeline con los manejadores de 1h y «Terminar turno». Empieza la partida al final,
@@ -355,6 +410,13 @@ namespace TupacAmaru.Presentation.Sandbox
             _production = BuildProduction();
             if (_production != null) pipeline.AddHandler(_production); // paso 1c: entrega de lo fabricado
             if (_work != null) pipeline.AddHandler(_work);             // paso 1d: trabajo en bucle
+            if (_supply != null)
+            {
+                pipeline.AddHandler(_rations);                         // paso 1e: raciones
+                pipeline.AddHandler(_abandonment);                     // paso 1f: abandono y retiro
+                pipeline.AddHandler(_forage);                          // paso 3: forrajeo y banderas para el 1f siguiente
+                _retiredSubscription = bus.Subscribe<UnitRetired>(OnUnitRetired);
+            }
 
             _turnRunner = new TurnRunner(pipeline, _roster, bus);
             WireHud(calendar, bus);
@@ -373,7 +435,7 @@ namespace TupacAmaru.Presentation.Sandbox
             }
 
             _stockpiles ??= BuildStockpiles();
-            _hudState = new HudState(calendar, _roster, _selection, bus, _playerSide, _fogQuery, _stockpiles);
+            _hudState = new HudState(calendar, _roster, _selection, bus, _playerSide, _fogQuery, _stockpiles, _supply);
             _messageLog = new MessageLog(bus);
             _hudController.Configure(_hudState, _messageLog, _textCatalog, _resourceDefinitions);
             _hudView.Configure(_hudController);
@@ -408,6 +470,14 @@ namespace TupacAmaru.Presentation.Sandbox
             unit.HasOrders = test.HasOrders;
         }
 
+        // Pueblo de origen (#30, Q2): el de la zona donde empieza; las 7 iniciales de Tinta tienen origen Tinta. Fuera de un pueblo, ninguno.
+        private void AssignOrigins()
+        {
+            foreach (Unit unit in _roster.Units)
+                if (_mapView.Map.Grid.TryGet(unit.Position, out Tile tile) && tile.SettlementId.HasValue)
+                    unit.OriginSettlement = tile.SettlementId.Value;
+        }
+
         private void OnGUI()
         {
             if (_roster == null) return;
@@ -415,7 +485,9 @@ namespace TupacAmaru.Presentation.Sandbox
 
             if (!_showTestPanel) return;
 
-            GUILayout.BeginArea(new Rect(10f, Screen.height - 470f, 320f, 460f), GUI.skin.box);
+            var area = new Rect(10f, Screen.height - 470f, 320f, 460f);
+            GuiBlock.Register(area);
+            GUILayout.BeginArea(area, GUI.skin.box);
             GUILayout.Label(Describe());
             Unit selected = SelectedUnit();
             using (new GuiEnabled(selected != null))
@@ -426,6 +498,7 @@ namespace TupacAmaru.Presentation.Sandbox
             DrawEquipPanel(selected);
             DrawCraftPanel(selected);
             DrawWorkPanel(selected);
+            DrawLogisticsPanel(selected);
             GUILayout.EndArea();
         }
 
@@ -441,6 +514,23 @@ namespace TupacAmaru.Presentation.Sandbox
                 ? $" · ciclo {tile.Work.Progress}/{tile.Work.CycleTurns}"
                 : string.Empty;
             GUILayout.Label($"Carga: {unit.Rations}{work}");
+        }
+
+        // Raciones y abandono (#30): Micaela de suministros simulada (TC-RAT-08), estado de la unidad y +1 de abandono para probar el retiro.
+        private void DrawLogisticsPanel(Unit unit)
+        {
+            if (_supply == null) return;
+
+            _workAuras.Supplies = GUILayout.Toggle(_workAuras.Supplies, "Micaela de suministros a alcance (simulada)");
+            if (unit == null || !_supply.Consumes(unit)) return;
+            string origin = unit.OriginSettlement.HasValue ? $"{unit.OriginSettlement.Value} (cupo {_quotas.Get(unit.OriginSettlement.Value)})" : "ninguno";
+            GUILayout.Label($"{_supply.StateOf(unit)} · abandono {unit.Abandonment}/{_supply.Settings.DesertionLimit} · origen {origin}"
+                            + (unit.StartedTurnStarving ? " · empezó Sin víveres" : string.Empty));
+            if (GUILayout.Button("+1 abandono (depuración)"))
+            {
+                _abandonment.Raise(unit, 1);
+                _bus?.Publish(new UnitSupplyChanged(_turnRunner != null ? _turnRunner.Turn : 0, TurnStep.PlayerPhase, "Depuración", unit.Id));
+            }
         }
 
         // Selector mínimo de equipar (#32, decisión 26-11 P4): la lista definitiva del Depósito es de #33.

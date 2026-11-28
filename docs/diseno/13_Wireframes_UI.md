@@ -95,11 +95,11 @@ Menú principal ─► Nota de los autores ─► [Cinemática de prólogo 🟡]
 | **1 a 2** | **Rojo** | Faltan 1 o 2 turnos |
 | **0** (*Sin víveres*) | Barra vacía, borde rojo | Sin víveres: movimiento 1 casilla/turno y el abandono sube |
 
-  - **Los umbrales (> 4 / 3–4 / 1–2 turnos) son valores de presentación** en un **asset de UI** (`RationBarSettings` [D], como `FogVisualSettings`); **no van en `03_Balance`**. Con `rationCapacity = 8`: amarillo 5–8, naranja 3–4, rojo 1–2.
+  - **Los umbrales (> 4 / 3–4 / 1–2 turnos) son valores de presentación** en un **asset de UI** (`RationBarSettings` [D], como `FogVisualSettings`); **no van en `03_Balance`**; umbrales y colores de la barra en `RationBarSettings` (#30). Con `rationCapacity = 8`: amarillo 5–8, naranja 3–4, rojo 1–2.
   - **Colores [D]**, de la paleta de `07` §3 (se fijan en `ART-UI04`): amarillo = Ocre dorado, naranja = Ámbar, rojo = Carmín apagado.
   - **No solo color** (decisión 22-10, `01` §18.5): junto al color van el **número de turnos** (p. ej. «3 t») y un **icono**, además de las marcas en los umbrales y el texto del estado (**Abastecido**, **Desplegado**, **Sin víveres**).
   - **Abandono — decisión 22-10:** se dibuja como **marcas 0–4 PEGADAS a la barra, no dentro de ella**, porque son **dos magnitudes distintas** (`<n>` de `desertionLimit`, hoy 4, `03` §7.2). Aparecen cuando el abandono es mayor que 0, con `⚑` un turno antes del límite. Al llegar al límite la unidad **se retira a su pueblo** (`UnitRetired`, sin imagen de muerte). Se reinicia a 0 al recibir raciones del mando (incluida la acción *Abastecerse*, §6).
-- **Fila de estados — decisión 22-10** (hasta 5 iconos, con su nombre al pasar el ratón). **Se adopta la fuente** (`09` ART-U10, `07` §6.3.6, `01` §8): **Ocupado (trabajando)**, **Forrajeando**, **Sin víveres**, **Recargando** (mosquete), **Fortificado**, **Oculto** (icono de ojo cerrado) y el **nivel de abandono**. Equivalencias del boceto: **«En guardia» = Fortificado**; **«Recolectando» = Ocupado** (trabajo, incluye frutales); **«Vigilando» no es un estado del jugador** (el vigía es realista). **No se añaden** *Patrullando* ni *Construyendo* (§6).
+- **Fila de estados — decisión 22-10** (hasta 5 iconos, con su nombre al pasar el ratón). **Se adopta la fuente** (`09` ART-U10, `07` §6.3.6, `01` §8): **Ocupada**, **Forrajeando**, **Sin víveres**, **Recargando** (mosquete), **Fortificado**, **Oculto** (icono de ojo cerrado) y el **nivel de abandono**. Equivalencias del boceto: **«En guardia» = Fortificado**; **«Recolectando» = Ocupado** (trabajo, incluye frutales); **«Vigilando» no es un estado del jugador** (el vigía es realista). **No se añaden** *Patrullando* ni *Construyendo* (§6).
 - **Variantes** [D]:
   - **Líder:** añade su **aura** (alcance 1–2 casillas, resaltado en el mapa) y la fila de habilidades de líder (§6).
   - **Micaela:** añade el **selector de modo** (§8, J).
@@ -159,7 +159,7 @@ Menú principal ─► Nota de los autores ─► [Cinemática de prólogo 🟡]
 ├─────┼─────┼─────┼─────┤   3 Fortificar · 4 Patrullar (RESERVADA, oculta)
 │  5  │  6  │  7  │  8  │   ACCIONES DE TODA UNIDAD
 │Forr.│Mont.│Equip│  –  │   5 Forrajear (⇄ Abastecerse) · 6 Montar/Desmontar
-├─────┼─────┼─────┼─────┤   7 Equipar material (submenú) · 8 libre
+├─────┼─────┼─────┼─────┤   7 Equipar material (submenú) · 8 Marcha forzada
 │  9  │ 10  │ 11  │ 12  │   ACCIONES CONDICIONADAS (según la unidad)
 │Ocul.│Repa.│Trab.│ (·) │   9 Ocultarse · 10 Repartir carga · 11 Trabajar
 ├─────┴──┬──┴──┬──┴─────┤   12 Construir (RESERVADA, oculta)

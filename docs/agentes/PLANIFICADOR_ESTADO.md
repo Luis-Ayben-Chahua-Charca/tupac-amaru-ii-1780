@@ -78,6 +78,11 @@
 ### #54 — Corral (Design Master; decisión del humano, 28-11)
 - Variante visual del **Corral de Tinta** (`PF_Bld_CorralTinta_01`, ART-B13b, ~1 h): vellones y tendal o telar (textil) y estaca con alforjas (salida del arriero); ≤ 6,5 m, ≤ ~1 k tris. Sin burro hasta G10. El corral está en **(31,21)**, no en (31,22).
 
+### #30 — Raciones y abandono (agente de código)
+- **Quién come (decisión del humano, 28-11):** solo los comuneros rebeldes consumen y acumulan abandono; líderes y realistas no. Se implementa como dato `UnitDefinition.consumesRations` (true solo en el comunero), sin `if` por bando; A8 solo cambia las definiciones realistas.
+- Resueltas por documentos: Q2 origen opcional + `QuotaLedger`; Q4 `forageWorker` en `BuildingDefinition` y armado = ×`armedForageFactor`; Q5 sin arma = trabajador; Q6 come lo que hay; Q7a +50 % redondeo abajo a la unidad, casilla 8; Q8 una vecina y gasta todo; Q9 Micaela reinicia (03 §7.2); Q10 `ResupplyFromCommand`; Q12 HUD Z4 en #30.
+- **Decididas por el humano (28-11):** Q3 Pastor forrajea **4,5** en el corral (corrige el +4 de 03 §7.3); Q7b marcha forzada **1 vez por turno y con carga ≥ 2, también después de moverse**: el +50 % se suma a lo que le queda (cambio del humano al probar en Unity, 28-11, 49461bf; sustituye «solo antes de moverse»; `march.alreadyMoved` retirada); Q11 textos aprobados (04 §12.20); Q13 el límite de 1 casilla de *Sin víveres* se aplica solo si la unidad ya lo estaba al empezar el turno (no se recalcula salvo al abastecerse); el abandono sube igual.
+
 ### IA
 - Diseño en `docs/diseno/14_Diseno_de_IA.md` (D-05, #36).
 - **#59 (US-20)** es el núcleo, con **TC-AI-12** (mínimo de 4 en el Cusco).

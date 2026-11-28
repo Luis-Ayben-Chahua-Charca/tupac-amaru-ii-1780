@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TupacAmaru.Core.Hud;
 using TupacAmaru.Core.Messages;
 
 namespace TupacAmaru.Presentation.Controllers
@@ -54,6 +55,20 @@ namespace TupacAmaru.Presentation.Controllers
         public string UnitName = string.Empty;
         public string UnitFaction = string.Empty;
         public readonly List<string> UnitLines = new List<string>();
+
+        // Z4 · ración, abandono y estados (#30; 13 §4). Solo de una unidad propia que consume raciones.
+        public bool HasSupply;
+        public string RationText = string.Empty;
+        public string RationTurnsText = string.Empty;
+        public string RationTurnsTooltip = string.Empty;
+        public float RationFill;
+        public RationBand RationBand;
+        public string SupplyStateText = string.Empty;
+        public string AbandonmentLabel = string.Empty;
+        public int Abandonment;
+        public int DesertionLimit;
+        public bool AbandonmentWarning;
+        public readonly List<string> Statuses = new List<string>();
 
         // Z5a · mensajes
         public string MessagesTitle = string.Empty;

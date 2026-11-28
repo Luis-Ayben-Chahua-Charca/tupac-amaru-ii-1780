@@ -27,9 +27,16 @@ namespace TupacAmaru.Domain.Config
         public string DefaultMountId { get; }
         public string DefaultProfessionId { get; }
 
+        /// <summary>
+        /// Consume raciones y acumula abandono (#30). En el MVP solo el comunero rebelde; los líderes y los realistas no
+        /// (decisión del humano, 28-11): es un dato para que un bando jugable nuevo solo cambie sus definiciones.
+        /// </summary>
+        public bool ConsumesRations { get; }
+
         public UnitRules(
             string id, Faction side, int hp, int attack, int defense, Fixed4 movement, int vision, int range,
-            bool allowedAsSpawn, string defaultEquipmentId = null, string defaultMountId = null, string defaultProfessionId = null)
+            bool allowedAsSpawn, string defaultEquipmentId = null, string defaultMountId = null, string defaultProfessionId = null,
+            bool consumesRations = false)
         {
             if (string.IsNullOrEmpty(id))
                 throw new ArgumentException("La unidad necesita un id.", nameof(id));
@@ -52,6 +59,7 @@ namespace TupacAmaru.Domain.Config
             DefaultEquipmentId = string.IsNullOrEmpty(defaultEquipmentId) ? null : defaultEquipmentId;
             DefaultMountId = string.IsNullOrEmpty(defaultMountId) ? null : defaultMountId;
             DefaultProfessionId = string.IsNullOrEmpty(defaultProfessionId) ? null : defaultProfessionId;
+            ConsumesRations = consumesRations;
         }
     }
 }

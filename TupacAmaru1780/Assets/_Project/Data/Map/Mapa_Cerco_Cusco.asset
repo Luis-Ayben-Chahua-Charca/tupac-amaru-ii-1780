@@ -9144,6 +9144,7 @@ MonoBehaviour:
     IsIndestructible: 0
     NeutralQuota: 4
     InitialControl: 1
+    IsSupplyBase: 1
   - Id: pomacanchi
     NameKey: place.pomacanchi
     IsIndestructible: 0

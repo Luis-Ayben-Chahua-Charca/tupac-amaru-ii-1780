@@ -13,8 +13,10 @@ namespace TupacAmaru.Core.Hud
     {
         public SelectedUnitInfo(
             UnitId id, string definitionId, Faction side, bool isOwn, int hp, int maxHp, int attack, int defense, Fixed4 movement,
-            int range, Fixed4? movementLeft, int? vision, string equipmentId = null, string mountId = null, string professionId = null)
+            int range, Fixed4? movementLeft, int? vision, string equipmentId = null, string mountId = null, string professionId = null,
+            SupplyInfo supply = null)
         {
+            Supply = supply;
             Id = id;
             DefinitionId = definitionId;
             Side = side;
@@ -69,5 +71,8 @@ namespace TupacAmaru.Core.Hud
 
         /// <summary>Profesión (<c>profession.&lt;id&gt;</c>); <c>null</c> si no tiene o si es enemiga.</summary>
         public string ProfessionId { get; }
+
+        /// <summary>Ración, abandono y estados (#30); <c>null</c> si es enemiga o si no consume raciones (líderes).</summary>
+        public SupplyInfo Supply { get; }
     }
 }

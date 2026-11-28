@@ -4,7 +4,9 @@ using TupacAmaru.Core.Hud;
 using TupacAmaru.Core.Messages;
 using TupacAmaru.Data.Economy;
 using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Logistics;
 using TupacAmaru.Domain.Text;
+using TupacAmaru.Presentation.Config;
 using UnityEngine;
 
 namespace TupacAmaru.Presentation.Controllers
@@ -27,6 +29,12 @@ namespace TupacAmaru.Presentation.Controllers
         private ITextProvider _texts;
         private IReadOnlyList<ResourceDefinition> _resources = new ResourceDefinition[0];
         private bool _messagesOpen;
+
+        [Tooltip("Umbrales y colores de la barra de ración de Z4 (13 §4, #30). Sin él, Z4 no dibuja la barra.")]
+        [SerializeField] private RationBarSettings _rationBar;
+
+        /// <summary>Umbrales y colores de la barra de ración; <c>null</c> si no se asignó.</summary>
+        public RationBarSettings RationBar => _rationBar;
 
         public HudSnapshot Snapshot { get; } = new HudSnapshot();
 
@@ -139,6 +147,44 @@ namespace TupacAmaru.Presentation.Controllers
             if (unit.EquipmentId != null) s.UnitLines.Add(Resolve("item." + unit.EquipmentId));
             if (unit.MountId != null) s.UnitLines.Add(Resolve("item." + unit.MountId));
             if (unit.ProfessionId != null) s.UnitLines.Add(Resolve("profession." + unit.ProfessionId));
+            BuildSupply(s, unit.Supply);
+        }
+
+        // Z4 · ración, abandono y estados (#30; 13 §4; 04 §12.11 y §12.20).
+        private void BuildSupply(HudSnapshot s, SupplyInfo supply)
+        {
+            s.Statuses.Clear();
+            s.HasSupply = supply != null && _rationBar != null;
+            if (supply != null && _rationBar == null)
+                Debug.LogWarning("HudController: falta RationBarSettings; Z4 no dibuja la barra de ración.", this);
+            if (!s.HasSupply) return;
+
+            s.RationText = Resolve("ui.stat.rations", new TextArg("n", supply.Rations.ToString()), new TextArg("max", supply.Capacity.ToString()));
+            s.RationTurnsText = Resolve("ui.stat.rationTurns", new TextArg("n", supply.TurnsLeft));
+            s.RationTurnsTooltip = Resolve("ui.stat.rationTurns.tooltip", new TextArg("n", supply.TurnsLeft));
+            s.RationFill = supply.Capacity > Fixed4.Zero ? (float)supply.Rations.Quarters / supply.Capacity.Quarters : 0f;
+            s.RationBand = RationGauge.Band(supply.Rations, supply.TurnsLeft, _rationBar.GoodAbove, _rationBar.WatchFrom);
+            s.SupplyStateText = Resolve(StateKey(supply.State));
+            s.AbandonmentLabel = Resolve("ui.stat.abandonment");
+            s.Abandonment = supply.Abandonment;
+            s.DesertionLimit = supply.DesertionLimit;
+            s.AbandonmentWarning = supply.AbandonmentWarning;
+
+            // Fila de estados (13 §4): Ocupada, Forrajeando y Sin víveres. Recargando, Fortificado y Oculto llegan con su historia.
+            if (supply.IsBusy) s.Statuses.Add(Resolve("status.busy"));
+            if (supply.IsForaging) s.Statuses.Add(Resolve("status.foraging"));
+            if (supply.State == SupplyState.Starving) s.Statuses.Add(Resolve("status.starving"));
+        }
+
+        private static string StateKey(SupplyState state)
+        {
+            switch (state)
+            {
+                case SupplyState.Supplied: return "status.supplied";
+                case SupplyState.Deployed: return "status.deployed";
+                case SupplyState.Starving: return "status.starving";
+                default: throw new ArgumentOutOfRangeException(nameof(state), state, "Una unidad sin raciones no tiene estado de suministro.");
+            }
         }
 
         private void RebuildMessages()

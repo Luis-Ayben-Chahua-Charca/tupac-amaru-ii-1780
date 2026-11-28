@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TupacAmaru.Core.Selection;
 using TupacAmaru.Domain.Actions;
 using TupacAmaru.Domain.Common;
+using TupacAmaru.Domain.Logistics;
 using TupacAmaru.Domain.Text;
 using TupacAmaru.Domain.Units;
 using UnityEngine;
@@ -179,8 +180,37 @@ namespace TupacAmaru.Presentation.Controllers
                         if (!result.IsValid) ShowFeedback(Texts.Resolve(result.ReasonKey));
                     }
                     break;
+                case UnitActionId.Forage:
+                    // Forrajear ⇄ Abastecerse (#30): sin objetivo. En montaña se puede, pero avisa que da 0 (04 §12.20).
+                    if (action.Action is ForageAction forage)
+                    {
+                        bool resupply = forage.IsResupply(unit);
+                        ValidationResult result = forage.Apply(unit);
+                        if (!result.IsValid) ShowFeedback(Texts.Resolve(result.ReasonKey));
+                        else
+                        {
+                            if (!resupply && forage.ForageAmount(unit) == Fixed4.Zero) ShowFeedback(Texts.Resolve(ForageSystem.MountainZero));
+                            Applied?.Invoke(unit, action.Id);
+                        }
+                    }
+                    break;
+                case UnitActionId.ForcedMarch:
+                    // Marcha forzada (#30): sin objetivo; después la unidad se mueve con Mover y el movimiento extra.
+                    if (action.Action is ForcedMarchAction march)
+                    {
+                        ValidationResult result = march.Apply(unit);
+                        if (!result.IsValid) ShowFeedback(Texts.Resolve(result.ReasonKey));
+                        else Applied?.Invoke(unit, action.Id);
+                    }
+                    break;
             }
         }
+
+        /// <summary>
+        /// Se aplicó una orden sin objetivo que cambia la carga, el abandono o la reserva (Forrajear, Abastecerse, Marcha forzada; #30).
+        /// Quien arma la escena publica los eventos en el bus para que el HUD vuelva a leer (el Dominio no publica).
+        /// </summary>
+        public event Action<Unit, UnitActionId> Applied;
 
         private void ShowFeedback(string text)
         {

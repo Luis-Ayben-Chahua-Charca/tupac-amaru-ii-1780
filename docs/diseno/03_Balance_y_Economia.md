@@ -136,7 +136,7 @@ Reglas comunes: unidades únicas, no cuentan en el tope; las auras se evalúan *
 | Líder | PV | Atq | Def | Mov | Vis | Habilidades [D] |
 |---|---:|---:|---:|---:|---:|---|
 | **Túpac Amaru II** | 12 | 4 | 2 | 3 | 3 | **A pie — Defensor acérrimo:** +1 ataque y +1 defensa a unidades a ≤ 1 (`footAuraAttack = 1`, `footAuraDefense = 1`, `footAuraRange = 1`). **A caballo — Líder carismático:** +1 movimiento a unidades a ≤ 2 (`mountedAuraMove = 1`, `mountedAuraRange = 2`). **Tomar la plaza** (vía A, DA-38): en la Plaza de Armas con < 2 realistas en la zona de ciudad (`plazaMaxRealists = 1`) |
-| **Micaela Bastidas** | 10 | 2 | 1 | 3 | 3 | Un modo a la vez, alcance **2** (`modeRange = 2`); cambiar de modo consume su acción. **Maestra logística:** −1 turno en herrería, obraje y casa del corregidor (mín. 1); `logisticsCraftTurnReduction = 1`; en S3 el aura se simula. **Maestra de la recolección:** +1 Comida por ciclo en chacras y corrales; se suma después del bono de profesión (decisión del humano, 26-11). **Maestra de suministros:** unidades militares consumen **0,5** (como en la ciudad) y su abandono **no sube** |
+| **Micaela Bastidas** | 10 | 2 | 1 | 3 | 3 | Un modo a la vez, alcance **2** (`modeRange = 2`); cambiar de modo consume su acción. **Maestra logística:** −1 turno en herrería, obraje y casa del corregidor (mín. 1); `logisticsCraftTurnReduction = 1`; en S3 el aura se simula. **Maestra de la recolección:** +1 Comida por ciclo en chacras y corrales; se suma después del bono de profesión (decisión del humano, 26-11). **Maestra de suministros:** unidades militares consumen **0,5** (como en la ciudad) y su abandono **no sube** y vuelve a 0 cada turno que la unidad empieza en su aura (03 §7.2) |
 | **Tomasa Tito Condemayta** 🟢 | 10 | 3 | 1 | **5** | **4** | **Convocar** en un pueblo neutral: recluta **2** comuneros de su cupo y lo vuelve **aliado**; recarga **3** turnos (`convokeCount = 2`, `convokeCooldown = 3`). Posición inicial: Acos (`02_LDD`) |
 | **Mateo Pumacahua** (IA) | 12 | 5 | 2 | 3 | 3 | **Movilización:** si hay **≤ 2** realistas en la zona de ciudad del Cusco, aparecen **2** auxiliares de Chinchero; recarga **8**; **máx. 3 usos** (`mobilizeCount = 2`, `mobilizeTrigger = 2`, `mobilizeCooldown = 8`, `mobilizeMaxUses = 3`). **Lealtad a la corona:** +1 defensa a realistas en la zona de ciudad (`cityDefenseAura = 1`) |
 | **Gabriel de Avilés** (IA) | 12 | 6 | 3 | 3 | 3 | **Comandante del ejército realista:** +3 ataque a realistas en la zona de ciudad (`cityAttackAura = 3`; probar +5). Llega en 2,5·L |
@@ -185,7 +185,7 @@ Costo de entrar = **terreno base** (si el relieve es plano) + **relieve** + **co
 ### 6.2 Reglas de movimiento
 | Regla | Valor | Campo |
 |---|---|---|
-| Marcha forzada | cuesta **2 raciones** de la carga → **+50 %** de movimiento ese turno (redondeo abajo) | `forcedMarchCost = 2`, `forcedMarchBonus = 0.5` |
+| Marcha forzada | cuesta **2 raciones** de la carga → **+50 %** de movimiento ese turno (redondeo abajo). 1 vez por turno y con carga ≥ 2, también después de moverse: el +50 % se suma a lo que le queda (decisión del humano, 28-11, que reemplaza «solo antes de moverse»); si la carga queda en 0, el +50 % vale ese turno y la unidad termina Sin víveres. El límite de Sin víveres (1 casilla) se aplica solo si la unidad ya lo estaba al empezar el turno; no se recalcula a mitad de turno salvo al abastecerse (decisión del humano, 28-11) | `forcedMarchCost = 2`, `forcedMarchBonus = 0.5` |
 | Sin víveres | **1 casilla** por turno, cualquiera sea su costo (si es transitable) | `starvingMoveTiles = 1` |
 | Movimiento mínimo | con el movimiento completo puede entrar a 1 casilla vecina transitable aunque cueste más; gasta todo (decisión 22-10) | `minOneTileMove = true` |
 | Reclutados en marcha | **+2** de movimiento hacia Tinta (IA) | `recruitMarchBonus = 2` |
@@ -229,11 +229,11 @@ Filtro que se evalúa **después** de la visión: una unidad oculta dentro del r
 | Se reinicia a 0 | solo al recibir raciones del mando (Depósito, Arriero *Repartir*, Micaela) | — |
 | Límite | a **4** la unidad **se retira** a su pueblo y ese pueblo pierde **1 cupo** permanente | `desertionLimit = 4`, `retiredQuotaLoss = 1` |
 
-### 7.3 Forrajeo (sin moverse; valores en `TerrainDefinition.forageWorker` / `.forageArmed`)
+### 7.3 Forrajeo (sin moverse; valores en `TerrainDefinition.forageWorker` y `BuildingDefinition.forageWorker` (chacra, corral); armado = × `armedForageFactor`)
 | Casilla | Trabajador (taclla/lazo) | Armado (×0,5) |
 |---|---:|---:|
 | Chacra (sin cooldown) | +3 (Agricultor +4,5) | +1,5 |
-| Corral | +3 (Pastor +4) | +1,5 |
+| Corral | +3 (Pastor +4,5) (decisión del humano, 28-11) | +1,5 |
 | Valle / pradera | +1 | +0,5 |
 | Bosque | +1 | +0,5 |
 | Puna | +0,5 | +0,25 |

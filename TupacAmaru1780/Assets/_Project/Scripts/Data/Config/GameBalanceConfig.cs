@@ -7,6 +7,7 @@ using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Economy;
 using TupacAmaru.Domain.Grid;
+using TupacAmaru.Domain.Logistics;
 using TupacAmaru.Domain.Pathfinding;
 using TupacAmaru.Domain.Turns;
 using UnityEngine;
@@ -49,6 +50,12 @@ namespace TupacAmaru.Data.Config
 
             [Tooltip("Quien observa desde aquí ve por encima de lo que bloquea: solo la montaña (03_Balance §6.1).")]
             public bool SeesOverBlockers;
+
+            [Tooltip("Reemplaza el forrajeo del terreno: solo la montaña, con 0 (03_Balance §7.3, #30).")]
+            public bool OverridesForage;
+
+            [Tooltip("Forrajeo de trabajador si lo reemplaza: montaña 0. Múltiplo de 0,25.")]
+            public float ForageOverride;
         }
 
         /// <summary>Reglas de movimiento de una cobertura tal como se escriben en el Inspector.</summary>
@@ -139,8 +146,33 @@ namespace TupacAmaru.Data.Config
         [Tooltip("Comida que suma Micaela de la recolección por ciclo en chacras y corrales: 1 (03 §5; en S3 el aura se simula).")]
         [SerializeField] private float _harvestAuraFood;
 
-        [Tooltip("Carga máxima de raciones por unidad: 8 (03 §7.1, rationCapacity). La llenan la caza y la recolección.")]
+        [Tooltip("Carga máxima de raciones por unidad: 8 (03 §7.1, rationCapacity). La llenan la caza, la recolección, el forrajeo y el mando.")]
         [SerializeField] private float _rationCapacity;
+
+        [Header("Raciones, abandono, forrajeo y marcha forzada (03_Balance §6.2 y §7.1–§7.3, #30)")]
+        [Tooltip("Consumo Abastecido, de la reserva: 0,5 por turno (03 §7.1, suppliedConsumption). Múltiplo de 0,25.")]
+        [SerializeField] private float _suppliedConsumption;
+
+        [Tooltip("Consumo Desplegado, de su carga: 1 por turno (03 §7.1, deployedConsumption). Múltiplo de 0,25.")]
+        [SerializeField] private float _deployedConsumption;
+
+        [Tooltip("Abandono por turno terminado Sin víveres o forrajeando: 1 (03 §7.2, desertionPerTurn).")]
+        [SerializeField] private int _desertionPerTurn;
+
+        [Tooltip("Con este abandono la unidad se retira: 4 (03 §7.2, desertionLimit).")]
+        [SerializeField] private int _desertionLimit;
+
+        [Tooltip("Cupo que pierde el pueblo de origen de una unidad retirada: 1 (03 §8.2, retiredQuotaLoss).")]
+        [SerializeField] private int _retiredQuotaLoss;
+
+        [Tooltip("Raciones de la carga que cuesta la marcha forzada: 2 (03 §6.2, forcedMarchCost). Múltiplo de 0,25.")]
+        [SerializeField] private float _forcedMarchCost;
+
+        [Tooltip("Movimiento extra de la marcha forzada en porcentaje del total: 50 (03 §6.2, forcedMarchBonus = 0.5).")]
+        [SerializeField] private int _forcedMarchBonusPercent;
+
+        [Tooltip("Forrajeo de una unidad armada respecto del trabajador: 50 (03 §7.3, armedForageFactor = 0.5).")]
+        [SerializeField] private int _armedForagePercent;
 
         /// <summary>Distancia máxima a un Depósito propio para equipar (03_Balance §4); falla si no se escribió en el .asset.</summary>
         public int EquipRange => RequireRange(_equipRange, "equipRange");
@@ -167,6 +199,38 @@ namespace TupacAmaru.Data.Config
             if (!(capacity > Fixed4.Zero))
                 throw new InvalidOperationException($"{name}: rationCapacity debe ser mayor que 0 (03_Balance §7.1 da 8); tiene {_rationCapacity}.");
             return new WorkSettings(LogisticsCraftTurnReduction, harvest, capacity);
+        }
+
+        /// <summary>
+        /// Valores de raciones, abandono, forrajeo y marcha forzada (#30). Falla si alguno no se escribió en el .asset (03_Balance §7.1:
+        /// 0,5 / 1 / 8; §7.2: 1 / 4; §8.2: 1; §6.2: 2 / 50; §7.3: 50; §7.1: resupplyRange 1).
+        /// </summary>
+        public LogisticsSettings ToLogisticsSettings()
+        {
+            Fixed4 supplied = RequirePositive(_suppliedConsumption, "suppliedConsumption", "0,5");
+            Fixed4 deployed = RequirePositive(_deployedConsumption, "deployedConsumption", "1");
+            Fixed4 capacity = RequirePositive(_rationCapacity, "rationCapacity", "8");
+            Fixed4 marchCost = RequirePositive(_forcedMarchCost, "forcedMarchCost", "2");
+            return new LogisticsSettings(
+                supplied, deployed, capacity, RequireCount(_desertionPerTurn, "desertionPerTurn", 1),
+                RequireCount(_desertionLimit, "desertionLimit", 4), RequireCount(_retiredQuotaLoss, "retiredQuotaLoss", 1), marchCost,
+                RequireCount(_forcedMarchBonusPercent, "forcedMarchBonusPercent", 50), ResupplyRange,
+                RequireCount(_armedForagePercent, "armedForagePercent", 50));
+        }
+
+        private int RequireCount(int value, string field, int expected)
+        {
+            if (value < 1)
+                throw new InvalidOperationException($"{name}: {field} debe ser al menos 1 (03_Balance da {expected}); tiene {value}.");
+            return value;
+        }
+
+        private Fixed4 RequirePositive(float value, string field, string expected)
+        {
+            Fixed4 result = FixedConversion.FromFloat(value, name + "." + field);
+            if (!(result > Fixed4.Zero))
+                throw new InvalidOperationException($"{name}: {field} debe ser mayor que 0 (03_Balance da {expected}); tiene {value}.");
+            return result;
         }
 
         // Sin valores por defecto en código: un 0 es un campo sin escribir (03 da 1 a los cuatro).
@@ -290,7 +354,10 @@ namespace TupacAmaru.Data.Config
                     FixedConversion.FromFloat(entry.MoveValue, name + "." + entry.Relief + ".moveValue"),
                     entry.VisionBonus,
                     entry.BlocksLineOfSight,
-                    entry.SeesOverBlockers));
+                    entry.SeesOverBlockers,
+                    entry.OverridesForage
+                        ? FixedConversion.FromFloat(entry.ForageOverride, name + "." + entry.Relief + ".forageOverride")
+                        : (Fixed4?)null));
             }
 
             foreach (Relief relief in (Relief[])Enum.GetValues(typeof(Relief)))

@@ -43,7 +43,9 @@ namespace TupacAmaru.Presentation.Views
             float height = rows * CellSize + (rows - 1) * Gap;
             var origin = new Vector2((Screen.width - width) * 0.5f, Screen.height - height - Margin);
 
-            GUI.Box(new Rect(origin.x - Gap, origin.y - Gap, width + 2f * Gap, height + 2f * Gap), GUIContent.none);
+            var frame = new Rect(origin.x - Gap, origin.y - Gap, width + 2f * Gap, height + 2f * Gap);
+            GUI.Box(frame, GUIContent.none);
+            GuiBlock.Register(frame); // el clic en un botón no llega al mapa de debajo
 
             Color previous = GUI.color;
             foreach (CommandPanelController.Entry entry in entries)
