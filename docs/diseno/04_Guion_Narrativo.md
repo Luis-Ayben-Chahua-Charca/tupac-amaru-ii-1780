@@ -468,6 +468,11 @@ La barra muestra `.short` y el tooltip muestra el nombre completo. Las claves so
 | `ui.stat.movement` | *"Movimiento"* |
 | `ui.stat.range` | *"Alcance"* |
 | `ui.stat.vision` | *"Visión"* |
+| `ui.stat.rations` | *"Ración {n}/{max}"* |
+| `ui.stat.rationTurns` | *"{n} t"* |
+| `ui.stat.rationTurns.tooltip` | *"{n} turnos de víveres"* |
+| `ui.stat.abandonment` | *"Abandono"* |
+| `status.busy` | *"Ocupada"* |
 | `ui.faction.rebel` | *"Ejército rebelde"* |
 | `ui.faction.realist` | *"Fuerzas realistas"* |
 | `ui.hud.noSelection` | *"Selecciona una unidad"* |
@@ -584,3 +589,30 @@ Razones y rótulos de equipar y fabricar (#32, decisiones del humano, 26-11). `u
 | `work.depleted` | *"Ya no queda nada que recoger aquí"* | — |
 
 Razones y rótulos del trabajo en bucle (#9, decisiones del humano, 26-11). La casilla 11 del panel muestra `action.work` si la unidad está libre y `action.stopWork` si está trabajando (convención `action.<id>` de §12.8). Un edificio de otro bando reutiliza `building.notOwned` (§12.18). `work.tileOccupied` tiene el mismo texto que `craft.tileOccupied`: son claves distintas a propósito. El parámetro `{herramienta}` de `work.noTool` lo rellena la interfaz con el nombre del objeto (`item.*`): el Dominio solo devuelve la clave.
+
+### 12.20 Raciones, forrajeo y marcha (`action.*`, `forage.*`, `resupply.*`, `march.*`, `status.*`)
+
+| Clave | Texto | Parámetros |
+|---|---|---|
+| `action.forage` | *"Forrajear"* | — |
+| `action.resupply` | *"Abastecerse"* | — |
+| `action.forcedMarch` | *"Marcha forzada"* | — |
+| `forage.inCity` | *"En la ciudad se come de la reserva"* | — |
+| `forage.moved` | *"Ya se movió este turno: no puede forrajear"* | — |
+| `forage.afterMarch` | *"Hizo marcha forzada este turno: no puede forrajear"* | — |
+| `forage.already` | *"Ya está forrajeando este turno"* | — |
+| `forage.notNeeded` | *"Esta unidad no lleva raciones"* | — |
+| `forage.mountain0` | *"En la montaña no se encuentra comida"* | — |
+| `resupply.used` | *"Ya se abasteció este turno"* | — |
+| `resupply.full` | *"Ya lleva la carga completa"* | — |
+| `resupply.noReserve` | *"No queda Comida en la reserva"* | — |
+| `march.noRations` | *"Faltan raciones: la marcha forzada cuesta 2"* | — |
+| `march.used` | *"Ya hizo una marcha forzada este turno"* | — |
+| `march.alreadyMoved` | *"Solo antes de moverse en este turno"* | — |
+| `move.foraging` | *"Está forrajeando: no puede moverse este turno"* | — |
+| `status.supplied` | *"Abastecida"* | — |
+| `status.deployed` | *"Desplegada"* | — |
+| `status.starving` | *"Sin víveres"* | — |
+| `status.foraging` | *"Forrajeando"* | — |
+
+Razones y rótulos de raciones, forrajeo, Abastecerse y marcha forzada (#30, decisiones del humano, 28-11). La casilla 5 del panel muestra `action.forage`, o `action.resupply` cuando la unidad está a ≤ 1 casilla de un Depósito propio; la casilla 8 es `action.forcedMarch`. `forage.mountain0` es un aviso (en la montaña se puede forrajear, da 0), no una razón de rechazo. `forage.notNeeded` sale en las unidades que no consumen raciones (`consumesRations` falso: líderes y realistas en el MVP). Sin víveres, una casilla a más de 1 de distancia se rechaza con `move.outOfRange`. Los `status.*` son los nombres de la fila de estados de Z4 (`13` §4).
