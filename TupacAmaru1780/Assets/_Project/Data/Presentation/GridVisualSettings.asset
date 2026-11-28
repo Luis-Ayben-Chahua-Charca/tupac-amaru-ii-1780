@@ -33,3 +33,4 @@ MonoBehaviour:
   _gridLineMaterial: {fileID: 2100000, guid: 0b4853e9bb5b2404a85a45d5de572abb, type: 2}
   _gridLineColor: {r: 0.94509804, g: 0.90588236, b: 0.8156863, a: 1}
   _gridLineLift: 0.01
+  _buildingVisualScale: 0.24
