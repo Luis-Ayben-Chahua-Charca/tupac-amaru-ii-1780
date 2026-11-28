@@ -337,3 +337,53 @@ MonoBehaviour:
     _text: "Esa casilla ya tiene a alguien trabajando"
   - _key: work.depleted
     _text: "Ya no queda nada que recoger aqu\xED"
+  - _key: action.forage
+    _text: "Forrajear"
+  - _key: action.resupply
+    _text: "Abastecerse"
+  - _key: action.forcedMarch
+    _text: "Marcha forzada"
+  - _key: forage.inCity
+    _text: "En la ciudad se come de la reserva"
+  - _key: forage.moved
+    _text: "Ya se movi\xF3 este turno: no puede forrajear"
+  - _key: forage.afterMarch
+    _text: "Hizo marcha forzada este turno: no puede forrajear"
+  - _key: forage.already
+    _text: "Ya est\xE1 forrajeando este turno"
+  - _key: forage.notNeeded
+    _text: "Esta unidad no lleva raciones"
+  - _key: forage.mountain0
+    _text: "En la monta\xF1a no se encuentra comida"
+  - _key: resupply.used
+    _text: "Ya se abasteci\xF3 este turno"
+  - _key: resupply.full
+    _text: "Ya lleva la carga completa"
+  - _key: resupply.noReserve
+    _text: "No queda Comida en la reserva"
+  - _key: march.noRations
+    _text: "Faltan raciones: la marcha forzada cuesta 2"
+  - _key: march.used
+    _text: "Ya hizo una marcha forzada este turno"
+  - _key: march.alreadyMoved
+    _text: "Solo antes de moverse en este turno"
+  - _key: move.foraging
+    _text: "Est\xE1 forrajeando: no puede moverse este turno"
+  - _key: status.supplied
+    _text: "Abastecida"
+  - _key: status.deployed
+    _text: "Desplegada"
+  - _key: status.starving
+    _text: "Sin v\xEDveres"
+  - _key: status.foraging
+    _text: "Forrajeando"
+  - _key: ui.stat.rations
+    _text: "Raci\xF3n {n}/{max}"
+  - _key: ui.stat.rationTurns
+    _text: "{n} t"
+  - _key: ui.stat.rationTurns.tooltip
+    _text: "{n} turnos de v\xEDveres"
+  - _key: ui.stat.abandonment
+    _text: "Abandono"
+  - _key: status.busy
+    _text: "Ocupada"

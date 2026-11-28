@@ -31,3 +31,5 @@ MonoBehaviour:
         Amount: 8
       ToCarry: 0
   _visualPrefab: {fileID: 2946688928330902541, guid: 8f8187b53c660b146a1b9b5cd351c260, type: 3}
+  _overridesForage: 1
+  _forageWorker: 3

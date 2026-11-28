@@ -21,6 +21,7 @@ namespace TupacAmaru.Presentation.EditorTools
                 element.FindPropertyRelative("NameKey").stringValue = settlements[i].NameKey ?? string.Empty;
                 element.FindPropertyRelative("IsIndestructible").boolValue = settlements[i].IsIndestructible;
                 element.FindPropertyRelative("NeutralQuota").intValue = settlements[i].NeutralQuota;
+                element.FindPropertyRelative("IsSupplyBase").boolValue = settlements[i].IsSupplyBase;
                 element.FindPropertyRelative("InitialControl").enumValueIndex = (int)settlements[i].InitialControl;
             }
         }

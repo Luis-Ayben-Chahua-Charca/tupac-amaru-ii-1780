@@ -21,3 +21,5 @@ MonoBehaviour:
   _impassable: 0
   _isWater: 0
   _rejectsResource: 1
+  _canForage: 0
+  _forageWorker: 0

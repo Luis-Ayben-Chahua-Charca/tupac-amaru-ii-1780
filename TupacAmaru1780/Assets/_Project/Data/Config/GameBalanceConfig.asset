@@ -21,6 +21,8 @@ MonoBehaviour:
     VisionBonus: 0
     BlocksLineOfSight: 0
     SeesOverBlockers: 0
+    OverridesForage: 0
+    ForageOverride: 0
   - Relief: 1
     AllowsBuilding: 1
     AllowsRiver: 0
@@ -29,6 +31,8 @@ MonoBehaviour:
     VisionBonus: 1
     BlocksLineOfSight: 0
     SeesOverBlockers: 0
+    OverridesForage: 0
+    ForageOverride: 0
   - Relief: 2
     AllowsBuilding: 0
     AllowsRiver: 0
@@ -37,6 +41,8 @@ MonoBehaviour:
     VisionBonus: 2
     BlocksLineOfSight: 1
     SeesOverBlockers: 1
+    OverridesForage: 1
+    ForageOverride: 0
   _covers:
   - Cover: 0
     MoveCostAdd: 0
@@ -89,3 +95,11 @@ MonoBehaviour:
   _logisticsCraftTurnReduction: 1
   _harvestAuraFood: 1
   _rationCapacity: 8
+  _suppliedConsumption: 0.5
+  _deployedConsumption: 1
+  _desertionPerTurn: 1
+  _desertionLimit: 4
+  _retiredQuotaLoss: 1
+  _forcedMarchCost: 2
+  _forcedMarchBonusPercent: 50
+  _armedForagePercent: 50

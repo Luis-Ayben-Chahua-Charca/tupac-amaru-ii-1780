@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using TupacAmaru.Data.Common;
 using TupacAmaru.Data.Map;
 using TupacAmaru.Domain.Buildings;
+using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Economy;
 using TupacAmaru.Domain.Grid;
@@ -33,6 +35,13 @@ namespace TupacAmaru.Data.Buildings
 
         [Tooltip("Qué permite hacer (11 §6.8). Vacía para la iglesia y la base de mando. Fabrication usa Slots y TurnPenalty; Extraction, MaxLots.")]
         [SerializeField] private BuildingAbilityEntry[] _abilities = new BuildingAbilityEntry[0];
+
+        [Header("Forrajeo (03_Balance §7.3, #30)")]
+        [Tooltip("Reemplaza el forrajeo del terreno: solo chacra y corral.")]
+        [SerializeField] private bool _overridesForage;
+
+        [Tooltip("Comida para un trabajador: chacra 3, corral 3 (la profesión ×1,5 y el armado × armedForageFactor). Múltiplo de 0,25.")]
+        [SerializeField] private float _forageWorker;
 
         [Tooltip("Prefab del edificio (PF_Bld_<id>_NN, Visual a 0,24). TileView lo pone en anchor_center mirando a +Z (#49). " +
                  "La chacra trae anchor_crop_01…NN para las plantas del cultivo.")]
@@ -68,7 +77,8 @@ namespace TupacAmaru.Data.Buildings
             try
             {
                 return new BuildingRules(
-                    _id, terrainIds, _allowedReliefs, _requiresWorkKind ? _requiredWorkKind : (WorkKind?)null, abilities);
+                    _id, terrainIds, _allowedReliefs, _requiresWorkKind ? _requiredWorkKind : (WorkKind?)null, abilities,
+                    _overridesForage ? FixedConversion.FromFloat(_forageWorker, name + ".forageWorker") : (Fixed4?)null);
             }
             catch (ArgumentException exception)
             {
