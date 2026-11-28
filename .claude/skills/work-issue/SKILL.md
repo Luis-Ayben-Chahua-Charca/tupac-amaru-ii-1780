@@ -90,7 +90,7 @@ Cuando llegue la respuesta del Planificador ("REGISTRA en tu rama…"): aplica *
 ## 8. Entrega por grupos de commit (Regla 0, §3.1 de AGENTS)
 
 1. **Un cambio lógico por commit.** Añade (`git add` con rutas explícitas) **un solo grupo**, incluyendo los `.meta` ya generados por Unity. Los `.meta` de archivos nuevos que aún no existen: dilo.
-2. Escribe **solo ese mensaje** en `.git/PROPUESTA_COMMIT.txt` (`Conventional Commits`, encabezado ≤ 72 caracteres, cuerpo ≤ 72, última línea `Refs #N`; **nunca `Closes` en un commit**; sin firmas).
+2. Escribe **solo ese mensaje** en `.git/PROPUESTA_COMMIT_CODIGO.txt` (`Conventional Commits`, encabezado ≤ 72 caracteres, cuerpo ≤ 72, última línea `Refs #N`; **nunca `Closes` en un commit**; sin firmas).
 3. Entrega el bloque **"Propuesta para el humano"**:
 
 ```text
@@ -98,7 +98,7 @@ Añadidos al índice:      <ruta> — <qué cambió>
 Modificados NO añadidos: <ruta> — <por qué>
 Commit sugerido:         <tipo(ámbito): descripción>
 ```
-y `git commit -F .git/PROPUESTA_COMMIT.txt` en su bloque. Lista los grupos que quedan.
+y `git commit -F .git/PROPUESTA_COMMIT_CODIGO.txt` en su bloque. Lista los grupos que quedan.
 4. **No añadas el grupo siguiente hasta que el humano diga "siguiente"** y `git log` muestre su commit. Si añadiste algo por error, quítalo con `git restore --staged` solo de tus rutas y díselo.
 5. Reporta decisiones internas, tamaño real (líneas de código) y lo no verificado.
 

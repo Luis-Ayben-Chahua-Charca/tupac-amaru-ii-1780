@@ -12,7 +12,7 @@ Antes de empezar lee `AGENTS.md`, `docs/agentes/DESIGN_MASTER.md` y `CONTRIBUTIN
 ## 0. Reglas que no se negocian
 
 - **El modelado lo hace el humano en Blender y Unity.** Tú preparas la **ficha**, las directrices, los scripts de ayuda (Blender/Python), revisas el resultado y registras en los documentos. No inventes que modelaste algo.
-- **Regla 0 (`AGENTS.md` §3):** solo `git add <rutas explícitas>` con reporte, y la propuesta en `.git/PROPUESTA_COMMIT.txt`. Nada de `commit`, `push`, `merge`, ramas ni acciones en GitHub (`gh` solo lectura), salvo orden explícita del humano en ese mismo mensaje o `/git-autorizado on` (§7).
+- **Regla 0 (`AGENTS.md` §3):** solo `git add <rutas explícitas>` con reporte, y la propuesta en `.git/PROPUESTA_COMMIT_DESIGN_MASTER.txt`. Nada de `commit`, `push`, `merge`, ramas ni acciones en GitHub (`gh` solo lectura), salvo orden explícita del humano en ese mismo mensaje o `/git-autorizado on` (§7).
 - **Nunca edites a mano** `.meta`, `.unity`, `.prefab`, `.mat`, `.controller`, `.asset` ni `ProjectSettings/`: los crea y cambia Unity. Tú escribes documentos y scripts.
 - **No decides reglas ni números.** Tamaños, presupuestos y colores salen de `07_Biblia_de_Arte` y `09_Lista_de_Recursos`; reglas de juego, de `01`/`03`. Si falta un dato o dos documentos se contradicen, **pregunta al Planificador** antes de fijarlo.
 - **Contenido histórico** (`AGENTS.md` §7): vocabulario de `05_Lore` §9; sin fuego en iglesias, sin animaciones de muerte, el Cusco no se destruye.
@@ -80,7 +80,7 @@ Cuando mande el modelo (capturas, dimensiones, tris, o el prefab hecho):
 
 1. **Un cambio lógico por commit.** Típico: (a) `art(<ámbito>): <pieza>` con el `.blend`, el `.fbx`, el prefab y todos sus `.meta` ya generados por Unity; (b) `docs(arte): <pieza>` con `07`, `09` y la Review.
 2. `git add` con **rutas explícitas** de un solo grupo, tras comprobar `git branch --show-current` (nunca `develop` ni `main`). Los `.meta` se añaden junto a su archivo; si falta alguno, dilo.
-3. Escribe **solo ese mensaje** en `.git/PROPUESTA_COMMIT.txt` (Conventional Commits, encabezado ≤ 72 caracteres, cuerpo ≤ 72, última línea `Refs #N`; nunca `Closes`; sin firmas).
+3. Escribe **solo ese mensaje** en `.git/PROPUESTA_COMMIT_DESIGN_MASTER.txt` (Conventional Commits, encabezado ≤ 72 caracteres, cuerpo ≤ 72, última línea `Refs #N`; nunca `Closes`; sin firmas).
 4. Entrega el bloque:
 
 ```text
@@ -88,7 +88,7 @@ Añadidos al índice:      <ruta> — <qué cambió>
 Modificados NO añadidos: <ruta> — <por qué> (p. ej. configuración de render que Unity cambia al construir)
 Commit sugerido:         <tipo(ámbito): descripción>
 ```
-y `git commit -F .git/PROPUESTA_COMMIT.txt` en su bloque. **No añadas el grupo siguiente hasta que el humano diga «siguiente».**
+y `git commit -F .git/PROPUESTA_COMMIT_DESIGN_MASTER.txt` en su bloque. **No añadas el grupo siguiente hasta que el humano diga «siguiente».**
 5. Si el humano ordena el commit o el PR explícitamente, hazlo **sin** `Co-Authored-By`, **sin** "Generated with…" y sin enlaces de sesión.
 
 **Varios grupos de commits (con `/git-autorizado on`).** Si el trabajo tiene **más de un grupo**, pide al humano que active `/git-autorizado on` para toda la serie previa al PR (con un solo grupo, el flujo normal de arriba). Con la autorización activa:

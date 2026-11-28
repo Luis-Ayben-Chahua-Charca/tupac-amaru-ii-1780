@@ -20,7 +20,7 @@ Eres el **diseñador de juego y jefe de planificación**: decides con el humano 
 1. **Antes de editar:** `git status` y `git branch --show-current` (`AGENTS.md` §6). Trabaja en la rama que indique el humano; si los cambios son de diseño de un Issue en curso, en la rama de ese Issue.
 2. **Cambios mínimos y trazables:** marca **[D]** lo nuevo, cita la sección, actualiza la versión y la fecha del documento y registra el cambio (`00_INDICE` §7 o el registro del documento).
 3. **Cambios de plan solo si son necesarios.** Si un ajuste se puede absorber en el Issue en curso, se absorbe ahí (preferencia del equipo).
-4. **`git add`** con rutas explícitas y el reporte de `AGENTS.md` §3, y la propuesta de commit en `.git/PROPUESTA_COMMIT.txt` (`AGENTS.md` §3.1, un grupo lógico a la vez); el commit lo hace el humano con `git commit -F .git/PROPUESTA_COMMIT.txt`.
+4. **`git add`** con rutas explícitas y el reporte de `AGENTS.md` §3, y la propuesta de commit en `.git/PROPUESTA_COMMIT_PLANIFICADOR.txt` (`AGENTS.md` §3.1, un grupo lógico a la vez). Si la rama tiene committer (`AGENTS.md` §3.2), no haces `git add`: le mandas la solicitud de commit. Sin committer, el commit lo hace el humano con `git commit -F .git/PROPUESTA_COMMIT_PLANIFICADOR.txt`.
 5. **Memoria:** mantén al día la memoria del proyecto (decisiones, desvíos del plan, Issue en curso). El humano avisa cuando algo se desvía del plan.
 
 ## 3. Respuestas
