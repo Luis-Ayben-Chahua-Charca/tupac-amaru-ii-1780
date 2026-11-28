@@ -226,6 +226,9 @@ namespace TupacAmaru.Presentation.Views
             Transform parent = _anchors.TryGetValue(CenterAnchor, out Transform center) ? center : _visual;
             GameObject instance = Instantiate(building.VisualPrefab, parent);
             if (parent == _visual) instance.transform.localPosition = Vector3.up * _surfaceHeight;
+            // La escala de los edificios es un solo dato (buildingVisualScale); el prefab queda a 1 (#37, decisión del humano, 28-11).
+            Transform buildingVisual = instance.transform.Find(VisualName);
+            (buildingVisual != null ? buildingVisual : instance.transform).localScale = Vector3.one * _settings.BuildingVisualScale;
             // Mira a +Z del mapa aunque la forma de relieve esté girada 60°·k (07 §6.2).
             instance.transform.rotation = transform.rotation;
 

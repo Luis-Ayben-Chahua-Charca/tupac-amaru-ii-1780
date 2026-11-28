@@ -14,7 +14,7 @@ namespace TupacAmaru.Presentation.Views
     /// del asset y mueve el <c>Animator</c> (<c>Speed</c>, <c>IdleVariant</c>, <c>Animator.speed</c>) con la regla de 07 §5.3.
     /// Solo lee el estado de juego: la lógica ya terminó cuando camina. No escribe el color (el escritor único de
     /// <c>MaterialPropertyBlock</c> es de otra historia). Busca el <c>Animator</c> con <c>GetComponentInChildren</c> y
-    /// funciona sin él (placeholder). La escala sale del hijo <c>Visual</c> del prefab; el picking, del
+    /// funciona sin él (placeholder). La escala es <c>unitVisualScale</c> de los ajustes, aplicada al hijo <c>Visual</c> (#37); el picking, del
     /// <c>CapsuleCollider</c> de la raíz o, si no hay, del asset (decisión 25-10). Ver 11_TDD §6.20.
     /// </summary>
     public sealed class UnitView : MonoBehaviour
@@ -32,6 +32,7 @@ namespace TupacAmaru.Presentation.Views
         private float _pickHeight;
         private readonly List<WorldPoint> _points = new List<WorldPoint>();
         private Renderer[] _renderers;
+        private Transform _visualRoot;
         private GameObject _handProp;
         private GameObject _handPropSource;
         private bool _handBoneWarned;
@@ -62,8 +63,10 @@ namespace TupacAmaru.Presentation.Views
 
             _animator = GetComponentInChildren<Animator>();
             _renderers = GetComponentsInChildren<Renderer>(true);
-            Transform visual = transform.Find(VisualName);
-            _visualScale = visual != null ? visual.localScale.x : settings.FallbackVisualScale;
+            // La escala de las unidades es un solo dato (unitVisualScale); el prefab queda a 1 (#37, decisión del humano, 28-11).
+            _visualRoot = transform.Find(VisualName);
+            _visualScale = settings.UnitVisualScale;
+            if (_visualRoot != null) _visualRoot.localScale = Vector3.one * _visualScale;
             ReadPickDimensions();
             transform.position = _map.GetSurfacePoint(coord);
             SetIdle();
@@ -104,7 +107,7 @@ namespace TupacAmaru.Presentation.Views
                 Transform bone = HandProp.FindBone(transform, _settings != null ? _settings.HandBoneName : null);
                 if (bone != null)
                 {
-                    _handProp = HandProp.Attach(bone, prefab);
+                    _handProp = HandProp.Attach(bone, prefab, _visualRoot != null ? _visualRoot : transform);
                     _handPropSource = prefab;
                 }
                 else if (!_handBoneWarned)
