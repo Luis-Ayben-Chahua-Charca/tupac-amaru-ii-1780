@@ -63,7 +63,9 @@
       "Bash(gh pr diff:*)",
       "Edit(.git/PROPUESTA_COMMIT.txt)",
       "Edit(**/*.asset)",
-      "Write(.git/PROPUESTA_COMMIT.txt)"
+      "Write(.git/PROPUESTA_COMMIT.txt)",
+      "Edit(.git/PROPUESTA_COMMIT_*.txt)",
+      "Write(.git/PROPUESTA_COMMIT_*.txt)"
     ]
   }
 }
