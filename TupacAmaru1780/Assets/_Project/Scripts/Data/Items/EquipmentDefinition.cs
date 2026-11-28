@@ -53,7 +53,14 @@ namespace TupacAmaru.Data.Items
 
         [SerializeField] private WorkKind _workKind;
 
+        [Header("Vista (#37)")]
+        [Tooltip("Prefab en la mano (PF_Prop_<Nombre>: raíz en el agarre, escala 1, hijo Visual). Opcional: sin él no se muestra nada.")]
+        [SerializeField] private GameObject _handProp;
+
         public EquipmentSlot Slot => _slot;
+
+        /// <summary>Prefab que la unidad lleva en la mano con este objeto; <c>null</c> si no se muestra (#37, decisión del humano, 28-11).</summary>
+        public GameObject HandProp => _handProp;
 
         /// <summary>Reglas inmutables del Dominio; falla si algún valor fijo no es múltiplo de 0,25 o es negativo.</summary>
         public EquipmentRules ToRules() => new EquipmentRules(

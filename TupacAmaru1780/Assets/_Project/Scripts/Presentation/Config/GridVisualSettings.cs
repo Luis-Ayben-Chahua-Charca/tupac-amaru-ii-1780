@@ -16,6 +16,10 @@ namespace TupacAmaru.Presentation.Config
         [Tooltip("Radio del centro a un vértice, en metros (los modelos rel_* son de radio 1 m).")]
         [SerializeField] private float _hexRadius;
 
+        [Header("Edificios (07 §5, #37)")]
+        [Tooltip("Escala del hijo Visual de todo edificio: 0,24 (07 §5.2). La aplica TileView al instanciar; los prefabs PF_Bld_* van a 1.")]
+        [SerializeField] private float _buildingVisualScale;
+
         [Header("Bosque (07 §6.1.3)")]
         [Tooltip("Árboles de la cobertura de bosque (queñual y aliso).")]
         [SerializeField] private GameObject[] _treePrefabs = new GameObject[0];
@@ -54,6 +58,11 @@ namespace TupacAmaru.Presentation.Config
         [SerializeField] private float _gridLineLift;
 
         public float HexRadius => _hexRadius;
+
+        /// <summary>Escala del Visual de los edificios (decisión del humano, 28-11, #37); falla si no se escribió en el .asset.</summary>
+        public float BuildingVisualScale => _buildingVisualScale > 0f
+            ? _buildingVisualScale
+            : throw new System.InvalidOperationException($"{name}: buildingVisualScale debe ser mayor que 0 (07 §5.2 da 0,24).");
 
         public GameObject[] TreePrefabs => _treePrefabs;
         public int TreesMin => Mathf.Clamp(_treesMin, 0, MaxTrees);

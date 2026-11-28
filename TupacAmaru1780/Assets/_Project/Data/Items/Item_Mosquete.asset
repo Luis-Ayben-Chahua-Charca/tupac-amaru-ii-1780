@@ -35,3 +35,4 @@ MonoBehaviour:
   _fixesVision: 0
   _fixedVision: 0
   _canHide: 0
+  _handProp: {fileID: 4932062161658660199, guid: da920a8c14afe5545a627cd82ffa1be0, type: 3}

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace TupacAmaru.Presentation.Config
 {
@@ -7,8 +8,8 @@ namespace TupacAmaru.Presentation.Config
     /// Datos de Presentación de las unidades (US-05, decisión 25-10): la velocidad visual de marcha, el ritmo de la animación,
     /// el picking de respaldo, el anillo de selección y la línea de ruta. No son reglas del juego: las reglas de movimiento son
     /// casillas por turno (<c>03_Balance</c>) y viven en <c>GameBalanceConfig</c>. <c>unitMoveSpeed</c> es solo la sensación
-    /// visual, único en el MVP. La escala de la unidad NO está aquí: es la escala local del hijo <c>Visual</c> de cada prefab
-    /// (07 §5.2). Al crear el asset se rellenan los valores de 07 §5.3 como sugerencia (<see cref="Reset"/>); son editables.
+    /// visual, único en el MVP. La escala de la unidad es un solo dato aquí (<c>unitVisualScale</c>), que <c>UnitView</c> aplica al
+    /// hijo <c>Visual</c> de cada prefab (07 §5.2; #37, decisión del humano, 28-11). Al crear el asset se rellenan los valores de 07 §5.3 como sugerencia (<see cref="Reset"/>); son editables.
     /// </summary>
     [CreateAssetMenu(fileName = "UnitVisualSettings", menuName = "Tupac Amaru/Presentation/Unit Visual Settings")]
     public sealed class UnitVisualSettings : ScriptableObject
@@ -23,8 +24,10 @@ namespace TupacAmaru.Presentation.Config
         [Tooltip("Tope del Animator.speed. 07 §5.3: 2,0.")]
         [SerializeField] private float _maxAnimatorSpeed;
 
-        [Tooltip("Escala del Visual si el prefab no tiene el hijo Visual (placeholder). 07 §5.2: 0,5 provisional.")]
-        [SerializeField] private float _fallbackVisualScale;
+        [Tooltip("Escala del hijo Visual de toda unidad: 0,5 provisional (07 §5.2). La aplica UnitView al instanciar; los prefabs PF_Unit_* van " +
+                 "a 1. También la usa Animator.speed (07 §5.3) y la heredan las armas en la mano.")]
+        [FormerlySerializedAs("_fallbackVisualScale")]
+        [SerializeField] private float _unitVisualScale;
 
         [Tooltip("Giro hacia el rumbo del tramo, en grados por segundo.")]
         [SerializeField] private float _turnSpeed;
@@ -61,10 +64,15 @@ namespace TupacAmaru.Presentation.Config
         [Tooltip("Material de las líneas (URP Unlit). Vacío = Sprites/Default por código.")]
         [SerializeField] private Material _lineMaterial;
 
+        [Header("Prop en la mano (#37)")]
+        [Tooltip("Hueso de la mano derecha del rig donde va el arma: mixamorig:RightHand. Vacío = no se muestran props.")]
+        [SerializeField] private string _handBoneName;
+
         public float UnitMoveSpeed => Positive(_unitMoveSpeed, nameof(_unitMoveSpeed));
         public float HumanWalkSpeed => Positive(_humanWalkSpeed, nameof(_humanWalkSpeed));
         public float MaxAnimatorSpeed => Positive(_maxAnimatorSpeed, nameof(_maxAnimatorSpeed));
-        public float FallbackVisualScale => Positive(_fallbackVisualScale, nameof(_fallbackVisualScale));
+        /// <summary>Escala del Visual de las unidades (decisión del humano, 28-11, #37): un solo dato; cambiarlo no exige tocar prefabs.</summary>
+        public float UnitVisualScale => Positive(_unitVisualScale, nameof(_unitVisualScale));
         public float TurnSpeed => Mathf.Max(0f, _turnSpeed);
         public float FallbackPickRadius => Positive(_fallbackPickRadius, nameof(_fallbackPickRadius));
         public float FallbackPickHeight => Positive(_fallbackPickHeight, nameof(_fallbackPickHeight));
@@ -74,6 +82,9 @@ namespace TupacAmaru.Presentation.Config
         public Color PathRejectedColor => _pathRejectedColor;
         public float LineWidth => Positive(_lineWidth, nameof(_lineWidth));
         public float LineLift => _lineLift;
+
+        /// <summary>Nombre del hueso de la mano derecha donde va el prop del equipamiento (#37); vacío = sin props.</summary>
+        public string HandBoneName => _handBoneName;
         public Material LineMaterial => _lineMaterial;
 
         /// <summary>Prefab del placeholder según el bando (parche temporal hasta <c>UnitVisualSet</c>); puede ser <c>null</c>.</summary>
@@ -86,7 +97,7 @@ namespace TupacAmaru.Presentation.Config
             _unitMoveSpeed = 1.6f;
             _humanWalkSpeed = 1.6f;
             _maxAnimatorSpeed = 2f;
-            _fallbackVisualScale = 0.5f;
+            _unitVisualScale = 0.5f;
             _turnSpeed = 540f;
             _fallbackPickRadius = 0.3f;
             _fallbackPickHeight = 0.85f;

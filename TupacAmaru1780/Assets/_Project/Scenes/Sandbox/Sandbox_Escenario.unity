@@ -135,7 +135,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &84138508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,6 +245,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7120df0a56c8b644093c63efefa443d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Views.UnitViews
+  _equipment:
+  - {fileID: 11400000, guid: 952fe60681e91d640b6d26768bed3f85, type: 2}
+  - {fileID: 11400000, guid: 515e4cb7bc330c147bdfad9b138b5268, type: 2}
+  - {fileID: 11400000, guid: 117203b6547fe82449a8da2e4b329d4c, type: 2}
 --- !u!4 &208467592
 Transform:
   m_ObjectHideFlags: 0

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TupacAmaru.Core.Events;
+using TupacAmaru.Data.Items;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.State;
 using TupacAmaru.Domain.Units;
@@ -20,11 +21,18 @@ namespace TupacAmaru.Presentation.Views
     /// </summary>
     public sealed class UnitViews : MonoBehaviour, IUnitBoundsSource
     {
+        [Header("Prop en la mano (#37)")]
+        [Tooltip("Los EquipmentDefinition que pueden ir en la mano (lanza, huaraca, mosquete…). Uno sin _handProp no muestra nada.")]
+        [SerializeField] private EquipmentDefinition[] _equipment = new EquipmentDefinition[0];
+
         private readonly Dictionary<UnitId, UnitView> _views = new Dictionary<UnitId, UnitView>();
+        private readonly Dictionary<string, GameObject> _handProps = new Dictionary<string, GameObject>();
         private readonly List<UnitBounds> _bounds = new List<UnitBounds>();
         private MapView _map;
         private UnitVisualSettings _settings;
+        private UnitRoster _roster;
         private IDisposable _subscription;
+        private IDisposable _loadoutSubscription;
         private IDisposable _fogSubscription;
         private IVisibilityQuery _visibility;
         private Faction _player;
@@ -52,8 +60,29 @@ namespace TupacAmaru.Presentation.Views
             _settings = settings != null ? settings : throw new ArgumentNullException(nameof(settings));
 
             Clear();
+            _roster = roster;
+            IndexHandProps();
             foreach (Unit unit in roster.Units) CreateView(unit);
             _subscription = bus.Subscribe<UnitMoved>(OnUnitMoved);
+            _loadoutSubscription = bus.Subscribe<UnitLoadoutChanged>(OnUnitLoadoutChanged);
+        }
+
+        // Id del objeto → prefab de la mano, de los datos (sin ids en el código). Los que no tienen _handProp no entran.
+        private void IndexHandProps()
+        {
+            _handProps.Clear();
+            foreach (EquipmentDefinition item in _equipment)
+                if (item != null && item.HandProp != null && !string.IsNullOrEmpty(item.Id)) _handProps[item.Id] = item.HandProp;
+        }
+
+        private GameObject HandPropOf(Unit unit) =>
+            unit.Loadout.EquipmentId != null && _handProps.TryGetValue(unit.Loadout.EquipmentId, out GameObject prop) ? prop : null;
+
+        // Equipar o desequipar (#32) cambia el prop de la mano (#37).
+        private void OnUnitLoadoutChanged(UnitLoadoutChanged changed)
+        {
+            if (_views.TryGetValue(changed.Unit, out UnitView view) && _roster.TryGet(changed.Unit, out Unit unit))
+                view.SetHandProp(HandPropOf(unit));
         }
 
         /// <summary>
@@ -90,6 +119,7 @@ namespace TupacAmaru.Presentation.Views
             UnitView view = instance.GetComponent<UnitView>();
             if (view == null) view = instance.AddComponent<UnitView>();
             view.Initialize(unit.Id, unit.Side, unit.Position, _map, _settings);
+            view.SetHandProp(HandPropOf(unit));
             _views.Add(unit.Id, view);
         }
 
@@ -122,12 +152,15 @@ namespace TupacAmaru.Presentation.Views
         {
             _subscription?.Dispose();
             _fogSubscription?.Dispose();
+            _loadoutSubscription?.Dispose();
         }
 
         private void Clear()
         {
             _subscription?.Dispose();
             _subscription = null;
+            _loadoutSubscription?.Dispose();
+            _loadoutSubscription = null;
             _fogSubscription?.Dispose();
             _fogSubscription = null;
             foreach (UnitView view in _views.Values)

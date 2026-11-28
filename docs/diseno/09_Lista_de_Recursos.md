@@ -89,7 +89,7 @@
 | ~~ART-U08~~ | ~~Vigía~~ | **Obsoleto:** las posiciones realistas son milicia/auxiliares + marcador ART-B07 | — | — | — | — | — | — | — |
 | ART-U09 | Estandartes/forma de bando | Distinción no solo por color; comparte formas con ART-T13 | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
 | ART-U10 | Anillos y marcadores de estado | Selección por bando; Ocupado (trabajando), Forrajeando, Sin víveres, nivel de abandono, Recargando, Fortificado | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
-| ART-U11 | Props de armas | Lanza, huaraca, mosquete. *Se quita el garrote* | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
+| ART-U11 | Props de armas | Lanza, huaraca, mosquete. *Se quita el garrote*. **Incluye la integración en la mano** (`EquipmentDefinition._handProp`, #37, decisión del humano, 28-11) | P0 | 🟢 | 2 | S3 | ✅ | DM | Propio |
 | ART-U12 | Caballo + rig | Malla y rig propios (el rig lo reutiliza ART-U16); variante sin ensillar | P0 | 🟢 | 8 | S4 | ⬜ | — | Propio |
 | ART-U13 | Props de herramientas | Taclla, lazo, martillo, pico, hacha (+ alforjas) | P0 | 🟢 | 2.5 | S3 | ⬜ | — | Propio |
 | ART-U14 | Montura + marcador de caballo suelto | Prop de montura (caballo ensillado); icono de herradura del color del dueño, ámbar si hay riesgo de captura; icono de reata ×1/×2 | P0 | 🟢 | 1.5 | S4 | ⬜ | — | Propio |

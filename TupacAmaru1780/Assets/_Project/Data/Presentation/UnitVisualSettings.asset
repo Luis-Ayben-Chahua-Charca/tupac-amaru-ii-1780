@@ -28,3 +28,4 @@ MonoBehaviour:
   _lineWidth: 0.08
   _lineLift: 0.05
   _lineMaterial: {fileID: 0}
+  _handBoneName: mixamorig:RightHand
