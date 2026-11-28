@@ -75,6 +75,9 @@
 - Edificios sin girar (todos a +Z, decisión del humano); el giro al azar va al backlog (G11).
 - **Flocking al final del Sprint 3** (decisión del humano, 28-11, a pedido del profesor): primero G10 (fauna), después G9 (unidades en grupo) si queda tiempo. Falta el Issue (lo crea el humano), su alcance y su fila en `sprint-03`.
 
+### #54 — Corral (Design Master; decisión del humano, 28-11)
+- Variante visual del **Corral de Tinta** (`PF_Bld_CorralTinta_01`, ART-B13b, ~1 h): vellones y tendal o telar (textil) y estaca con alforjas (salida del arriero); ≤ 6,5 m, ≤ ~1 k tris. Sin burro hasta G10. El corral está en **(31,21)**, no en (31,22).
+
 ### IA
 - Diseño en `docs/diseno/14_Diseno_de_IA.md` (D-05, #36).
 - **#59 (US-20)** es el núcleo, con **TC-AI-12** (mínimo de 4 en el Cusco).
