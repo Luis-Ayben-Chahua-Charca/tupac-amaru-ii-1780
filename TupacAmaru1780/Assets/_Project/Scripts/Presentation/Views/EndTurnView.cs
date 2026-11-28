@@ -30,6 +30,7 @@ namespace TupacAmaru.Presentation.Views
             bool previous = GUI.enabled;
             GUI.enabled = _controller.CanEndTurn;
             var button = new Rect(Screen.width - ButtonWidth - Margin, Screen.height - ButtonHeight - Margin, ButtonWidth, ButtonHeight);
+            GuiBlock.Register(button);
             if (GUI.Button(button, "Terminar turno")) _controller.RequestEndTurn();
             GUI.enabled = previous;
 
@@ -46,6 +47,7 @@ namespace TupacAmaru.Presentation.Views
             const float height = 96f;
             var box = new Rect(anchor.xMax - width, anchor.y - height - 8f, width, height);
             GUI.Box(box, $"Hay {_controller.UnitsWithoutOrders} unidades sin órdenes.", _promptStyle);
+            GuiBlock.Register(box);
 
             float half = (width - 30f) * 0.5f;
             if (GUI.Button(new Rect(box.x + 10f, box.yMax - 38f, half, 28f), "Revisar (Tab)")) _controller.Review();

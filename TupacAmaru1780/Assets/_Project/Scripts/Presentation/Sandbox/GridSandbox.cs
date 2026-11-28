@@ -139,7 +139,9 @@ namespace TupacAmaru.Presentation.Sandbox
             GUI.Label(new Rect(10f, Screen.height - 28f, 520f, 22f), "F10 botones · Y números de casilla · G rejilla");
             if (!_showButtons) return;
 
-            GUILayout.BeginArea(new Rect(10f, 10f, 260f, 330f), GUI.skin.box);
+            var area = new Rect(10f, 10f, 260f, 330f);
+            GuiBlock.Register(area);
+            GUILayout.BeginArea(area, GUI.skin.box);
             GUILayout.Label($"Casilla de prueba: col {_col}, fila {_row}, arista {_direction}");
             if (GUILayout.Button("Camino real")) RoyalRoad();
             if (GUILayout.Button("Sendero")) Trail();

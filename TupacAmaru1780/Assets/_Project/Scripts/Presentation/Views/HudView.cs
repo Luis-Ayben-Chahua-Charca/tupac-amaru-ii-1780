@@ -63,7 +63,9 @@ namespace TupacAmaru.Presentation.Views
         // Z1: recursos a la izquierda y turno a la derecha. El tooltip de cada uno se dibuja debajo de la barra.
         private void DrawTopBar(HudSnapshot s)
         {
-            GUI.Box(new Rect(0f, 0f, Screen.width, BarHeight), GUIContent.none);
+            var bar = new Rect(0f, 0f, Screen.width, BarHeight);
+            GUI.Box(bar, GUIContent.none);
+            GuiBlock.Register(bar);
 
             float x = Margin;
             foreach (HudSnapshot.ResourceEntry resource in s.Resources)
@@ -81,6 +83,7 @@ namespace TupacAmaru.Presentation.Views
             {
                 var detail = new Rect(turn.x - 40f, BarHeight + 4f, TurnWidth + 40f, DetailHeight);
                 GUI.Box(detail, GUIContent.none);
+                GuiBlock.Register(detail);
                 GUI.Label(new Rect(detail.x + 6f, detail.y + 4f, detail.width - 12f, 20f), s.DetailText, _title);
                 GUI.Label(new Rect(detail.x + 6f, detail.y + 26f, detail.width - 12f, 22f), s.NextMilestoneText, _label);
             }
@@ -92,6 +95,7 @@ namespace TupacAmaru.Presentation.Views
             float top = BarHeight + (_showDetail ? DetailHeight + 8f : 4f);
             var button = new Rect(Screen.width - MessagesButtonWidth - Margin, top, MessagesButtonWidth, 26f);
             string title = s.Unread > 0 ? $"{s.MessagesTitle} ({s.Unread})" : s.MessagesTitle;
+            GuiBlock.Register(button);
             if (GUI.Button(button, title))
             {
                 _showMessages = !_showMessages;
@@ -101,6 +105,7 @@ namespace TupacAmaru.Presentation.Views
 
             var panel = new Rect(Screen.width - MessagesPanelWidth - Margin, button.yMax + 4f, MessagesPanelWidth, MessagesPanelHeight);
             GUI.Box(panel, GUIContent.none);
+            GuiBlock.Register(panel);
             if (s.Messages.Count == 0)
             {
                 GUI.Label(new Rect(panel.x + 8f, panel.y + 6f, panel.width - 16f, 24f), s.NoMessagesText, _label);
@@ -135,6 +140,7 @@ namespace TupacAmaru.Presentation.Views
                 Screen.width * 0.5f - OrdersPanelHalfWidth - UnitPanelWidth - 2f * Margin, Screen.height - height - Margin,
                 UnitPanelWidth, height);
             GUI.Box(panel, GUIContent.none);
+            GuiBlock.Register(panel);
 
             if (!s.HasUnit)
             {

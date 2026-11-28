@@ -485,7 +485,9 @@ namespace TupacAmaru.Presentation.Sandbox
 
             if (!_showTestPanel) return;
 
-            GUILayout.BeginArea(new Rect(10f, Screen.height - 470f, 320f, 460f), GUI.skin.box);
+            var area = new Rect(10f, Screen.height - 470f, 320f, 460f);
+            GuiBlock.Register(area);
+            GUILayout.BeginArea(area, GUI.skin.box);
             GUILayout.Label(Describe());
             Unit selected = SelectedUnit();
             using (new GuiEnabled(selected != null))
