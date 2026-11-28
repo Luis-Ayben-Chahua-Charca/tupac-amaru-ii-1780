@@ -61,6 +61,10 @@ namespace TupacAmaru.Presentation.Config
         [Tooltip("Material de las líneas (URP Unlit). Vacío = Sprites/Default por código.")]
         [SerializeField] private Material _lineMaterial;
 
+        [Header("Prop en la mano (#37)")]
+        [Tooltip("Hueso de la mano derecha del rig donde va el arma: mixamorig:RightHand. Vacío = no se muestran props.")]
+        [SerializeField] private string _handBoneName;
+
         public float UnitMoveSpeed => Positive(_unitMoveSpeed, nameof(_unitMoveSpeed));
         public float HumanWalkSpeed => Positive(_humanWalkSpeed, nameof(_humanWalkSpeed));
         public float MaxAnimatorSpeed => Positive(_maxAnimatorSpeed, nameof(_maxAnimatorSpeed));
@@ -74,6 +78,9 @@ namespace TupacAmaru.Presentation.Config
         public Color PathRejectedColor => _pathRejectedColor;
         public float LineWidth => Positive(_lineWidth, nameof(_lineWidth));
         public float LineLift => _lineLift;
+
+        /// <summary>Nombre del hueso de la mano derecha donde va el prop del equipamiento (#37); vacío = sin props.</summary>
+        public string HandBoneName => _handBoneName;
         public Material LineMaterial => _lineMaterial;
 
         /// <summary>Prefab del placeholder según el bando (parche temporal hasta <c>UnitVisualSet</c>); puede ser <c>null</c>.</summary>

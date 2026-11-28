@@ -32,8 +32,14 @@ namespace TupacAmaru.Presentation.Views
         private float _pickHeight;
         private readonly List<WorldPoint> _points = new List<WorldPoint>();
         private Renderer[] _renderers;
+        private GameObject _handProp;
+        private GameObject _handPropSource;
+        private bool _handBoneWarned;
 
         public UnitId Id { get; private set; }
+
+        /// <summary>Prop que la unidad lleva en la mano ahora; <c>null</c> si no lleva (#37).</summary>
+        public GameObject HandPropInstance => _handProp;
 
         public Faction Side { get; private set; }
 
@@ -79,6 +85,37 @@ namespace TupacAmaru.Presentation.Views
             IsHidden = hidden;
             foreach (Renderer unitRenderer in _renderers)
                 if (unitRenderer != null) unitRenderer.enabled = !hidden;
+        }
+
+        /// <summary>
+        /// Pone en la mano el prop del equipamiento (<c>EquipmentDefinition._handProp</c>, #37) o lo quita con <c>null</c>. Sin prop no se
+        /// muestra nada y no es un error. Si el prefab no tiene el hueso de <see cref="UnitVisualSettings.HandBoneName"/> (la cápsula
+        /// greybox), avisa una vez y sigue sin prop. Respeta la niebla: un prop nuevo en una unidad oculta también queda oculto.
+        /// </summary>
+        public void SetHandProp(GameObject prefab)
+        {
+            if (prefab == _handPropSource && (_handProp != null || prefab == null)) return;
+
+            HandProp.Remove(_handProp);
+            _handProp = null;
+            _handPropSource = null;
+            if (prefab != null)
+            {
+                Transform bone = HandProp.FindBone(transform, _settings != null ? _settings.HandBoneName : null);
+                if (bone != null)
+                {
+                    _handProp = HandProp.Attach(bone, prefab);
+                    _handPropSource = prefab;
+                }
+                else if (!_handBoneWarned)
+                {
+                    _handBoneWarned = true;
+                    Debug.LogWarning($"{name}: no tiene el hueso '{_settings?.HandBoneName}'; el prop '{prefab.name}' no se muestra.", this);
+                }
+            }
+
+            _renderers = GetComponentsInChildren<Renderer>(true);
+            SetHidden(IsHidden);
         }
 
         /// <summary>Camina por la ruta (casillas del origen al destino) a la velocidad visual del asset.</summary>
