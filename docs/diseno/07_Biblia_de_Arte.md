@@ -360,6 +360,7 @@ Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesia
 | Base de mando (Tungasuca) | Casa de adobe mayor + estandarte rebelde | 🟢 |
 | Chacra | Surcos, cerca pequeña, costales (ranura 1) y choza de guardián **[D]**. **Sin plantas:** las pone el prop del cultivo (§6.1.5) (decisión del humano, 26-11, #49). Las plantas van en los `anchor_crop_NN` de la propia chacra (§6.1.2b), no en los `anchor_decor` de la casilla; la choza, los costales y la cerca se reparten libremente **[D]**, con el centro libre para la unidad | 🟢 |
 | Corral | Cerco de piedra + ovejas/llamas (props de §6.1.5) | 🟢 |
+| **Corral de Tinta** | Modelo propio a partir del corral: muestra el **textil** (vellones, tendal o telar de cintura) y la **salida del arriero** (estaca con alforjas); sin animales hasta la fauna (G10). Ranura 1 solo en tela o cerámica (#54, decisión del humano, 28-11) | 🟢 |
 | **Depósito** (almacén + despensa) | Galpón con costales y cajas visibles | 🟢 |
 | **Herrería** | Fragua con chimenea y yunque; hijo opcional `Activo` del prefab (en la herrería, la brasa), que el código activa con una orden en curso; el contador de turnos es ART-B08 | 🟢 |
 | **Herrería improvisada** | Fragua al aire libre bajo toldo (reusa piezas de la herrería) | 🟡 |

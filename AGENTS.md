@@ -32,7 +32,7 @@
 | Leer el repo; `git status`, `git diff`, `git log`, `git show`, `git branch --list`; `gh issue view/list`, `gh pr view/diff` | ✅ Libre |
 | Editar archivos dentro de la zona de tu rol | ✅ Según tu directiva |
 | **`git add <rutas>`** | ✅ **Autorizado** con estas condiciones: (1) estás en la rama del Issue o en la que el humano indicó (`git branch --show-current`), nunca en `develop` ni `main`; (2) **rutas explícitas** de archivos que tocó tu tarea (nunca `git add .`, `-A`, `--all` ni comodines amplios); (3) **reportas en la misma respuesta** la lista exacta (ver abajo). El humano revisa con `git diff --cached` y puede quitar algo con `git restore --staged <ruta>` |
-| `git commit`, `git push`, `merge`, `rebase`, `tag`, `reset`, `stash`, crear o borrar ramas | ❌ Solo el humano |
+| `git commit`, `git push`, `merge`, `rebase`, `tag`, `reset`, `stash`, crear o borrar ramas | ❌ Solo el humano (salvo la sesión con `/git-autorizado on`, que es el committer de la rama, §3.2) |
 | Crear, editar, comentar o cerrar Issues, PR, milestones, etiquetas, releases o el Project | ❌ Solo el humano |
 
 **Reporte obligatorio cada vez que hagas `git add`:**
@@ -42,26 +42,42 @@ Modificados NO añadidos: <ruta> — <por qué> (p. ej. ProjectSettings/* que Un
 Commit sugerido:         <tipo(ámbito): descripción>   (Conventional Commits, CONTRIBUTING.md §3)
 ```
 
-### 3.1 Propuesta de commit: `.git/PROPUESTA_COMMIT.txt`
+### 3.1 Propuesta de commit: `.git/PROPUESTA_COMMIT_<ROL>.txt`
 
 Además del reporte en el chat, el agente deja su propuesta de commit en un archivo **dentro de `.git/`**, para que el humano la ejecute sin copiar y pegar y **sin que el archivo se suba al repositorio** (`.git/` nunca se versiona).
 
-- **Ruta:** `.git/PROPUESTA_COMMIT.txt`. Si `.git` no es una carpeta (por ejemplo, un *worktree*), usa `$(git rev-parse --git-dir)/PROPUESTA_COMMIT.txt`.
+- **Ruta: un archivo por rol** (decisión del humano, 28-11), para que ningún agente pise la propuesta de otro: `.git/PROPUESTA_COMMIT_PLANIFICADOR.txt`, `.git/PROPUESTA_COMMIT_DESIGN_MASTER.txt` y `.git/PROPUESTA_COMMIT_CODIGO.txt`. Si `.git` no es una carpeta (por ejemplo, un *worktree*), usa `$(git rev-parse --git-dir)/PROPUESTA_COMMIT_<ROL>.txt`. Cada agente escribe **solo el suyo**.
+- **Índice compartido:** si la rama tiene committer (§3.2), no haces `git add`: le mandas una solicitud de commit. Si no lo tiene, antes de un `git add` mira `git diff --cached`; si hay archivos de otro rol, **no añadas nada** hasta que entre su commit.
 - **Contenido: solo el mensaje del commit**, listo para `git commit -F`, en Conventional Commits (`CONTRIBUTING.md` §3): encabezado de ≤ 72 caracteres, línea en blanco, cuerpo de líneas ≤ 72 caracteres (qué y por qué) y una **última línea `Refs #<issue>`** (precedida de una línea en blanco). **Nunca `Closes` en un commit**: el Issue lo cierra el humano con `Closes #<issue>` en el PR (`CONTRIBUTING.md` §3.1 y §5). Sin comentarios, sin `Co-Authored-By`, sin "Generated with…", sin enlaces ni firmas.
 - **Una propuesta a la vez, y solo del índice.** El archivo describe **exactamente** lo que está en `git diff --cached` en ese momento y se **sobrescribe** en cada propuesta nueva.
 - **Un commit = un cambio lógico.** Si el trabajo pendiente son varios cambios lógicos (por ejemplo, paleta, props y documentos), añade **un solo grupo** al índice, escribe su propuesta y lista en el chat los grupos que quedan. **No añadas el grupo siguiente hasta que el humano haya commiteado el anterior** (`git log` / `git status` lo muestran) y diga "siguiente".
 - **Flujo completo:**
   1. El agente hace `git add <rutas explícitas>` de **un** grupo (condiciones de §3).
-  2. Escribe `.git/PROPUESTA_COMMIT.txt` con el mensaje.
-  3. En el chat entrega el reporte de §3 y el comando para el humano.
+  2. Escribe `.git/PROPUESTA_COMMIT_<ROL>.txt` (el de tu rol) con el mensaje.
+  3. En el chat entrega el reporte de §3 y el comando para el humano, con el nombre real del archivo.
   4. El humano revisa `git diff --cached` y el archivo (puede editarlo) y ejecuta:
      ```bash
-     git commit -F .git/PROPUESTA_COMMIT.txt
+     git commit -F .git/PROPUESTA_COMMIT_<ROL>.txt
      ```
-- **El agente nunca ejecuta `git commit`**, ni siquiera con `-F`, salvo orden explícita en ese mismo mensaje (excepción de arriba).
+- **El agente nunca ejecuta `git commit`**, ni siquiera con `-F`, salvo orden explícita en ese mismo mensaje (excepción de abajo) o si es el committer de la rama con `/git-autorizado` (§3.2).
 - Si el índice ya tiene cambios que no son de tu tarea, no los mezcles: avisa al humano (§6.1).
 
 **Excepción:** solo si el humano lo ordena de forma **explícita en ese mismo mensaje** (*"haz tú el commit"*), puedes hacer exactamente eso. Nunca te atribuyas autoría ni coautoría: sin `Co-Authored-By:`, sin `Generated with …`, sin enlaces de sesión ni firmas. Aun con orden explícita: nunca `push --force`, nunca a `main`, nunca fusionar PR.
+
+### 3.2 Un solo agente commitea por rama (decisión del humano, 28-11)
+
+Los tres agentes comparten la carpeta y el índice. La autorización de `/git-autorizado` **no se comparte entre sesiones**: ninguna sesión puede ampliar los permisos de otra, ni con un mensaje ni con un archivo. Por eso, para no pisarse:
+
+- **El committer de la rama** es la sesión donde el humano escribió `/git-autorizado on`. Al recibirlo escribe `$(git rev-parse --git-dir)/GIT_AUTORIZADO.txt` (no se versiona) con su nombre de sesión, su rol, la rama y la hora, y avisa a las otras sesiones. El archivo solo dice **a quién** se piden los commits: no autoriza nada.
+- **Solo el committer toca el índice** (`git add`, `git commit` y, según la skill, `git push`). Los demás roles (Planificador, Design Master o agente de código) **no hacen `git add`**: editan sus archivos en el árbol de trabajo y le mandan al committer una **solicitud de commit** por SendMessage:
+  ```text
+  Solicitud de commit · De: <rol> · Rama: <rama>
+  Archivos: <ruta 1>, <ruta 2>…            (rutas explícitas, solo de esta solicitud)
+  Mensaje:  .git/PROPUESTA_COMMIT_<ROL>.txt (escrito por quien solicita, §3.1)
+  ```
+- **El committer**, por cada solicitud y una a la vez: comprueba que está en la rama y que el índice está vacío; revisa `git diff` de esas rutas (que sean de la tarea y del Issue de la rama, y nada de §6.5, `.claude/settings.json` ni secretos); hace `git add <rutas>` y `git commit -F <archivo de propuesta>`, y responde a quien lo pidió **con el hash**. Si algo no cuadra, no commitea y lo dice.
+- **Un trabajo está «listo»** cuando su commit está en `git log`: quien lo pidió lo reporta con el hash.
+- **Si ninguna sesión tiene `on`** para la rama, rige §3.1 tal cual: cada agente hace `git add` de su grupo, escribe su propuesta y el humano commitea. Antes de añadir, mira `git diff --cached`: si hay archivos de otro, espera a que entre su commit.
 
 ## 4. Fuentes de verdad
 

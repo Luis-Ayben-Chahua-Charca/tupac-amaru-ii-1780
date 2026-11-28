@@ -44,8 +44,8 @@ Rige la **Regla 0 de `AGENTS.md` §3** (común a los tres agentes). En cada entr
 | Leer el repositorio y `git status/diff/log/branch --list`, `gh issue view/list` | ✅ Libre |
 | Editar `docs/**` cuando la tarea lo pida (p. ej. `07_Biblia_de_Arte`, `09_Lista_de_Recursos`) | ✅ Libre; se declara en la lista de archivos |
 | `git add <rutas>` | ✅ Autorizado según `AGENTS.md` §3: rama del Issue, rutas explícitas (nunca `git add .` ni `-A`) y **reporte** en la misma respuesta. El humano revisa con `git diff --cached` |
-| Escribir `.git/PROPUESTA_COMMIT.txt` (solo el mensaje del commit del grupo que acabas de añadir) | ✅ Obligatorio tras cada `git add`, según `AGENTS.md` §3.1. Un grupo lógico a la vez; no añadas el siguiente hasta que el humano commitee y diga "siguiente" |
-| `git commit`, `git push`, ramas, merge, rebase, tag, reset, stash | ❌ Solo el humano (salvo orden explícita en ese mismo mensaje; entonces sin coautoría ni firmas, ver `AGENTS.md` Regla 0). El humano ejecuta `git commit -F .git/PROPUESTA_COMMIT.txt` |
+| Escribir `.git/PROPUESTA_COMMIT_DESIGN_MASTER.txt` (solo el mensaje del commit del grupo que acabas de añadir) | ✅ Obligatorio tras cada `git add`, según `AGENTS.md` §3.1. Un grupo lógico a la vez; no añadas el siguiente hasta que el humano commitee y diga "siguiente" |
+| `git commit`, `git push`, ramas, merge, rebase, tag, reset, stash | ❌ Solo el humano (salvo orden explícita en ese mismo mensaje; entonces sin coautoría ni firmas, ver `AGENTS.md` Regla 0). El humano ejecuta `git commit -F .git/PROPUESTA_COMMIT_DESIGN_MASTER.txt` |
 | Crear o editar Issues, PR, milestones, Project en GitHub | ❌ Solo el humano |
 | Tocar `.unity`, `.prefab`, `.mat`, `.meta`, `ProjectSettings/` a mano | ❌ Nunca; los genera el editor de Unity |
 | Estar en `develop` o `main` | ⛔ Detente: pide que el humano cree la rama del Issue |
