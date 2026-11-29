@@ -35,6 +35,7 @@ namespace TupacAmaru.Presentation.Views
         private Transform _visualRoot;
         private GameObject _handProp;
         private GameObject _handPropSource;
+        private string _handPropBone;
         private bool _handBoneWarned;
 
         public UnitId Id { get; private set; }
@@ -91,29 +92,33 @@ namespace TupacAmaru.Presentation.Views
         }
 
         /// <summary>
-        /// Pone en la mano el prop del equipamiento (<c>EquipmentDefinition._handProp</c>, #37) o lo quita con <c>null</c>. Sin prop no se
-        /// muestra nada y no es un error. Si el prefab no tiene el hueso de <see cref="UnitVisualSettings.HandBoneName"/> (la cápsula
-        /// greybox), avisa una vez y sigue sin prop. Respeta la niebla: un prop nuevo en una unidad oculta también queda oculto.
+        /// Pone el prop del equipamiento (<c>EquipmentDefinition._handProp</c>, #37) o lo quita con <c>null</c>. Va al hueso
+        /// <paramref name="boneName"/> si está informado (<c>_handBone</c>, #38) y si no al de <see cref="UnitVisualSettings.HandBoneName"/>.
+        /// Sin prop no se muestra nada y no es un error. Si el prefab no tiene ese hueso (la cápsula greybox), avisa una vez y sigue sin
+        /// prop. Respeta la niebla: un prop nuevo en una unidad oculta también queda oculto.
         /// </summary>
-        public void SetHandProp(GameObject prefab)
+        public void SetHandProp(GameObject prefab, string boneName = null)
         {
-            if (prefab == _handPropSource && (_handProp != null || prefab == null)) return;
+            string bone = HandProp.BoneNameFor(boneName, _settings != null ? _settings.HandBoneName : null);
+            if (prefab == _handPropSource && bone == _handPropBone && (_handProp != null || prefab == null)) return;
 
             HandProp.Remove(_handProp);
             _handProp = null;
             _handPropSource = null;
+            _handPropBone = null;
             if (prefab != null)
             {
-                Transform bone = HandProp.FindBone(transform, _settings != null ? _settings.HandBoneName : null);
-                if (bone != null)
+                Transform found = HandProp.FindBone(transform, bone);
+                if (found != null)
                 {
-                    _handProp = HandProp.Attach(bone, prefab, _visualRoot != null ? _visualRoot : transform);
+                    _handProp = HandProp.Attach(found, prefab, _visualRoot != null ? _visualRoot : transform);
                     _handPropSource = prefab;
+                    _handPropBone = bone;
                 }
                 else if (!_handBoneWarned)
                 {
                     _handBoneWarned = true;
-                    Debug.LogWarning($"{name}: no tiene el hueso '{_settings?.HandBoneName}'; el prop '{prefab.name}' no se muestra.", this);
+                    Debug.LogWarning($"{name}: no tiene el hueso '{bone}'; el prop '{prefab.name}' no se muestra.", this);
                 }
             }
 

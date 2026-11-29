@@ -51,6 +51,35 @@ namespace TupacAmaru.Tests.EditMode
             return prop;
         }
 
+        [Test] // #38: con el campo vacío, la mano (igual que #37)
+        public void BoneNameFor_SinHuesoPropio_EsElDeLaMano()
+        {
+            Assert.AreEqual(Bone, HandProp.BoneNameFor(null, Bone));
+            Assert.AreEqual(Bone, HandProp.BoneNameFor(string.Empty, Bone));
+        }
+
+        [Test] // #38: con un hueso informado, ese hueso (el lazo y las alforjas, al hombro)
+        public void BoneNameFor_ConHuesoPropio_CuelgaDeEseHueso()
+        {
+            Transform root = Rig(out Transform hand, out Transform visual);
+            Transform shoulder = New("mixamorig:LeftShoulder", hand.parent.parent).transform;
+
+            string boneName = HandProp.BoneNameFor("mixamorig:LeftShoulder", Bone);
+            Transform found = HandProp.FindBone(root, boneName);
+            GameObject prop = HandProp.Attach(found, Prefab(), visual);
+
+            Assert.AreSame(shoulder, found);
+            Assert.AreSame(shoulder, prop.transform.parent);
+            Assert.AreEqual(Vector3.zero, prop.transform.localPosition);
+        }
+
+        [Test] // #38: un hueso propio que el rig no tiene no se encuentra (UnitView avisa una vez y no pone el prop)
+        public void BoneNameFor_HuesoPropioInexistente_NoSeEncuentra()
+        {
+            Transform root = Rig(out _);
+            Assert.IsNull(HandProp.FindBone(root, HandProp.BoneNameFor("mixamorig:NoExiste", Bone)));
+        }
+
         [Test]
         public void FindBone_HuesoAnidado_LoEncuentra()
         {

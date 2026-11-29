@@ -57,7 +57,13 @@ namespace TupacAmaru.Data.Items
         [Tooltip("Prefab en la mano (PF_Prop_<Nombre>: raíz en el agarre, escala 1, hijo Visual). Opcional: sin él no se muestra nada.")]
         [SerializeField] private GameObject _handProp;
 
+        [Tooltip("Hueso del rig donde va el prop (p. ej. el hombro para el lazo y las alforjas, #38). Vacío = la mano de UnitVisualSettings.")]
+        [SerializeField] private string _handBone;
+
         public EquipmentSlot Slot => _slot;
+
+        /// <summary>Hueso propio del prop; <c>null</c> si va al de la mano de <c>UnitVisualSettings</c> (#38).</summary>
+        public string HandBone => string.IsNullOrEmpty(_handBone) ? null : _handBone;
 
         /// <summary>Prefab que la unidad lleva en la mano con este objeto; <c>null</c> si no se muestra (#37, decisión del humano, 28-11).</summary>
         public GameObject HandProp => _handProp;

@@ -27,6 +27,7 @@ namespace TupacAmaru.Presentation.Views
 
         private readonly Dictionary<UnitId, UnitView> _views = new Dictionary<UnitId, UnitView>();
         private readonly Dictionary<string, GameObject> _handProps = new Dictionary<string, GameObject>();
+        private readonly Dictionary<string, string> _handBones = new Dictionary<string, string>();
         private readonly List<UnitBounds> _bounds = new List<UnitBounds>();
         private MapView _map;
         private UnitVisualSettings _settings;
@@ -81,18 +82,26 @@ namespace TupacAmaru.Presentation.Views
         private void IndexHandProps()
         {
             _handProps.Clear();
+            _handBones.Clear();
             foreach (EquipmentDefinition item in _equipment)
-                if (item != null && item.HandProp != null && !string.IsNullOrEmpty(item.Id)) _handProps[item.Id] = item.HandProp;
+            {
+                if (item == null || item.HandProp == null || string.IsNullOrEmpty(item.Id)) continue;
+                _handProps[item.Id] = item.HandProp;
+                if (item.HandBone != null) _handBones[item.Id] = item.HandBone; // hueso propio (#38); sin él, la mano
+            }
         }
 
         private GameObject HandPropOf(Unit unit) =>
             unit.Loadout.EquipmentId != null && _handProps.TryGetValue(unit.Loadout.EquipmentId, out GameObject prop) ? prop : null;
 
+        private string HandBoneOf(Unit unit) =>
+            unit.Loadout.EquipmentId != null && _handBones.TryGetValue(unit.Loadout.EquipmentId, out string bone) ? bone : null;
+
         // Equipar o desequipar (#32) cambia el prop de la mano (#37).
         private void OnUnitLoadoutChanged(UnitLoadoutChanged changed)
         {
             if (_views.TryGetValue(changed.Unit, out UnitView view) && _roster.TryGet(changed.Unit, out Unit unit))
-                view.SetHandProp(HandPropOf(unit));
+                view.SetHandProp(HandPropOf(unit), HandBoneOf(unit));
         }
 
         /// <summary>
@@ -129,7 +138,7 @@ namespace TupacAmaru.Presentation.Views
             UnitView view = instance.GetComponent<UnitView>();
             if (view == null) view = instance.AddComponent<UnitView>();
             view.Initialize(unit.Id, unit.Side, unit.Position, _map, _settings);
-            view.SetHandProp(HandPropOf(unit));
+            view.SetHandProp(HandPropOf(unit), HandBoneOf(unit));
             _views.Add(unit.Id, view);
         }
 
