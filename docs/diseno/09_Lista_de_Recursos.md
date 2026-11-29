@@ -92,7 +92,7 @@
 | ART-U10 | Anillos y marcadores de estado | Selección por bando; Ocupado (trabajando), Forrajeando, Sin víveres, nivel de abandono, Recargando, Fortificado | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
 | ART-U11 | Props de armas | Lanza, huaraca, mosquete. *Se quita el garrote*. **Incluye la integración en la mano** (`EquipmentDefinition._handProp`, #37, decisión del humano, 28-11) | P0 | 🟢 | 2 | S3 | ✅ | DM | Propio |
 | ART-U12 | Caballo + rig | Malla y rig propios (el rig lo reutiliza ART-U16); variante sin ensillar | P0 | 🟢 | 8 | S4 | ⬜ | — | Propio |
-| ART-U13 | Props de herramientas | Taclla, lazo, martillo, pico, hacha (+ alforjas) | P0 | 🟢 | 2.5 | S3 | ⬜ | — | Propio |
+| ART-U13 | Props de herramientas | Taclla, lazo, martillo, pico, hacha (+ alforjas). **Incluye el hueso por objeto** (el lazo al hombro, las alforjas en la mano; #38, 28-11) | P0 | 🟢 | 2.5 | S3 | ✅ | DM | Propio |
 | ART-U14 | Montura + marcador de caballo suelto | Prop de montura (caballo ensillado); icono de herradura del color del dueño, ámbar si hay riesgo de captura; icono de reata ×1/×2 | P0 | 🟢 | 1.5 | S4 | ⬜ | — | Propio |
 | ART-U15 | Distintivos de profesión | Una **prenda distintiva** por profesión (chaleco, faja, chullo, espuelas…; se elige al modelar cada unidad, decisión 18-10), color por celda de paleta + icono (mazorca, llama, yunque, pico) (`07` §6.3.2) | P0 | 🟢 | 1.5 | S3 | ⬜ | — | Propio |
 | ART-U16 | Burro/mula con alforjas | Una malla, dos texturas de paleta; rig del caballo | P0 | 🟢 | 4 | S4 | ⬜ | — | Propio |
