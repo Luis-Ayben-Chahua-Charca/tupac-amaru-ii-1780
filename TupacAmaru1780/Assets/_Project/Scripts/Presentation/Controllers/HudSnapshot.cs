@@ -55,6 +55,8 @@ namespace TupacAmaru.Presentation.Controllers
         public string UnitName = string.Empty;
         public string UnitFaction = string.Empty;
         public readonly List<string> UnitLines = new List<string>();
+        /// <summary>Icono de la profesión de la unidad (#39); <c>null</c> si no tiene o no hay icono.</summary>
+        public UnityEngine.Sprite ProfessionIcon;
 
         // Z4 · ración, abandono y estados (#30; 13 §4). Solo de una unidad propia que consume raciones.
         public bool HasSupply;

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TupacAmaru.Core.Events;
 using TupacAmaru.Data.Items;
+using TupacAmaru.Data.Units;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.State;
 using TupacAmaru.Domain.Units;
@@ -25,9 +26,14 @@ namespace TupacAmaru.Presentation.Views
         [Tooltip("Los EquipmentDefinition que pueden ir en la mano (lanza, huaraca, mosquete…). Uno sin _handProp no muestra nada.")]
         [SerializeField] private EquipmentDefinition[] _equipment = new EquipmentDefinition[0];
 
+        [Header("Distintivo de profesión (#39)")]
+        [Tooltip("Las ProfessionDefinition con el color de su prenda de cabeza (07 §6.3.2). Sin profesión, el neutro de UnitVisualSettings.")]
+        [SerializeField] private ProfessionDefinition[] _professions = new ProfessionDefinition[0];
+
         private readonly Dictionary<UnitId, UnitView> _views = new Dictionary<UnitId, UnitView>();
         private readonly Dictionary<string, GameObject> _handProps = new Dictionary<string, GameObject>();
         private readonly Dictionary<string, string> _handBones = new Dictionary<string, string>();
+        private readonly Dictionary<string, Color> _garmentColors = new Dictionary<string, Color>();
         private readonly List<UnitBounds> _bounds = new List<UnitBounds>();
         private MapView _map;
         private UnitVisualSettings _settings;
@@ -64,6 +70,7 @@ namespace TupacAmaru.Presentation.Views
             Clear();
             _roster = roster;
             IndexHandProps();
+            IndexGarments();
             foreach (Unit unit in roster.Units) CreateView(unit);
             _subscription = bus.Subscribe<UnitMoved>(OnUnitMoved);
             _loadoutSubscription = bus.Subscribe<UnitLoadoutChanged>(OnUnitLoadoutChanged);
@@ -91,6 +98,17 @@ namespace TupacAmaru.Presentation.Views
             }
         }
 
+        // Id de la profesión → color de su prenda, de los datos (sin ids en el código).
+        private void IndexGarments()
+        {
+            _garmentColors.Clear();
+            foreach (ProfessionDefinition profession in _professions)
+                if (profession != null && !string.IsNullOrEmpty(profession.Id)) _garmentColors[profession.Id] = profession.GarmentColor;
+        }
+
+        private Color? GarmentOf(Unit unit) =>
+            GarmentTint.ColorFor(unit.Loadout.ProfessionId, _garmentColors, _settings.NeutralGarmentColor);
+
         private GameObject HandPropOf(Unit unit) =>
             unit.Loadout.EquipmentId != null && _handProps.TryGetValue(unit.Loadout.EquipmentId, out GameObject prop) ? prop : null;
 
@@ -101,7 +119,10 @@ namespace TupacAmaru.Presentation.Views
         private void OnUnitLoadoutChanged(UnitLoadoutChanged changed)
         {
             if (_views.TryGetValue(changed.Unit, out UnitView view) && _roster.TryGet(changed.Unit, out Unit unit))
+            {
                 view.SetHandProp(HandPropOf(unit), HandBoneOf(unit));
+                view.SetGarmentColor(GarmentOf(unit)); // cambiar de profesión también cambia el color (TC-3D-20)
+            }
         }
 
         /// <summary>
@@ -139,6 +160,7 @@ namespace TupacAmaru.Presentation.Views
             if (view == null) view = instance.AddComponent<UnitView>();
             view.Initialize(unit.Id, unit.Side, unit.Position, _map, _settings);
             view.SetHandProp(HandPropOf(unit), HandBoneOf(unit));
+            view.SetGarmentColor(GarmentOf(unit));
             _views.Add(unit.Id, view);
         }
 
