@@ -430,6 +430,8 @@ Color **+** icono, nunca solo color. La profesión **no** es el equipamiento: un
 
 **Decisión 25-10 (distintivo de profesión):** el distintivo pasa a ser la **prenda de cabeza (chullo o sombrero) tintada** (ranura 2, celda blanca, tinte por `MaterialPropertyBlock`); la **faja es neutra** (ranura 0, color estático). **Lectura:** el color de la cabeza a **zoom cercano y medio**; el **icono del panel de selección** y la **herramienta que porta** siempre. A **zoom máximo y en escala de grises no se exige leer la profesión** (§9: no depender solo del color). Si dos profesiones se confunden entre sí en la captura a zoom medio, se cambia una de las celdas de §3.2.
 
+**En el juego (#39, 29-11):** el color de la prenda vive en `ProfessionDefinition.garmentColor` (celdas de esta tabla) y el neutro (Adobe `#C9A27A`) en `UnitVisualSettings`; `UnitView` pinta **solo la ranura 2** del cuerpo con su propio `MaterialPropertyBlock` por ranura (no pisa el tinte de bando de la ranura 1), al crear la vista y con `UnitLoadoutChanged`. **Iconos [D]:** PNG de 128 × 128, fondo transparente, silueta de un color de la paleta con contorno oscuro, legible a 32 px; `Assets/_Project/Art/UI/UI_profesion_<nombre>.png` (agricultor, pastor, herrero para el artesano, constructor); el código lo toma de `ProfessionDefinition.icon`. Por ahora el icono va **solo en Z4**, junto al texto de la profesión; el **icono sobre la unidad** llega con los marcadores de ART-U10 (#41).
+
 #### 6.3.3 Caballos, monturas y animales de carga (DA-34)
 | Estado del caballo | Visual |
 |---|---|
