@@ -83,6 +83,10 @@
 - Resueltas por documentos: Q2 origen opcional + `QuotaLedger`; Q4 `forageWorker` en `BuildingDefinition` y armado = ×`armedForageFactor`; Q5 sin arma = trabajador; Q6 come lo que hay; Q7a +50 % redondeo abajo a la unidad, casilla 8; Q8 una vecina y gasta todo; Q9 Micaela reinicia (03 §7.2); Q10 `ResupplyFromCommand`; Q12 HUD Z4 en #30.
 - **Decididas por el humano (28-11):** Q3 Pastor forrajea **4,5** en el corral (corrige el +4 de 03 §7.3); Q7b marcha forzada **1 vez por turno y con carga ≥ 2, también después de moverse**: el +50 % se suma a lo que le queda (cambio del humano al probar en Unity, 28-11, 49461bf; sustituye «solo antes de moverse»; `march.alreadyMoved` retirada); Q11 textos aprobados (04 §12.20); Q13 el límite de 1 casilla de *Sin víveres* se aplica solo si la unidad ya lo estaba al empezar el turno (no se recalcula salvo al abastecerse); el abandono sube igual.
 
+### #38 — Herramientas (Design Master; decisión del humano, 28-11)
+- Hueso por equipamiento (dato opcional; vacío = la mano). El lazo va al hombro (`mixamorig:LeftShoulder`); las alforjas, en la mano porque se leen mejor (probado en Unity).
+- **Para ART-U12/U14/U16 (caballo, S4):** el humano modeló un caballo con montura y alforjas llenas o vacías (`unit_caballo.blend`). Antes de integrarlo, decidir: (1) las alforjas «llenas» rojizas se parecen a la terracota rebelde (07 §2); (2) que el color diga «llena o vacía» es un estado que no está en 07 ni en 03.
+
 ### IA
 - Diseño en `docs/diseno/14_Diseno_de_IA.md` (D-05, #36).
 - **#59 (US-20)** es el núcleo, con **TC-AI-12** (mínimo de 4 en el Cusco).

@@ -31,3 +31,7 @@ MonoBehaviour:
   _fixesVision: 0
   _fixedVision: 0
   _canHide: 0
+  _grantsWork: 0
+  _workKind: 0
+  _handProp: {fileID: 1249345323237266166, guid: 26c1f7c2742781744b8ef1ddba27dca3, type: 3}
+  _handBone: 

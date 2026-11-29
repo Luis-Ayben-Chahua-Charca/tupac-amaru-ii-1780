@@ -12,6 +12,13 @@ namespace TupacAmaru.Presentation.Views
     /// </summary>
     public static class HandProp
     {
+        /// <summary>
+        /// Hueso donde va el prop: el del equipamiento (<c>EquipmentDefinition._handBone</c>, #38) si está informado; si no, el de la mano
+        /// de <c>UnitVisualSettings</c>, como en #37. Los nombres son datos, nunca del código.
+        /// </summary>
+        public static string BoneNameFor(string itemBone, string defaultBone) =>
+            string.IsNullOrEmpty(itemBone) ? defaultBone : itemBone;
+
         /// <summary>El hueso con ese nombre dentro de <paramref name="root"/> (búsqueda en profundidad); <c>null</c> si no está.</summary>
         public static Transform FindBone(Transform root, string boneName)
         {
