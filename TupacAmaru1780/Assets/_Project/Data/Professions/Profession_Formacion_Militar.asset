@@ -21,3 +21,6 @@ MonoBehaviour:
   _ignoresReload: 1
   _associatedTool: {fileID: 0}
   _craftTurnReduction: 0
+  _yieldMultiplier: 0
+  _garmentColor: {r: 0.8509804, g: 0.64705884, b: 0.1254902, a: 1}
+  _icon: {fileID: -3334409882542209573, guid: 0e574e493750aa44d8fb38120e27709d, type: 3}
