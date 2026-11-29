@@ -31,3 +31,5 @@ MonoBehaviour:
   _canHide: 0
   _grantsWork: 1
   _workKind: 1
+  _handProp: {fileID: 1209531099541469955, guid: 7d58491897c0ef34cb0c57644db3d28b, type: 3}
+  _handBone: mixamorig:LeftShoulder

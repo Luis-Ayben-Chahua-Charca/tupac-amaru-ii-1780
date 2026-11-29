@@ -33,3 +33,5 @@ MonoBehaviour:
   _canHide: 0
   _grantsWork: 1
   _workKind: 5
+  _handProp: {fileID: 3762857916750116297, guid: 1080945ceadd7be4690f3cbaab9072f2, type: 3}
+  _handBone: 
