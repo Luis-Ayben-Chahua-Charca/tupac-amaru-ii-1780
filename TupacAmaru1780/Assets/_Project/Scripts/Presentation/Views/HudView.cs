@@ -26,6 +26,7 @@ namespace TupacAmaru.Presentation.Views
         private const float DetailHeight = 52f;
         private const float UnitPanelWidth = 280f;
         private const float UnitPanelHeight = 150f;
+        private const float ProfessionIconSize = 32f; // legible a 32 px (#39, formato [D] de 07 §6.3.2)
         private const float SupplyHeight = 74f;          // ración, abandono y estados (#30)
         private const float RationBarWidth = 120f;
         private const float RationBarHeight = 12f;
@@ -150,6 +151,7 @@ namespace TupacAmaru.Presentation.Views
 
             GUI.Label(new Rect(panel.x + 8f, panel.y + 6f, panel.width - 16f, 22f), s.UnitName, _title);
             GUI.Label(new Rect(panel.x + 8f, panel.y + 26f, panel.width - 16f, 20f), s.UnitFaction, _label);
+            if (s.ProfessionIcon != null) DrawSprite(new Rect(panel.xMax - 8f - ProfessionIconSize, panel.y + 6f, ProfessionIconSize, ProfessionIconSize), s.ProfessionIcon);
             float y = panel.y + 50f;
             foreach (string line in s.UnitLines)
             {
@@ -157,6 +159,16 @@ namespace TupacAmaru.Presentation.Views
                 y += 16f;
             }
             if (s.HasSupply) DrawSupply(s, panel.x + 8f, panel.y + UnitPanelHeight - 4f, panel.width - 16f);
+        }
+
+        // Icono de la profesión (#39): el sprite puede ser parte de un atlas, así que se dibuja solo su rectángulo.
+        private static void DrawSprite(Rect area, Sprite sprite)
+        {
+            Texture2D texture = sprite.texture;
+            if (texture == null) return;
+            Rect r = sprite.textureRect;
+            var uv = new Rect(r.x / texture.width, r.y / texture.height, r.width / texture.width, r.height / texture.height);
+            GUI.DrawTextureWithTexCoords(area, texture, uv, true);
         }
 
         // Ración, abandono y estados (13 §4, #30): la barra mide la carga y su color dice el margen; junto al color van los turnos («3 t»,

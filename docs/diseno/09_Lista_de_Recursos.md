@@ -94,7 +94,7 @@
 | ART-U12 | Caballo + rig | Malla y rig propios (el rig lo reutiliza ART-U16); variante sin ensillar | P0 | 🟢 | 8 | S4 | ⬜ | — | Propio |
 | ART-U13 | Props de herramientas | Taclla, lazo, martillo, pico, hacha (+ alforjas). **Incluye el hueso por objeto** (el lazo al hombro, las alforjas en la mano; #38, 28-11) | P0 | 🟢 | 2.5 | S3 | ✅ | DM | Propio |
 | ART-U14 | Montura + marcador de caballo suelto | Prop de montura (caballo ensillado); icono de herradura del color del dueño, ámbar si hay riesgo de captura; icono de reata ×1/×2 | P0 | 🟢 | 1.5 | S4 | ⬜ | — | Propio |
-| ART-U15 | Distintivos de profesión | Una **prenda distintiva** por profesión (chaleco, faja, chullo, espuelas…; se elige al modelar cada unidad, decisión 18-10), color por celda de paleta + icono (mazorca, llama, yunque, pico) (`07` §6.3.2) | P0 | 🟢 | 1.5 | S3 | ⬜ | — | Propio |
+| ART-U15 | Distintivos de profesión | Una **prenda distintiva** por profesión (chaleco, faja, chullo, espuelas…; se elige al modelar cada unidad, decisión 18-10), color por celda de paleta + icono (mazorca, llama, yunque, pico) (`07` §6.3.2). **Incluye el código del tinte (ranura 2) y 5 iconos PNG (con el militar, ámbar)** (#39, 29-11) | P0 | 🟢 | 1.5 | S3 | ✅ | — | Propio |
 | ART-U16 | Burro/mula con alforjas | Una malla, dos texturas de paleta; rig del caballo | P0 | 🟢 | 4 | S4 | ⬜ | — | Propio |
 | ART-U17 | Líder: Túpac Amaru II | Variante de Humano A + prenda distintiva (`DA-10`) + estandarte de líder | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
 | ART-U18 | Líder: Micaela Bastidas | Variante de Humano A (mujer) + prenda distintiva; icono de modo | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |

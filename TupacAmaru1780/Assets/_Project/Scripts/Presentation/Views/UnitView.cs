@@ -37,6 +37,8 @@ namespace TupacAmaru.Presentation.Views
         private GameObject _handPropSource;
         private string _handPropBone;
         private bool _handBoneWarned;
+        private Color? _garmentColor;
+        private MaterialPropertyBlock _garmentBlock;
 
         public UnitId Id { get; private set; }
 
@@ -124,6 +126,19 @@ namespace TupacAmaru.Presentation.Views
 
             _renderers = GetComponentsInChildren<Renderer>(true);
             SetHidden(IsHidden);
+            SetGarmentColor(_garmentColor); // un prop nuevo no tiene ranura 2, pero se repinta por si el cuerpo se reconstruyó
+        }
+
+        /// <summary>
+        /// Color de la prenda de cabeza (ranura 2 del cuerpo, #39): el de la profesión o el neutro. <c>null</c> no pinta nada. Escribe
+        /// solo la ranura 2 (<see cref="GarmentTint"/>), así no pisa el tinte de bando de la ranura 1.
+        /// </summary>
+        public void SetGarmentColor(Color? color)
+        {
+            _garmentColor = color;
+            if (color == null || _renderers == null) return;
+            if (_garmentBlock == null) _garmentBlock = new MaterialPropertyBlock();
+            GarmentTint.Paint(_renderers, color.Value, _garmentBlock);
         }
 
         /// <summary>Camina por la ruta (casillas del origen al destino) a la velocidad visual del asset.</summary>

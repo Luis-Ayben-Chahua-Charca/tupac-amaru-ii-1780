@@ -64,6 +64,22 @@ Se implementa como **textura-paleta** (`tex_palette_256.png`, 256×256, celdas d
 | Piel clara (Piel 1) | Piel 1 | `#F0C7A1` |
 | Piel mestiza (Piel 2) | Piel 2 | `#B9825B` |
 | Piel oscura (Piel 3) | Piel 3 | `#704735` |
+| Borde de zona neutral (§3.1) | Gris de borde | `#6F6D69` |
+| Borde de pueblo aliado (§3.1) | Terracota claro | `#C98A74` |
+| Borde del Cusco (§3.1) | Ocre dorado | `#E3C46B` |
+| Pieza tintable (prenda, tapa) | Tapa (blanco) | `#FFFFFF` |
+| Ichu, pasto seco | Ichu semiseco | `#93884D` |
+| Roca parda | Roca parda | `#7A6652` |
+| Follaje oscuro | Verde oscuro | `#4B6340` |
+| Fruto | Fruto oscuro | `#5B2335` |
+| Terreno *pradera* | Verde pradera | `#8DB275` |
+| Ojotas, detalles | Negro | `#000000` |
+| Pantalón, carbón, metal | Gris oscuro | `#4B4842` |
+| Brasa (solo superficies pequeñas) | Naranja fuego | `#F13C14` |
+| Madera | Marrón madera | `#8B5A2B` |
+| Flor de papa (solo superficies pequeñas) | Flor de papa | `#660BF0` |
+
+Las filas desde *Gris de borde* son las celdas añadidas después de `ART-P01`. Su posición en la textura y su origen están en §3.3. Tabla puesta al día el 29-11 contra `tex_palette_256.png`, que coincide celda por celda con §3.3.
 
 **Regla anti-daltonismo:** no distinguir bandos solo por color. Usar **silueta + estandarte/forma del escudo + color + anillo de selección con forma distinta** (círculo rebelde, rombo realista).
 **Bandos sin "bueno/malo":** colores neutros y de saturación equivalente; los realistas no son "el rojo malvado".
@@ -84,10 +100,10 @@ El **borde de la zona de cada asentamiento** (las casillas marcadas como zona de
 - Se descartó la propuesta azul/rojo/verde del equipo: contradice esta paleta y rojo/verde es la combinación que más confunde el daltonismo (P-02 §18.1).
 
 ### 3.2 Celdas de la paleta para distintivos de profesión [D]
-Los distintivos (§6.3.2) usan celdas **que no sean** terracota ni índigo, para no confundirse con el bando. Reutilizan celdas que ya existen (Verde valle, Crema, Marrón tinta, Gris piedra y Adobe); `ART-P01` no añadió celdas para ellos.
+Los distintivos (§6.3.2) usan celdas **que no sean** terracota ni índigo, para no confundirse con el bando. Reutilizan celdas que ya existen (Verde valle, Crema, Marrón tinta, Gris piedra, Adobe y, para la formación militar realista, Ámbar); `ART-P01` no añadió celdas para ellos.
 
 ### 3.3 Disposición de `tex_palette_256.png` (fijada en `ART-P01`) [D]
-Cuadrícula de **8 × 8 celdas de 32 px** (se usan 26 de 64; el resto queda libre y en blanco). Fila 0 = arriba. Para las UV, apuntar siempre al **centro** de la celda: `u = (col·32 + 16) / 256`, `v = 1 − (fila·32 + 16) / 256`.
+Cuadrícula de **8 × 8 celdas de 32 px** (se usan 30 de 64; el resto queda libre y en blanco). Fila 0 = arriba. Para las UV, apuntar siempre al **centro** de la celda: `u = (col·32 + 16) / 256`, `v = 1 − (fila·32 + 16) / 256`.
 
 | Fila \ Col | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|
@@ -422,13 +438,15 @@ Todos: **modelo + icono flotante** para no confundirse en la niebla. Las iglesia
 | Artesano | Marrón tinta | Yunque |
 | Constructor 🟡 | Gris piedra | Pico |
 | Sin profesión | Prenda neutra (adobe) | — |
-| *Formación militar* (solo realistas) | Sin distintivo: se lee por el uniforme (Humano B) | — |
+| *Formación militar* (solo realistas) | Ámbar `#D9A520`, celda de la paleta (fila 1, col 1) (decisión del humano, 29-11; antes sin distintivo) | Sí (`UI_profesion_militar`) |
 
 Color **+** icono, nunca solo color. La profesión **no** es el equipamiento: un agricultor con lanza lleva lanza en la mano y su prenda distintiva verde.
 
 **Decisión 18-10:** el distintivo de profesión es el **color de una prenda** (por ejemplo un chaleco, una faja, el chullo o unas espuelas); **qué prenda** concreta se decide al modelar cada unidad (`ART-U01`, `ART-U15`). Lo fijo es el color por profesión de la tabla y el icono. **Decisión 24-10:** la pieza es **tintable** (ranura 2, celda blanca, `MaterialPropertyBlock`), **no una pieza por profesión**. El distintivo es **primero una faja o cinturón**. Si no se lee al zoom máximo (regla de 60 px, §1.1): **(a)** para el problema del pastor (Crema casi no contrasta con el blanco de la camisa), **se cambia su color a otra celda que contraste con el blanco** (§3.2), que es más barato que otra prenda; **(b)** el **chaleco solo si la faja falla para todas las profesiones**.
 
 **Decisión 25-10 (distintivo de profesión):** el distintivo pasa a ser la **prenda de cabeza (chullo o sombrero) tintada** (ranura 2, celda blanca, tinte por `MaterialPropertyBlock`); la **faja es neutra** (ranura 0, color estático). **Lectura:** el color de la cabeza a **zoom cercano y medio**; el **icono del panel de selección** y la **herramienta que porta** siempre. A **zoom máximo y en escala de grises no se exige leer la profesión** (§9: no depender solo del color). Si dos profesiones se confunden entre sí en la captura a zoom medio, se cambia una de las celdas de §3.2.
+
+**En el juego (#39, 29-11):** el color de la prenda vive en `ProfessionDefinition.garmentColor` (celdas de esta tabla) y el neutro (Adobe `#C9A27A`) en `UnitVisualSettings`; `UnitView` pinta **solo la ranura 2** del cuerpo con su propio `MaterialPropertyBlock` por ranura (no pisa el tinte de bando de la ranura 1), al crear la vista y con `UnitLoadoutChanged`. **Iconos [D]:** PNG de 128 × 128, fondo transparente, silueta de un color de la paleta con contorno oscuro, legible a 32 px; `Assets/_Project/Art/UI/UI_profesion_<nombre>.png` (agricultor, pastor, artesano, constructor y militar); el código lo toma de `ProfessionDefinition.icon`. El HUD solo muestra la profesión de las unidades propias, así que el icono militar no se ve con el bando rebelde. Asignar profesiones a las unidades rebeldes durante la partida no es de #39. Por ahora el icono va **solo en Z4**, junto al texto de la profesión; el **icono sobre la unidad** llega con los marcadores de ART-U10 (#41).
 
 #### 6.3.3 Caballos, monturas y animales de carga (DA-34)
 | Estado del caballo | Visual |

@@ -15,7 +15,7 @@ MonoBehaviour:
   _unitMoveSpeed: 1.6
   _humanWalkSpeed: 1.6
   _maxAnimatorSpeed: 2
-  _fallbackVisualScale: 0.5
+  _unitVisualScale: 0.5
   _turnSpeed: 540
   _fallbackPickRadius: 0.3
   _fallbackPickHeight: 0.85
@@ -29,3 +29,4 @@ MonoBehaviour:
   _lineLift: 0.05
   _lineMaterial: {fileID: 0}
   _handBoneName: mixamorig:RightHand
+  _neutralGarmentColor: {r: 0.5660378, g: 0.5660378, b: 0.5660378, a: 1}

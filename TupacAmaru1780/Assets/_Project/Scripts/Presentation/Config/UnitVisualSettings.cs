@@ -68,6 +68,10 @@ namespace TupacAmaru.Presentation.Config
         [Tooltip("Hueso de la mano derecha del rig donde va el arma: mixamorig:RightHand. Vacío = no se muestran props.")]
         [SerializeField] private string _handBoneName;
 
+        [Header("Distintivo de profesión (07 §6.3.2, #39)")]
+        [Tooltip("Color de la prenda de cabeza sin profesión: Adobe #C9A27A. Alfa 0 = sin escribir: no se pinta la ranura 2.")]
+        [SerializeField] private Color _neutralGarmentColor;
+
         public float UnitMoveSpeed => Positive(_unitMoveSpeed, nameof(_unitMoveSpeed));
         public float HumanWalkSpeed => Positive(_humanWalkSpeed, nameof(_humanWalkSpeed));
         public float MaxAnimatorSpeed => Positive(_maxAnimatorSpeed, nameof(_maxAnimatorSpeed));
@@ -85,6 +89,9 @@ namespace TupacAmaru.Presentation.Config
 
         /// <summary>Nombre del hueso de la mano derecha donde va el prop del equipamiento (#37); vacío = sin props.</summary>
         public string HandBoneName => _handBoneName;
+
+        /// <summary>Color de la prenda de cabeza de una unidad sin profesión (#39); alfa 0 si no se escribió en el .asset.</summary>
+        public Color NeutralGarmentColor => _neutralGarmentColor;
         public Material LineMaterial => _lineMaterial;
 
         /// <summary>Prefab del placeholder según el bando (parche temporal hasta <c>UnitVisualSet</c>); puede ser <c>null</c>.</summary>

@@ -48,7 +48,20 @@ namespace TupacAmaru.Data.Units
                  "0 o 1 = sin bono.")]
         [SerializeField] private float _yieldMultiplier;
 
+        [Header("Distintivo (07 §6.3.2, #39)")]
+        [Tooltip("Color de la prenda de cabeza (ranura 2 del cuerpo): una celda de 07 §6.3.2, nunca terracota ni índigo.")]
+        [SerializeField] private Color _garmentColor = Color.white;
+
+        [Tooltip("Icono de la profesión en Z4 (Art/UI/Icons/icon_prof_<id>.png).")]
+        [SerializeField] private Sprite _icon;
+
         public string Id => _id;
+
+        /// <summary>Color de la prenda de cabeza de la profesión (#39).</summary>
+        public Color GarmentColor => _garmentColor;
+
+        /// <summary>Icono de la profesión para el panel de selección; puede ser <c>null</c>.</summary>
+        public Sprite Icon => _icon;
 
         /// <summary>Reglas inmutables del Dominio; falla si el bono de movimiento no es múltiplo de 0,25.</summary>
         public ProfessionRules ToRules() => new ProfessionRules(

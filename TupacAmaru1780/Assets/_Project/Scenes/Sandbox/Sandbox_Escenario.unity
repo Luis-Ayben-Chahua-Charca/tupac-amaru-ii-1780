@@ -255,6 +255,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1e122eacc6d3ea94984471dca55c23f3, type: 2}
   - {fileID: 11400000, guid: 290471c0359455f46894f02ccf0b78a9, type: 2}
   - {fileID: 11400000, guid: 85384969d4796e8478afe33d8183d047, type: 2}
+  _professions:
+  - {fileID: 11400000, guid: 2f8f6877500b5614c9bbd644f469c0b3, type: 2}
+  - {fileID: 11400000, guid: 8d16bca40fd197c4a9ea24587bb4c598, type: 2}
+  - {fileID: 11400000, guid: e6979c434f9de42449f1f0f703b0c81c, type: 2}
+  - {fileID: 11400000, guid: cac6b403baee34c4a8c446316619f09f, type: 2}
+  - {fileID: 11400000, guid: a35f50bcc98177641bb6f082cb751cc8, type: 2}
 --- !u!4 &208467592
 Transform:
   m_ObjectHideFlags: 0
@@ -934,6 +940,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Controllers.HudController
   _rationBar: {fileID: 11400000, guid: 170b14b2e69a25c42b2bb7be6934dfff, type: 2}
+  _professions:
+  - {fileID: 11400000, guid: 2f8f6877500b5614c9bbd644f469c0b3, type: 2}
+  - {fileID: 11400000, guid: 8d16bca40fd197c4a9ea24587bb4c598, type: 2}
+  - {fileID: 11400000, guid: e6979c434f9de42449f1f0f703b0c81c, type: 2}
+  - {fileID: 11400000, guid: cac6b403baee34c4a8c446316619f09f, type: 2}
+  - {fileID: 11400000, guid: a35f50bcc98177641bb6f082cb751cc8, type: 2}
 --- !u!4 &1968633963
 Transform:
   m_ObjectHideFlags: 0

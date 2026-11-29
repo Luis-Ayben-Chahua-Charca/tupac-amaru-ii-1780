@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TupacAmaru.Core.Hud;
 using TupacAmaru.Core.Messages;
 using TupacAmaru.Data.Economy;
+using TupacAmaru.Data.Units;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Logistics;
 using TupacAmaru.Domain.Text;
@@ -32,6 +33,9 @@ namespace TupacAmaru.Presentation.Controllers
 
         [Tooltip("Umbrales y colores de la barra de ración de Z4 (13 §4, #30). Sin él, Z4 no dibuja la barra.")]
         [SerializeField] private RationBarSettings _rationBar;
+
+        [Tooltip("Las ProfessionDefinition con su icono: Z4 lo dibuja junto al texto de la profesión (#39).")]
+        [SerializeField] private ProfessionDefinition[] _professions = new ProfessionDefinition[0];
 
         /// <summary>Umbrales y colores de la barra de ración; <c>null</c> si no se asignó.</summary>
         public RationBarSettings RationBar => _rationBar;
@@ -126,6 +130,7 @@ namespace TupacAmaru.Presentation.Controllers
         {
             s.NoSelectionText = Resolve("ui.hud.noSelection");
             s.UnitLines.Clear();
+            s.ProfessionIcon = null;
 
             SelectedUnitInfo unit = _state.Selected;
             s.HasUnit = unit != null;
@@ -146,8 +151,19 @@ namespace TupacAmaru.Presentation.Controllers
             // Equipo de la unidad propia (#32, decisión 26-11 P6; 04 §12.16 y §12.17). Sin retrato: aún no hay icono de tipo de unidad.
             if (unit.EquipmentId != null) s.UnitLines.Add(Resolve("item." + unit.EquipmentId));
             if (unit.MountId != null) s.UnitLines.Add(Resolve("item." + unit.MountId));
-            if (unit.ProfessionId != null) s.UnitLines.Add(Resolve("profession." + unit.ProfessionId));
+            if (unit.ProfessionId != null)
+            {
+                s.UnitLines.Add(Resolve("profession." + unit.ProfessionId));
+                s.ProfessionIcon = IconOf(unit.ProfessionId); // #39: el icono viene del campo de la definición, no del archivo
+            }
             BuildSupply(s, unit.Supply);
+        }
+
+        private Sprite IconOf(string professionId)
+        {
+            foreach (ProfessionDefinition profession in _professions)
+                if (profession != null && profession.Id == professionId) return profession.Icon;
+            return null;
         }
 
         // Z4 · ración, abandono y estados (#30; 13 §4; 04 §12.11 y §12.20).
