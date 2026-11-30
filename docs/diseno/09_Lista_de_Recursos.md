@@ -91,9 +91,9 @@
 | ART-U09 | Estandartes/forma de bando | Distinción no solo por color; comparte formas con ART-T13 | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
 | ART-U10 | Anillos y marcadores de estado | Selección por bando; Ocupado (trabajando), Forrajeando, Sin víveres, nivel de abandono, Recargando, Fortificado | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
 | ART-U11 | Props de armas | Lanza, huaraca, mosquete. *Se quita el garrote*. **Incluye la integración en la mano** (`EquipmentDefinition._handProp`, #37, decisión del humano, 28-11) | P0 | 🟢 | 2 | S3 | ✅ | DM | Propio |
-| ART-U12 | Caballo + rig | Malla y rig propios (el rig lo reutiliza ART-U16); variante sin ensillar | P0 | 🟢 | 8 | S4 | ⬜ | — | Propio |
+| ART-U12 | Caballo + rig | Malla y rig propios (el rig lo reutiliza ART-U16); variante sin ensillar. **#65 (29-11):** rig de afk.ai (37 huesos), tres pelajes como prefabs `PF_Unit_Caballo_01…03`, cuerpo 800 tris, ensillado 1 150 (tope ≤ 1 250, `07` §5.2). **Acción condicional:** bajar la cabezada y la rienda de 250 a ~120 tris solo si TC-3D-05 baja de 60 FPS con unidades a caballo (#34 o #35) | P0 | 🟢 | 8 | S4 | ✅ | DM | Propio; rig y clips de afk.ai (CC0) |
 | ART-U13 | Props de herramientas | Taclla, lazo, martillo, pico, hacha (+ alforjas). **Incluye el hueso por objeto** (el lazo al hombro, las alforjas en la mano; #38, 28-11) | P0 | 🟢 | 2.5 | S3 | ✅ | DM | Propio |
-| ART-U14 | Montura + marcador de caballo suelto | Prop de montura (caballo ensillado); icono de herradura del color del dueño, ámbar si hay riesgo de captura; icono de reata ×1/×2 | P0 | 🟢 | 1.5 | S4 | ⬜ | — | Propio |
+| ART-U14 | Montura + marcador de caballo suelto | Prop de montura (caballo ensillado); icono de herradura del color del dueño, ámbar si hay riesgo de captura; icono de reata ×1/×2. **#66 (29-11):** montura con la cuerda de la boca, alforjas llena y vacía (apagadas, #35) y `PF_Unit_Caballo_Ensillado_01…03`; herradura `UI_marcador_caballo.png` (blanca, tintable) en el PR 2 | P0 | 🟢 | 1.5 | S4 | ✅ | DM | Propio |
 | ART-U15 | Distintivos de profesión | Una **prenda distintiva** por profesión (chaleco, faja, chullo, espuelas…; se elige al modelar cada unidad, decisión 18-10), color por celda de paleta + icono (mazorca, llama, yunque, pico) (`07` §6.3.2). **Incluye el código del tinte (ranura 2) y 5 iconos PNG (con el militar, ámbar)** (#39, 29-11) | P0 | 🟢 | 1.5 | S3 | ✅ | — | Propio |
 | ART-U16 | Burro/mula con alforjas | Una malla, dos texturas de paleta; rig del caballo | P0 | 🟢 | 4 | S4 | ⬜ | — | Propio |
 | ART-U17 | Líder: Túpac Amaru II | Variante de Humano A + prenda distintiva (`DA-10`) + estandarte de líder | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
@@ -121,14 +121,14 @@ Sin animaciones por terreno (DA-52). 🔵 Futuro: IK de pies.
 | ANI-H04 | Humano `attack_melee` | Lanza | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio / Mixamo |
 | ANI-H05 | Humano `retreat` | Se da la vuelta, se aleja y se desvanece (sin muerte) | P0 | 🟢 | 1.5 | S3 | ⬜ | — | Propio |
 | ANI-H06 | Humano `attack_ranged` | Huaraca/mosquete. Sin él: `attack_melee` | P1 | 🟢 | 2 | S4 | ⬜ | — | Propio / Mixamo |
-| ANI-H07 | Humano `hit` | Recibir daño | P1 | 🟢 | 1 | S4 | ⬜ | — | Propio / Mixamo |
+| ANI-H07 | Humano `hit` | Recibir daño. **Destello en código (#58)**: dos pulsos en Carmín apagado (`07` §5.3); el clip pasa al backlog post-curso | P1 | 🟢 | 1 | S4 | ⬜ | — | Propio / Mixamo |
 | ANI-H08 | Humano `lookout` | Oteando | P2 | 🟢 | 1 | S5 | ⬜ | — | Propio |
 | ANI-H09 | Humano `ride` | Pose sentada sobre el caballo (jinetes y líderes montados) | P0 | 🟢 | 1 | S4 | ⬜ | — | Propio / Mixamo |
-| ANI-C01 | Caballo `idle` | Bucle | P0 | 🟢 | 1.5 | S4 | ⬜ | — | Propio |
-| ANI-C02 | Caballo `walk` | Bucle | P0 | 🟢 | 2.5 | S4 | ⬜ | — | Propio |
-| ANI-C03 | Caballo `retreat` | Se retira | P0 | 🟢 | 1 | S4 | ⬜ | — | Propio |
-| ANI-C04 | Caballo `hit` | Recibir daño | P1 | 🟢 | 1 | S4 | ⬜ | — | Propio |
-| ANI-C05 | Caballo `gallop` | Carga del jinete | P2 | 🟢 | 2 | S5 | ⬜ | — | Propio |
+| ANI-C01 | Caballo `idle` | Bucle. Clip por defecto, 81 fotogramas (#78) | P0 | 🟢 | 1.5 | S4 | ✅ | DM | afk.ai (CC0) |
+| ANI-C02 | Caballo `walk` | Bucle de 30 fotogramas (#79). Reservado para G10 (*flocking*, post-curso); el movimiento entre casillas usa `run` | P0 | 🟢 | 2.5 | S4 | ✅ | DM | afk.ai (CC0) |
+| ANI-C03 | Caballo `retreat` | Se retira. **Giro y fundido, sin clip** (#80, 29-11); lo implementa #58 | P0 | 🟢 | 1 | S4 | ✅ | DM | — |
+| ANI-C04 | Caballo `hit` | Recibir daño. **Destello en código (#58)**; el clip pasa al backlog post-curso (#86) | P1 | 🟢 | 1 | S4 | ⬜ | — | Propio |
+| ANI-C05 | Caballo `gallop` | Carga del jinete. **Cubierto por `run`** (14 fotogramas), que es el movimiento entre casillas (PR 2 de #65) | P2 | 🟢 | 2 | S5 | ✅ | DM | afk.ai (CC0) |
 | ANI-M01 | Burro/mula: ajuste de clips | Reutiliza `idle`/`walk` del caballo (mismo rig); ajuste de ritmo | P1 | 🟢 | 1 | S4 | ⬜ | — | Propio |
 
 ## 3c. Ilustraciones de final (obligatorias) y cinemáticas (opcionales) 🔶 DA-20
