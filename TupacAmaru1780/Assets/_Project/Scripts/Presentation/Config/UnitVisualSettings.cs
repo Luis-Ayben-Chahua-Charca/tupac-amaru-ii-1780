@@ -72,6 +72,29 @@ namespace TupacAmaru.Presentation.Config
         [Tooltip("Color de la prenda de cabeza sin profesión: Adobe #C9A27A. Alfa 0 = sin escribir: no se pinta la ranura 2.")]
         [SerializeField] private Color _neutralGarmentColor;
 
+        [Header("Caballo suelto (#34)")]
+        [Tooltip("Prefabs del caballo ensillado, uno por pelaje (PF_Unit_Caballo_Ensillado_01/_02/_03). Cada caballo usa siempre el mismo, " +
+                 "elegido por su id; es solo variedad. Raíz y Visual a escala 1: la vista aplica unitVisualScale a Visual. Vacío = cápsula greybox.")]
+        [SerializeField] private GameObject[] _looseHorsePrefabs = new GameObject[0];
+
+        [Tooltip("Marcador del caballo suelto: la herradura UI_marcador_caballo (silueta blanca, se tiñe; 07 §6.3.3, ART-U14). Vacío = sin marcador.")]
+        [SerializeField] private Sprite _horseMarkerSprite;
+
+        [Tooltip("Color del marcador de un caballo rebelde: Terracota #A5533A (07 §3).")]
+        [SerializeField] private Color _rebelMarkerColor;
+
+        [Tooltip("Color del marcador de un caballo realista: Índigo #2F4B7C (07 §3).")]
+        [SerializeField] private Color _realistMarkerColor;
+
+        [Tooltip("Color del marcador con riesgo de captura (sin unidad propia a horseGuardRange): Ámbar #D9A520 (07 §6.3.3).")]
+        [SerializeField] private Color _horseRiskColor;
+
+        [Tooltip("Altura del marcador sobre el suelo, en metros, ya escalada (sobre el lomo del caballo). [D] 1,2.")]
+        [SerializeField] private float _horseMarkerHeight;
+
+        [Tooltip("Lado del marcador en metros. [D] 0,5.")]
+        [SerializeField] private float _horseMarkerSize;
+
         public float UnitMoveSpeed => Positive(_unitMoveSpeed, nameof(_unitMoveSpeed));
         public float HumanWalkSpeed => Positive(_humanWalkSpeed, nameof(_humanWalkSpeed));
         public float MaxAnimatorSpeed => Positive(_maxAnimatorSpeed, nameof(_maxAnimatorSpeed));
@@ -94,6 +117,23 @@ namespace TupacAmaru.Presentation.Config
         public Color NeutralGarmentColor => _neutralGarmentColor;
         public Material LineMaterial => _lineMaterial;
 
+        /// <summary>Prefab del caballo suelto según su id (pelaje estable, #34); <c>null</c> si la lista está vacía o el elemento falta.</summary>
+        public GameObject LooseHorsePrefabFor(int horseId)
+        {
+            int index = TupacAmaru.Presentation.Layout.HorseCoat.IndexFor(horseId, _looseHorsePrefabs.Length);
+            return index < 0 ? null : _looseHorsePrefabs[index];
+        }
+
+        /// <summary>Sprite del marcador del caballo suelto (#34); <c>null</c> = sin marcador.</summary>
+        public Sprite HorseMarkerSprite => _horseMarkerSprite;
+
+        /// <summary>Color del marcador: ámbar con riesgo de captura; si no, el del bando dueño (07 §6.3.3).</summary>
+        public Color HorseMarkerColor(TupacAmaru.Domain.Common.Faction owner, bool atRisk) =>
+            atRisk ? _horseRiskColor : owner == TupacAmaru.Domain.Common.Faction.Rebel ? _rebelMarkerColor : _realistMarkerColor;
+
+        public float HorseMarkerHeight => Positive(_horseMarkerHeight, nameof(_horseMarkerHeight));
+        public float HorseMarkerSize => Positive(_horseMarkerSize, nameof(_horseMarkerSize));
+
         /// <summary>Prefab del placeholder según el bando (parche temporal hasta <c>UnitVisualSet</c>); puede ser <c>null</c>.</summary>
         public GameObject PrefabFor(TupacAmaru.Domain.Common.Faction side) =>
             side == TupacAmaru.Domain.Common.Faction.Rebel ? _rebelPrefab : _realistPrefab;
@@ -111,6 +151,11 @@ namespace TupacAmaru.Presentation.Config
             _selectionRingRadius = 0.6f;
             _lineWidth = 0.08f;
             _lineLift = 0.05f;
+            _rebelMarkerColor = new Color32(0xA5, 0x53, 0x3A, 0xFF);
+            _realistMarkerColor = new Color32(0x2F, 0x4B, 0x7C, 0xFF);
+            _horseRiskColor = new Color32(0xD9, 0xA5, 0x20, 0xFF);
+            _horseMarkerHeight = 1.2f;
+            _horseMarkerSize = 0.5f;
         }
 
         private float Positive(float value, string field)

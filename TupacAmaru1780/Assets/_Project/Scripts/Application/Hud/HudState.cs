@@ -3,6 +3,7 @@ using TupacAmaru.Core.Events;
 using TupacAmaru.Core.Selection;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Economy;
+using TupacAmaru.Domain.Horses;
 using TupacAmaru.Domain.Logistics;
 using TupacAmaru.Domain.State;
 using TupacAmaru.Domain.Turns;
@@ -26,11 +27,12 @@ namespace TupacAmaru.Core.Hud
         private readonly IVisibilityQuery _visibility;
         private readonly FactionStockpiles _stockpiles;
         private readonly SupplyRules _supply;
+        private readonly HorseRiding _riding;
         private readonly IDisposable[] _subscriptions;
 
         public HudState(
             Calendar calendar, UnitRoster roster, SelectionState selection, EventBus bus, Faction playerSide,
-            IVisibilityQuery visibility = null, FactionStockpiles stockpiles = null, SupplyRules supply = null)
+            IVisibilityQuery visibility = null, FactionStockpiles stockpiles = null, SupplyRules supply = null, HorseRiding riding = null)
         {
             _calendar = calendar ?? throw new ArgumentNullException(nameof(calendar));
             _roster = roster ?? throw new ArgumentNullException(nameof(roster));
@@ -40,6 +42,7 @@ namespace TupacAmaru.Core.Hud
             _visibility = visibility ?? VisibilityQueries.AllVisible;
             _stockpiles = stockpiles;
             _supply = supply;
+            _riding = riding;
 
             SetTurn(0);
             Selected = Describe();
@@ -53,7 +56,8 @@ namespace TupacAmaru.Core.Hud
                 bus.Subscribe<VisibilityChanged>(OnVisibilityChanged),
                 bus.Subscribe<ResourcesChanged>(OnResourcesChanged),
                 bus.Subscribe<UnitSupplyChanged>(OnUnitSupplyChanged),
-                bus.Subscribe<UnitRetired>(OnUnitRetired)
+                bus.Subscribe<UnitRetired>(OnUnitRetired),
+                bus.Subscribe<HorsesChanged>(OnHorsesChanged)
             };
         }
 
@@ -124,6 +128,12 @@ namespace TupacAmaru.Core.Hud
             if (_selection.Selected == changed.Unit) Refresh();
         }
 
+        // Montó o desmontó un caballo (#34): el estado «A caballo» puede cambiar.
+        private void OnHorsesChanged(HorsesChanged changed)
+        {
+            if (_selection.Selected.HasValue) Refresh();
+        }
+
         // La unidad seleccionada se retiró: Z4 vuelve al aviso de «sin selección» (Describe ya no la encuentra).
         private void OnUnitRetired(UnitRetired retired)
         {
@@ -172,7 +182,7 @@ namespace TupacAmaru.Core.Hud
             LogisticsSettings settings = _supply.Settings;
             return new SupplyInfo(
                 unit.Rations, settings.RationCapacity, settings.DeployedConsumption, unit.Abandonment, settings.DesertionLimit,
-                _supply.StateOf(unit), unit.IsForaging, unit.IsBusy);
+                _supply.StateOf(unit), unit.IsForaging, unit.IsBusy, _riding != null && _riding.IsMounted(unit));
         }
     }
 }

@@ -11,7 +11,7 @@ namespace TupacAmaru.Core.Hud
     {
         public SupplyInfo(
             Fixed4 rations, Fixed4 capacity, Fixed4 deployedConsumption, int abandonment, int desertionLimit, SupplyState state,
-            bool isForaging, bool isBusy)
+            bool isForaging, bool isBusy, bool isMounted = false)
         {
             Rations = rations;
             Capacity = capacity;
@@ -20,6 +20,7 @@ namespace TupacAmaru.Core.Hud
             State = state;
             IsForaging = isForaging;
             IsBusy = isBusy;
+            IsMounted = isMounted;
             TurnsLeft = RationGauge.TurnsLeft(rations, deployedConsumption);
         }
 
@@ -46,5 +47,8 @@ namespace TupacAmaru.Core.Hud
 
         /// <summary>Ocupada: trabaja o fabrica.</summary>
         public bool IsBusy { get; }
+
+        /// <summary>Va a caballo (#34): Z4 muestra «A caballo» (<c>status.mounted</c>).</summary>
+        public bool IsMounted { get; }
     }
 }
