@@ -312,6 +312,9 @@ Cada forma de relieve lleva estos `Empty`, con **estos nombres exactos**:
 | `anchor_decor_01 … 05` | 5 | Detalles del terreno base (§6.1.1b) |
 | `anchor_tree_01 … 04` | 4 | Árboles del bosque, **hacia el borde** del hex |
 | `anchor_crop_01 … NN` | **[D]** (la chacra trae 30; hasta 31, numerados sin huecos; ajustable con TC-3D-05) | **Solo en el prefab de la chacra:** plantas del cultivo de la casilla. Van en los surcos, sin tapar `anchor_center`; el código compensa la escala 0,24 del `Visual` (#49) |
+| `anchor_flock_01 … 06` | 6 | **Solo en el prefab del establo:** puntos en el suelo del corral abierto (≥ 3,5 × 3 m a escala de prefab) entre los que caminan los caballos del establo (#74, decisión del Planificador, 29-11) |
+
+- **Escala de las figuras dentro de un edificio (aplicación de #49, 29-11):** las figuras que se instancian en anclajes del propio edificio (`anchor_crop`, `anchor_flock`) son hijas del `Visual` y **heredan `buildingVisualScale`** (0,24), así guardan la proporción con el edificio. Un caballo del establo mide ~0,53 m en el mundo; en la casilla, fuera de un edificio, la misma figura usa la escala de su categoría (`unitVisualScale`; `faunaVisualScale` para la fauna libre de G10).
 
 - **Edificios en el mapa (decisión del humano, 26-11, #49):** cada edificio con `BuildingDefinition.visualPrefab` se instancia en `anchor_center` **mirando a +Z del mapa, sin girar con el relieve**. Una casilla **con edificio no llena `anchor_decor`** (ni detalles del terreno ni props del recurso): en la chacra, las plantas van en sus `anchor_crop_NN`. **Orientación (decisión del humano, 26-11):** cada modelo conserva su propio frente; no se exige que todos miren al mismo lado (la herrería, por ejemplo, mira al revés que el depósito y la chacra). El jugador gira la cámara y los edificios girados dan variedad. Que cada edificio gire al azar en una de las 6 direcciones queda como propuesta para el backlog del Planificador.
 
