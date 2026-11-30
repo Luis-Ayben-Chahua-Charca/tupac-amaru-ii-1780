@@ -247,7 +247,8 @@ namespace TupacAmaru.Presentation.Views
                     t.rotation = dt <= 0f ? target : Quaternion.RotateTowards(t.rotation, target, step);
                 }
                 float speed = herd.Speed(i);
-                bool walking = !herd.IsWaiting(i) && speed >= _settings.MaxSpeed * WalkSpeedFraction;
+                // walk según la velocidad real: también si lo empuja otro caballo mientras espera (no se desliza en idle).
+                bool walking = speed >= _settings.MaxSpeed * WalkSpeedFraction;
                 Animate(figure, walking, speed, _visual.UnitVisualScale);
             }
         }
@@ -262,12 +263,12 @@ namespace TupacAmaru.Presentation.Views
                 int full = walking ? WalkStateId : IdleStateId;
                 int state = animator.HasState(0, full) ? full : walking ? WalkShortId : IdleShortId;
                 if (animator.HasState(0, state)) animator.CrossFade(state, CrossFadeSeconds, 0);
-                if (_logStates) LogState(figure, walking, speed);
                 else if (!figure.StateWarned)
                 {
                     figure.StateWarned = true;
                     Debug.LogWarning($"FlockView: el Animator de {figure.Root.name} no tiene el estado '{(walking ? "walk" : "idle")}'.", this);
                 }
+                if (_logStates) LogState(figure, walking, speed);
             }
             animator.speed = walking
                 ? Mathf.Max(MinWalkAnimatorSpeed,

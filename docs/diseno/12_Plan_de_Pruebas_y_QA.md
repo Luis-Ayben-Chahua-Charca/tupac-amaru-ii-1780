@@ -557,7 +557,7 @@ Fecha:
 
 | ID | Título | Sev. | Estado | Asignado | Fecha |
 |---|---|---|---|---|---|
-| BUG-001 | Caballos del corral sin `walk` y caminando hacia atrás (#179; ficha en `docs/bugs/BUG-001_caballos-corral-walk.md`) | Baja | Nuevo · en análisis | Agente de código + Design Master | 30-11 |
+| BUG-001 | Caballos del corral sin `walk` y caminando hacia atrás (#179; ficha en `docs/bugs/BUG-001_caballos-corral-walk.md`) | Baja | En análisis: el FBX no trae las tomas Walk y Run | Design Master (FBX) + agente de código | 30-11 |
 
 ## 9. Playtests
 

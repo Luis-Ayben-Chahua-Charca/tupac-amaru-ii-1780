@@ -11,7 +11,7 @@
 | **Versión / commit** | rama `feat/179-flocking`, después de cc218cd (corral ampliado) |
 | **Severidad** | Baja (cosmético: no toca reglas ni estado de juego) |
 | **Prioridad** | P2 |
-| **Estado** | Nuevo · en análisis |
+| **Estado** | En análisis · causa encontrada: faltan las tomas Walk y Run en el FBX |
 | **Asignado** | Agente de código (código) y Design Master (anclajes del corral) |
 | **Fecha** | 30-11-2026 |
 | **¿Viola una invariante del TDD §9?** | No |
@@ -42,7 +42,19 @@ El caballo se desliza en `idle` y parece ir hacia atrás; nunca se ve `walk`. Pa
   `applyRootMotion` va en `false` (30-11). No resolvió el síntoma.
 - **Jerarquía del edificio:** los caballos ya no son hijos del `Visual` del establo; `FlockView` los crea en el mundo (30-11).
 
-## Hipótesis principal
+## Causa encontrada (30-11, revisión del repositorio)
+- **`unit_caballo.fbx` solo trae la toma `horse_rig|Armature|Idle`** (81 fotogramas). Su `.meta` pide también `horse_rig|Armature|Walk`
+  (línea 36) y `horse_rig|Armature|Run` (línea 65), que **no están en el archivo**: los clips `walk` y `run` de Unity quedan sin animación.
+  Por eso `walk` nunca se ve, aunque el estado exista en `AC_Caballo`. **Arreglo (Design Master):** volver a exportar el FBX con las tres
+  tomas (Idle, Walk, Run) y comprobar en el Inspector del FBX, pestaña Animation, que las tres tienen fotogramas.
+- **Aviso falso de `FlockView` (corregido):** el aviso «no tiene el estado walk» salía siempre que *Log States* estaba apagado. Ahora sale
+  solo si el estado no existe.
+- **`walk` según la velocidad real (corregido):** antes se bloqueaba mientras el caballo esperaba aunque otro lo empujara; ahora `walk`
+  depende solo de que vaya al menos al 35 % de `maxSpeed`.
+- **Giro gradual:** la posición sigue al rumbo al momento y el giro va a `turnSpeed` (540°/s): en una media vuelta el caballo retrocede
+  ~0,17–0,33 s. Explica un retroceso breve, no uno continuo.
+
+## Hipótesis anterior (sigue siendo útil si, con el FBX completo, `walk` aparece poco)
 Los anclajes están más juntos que el largo del caballo. Entre uno y otro el caballo empieza a frenar (`arriveRadius` 0,2) antes de llegar
 al umbral con el que `FlockView` pone `walk` (**35 % de `maxSpeed`** = ~0,16 m/s): se queda en `idle` mientras se desliza, y eso se lee
 como caminar hacia atrás. La separación entre caballos (0,2 m) también los empuja despacio en `idle`.
