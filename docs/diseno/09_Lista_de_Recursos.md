@@ -69,7 +69,7 @@
 | ART-B09 | Depósito | Galpón con costales y cajas; equipar y reabastecer a 1 casilla | P0 | 🟢 | 2.5 | S3 | ✅ | — | Propio |
 | ART-B10 | Obraje | Casa larga con telares visibles. Placeholder: ART-B15 | P0 | 🟢 | 2.5 | S3 | ✅ | DM | Propio |
 | ART-B11 | Casa del corregidor | Casa colonial con portón; 2 estados (intacta / desmantelada por lotes), sin fuego. Placeholder: ART-B15 | P0 | 🟢 | 2.5 | S3 | ⬜ | — | Propio |
-| ART-B12 | Establo | Techo de teja sobre corral con pesebre. Placeholder: ART-B15 | P0 | 🟢 | 2.5 | S4 | ⬜ | — | Propio |
+| ART-B12 | Establo | Techo de teja sobre corral con pesebre; corral abierto de ≥ 3,5 × 3 m con `anchor_flock_01…06` en el suelo (07 §6.1.2b). Placeholder: ART-B15 | P0 | 🟢 | 2.5 | S4 | ✅ | — | Propio |
 | ART-B13 | Corral | Cerco de piedra + fauna de §3 (ART-U23/U25) | P0 | 🟢 | 1.5 | S3 | ✅ | DM | Propio |
 | ART-B13b | Corral de Tinta | Variante visual de `corral_tinta` a partir del corral: vellones, tendal o telar de cintura y estaca con alforjas; ≤ 1 k tris; sin animales (G10). En #54 (decisión del humano, 28-11) | P0 | 🟢 | 1 [D] | S3 | ✅ | DM | Propio |
 | ART-B14 | Herrería improvisada | Fragua bajo toldo (reusa piezas de ART-B03) | P2 | 🟡 | 1.5 | S5 | ⬜ | — | Propio |
