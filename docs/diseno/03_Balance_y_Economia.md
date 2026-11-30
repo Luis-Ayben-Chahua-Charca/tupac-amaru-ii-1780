@@ -95,7 +95,7 @@ Equipar o desequipar no gasta movimiento ni termina el turno de la unidad; 1 cam
 | **Caballo ensillado** | +2 | +1 | **Carga:** +2 ataque si se movió ≥ 2 casillas antes de atacar; −1 defensa en bosque | `mountMoveBonus = 2`, `mountVisionBonus = 1`, `chargeBonus = 2`, `chargeMinTiles = 2`, `cavalryForestDefensePenalty = 1` |
 | Animal de carga (burro/mula, estético) | — | — | — | Requisito del Arriero; se suelta y reasigna como el caballo |
 | Caballo en vez de mula para el Arriero | Arriero mov. 6 | — | — | 🟡 `arrieroHorseMovement = 6` |
-Montar consume el movimiento restante del turno. Los caballos **no consumen raciones**.
+Montar consume el movimiento restante del turno; exige movimiento > 0 y no se desmonta en el turno en que se montó (decisión del humano, 29-11). Los caballos **no consumen raciones**.
 
 ### 4.4 Profesiones (`ProfessionDefinition`, fijas en el Núcleo)
 | Profesión | Herramienta | Bonus [D] |

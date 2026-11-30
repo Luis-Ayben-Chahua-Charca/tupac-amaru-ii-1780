@@ -633,6 +633,8 @@ Razones y rótulos de raciones, forrajeo, Abastecerse y marcha forzada (#30, dec
 | `horse.bred` | *"El Establo crió un caballo nuevo"* | — |
 | `horse.breedNoFood` | *"Falta comida para la cría del Establo"* | — |
 | `horse.notMounted` | *"No va montada"* | — |
+| `horse.justMounted` | *"Acaba de montar: podrá desmontar el próximo turno"* | — |
+| `horse.noMovement` | *"Sin movimiento para montar"* | — |
 | `horse.allSaddled` | *"Todos los caballos del Establo ya están ensillados"* | — |
 | `equip.useStable` | *"Los caballos se montan, no se equipan"* | — |
 
