@@ -7,6 +7,7 @@ using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Economy;
 using TupacAmaru.Domain.Grid;
+using TupacAmaru.Domain.Horses;
 using TupacAmaru.Domain.Logistics;
 using TupacAmaru.Domain.Pathfinding;
 using TupacAmaru.Domain.Turns;
@@ -174,6 +175,31 @@ namespace TupacAmaru.Data.Config
         [Tooltip("Forrajeo de una unidad armada respecto del trabajador: 50 (03 §7.3, armedForageFactor = 0.5).")]
         [SerializeField] private int _armedForagePercent;
 
+        [Header("Caballos y Establo (03_Balance §7.4 y §7.6, #34)")]
+        [Tooltip("Turnos de un ciclo de cría del Establo: 4 (03 §7.6, horseBreedTurns).")]
+        [SerializeField] private int _horseBreedTurns;
+
+        [Tooltip("Comida que se paga al iniciar el ciclo de cría: 3 (03 §7.6, horseBreedFoodCost). Múltiplo de 0,25.")]
+        [SerializeField] private float _horseBreedFoodCost;
+
+        [Tooltip("Tope de caballos guardados en un Establo: 6 (03 §7.6, stableHorseCap; los caballos fuera no cuentan).")]
+        [SerializeField] private int _stableHorseCap;
+
+        [Tooltip("Con una unidad propia a esta distancia el caballo suelto no se captura: 1 (03 §7.6, horseGuardRange).")]
+        [SerializeField] private int _horseGuardRange;
+
+        [Tooltip("Caballos en el Establo de la base de abastecimiento al empezar: 2 (03 §7.4 y §7.6, initialStableHorses).")]
+        [SerializeField] private int _initialStableHorses;
+
+        [Tooltip("De ellos, cuántos empiezan ensillados: 1 (03 §7.4 y §7.6, initialSaddledHorses).")]
+        [SerializeField] private int _initialSaddledHorses;
+
+        [Tooltip("Id del objeto de montura que lleva el jinete (ranura Mount): caballo_ensillado (03 §4.3).")]
+        [SerializeField] private string _mountItemId;
+
+        [Tooltip("Id del objeto del Depósito que se gasta al ensillar: montura (03 §7.4).")]
+        [SerializeField] private string _saddleItemId;
+
         /// <summary>Distancia máxima a un Depósito propio para equipar (03_Balance §4); falla si no se escribió en el .asset.</summary>
         public int EquipRange => RequireRange(_equipRange, "equipRange");
 
@@ -216,6 +242,26 @@ namespace TupacAmaru.Data.Config
                 RequireCount(_desertionLimit, "desertionLimit", 4), RequireCount(_retiredQuotaLoss, "retiredQuotaLoss", 1), marchCost,
                 RequireCount(_forcedMarchBonusPercent, "forcedMarchBonusPercent", 50), ResupplyRange,
                 RequireCount(_armedForagePercent, "armedForagePercent", 50));
+        }
+
+        /// <summary>
+        /// Valores de los caballos (#34). Falla si alguno no se escribió en el .asset (03_Balance §7.6: 4 / 3 / 6 / 1; §7.4: 2 y 1; la
+        /// distancia para montar o ensillar es equipRange, decisión 29-11, Q3).
+        /// </summary>
+        public HorseSettings ToHorseSettings()
+        {
+            Fixed4 breedCost = RequirePositive(_horseBreedFoodCost, "horseBreedFoodCost", "3");
+            if (_initialStableHorses < 0 || _initialSaddledHorses < 0 || _initialSaddledHorses > _initialStableHorses)
+                throw new InvalidOperationException(
+                    $"{name}: initialSaddledHorses ({_initialSaddledHorses}) debe estar entre 0 e initialStableHorses ({_initialStableHorses}); 03_Balance da 1 y 2.");
+            if (string.IsNullOrEmpty(_mountItemId))
+                throw new InvalidOperationException($"{name}: falta mountItemId (03_Balance §4.3: caballo_ensillado).");
+            if (string.IsNullOrEmpty(_saddleItemId))
+                throw new InvalidOperationException($"{name}: falta saddleItemId (03_Balance §7.4: montura).");
+            return new HorseSettings(
+                RequireCount(_horseBreedTurns, "horseBreedTurns", 4), breedCost, RequireCount(_stableHorseCap, "stableHorseCap", 6),
+                RequireCount(_horseGuardRange, "horseGuardRange", 1), EquipRange, _initialStableHorses, _initialSaddledHorses, _mountItemId,
+                _saddleItemId);
         }
 
         private int RequireCount(int value, string field, int expected)
