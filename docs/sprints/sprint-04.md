@@ -69,6 +69,7 @@
 | Historia | Estado | Nota |
 |---|---|---|
 | #65 · Caballo y rig (ART-U12) y #66 · Montura (ART-U14), PR 1 | ✅ entregado el 29-11, 18 días después de finalizado el Sprint 4 | **Horas reales: 3 h (estimado: 9,5 h, 8 + 1,5).** Rig de afk.ai (37 huesos, excepción aprobada) en lugar del rig a mano; tres pelajes como prefabs; montura y cuerda; alforjas llena y vacía apagadas para #35. Tris del ensillado: 1 150 (tope ≤ 1 250 y jinete ≤ 3 500, excepción del 29-11). Animaciones idle, walk y run en el sitio. EditMode en verde. **Queda para el PR 2:** el icono de herradura (#66) y los clips (#78, #79, #80 y #86). La vista en el mapa la integra #34 |
+| #66 · Herradura y #78, #79, #80, #86 · Clips del caballo, PR 2 | ✅ entregado el 29-11, 18 días después de finalizado el Sprint 4 | **Horas reales: 0,5 h (estimado: 6 h de clips: idle 1,5 + walk 2,5 + retreat 1 + hit 1; más 2 h del gallop P2; la herradura iba dentro de las 1,5 h de ART-U14).** Herradura `UI_marcador_caballo.png`, blanca y tintable. idle (#78) y walk (#79) de afk.ai; run cubre el gallop (ANI-C05) y es el movimiento entre casillas; walk queda reservado para G10. Retirada (#80): giro y fundido, sin clip, en #58. Golpe (#86): **movido al backlog post-curso**; mientras tanto, un destello en código en Carmín apagado, en #58 |
 
 | ¿Qué funcionó? | ¿Qué no funcionó? | Acción (dueño) |
 |---|---|---|
