@@ -39,6 +39,7 @@ namespace TupacAmaru.Presentation.Views
         private bool _handBoneWarned;
         private Color? _garmentColor;
         private MaterialPropertyBlock _garmentBlock;
+        private UnitGroupView _group;
 
         public UnitId Id { get; private set; }
 
@@ -55,7 +56,8 @@ namespace TupacAmaru.Presentation.Views
 
         public bool IsWalking => _walker != null;
 
-        public void Initialize(UnitId id, Faction side, HexCoord coord, MapView map, UnitVisualSettings settings)
+        /// <param name="visualScale">Escala del Visual; <c>null</c> = <c>unitVisualScale</c> (los líderes usan <c>leaderVisualScale</c>, 30-11).</param>
+        public void Initialize(UnitId id, Faction side, HexCoord coord, MapView map, UnitVisualSettings settings, float? visualScale = null)
         {
             Id = id;
             Side = side;
@@ -64,11 +66,23 @@ namespace TupacAmaru.Presentation.Views
             _settings = settings != null ? settings : throw new ArgumentNullException(nameof(settings));
             gameObject.name = "Unit_" + id;
 
+            // Como grupo (#179), las figuras son de UnitGroupView: la raíz no tiene Animator, renderers ni Visual propios.
+            _group = GetComponent<UnitGroupView>();
+            if (_group != null)
+            {
+                _animator = null;
+                _renderers = new Renderer[0];
+                _pickRadius = Mathf.Max(settings.FallbackPickRadius, _group.FootprintRadius);
+                _pickHeight = settings.FallbackPickHeight;
+                transform.position = _map.GetSurfacePoint(coord);
+                return;
+            }
+
             _animator = GetComponentInChildren<Animator>();
             _renderers = GetComponentsInChildren<Renderer>(true);
             // La escala de las unidades es un solo dato (unitVisualScale); el prefab queda a 1 (#37, decisión del humano, 28-11).
             _visualRoot = transform.Find(VisualName);
-            _visualScale = settings.UnitVisualScale;
+            _visualScale = visualScale ?? settings.UnitVisualScale;
             if (_visualRoot != null) _visualRoot.localScale = Vector3.one * _visualScale;
             ReadPickDimensions();
             transform.position = _map.GetSurfacePoint(coord);
@@ -89,6 +103,7 @@ namespace TupacAmaru.Presentation.Views
         public void SetHidden(bool hidden)
         {
             IsHidden = hidden;
+            if (_group != null) _group.SetHidden(hidden);
             foreach (Renderer unitRenderer in _renderers)
                 if (unitRenderer != null) unitRenderer.enabled = !hidden;
         }
@@ -101,6 +116,11 @@ namespace TupacAmaru.Presentation.Views
         /// </summary>
         public void SetHandProp(GameObject prefab, string boneName = null)
         {
+            if (_group != null)
+            {
+                _group.SetHandProp(prefab, boneName);
+                return;
+            }
             string bone = HandProp.BoneNameFor(boneName, _settings != null ? _settings.HandBoneName : null);
             if (prefab == _handPropSource && bone == _handPropBone && (_handProp != null || prefab == null)) return;
 
@@ -136,6 +156,11 @@ namespace TupacAmaru.Presentation.Views
         public void SetGarmentColor(Color? color)
         {
             _garmentColor = color;
+            if (_group != null)
+            {
+                _group.SetGarmentColor(color);
+                return;
+            }
             if (color == null || _renderers == null) return;
             if (_garmentBlock == null) _garmentBlock = new MaterialPropertyBlock();
             GarmentTint.Paint(_renderers, color.Value, _garmentBlock);

@@ -12,15 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be4637547dac4714f83cd7541fb43eef, type: 3}
   m_Name: UnitVisualSettings
   m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Config.UnitVisualSettings
-  _unitMoveSpeed: 1.6
+  _unitMoveSpeed: 1.2
   _humanWalkSpeed: 1.6
-  _maxAnimatorSpeed: 2
-  _unitVisualScale: 0.5
+  _maxAnimatorSpeed: 2.5
+  _unitVisualScale: 0.3
+  _leaderVisualScale: 0.35
+  _leaderUnits: []
   _turnSpeed: 540
   _fallbackPickRadius: 0.3
   _fallbackPickHeight: 0.85
   _rebelPrefab: {fileID: 3643401432009852712, guid: 08adaf77c2922724bb5199b0ad71faeb, type: 3}
   _realistPrefab: {fileID: 3173847874678934961, guid: 6438524a038b4b84e8ecb5a616fb3c57, type: 3}
+  _rebelFigurePrefabs:
+  - {fileID: 3643401432009852712, guid: 08adaf77c2922724bb5199b0ad71faeb, type: 3}
+  - {fileID: 8638333587412156533, guid: f9a4847ec47256f4bbb0d14aa47e203c, type: 3}
+  _realistFigurePrefabs: []
   _selectionRingRadius: 0.6
   _selectionRingColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   _pathColor: {r: 1, g: 1, b: 1, a: 1}

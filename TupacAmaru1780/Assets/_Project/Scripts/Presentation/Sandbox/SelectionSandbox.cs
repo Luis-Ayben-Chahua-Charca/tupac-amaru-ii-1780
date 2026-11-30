@@ -126,6 +126,9 @@ namespace TupacAmaru.Presentation.Sandbox
         [Tooltip("Vista de los caballos sueltos. Sin ella los caballos funcionan, pero el suelto no se ve.")]
         [SerializeField] private LooseHorseViews _horseViews;
 
+        [Tooltip("Caballos guardados caminando por el corral del Establo (#179, G10). Sin ella no se ven.")]
+        [SerializeField] private FlockView _flockView;
+
         /// <summary>Tecla que muestra u oculta el panel de pruebas (F1–F3 son de las habilidades de líder).</summary>
         private const string TestPanelBinding = "<Keyboard>/f9";
 
@@ -135,6 +138,7 @@ namespace TupacAmaru.Presentation.Sandbox
         private ProductionSystem _production;
         private bool _logisticsAura;
         private WorkSystem _work;
+        private UnitHealthSource _unitHealth;
         private readonly SimulatedWorkAuras _workAuras = new SimulatedWorkAuras();
         private SupplyRules _supply;
         private RationSystem _rations;
@@ -224,6 +228,9 @@ namespace TupacAmaru.Presentation.Sandbox
             BuildHorseRules(); // antes del ejecutor: el clic derecho sobre un caballo suelto monta (#34)
             var runner = new CommandRunner(new CommandExecutor(_roster, new CommandValidator(_roster, planner), _riding), bus);
 
+            // Unidades como grupo (#179): PV de la vista (Q1), 1 figura a caballo (Q3) y el bool Work al trabajar (#46).
+            _unitHealth = new UnitHealthSource(_roster);
+            _unitViews.ConfigureGroups(_unitHealth, unit => _riding != null && _riding.IsMounted(unit), unit => _work != null && _work.IsWorking(unit));
             _unitViews.Build(_roster, _mapView, bus, _visualSettings);
             if (vision != null)
             {
@@ -413,6 +420,9 @@ namespace TupacAmaru.Presentation.Sandbox
             _horseNoticeSubscription = _bus.Subscribe<HorsesChanged>(OnHorseNotice);
             if (_horseViews != null) _horseViews.Configure(_horses, _capture, _mapView, _bus, _visualSettings, vision, _playerSide);
             else Debug.LogWarning("SelectionSandbox: falta LooseHorseViews; los caballos sueltos no se ven.", this);
+            if (_flockView != null)
+                _flockView.Configure(_horses, _mapView, _bus, _visualSettings, _riding.Settings.StableCap, vision, _playerSide);
+            else Debug.LogWarning("SelectionSandbox: falta FlockView; los caballos del Establo no se ven.", this);
         }
 
         // La captura se comprueba cada vez que una unidad termina de moverse (Q8): el caballo capturado sale del mapa.
@@ -575,7 +585,7 @@ namespace TupacAmaru.Presentation.Sandbox
 
             if (!_showTestPanel) return;
 
-            var area = new Rect(10f, Screen.height - 610f, 340f, 600f);
+            var area = new Rect(10f, Screen.height - 670f, 340f, 660f);
             GuiBlock.Register(area);
             GUILayout.BeginArea(area, GUI.skin.box);
             GUILayout.Label(Describe());
@@ -590,7 +600,28 @@ namespace TupacAmaru.Presentation.Sandbox
             DrawWorkPanel(selected);
             DrawLogisticsPanel(selected);
             DrawHorsePanel(selected);
+            DrawFiguresPanel(selected);
             GUILayout.EndArea();
+        }
+
+        // Figuras según los PV (#179, TC-3D-22): fuerza solo los PV que se ven, nunca los de la partida (Q1). Hasta #58 no hay daño real.
+        private void DrawFiguresPanel(Unit unit)
+        {
+            if (_unitHealth == null || unit == null || !_unitViews.TryGetGroup(unit.Id, out UnitGroupView group)) return;
+            _unitHealth.TryGet(unit.Id, out int hp, out int maxHp);
+            GUILayout.Label($"Figuras: {group.Count} · PV vistos {hp}/{maxHp} (solo vista)");
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("100 %")) ForceHp(unit, null);
+            if (GUILayout.Button("40 %")) ForceHp(unit, maxHp * 2 / 5);
+            if (GUILayout.Button("1 PV")) ForceHp(unit, 1);
+            if (GUILayout.Button("−1 PV")) ForceHp(unit, Math.Max(1, hp - 1));
+            GUILayout.EndHorizontal();
+        }
+
+        private void ForceHp(Unit unit, int? hp)
+        {
+            _unitHealth.SetOverride(unit.Id, hp);
+            _unitViews.RefreshFigures(unit.Id);
         }
 
         // Caballos (#34): ensillar en el Establo a su alcance (TC-HORSE-01) y, para probar a mano, soltar un caballo ensillado en la casilla
