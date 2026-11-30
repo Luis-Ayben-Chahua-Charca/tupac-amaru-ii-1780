@@ -391,7 +391,7 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-3D-20 | Unidad con cada profesión, sin profesión y al cambiar de profesión; tinte de bando presente | La ranura 2 toma el color de la profesión (adobe sin profesión) y cambia al cambiar de profesión; la ranura 1 conserva el tinte de bando; Z4 muestra el icono | P0 | S3 |
 | TC-3D-21 | Unidades como grupo y corral del Establo con la misma semilla, a distintos FPS (#179) | Misma semilla → mismos puestos y recorridos, con independencia de los FPS (paso fijo de 1/30 s) | P1 | S3 |
 | TC-3D-22 | Comunero como grupo con PV forzados en F9 (#179; el daño real llega con #58) | 100 % → 5 figuras, ≤ 40 % → 2, 1 PV → 1; las que sobran se retiran caminando y se encogen, sin caer ni morir | P1 | S3 |
-| TC-3D-23 | Establo con N caballos guardados; montar uno y criar uno (#179) | N guardados → N figuras en el corral; al montar o criar se actualiza (N − 1, N + 1) | P1 | S3 |
+| TC-3D-23 | Establo con N caballos guardados; montar uno y criar uno (#179) | N guardados → N figuras en el corral; al montar o criar se actualiza (N − 1, N + 1); un caballo del corral mide lo mismo en el mundo que uno suelto (decisión del humano, 30-11) | P1 | S3 |
 
 ### 4.22 Reglas duras e invariantes (TC-INV)
 | ID | Caso | Esperado | Prio | Sprint |
@@ -557,7 +557,7 @@ Fecha:
 
 | ID | Título | Sev. | Estado | Asignado | Fecha |
 |---|---|---|---|---|---|
-| — | (se llena durante las pruebas) | — | — | — | — |
+| BUG-001 | Caballos del corral sin `walk` y caminando hacia atrás (#179; ficha en `docs/bugs/BUG-001_caballos-corral-walk.md`) | Baja | Nuevo · en análisis | Agente de código + Design Master | 30-11 |
 
 ## 9. Playtests
 

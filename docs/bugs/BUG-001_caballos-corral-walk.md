@@ -1,0 +1,66 @@
+# BUG-001 · Los caballos del corral parecen caminar hacia atrás y no se ve `walk`
+
+> Ficha según la plantilla de `12_Plan_de_Pruebas_y_QA` §8.1 y `.github/ISSUE_TEMPLATE/bug.md`. Sirve de cuerpo para el Issue de GitHub
+> (título sugerido: `fix(view): caballos del corral sin walk y caminando hacia atrás`). Se abrió al cerrar #179 (decisión del humano,
+> 30-11): el Issue se cierra con este fallo anotado para retomarlo sin empezar de cero.
+
+| Campo | Valor |
+|---|---|
+| **ID** | BUG-001 |
+| **Módulo** | Presentación · `FlockView` + `StableHerd` (G10 fase 1, #179) |
+| **Versión / commit** | rama `feat/179-flocking`, después de cc218cd (corral ampliado) |
+| **Severidad** | Baja (cosmético: no toca reglas ni estado de juego) |
+| **Prioridad** | P2 |
+| **Estado** | Nuevo · en análisis |
+| **Asignado** | Agente de código (código) y Design Master (anclajes del corral) |
+| **Fecha** | 30-11-2026 |
+| **¿Viola una invariante del TDD §9?** | No |
+
+## Pasos para reproducir
+1. Abrir `Sandbox_Escenario` y entrar en Play.
+2. Mirar el corral del Establo de Tinta (2 caballos guardados al empezar).
+3. Esperar unos 10 s a que un caballo termine su espera y cambie de anclaje.
+
+## Resultado esperado
+El caballo camina de frente con `walk` hasta el siguiente `anchor_flock_NN` y espera allí en `idle` (TC-3D-23; 07 §5.3).
+
+## Resultado obtenido
+El caballo se desliza en `idle` y parece ir hacia atrás; nunca se ve `walk`. Pasó igual antes y después de ampliar el corral (cc218cd).
+
+## Evidencia
+- Log de `FlockView` con **Log States** (componente `FlockView`, casilla *Log States*): `StableHorse_2` con frente de la raíz = frente del
+  modelo = (0.06, 0, 1.00), velocidad 0,03 m/s, `applyRootMotion` True (desde entonces el código lo pone en `false`).
+- Anclajes del corral ampliado (medidos por el Design Master): ~2,68 m entre sí en X y ~1,06 m en Y a escala de prefab, es decir,
+  **~0,64 m y ~0,25 m en el mundo** (×0,24), frente a un caballo de **~0,66 m** de largo (`unitVisualScale` 0,30). Los anclajes heredan una
+  escala de (1,22, 1,25, 1,08), que hoy no importa porque solo se usa su posición.
+
+## Ya descartado
+- **Orientación:** la raíz y el modelo miran a +Z, hacia donde camina (log de arriba). No se gira el Visual de los prefabs.
+- **`AC_Caballo`:** `walk` tiene su clip (internalID 5461325788630428829 = `horse_rig|Armature|Walk`, 30 fotogramas, `loopTime` 1); `idle` es
+  el estado por defecto; `walk` no tiene transiciones a propósito (07 §5.3; 11 §6.20).
+- **Velocidad del clip casi congelado:** se subió `maxSpeed` del Establo a 0,45 m/s (walk 1,5 × 0,30), el clip no baja de 0,6 de su ritmo y
+  `applyRootMotion` va en `false` (30-11). No resolvió el síntoma.
+- **Jerarquía del edificio:** los caballos ya no son hijos del `Visual` del establo; `FlockView` los crea en el mundo (30-11).
+
+## Hipótesis principal
+Los anclajes están más juntos que el largo del caballo. Entre uno y otro el caballo empieza a frenar (`arriveRadius` 0,2) antes de llegar
+al umbral con el que `FlockView` pone `walk` (**35 % de `maxSpeed`** = ~0,16 m/s): se queda en `idle` mientras se desliza, y eso se lee
+como caminar hacia atrás. La separación entre caballos (0,2 m) también los empuja despacio en `idle`.
+
+## Para retomarlo (en este orden)
+1. **Medir:** con *Log States*, registrar por tramo la distancia al anclaje de destino y la velocidad máxima que alcanza cada caballo
+   (hoy el log solo sale al cambiar walk/idle; agregar el pico de velocidad del tramo).
+2. **Probar dos anclajes en esquinas opuestas** del corral (o forzar en código solo los dos más lejanos) y mirar en la ventana **Animator**,
+   en Play, si el estado pasa a `walk`.
+3. Según el resultado:
+   - si con distancia suficiente sí aparece `walk`: el Design Master separa los `anchor_flock_NN` hacia las esquinas del corral (márgenes
+     más chicos en su script de colocación), o `StableHerd` elige solo anclajes a más de ~1 largo de caballo;
+   - si tampoco aparece: revisar en `FlockView.Animate` que el `CrossFade` a «Base Layer.walk» se ejecute (el log lo dice) y el
+     `Animator.speed` resultante.
+4. Si caben pocos caballos caminando a la vez: que camine uno por vez y los demás queden en `idle` (propuesta del Planificador, 30-11).
+
+## Archivos
+- `TupacAmaru1780/Assets/_Project/Scripts/Presentation/Views/FlockView.cs` (`WalkSpeedFraction`, `MinWalkAnimatorSpeed`, `LogState`)
+- `TupacAmaru1780/Assets/_Project/Scripts/Presentation/Motion/StableHerd.cs` (`HasArrived`, `NextAnchor`)
+- `TupacAmaru1780/Assets/_Project/Data/Presentation/FlockSettings_Establo.asset`
+- `art-source/buildings/bld_establo.blend` y `bld_establo.fbx` (`anchor_flock_01 … 06`)
