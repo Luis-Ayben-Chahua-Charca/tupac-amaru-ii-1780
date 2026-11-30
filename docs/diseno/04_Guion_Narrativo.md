@@ -181,7 +181,7 @@ Cada ayuda se muestra hasta que el jugador la aprende (`HintTracker`; umbral por
 | TUT-03b Tambo | Arriero en un tambo | *"Desde el tambo, un arriero puede ir por pólvora; vuelve en unos turnos. También lleva caballos en reata al Establo."* |
 | TUT-04 Reclutar | Primeros comuneros neutrales visibles | *"Hay comuneros en este pueblo. Lleva una unidad a su lado para que se sumen; marcharán solos a Tinta."* |
 | TUT-05 Convocar | Tomasa Tito Condemayta en un pueblo neutral | *"Tomasa Tito Condemayta puede convocar al pueblo: se suman comuneros y el pueblo queda aliado, enviando gente a Tinta cada cierto tiempo."* |
-| TUT-06 Montar / desmontar | Unidad en el Establo o junto a un caballo ensillado | *"Montar da más movimiento. Al desmontar, el caballo queda en la casilla: otra unidad puede usarlo, o los realistas capturarlo si nadie lo cuida. Túpac Amaru cambia de habilidad."* |
+| TUT-06 Montar / desmontar | Unidad en el Establo o junto a un caballo ensillado | *"Montar da más movimiento. Al desmontar, el caballo queda en la casilla (en un pueblo con Establo propio, se guarda): otra unidad puede usarlo, o los realistas capturarlo si nadie lo cuida. Túpac Amaru cambia de habilidad."* |
 | TUT-07 Raciones | Primera unidad fuera de la zona de ciudad | *"Fuera de la ciudad, cada unidad come de lo que carga. Sin raciones avanza una sola casilla por turno. Vuelve al Depósito o busca a un arriero."* |
 | TUT-08 Abandono | Primer forrajeo o primer turno sin víveres | *"Forrajear da algo de comida, pero sube el abandono. Si llega al límite, la unidad regresa a su pueblo. Solo las raciones del mando lo reinician."* |
 | TUT-09 Micaela | Primera selección de Micaela | *"Micaela Bastidas apoya a quienes están cerca con un modo a la vez: producción, recolección o suministros. Cambiar de modo usa su turno."* |
@@ -615,3 +615,25 @@ Razones y rótulos del trabajo en bucle (#9, decisiones del humano, 26-11). La c
 | `status.foraging` | *"Forrajeando"* | — |
 
 Razones y rótulos de raciones, forrajeo, Abastecerse y marcha forzada (#30, decisiones del humano, 28-11). La casilla 5 del panel muestra `action.forage`, o `action.resupply` cuando la unidad está a ≤ 1 casilla de un Depósito propio; la casilla 8 es `action.forcedMarch`. `forage.mountain0` es un aviso (en la montaña se puede forrajear, da 0), no una razón de rechazo. `forage.notNeeded` sale en las unidades que no consumen raciones (`consumesRations` falso: líderes y realistas en el MVP). Sin víveres, una casilla a más de 1 de distancia se rechaza con `move.outOfRange`. Los `status.*` son los nombres de la fila de estados de Z4 (`13` §4).
+
+### 12.21 Caballos (`action.mount`, `action.dismount`, `horse.*`, `equip.useStable`, `status.mounted`)
+
+| Clave | Texto | Parámetros |
+|---|---|---|
+| `action.mount` | *"Montar"* | — |
+| `action.dismount` | *"Desmontar"* | — |
+| `horse.noneNear` | *"No hay un caballo ensillado cerca"* | — |
+| `horse.alreadyMounted` | *"Ya va montada"* | — |
+| `horse.notSaddled` | *"El caballo no está ensillado"* | — |
+| `horse.noSaddle` | *"No hay monturas en el Depósito"* | — |
+| `horse.stableFull` | *"El Establo está al tope"* | — |
+| `horse.packAnimal` | *"Lleva un animal de carga"* | — |
+| `status.mounted` | *"A caballo"* | — |
+| `horse.captured` | *"Los realistas se llevaron un caballo suelto"* | — |
+| `horse.bred` | *"El Establo crió un caballo nuevo"* | — |
+| `horse.breedNoFood` | *"Falta comida para la cría del Establo"* | — |
+| `horse.notMounted` | *"No va montada"* | — |
+| `horse.allSaddled` | *"Todos los caballos del Establo ya están ensillados"* | — |
+| `equip.useStable` | *"Los caballos se montan, no se equipan"* | — |
+
+Razones, rótulos y avisos de los caballos (#34, decisiones del humano y del Planificador, 29-11). La casilla 6 del panel muestra `action.mount` con la unidad a pie y `action.dismount` con la unidad montada. `horse.captured`, `horse.bred`, `horse.breedNoFood` y `horse.stableFull` (con el Establo lleno, una vez) son avisos [D] del Planificador. `equip.useStable` es la razón con la que el Depósito rechaza equipar o desequipar el caballo (decisión del humano, 29-11).

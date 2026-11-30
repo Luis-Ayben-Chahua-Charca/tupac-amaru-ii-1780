@@ -235,11 +235,14 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-HORSE-02 | Montar en el Establo o junto a un caballo suelto ensillado | Unidad montada; su movimiento restante se consume; el turno siguiente mueve como jinete | P0 | S3 |
 | TC-HORSE-03 | Desmontar | Caballo `Loose` en esa casilla; unidad a pie | P0 | S3 |
 | TC-HORSE-04 | Relevo: lancero desmonta, mosquetero monta el mismo caballo | Permitido | P1 | S3 |
-| TC-HORSE-05 | Reata con 1, 2 y 3 caballos | 1–2: permitido, arriero mov. −1 · 3.º: rechazado | P0 | S3 |
+| TC-HORSE-05 | Reata con 1, 2 y 3 caballos (#35) | 1–2: permitido, arriero mov. −1 · 3.º: rechazado | P0 | S3 |
 | TC-HORSE-06 | Unidad realista entra en la casilla de un caballo suelto | Sin rebelde a ≤ 1: capturado · con rebelde a ≤ 1: no · en el Establo: nunca | P0 | S3 |
 | TC-HORSE-07 | Cría en el Establo | +1 caballo cada 4 turnos pagando 3 Comida al iniciar; tope 6; sin comida el ciclo no empieza | P0 | S3 |
 | TC-HORSE-08 | Tras cualquier operación | Cada caballo en exactamente un lugar | P0 | S3 |
 | TC-HORSE-09 | Paso 1e con caballos | Los caballos no consumen raciones | P1 | S3 |
+| TC-HORSE-10 | Desmontar dentro de la zona de un pueblo con Establo propio / fuera | Caballo `InStable` (guardado) / `Loose` en la casilla; sin costo de movimiento; el movimiento que queda se limita al de a pie (5 a caballo, avanza 1 y desmonta → le quedan 3) | P0 | S3 |
+| TC-HORSE-11 | Cría con 6 caballos guardados / con 6 caballos fuera del Establo | No empieza el ciclo ni se paga / sigue criando (el tope cuenta solo los guardados en ese Establo) | P0 | S3 |
+| TC-HORSE-12 | Atacar, desmontar (o montar) y volver a atacar en el mismo turno | El 2.º ataque se rechaza; en un relevo, la otra unidad sí ataca (I24; pendiente del combate, S4) | P0 | S4 |
 
 ### 4.13 Arriero y encargos (TC-ARR)
 | ID | Caso | Esperado | Prio | Sprint |

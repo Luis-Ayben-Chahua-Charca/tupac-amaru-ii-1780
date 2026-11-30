@@ -215,11 +215,12 @@ El caballo es una **entidad propia** que está **en el Establo**, **montado** o 
 |---|---|---|
 | **Ensillar** | Establo, con montura del Depósito | El caballo queda ensillado para siempre |
 | **Montar** | Establo o casilla propia/adyacente a un caballo suelto | Movimiento de jinete; consume el movimiento restante |
-| **Desmontar** | Cualquier casilla | El caballo queda suelto allí |
-| **Llevar en reata** | Arriero a 1 casilla | Hasta 2 caballos (movimiento del arriero −1); los suelta o los guarda en el Establo |
+| **Desmontar** | Cualquier casilla; no cuesta movimiento, pero el movimiento que queda se limita al de a pie (decisión del humano, 29-11) | Dentro de la zona de un pueblo con Establo propio, el caballo se guarda solo en el Establo; en otra casilla queda suelto allí |
+| **Llevar en reata** (#35) | Arriero a 1 casilla | Hasta 2 caballos (movimiento del arriero −1); los suelta o los guarda en el Establo |
 
 - **Relevo en el frente:** una unidad desmonta y otra monta el mismo caballo.
-- **Captura:** un caballo suelto sin unidad propia a 1 casilla lo captura el realista que entre en su casilla. En el Establo no se captura.
+- **Un ataque por unidad y turno** (decisión del humano, 29-11): montar o desmontar no reinicia ese límite (no se ataca a caballo, se desmonta y se vuelve a atacar). Es de la unidad, no del caballo: en un relevo, la otra unidad sí puede atacar.
+- **Captura:** un caballo suelto sin unidad propia a 1 casilla lo captura el realista que entre en su casilla: **sale del mapa** (decisión del humano, 29-11). En el Establo no se captura.
 - **Cría** en el Establo (cuesta comida, con tope). Los caballos **no consumen raciones**. Los realistas solo usan caballos y su IA no desmonta.
 
 ### 10.5 Arriero y encargos 🟢 — DA-22, DA-31

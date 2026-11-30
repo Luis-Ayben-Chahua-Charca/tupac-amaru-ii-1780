@@ -276,10 +276,11 @@ Bonos: primero la profesión (×1,5, a todo lo que rinde, redondeo hacia abajo),
 |---|---|---|
 | Encargo de pólvora (Tambo) | **6** turnos → **+6** Pólvora; 1 encargo a la vez por tambo; requiere Arriero con alforjas | `powderOrderTurns = 6`, `powderOrderAmount = 6` |
 | Retraso por alerta | +2 turnos si la alerta realista es **Alta** durante el viaje | `powderOrderAlertDelay = 2`, `alertHighThreshold = 3` (detecciones; 🔶 IA v2) |
-| Establo — cría | +1 caballo cada **4** turnos, cuesta **3** Comida, tope **6** | `horseBreedTurns = 4`, `horseBreedFoodCost = 3`, `stableHorseCap = 6` |
+| Establo — cría | +1 caballo cada **4** turnos, cuesta **3** Comida, tope **6 caballos guardados en ese Establo** (decisión del humano, 29-11); nace sin ensillar | `horseBreedTurns = 4`, `horseBreedFoodCost = 3`, `stableHorseCap = 6` |
 | Arriero | carga **20**, movimiento **5** | `arrieroCapacity = 20`, `arrieroMovement = 5` |
 | *Repartir* | llena hasta **8** a las unidades adyacentes; 1 vez por turno; reinicia su abandono | `distributeFillTo = 8`, `distributePerTurn = 1` |
 | Reata | hasta **2** caballos, −1 movimiento | `reataMaxHorses = 2`, `reataMovePenalty = 1` |
+| Caballos iniciales (Establo de la base de abastecimiento) | **2**, **1** ensillado (§7.4) | `initialStableHorses = 2`, `initialSaddledHorses = 1` [D] |
 | Animales de carga iniciales (Corral de Tinta) | **2** (§7.4); en los datos de partida, como los caballos del Establo; tomarlos para formar el arriero es #35 | `initialPackAnimals = 2` [D] |
 | Captura de caballos | un caballo suelto **sin unidad rebelde a ≤ 1 casilla** es capturado si una unidad realista entra en su casilla: sale del mapa (la IA no lo usa en el Núcleo). En el Establo no se captura | `horseGuardRange = 1` |
 
