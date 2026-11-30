@@ -76,6 +76,9 @@ namespace TupacAmaru.Domain.Units
         /// <summary>Ya hizo marcha forzada este turno.</summary>
         public bool ForcedMarchThisTurn { get; internal set; }
 
+        /// <summary>Montó este turno: no puede desmontar hasta el turno siguiente (decisión del humano, 29-11, Q16; #34).</summary>
+        public bool MountedThisTurn { get; internal set; }
+
         /// <summary>
         /// En el paso 1e la reserva no alcanzó para alimentarla aunque estaba en la base (TC-RAT-11): este turno cuenta como Sin víveres.
         /// </summary>
@@ -114,6 +117,7 @@ namespace TupacAmaru.Domain.Units
             IsForaging = false;
             ResuppliedThisTurn = false;
             ForcedMarchThisTurn = false;
+            MountedThisTurn = false;
         }
 
         public UnitStats Stats => UnitStatsCalculator.Compute(_catalog.GetUnit(DefinitionId), Loadout, _catalog);

@@ -411,6 +411,10 @@ MonoBehaviour:
     _text: "Falta comida para la cr\xEDa del Establo"
   - _key: horse.notMounted
     _text: "No va montada"
+  - _key: horse.justMounted
+    _text: "Acaba de montar: podr\xE1 desmontar el pr\xF3ximo turno"
+  - _key: horse.noMovement
+    _text: "Sin movimiento para montar"
   - _key: horse.allSaddled
     _text: "Todos los caballos del Establo ya est\xE1n ensillados"
   - _key: equip.useStable

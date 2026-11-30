@@ -10,7 +10,8 @@ namespace TupacAmaru.Domain.Horses
     /// Montar, desmontar y ensillar (01 §10.4; 03 §4.3 y §7.6; 11 §6.9; decisiones del humano, 29-11; TC-HORSE-01…04, 10):
     /// <list type="bullet">
     /// <item>Montar: un caballo propio ensillado suelto en su casilla o al lado, o guardado en un Establo propio a ≤ <c>equipRange</c>.
-    /// Gasta el movimiento que le queda; el turno siguiente mueve como jinete (el objeto de montura da +2 movimiento y +1 visión).</item>
+    /// Exige movimiento &gt; 0 y gasta el que le queda; el turno siguiente mueve como jinete (el objeto de montura da +2 movimiento y
+    /// +1 visión). En el turno en que montó no puede desmontar (Q16).</item>
     /// <item>Desmontar: no cuesta movimiento. En la zona de un pueblo con Establo propio el caballo se guarda; en otra casilla queda suelto.
     /// El movimiento que le queda se limita al de la unidad a pie.</item>
     /// <item>Ensillar: en un Establo propio, gasta una montura del Depósito; el caballo queda ensillado para siempre.</item>
@@ -36,6 +37,12 @@ namespace TupacAmaru.Domain.Horses
 
         /// <summary>No va montada: no hay nada que desmontar.</summary>
         public const string NotMounted = "horse.notMounted";
+
+        /// <summary>Montó este turno: desmonta en el siguiente (Q16).</summary>
+        public const string JustMounted = "horse.justMounted";
+
+        /// <summary>Montar exige movimiento &gt; 0 (Q16): después de desmontar se vuelve a montar solo si queda movimiento.</summary>
+        public const string NoMovement = "horse.noMovement";
 
         /// <summary>Todos los caballos del Establo ya están ensillados.</summary>
         public const string AllSaddled = "horse.allSaddled";
@@ -91,6 +98,7 @@ namespace TupacAmaru.Domain.Horses
             _horses.MoveTo(horse, HorseLocation.Mounted, null, unit.Id);
             unit.SetMount(_settings.MountItemId);
             unit.MovementLeft = Fixed4.Zero; // montar consume el movimiento restante (03 §4.3)
+            unit.MountedThisTurn = true;     // y no se desmonta en ese turno (Q16)
         }
 
         private ValidationResult CheckAt(Unit unit, HexCoord tile, out Horse horse)
@@ -121,14 +129,16 @@ namespace TupacAmaru.Domain.Horses
             if (unit == null) throw new ArgumentNullException(nameof(unit));
             if (unit.IsBusy) return ValidationResult.Fail(Unit.BusyReason);
             if (IsMounted(unit)) return ValidationResult.Fail(AlreadyMounted);
-            return unit.Loadout.MountId != null ? ValidationResult.Fail(PackAnimal) : ValidationResult.Ok;
+            if (unit.Loadout.MountId != null) return ValidationResult.Fail(PackAnimal);
+            return unit.MovementLeft > Fixed4.Zero ? ValidationResult.Ok : ValidationResult.Fail(NoMovement);
         }
 
         public ValidationResult CanDismount(Unit unit)
         {
             if (unit == null) throw new ArgumentNullException(nameof(unit));
             if (unit.IsBusy) return ValidationResult.Fail(Unit.BusyReason);
-            return IsMounted(unit) ? ValidationResult.Ok : ValidationResult.Fail(NotMounted);
+            if (!IsMounted(unit)) return ValidationResult.Fail(NotMounted);
+            return unit.MountedThisTurn ? ValidationResult.Fail(JustMounted) : ValidationResult.Ok;
         }
 
         /// <summary>Desmonta: el caballo se guarda (zona con Establo propio) o queda suelto en la casilla. Devuelve dónde quedó.</summary>

@@ -351,6 +351,7 @@ namespace TupacAmaru.Tests.EditMode
             Horse horse = LooseSaddled(TintaCity);
             Unit unit = Add(TintaCity);
             Assert.IsTrue(_riding.TryMount(unit).IsValid);
+            unit.ResetTurnState();
 
             Assert.IsTrue(_riding.TryDismount(unit, out _).IsValid);
 
@@ -359,16 +360,56 @@ namespace TupacAmaru.Tests.EditMode
             Assert.IsTrue(horse.Saddled);
         }
 
+        // ── TC-HORSE-13 · Sin bucle montar y desmontar (Q16, decisión del humano, 29-11) ────────
+
         [Test]
-        public void TryDismount_PartialMovementBelowFoot_KeepsIt()
+        public void TryDismount_SameTurnAsMount_RejectedJustMounted()
+        {
+            Horse horse = LooseSaddled(Open);
+            Unit unit = Add(Open);
+            Assert.IsTrue(_riding.TryMount(unit).IsValid);
+
+            Assert.AreEqual(HorseRiding.JustMounted, _riding.TryDismount(unit, out _).ReasonKey);
+            Assert.AreEqual(unit.Id, horse.Rider);
+        }
+
+        [Test]
+        public void TryMount_AfterDismountWithNoMovement_RejectedNoMovement()
         {
             LooseSaddled(Open);
             Unit unit = Add(Open);
-            Assert.IsTrue(_riding.TryMount(unit).IsValid);   // movimiento restante 0
+            Assert.IsTrue(_riding.TryMount(unit).IsValid);
+            unit.ResetTurnState();
+            Walk(unit, Hex(0, 1));                               // gasta los 5 a caballo
 
             Assert.IsTrue(_riding.TryDismount(unit, out _).IsValid);
 
             Assert.AreEqual(Fixed4.Zero, unit.MovementLeft);    // desmontar no da movimiento
+            Assert.AreEqual(HorseRiding.NoMovement, _riding.TryMount(unit).ReasonKey);
+        }
+
+        [Test]
+        public void TryMount_AfterDismountWithMovementLeft_Allowed()
+        {
+            LooseSaddled(Open);
+            Unit unit = Add(Open);
+            Assert.IsTrue(_riding.TryMount(unit).IsValid);
+            unit.ResetTurnState();
+            Assert.IsTrue(_riding.TryDismount(unit, out _).IsValid);   // le quedan 3 (a pie)
+
+            Assert.IsTrue(_riding.TryMount(unit).IsValid);
+            Assert.AreEqual(Fixed4.Zero, unit.MovementLeft);
+        }
+
+        [Test]
+        public void MountAt_NoMovement_RejectedAndRightClickResolvesMove()
+        {
+            LooseSaddled(NextToOpen);
+            Unit unit = Add(Hex(2, 1));
+            Walk(unit, Open);                                    // gasta los 3 a pie
+
+            Assert.AreEqual(HorseRiding.NoMovement, _riding.CanMountAt(unit, NextToOpen).ReasonKey);
+            Assert.AreNotEqual(UnitActionId.Mount, Resolver().Resolve(unit, NextToOpen, Context()).Action);
         }
 
         [Test]
@@ -400,9 +441,11 @@ namespace TupacAmaru.Tests.EditMode
             Unit spearman = Add(Open, equipment: UnitTestCatalog.Spear);
             Unit musketeer = Add(NextToOpen, equipment: UnitTestCatalog.Musket);
             Assert.IsTrue(_riding.TryMount(spearman).IsValid);
+            spearman.ResetTurnState();                           // montó el turno anterior
 
             Assert.IsTrue(_riding.TryDismount(spearman, out _).IsValid);
-            Assert.IsTrue(_riding.TryMount(musketeer).IsValid);
+            Assert.IsTrue(_riding.TryMount(musketeer).IsValid);  // TC-HORSE-13: el relevo en el mismo turno sigue valiendo
+            Assert.AreEqual(HorseRiding.JustMounted, _riding.TryDismount(musketeer, out _).ReasonKey);
 
             Assert.AreEqual(musketeer.Id, horse.Rider);
             Assert.IsFalse(_riding.IsMounted(spearman));
@@ -421,6 +464,8 @@ namespace TupacAmaru.Tests.EditMode
             Assert.AreEqual(ActionTextKeys.NameOf(UnitActionId.Mount), action.NameKeyFor(unit));
             Assert.IsTrue(action.Toggle(unit).IsValid);
             Assert.AreEqual(ActionTextKeys.Dismount, action.NameKeyFor(unit));
+            Assert.AreEqual(HorseRiding.JustMounted, action.Toggle(unit).ReasonKey);   // Q16
+            unit.ResetTurnState();
             Assert.IsTrue(action.Toggle(unit).IsValid);
             Assert.IsFalse(_riding.IsMounted(unit));
         }
@@ -504,6 +549,14 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         // ── TC-CMD-06 · Clic derecho sobre un caballo suelto (#34, Q14) ──────────────────────
+
+        private void Walk(Unit unit, HexCoord to)
+        {
+            var executor = new CommandExecutor(_roster, new CommandValidator(_roster, Context().Planner));
+            CommandResult result = executor.Execute(new MoveCommand(unit.Id, to), 1);
+            Assert.IsTrue(result.IsValid, result.ReasonKey);
+            Assert.AreEqual(Fixed4.Zero, unit.MovementLeft);
+        }
 
         private DefaultActionResolver Resolver() =>
             new DefaultActionResolver(new ActionCatalog(new IUnitAction[] { new MoveAction(), new MountAction(_riding) }));
@@ -659,6 +712,7 @@ namespace TupacAmaru.Tests.EditMode
             AssertOnePlaceEach();
             Assert.IsTrue(_riding.TryMount(rider).IsValid);
             AssertOnePlaceEach();
+            rider.ResetTurnState();
             Assert.IsTrue(_riding.TryDismount(rider, out _).IsValid);
             AssertOnePlaceEach();
             _horses.MoveTo(_horses.Horses[0], HorseLocation.Led, null, rider.Id);
