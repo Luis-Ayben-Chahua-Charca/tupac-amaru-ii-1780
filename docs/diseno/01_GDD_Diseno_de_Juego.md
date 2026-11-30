@@ -214,7 +214,7 @@ El caballo es una **entidad propia** que está **en el Establo**, **montado** o 
 | Acción | Dónde | Efecto |
 |---|---|---|
 | **Ensillar** | Establo, con montura del Depósito | El caballo queda ensillado para siempre |
-| **Montar** | Establo o casilla propia/adyacente a un caballo suelto; exige movimiento > 0 (decisión del humano, 29-11) | Movimiento de jinete; consume el movimiento restante. En el turno en que montó no puede desmontar; después de desmontar puede volver a montar si le queda movimiento (decisión del humano, 29-11) |
+| **Montar** | Establo o casilla propia/adyacente a un caballo suelto; exige movimiento > 0 (decisión del humano, 29-11) | Movimiento de jinete; consume el movimiento restante y deja `mountMoveBonus` (2) para el resto del turno (decisión del humano, 29-11). En el turno en que montó no puede desmontar; después de desmontar puede volver a montar si le queda movimiento (decisión del humano, 29-11) |
 | **Desmontar** | Cualquier casilla; no cuesta movimiento, pero el movimiento que queda se limita al de a pie (decisión del humano, 29-11) | Dentro de la zona de un pueblo con Establo propio, el caballo se guarda solo en el Establo; en otra casilla queda suelto allí |
 | **Llevar en reata** (#35) | Arriero a 1 casilla | Hasta 2 caballos (movimiento del arriero −1); los suelta o los guarda en el Establo |
 
