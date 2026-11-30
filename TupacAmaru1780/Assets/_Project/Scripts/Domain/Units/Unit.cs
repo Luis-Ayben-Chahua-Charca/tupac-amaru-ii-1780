@@ -139,6 +139,12 @@ namespace TupacAmaru.Domain.Units
             EquipChangesThisTurn++;
         }
 
+        /// <summary>
+        /// Monta o desmonta (#34): cambia solo la montura, sin contar un cambio de equipo. Las reglas (caballo cerca, Establo, Ocupada) las
+        /// comprueba <c>HorseRiding</c>; aquí no se valida.
+        /// </summary>
+        internal void SetMount(string mountId) => Loadout = Loadout.WithMount(mountId);
+
         /// <summary>Asigna la profesión si no tiene otra y es de su bando; si no, no cambia nada y devuelve la razón.</summary>
         public ValidationResult TryAssignProfession(string professionId)
         {

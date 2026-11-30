@@ -17,6 +17,8 @@ namespace TupacAmaru.Domain.Actions
         /// <summary>Forrajear ⇄ Abastecerse (casilla 5; #30): Abastecerse cuando hay un Depósito propio a su alcance.</summary>
         Forage = 4,
         /// <summary>Marcha forzada (casilla 8; #30, decisión 28-11).</summary>
-        ForcedMarch = 5
+        ForcedMarch = 5,
+        /// <summary>Montar ⇄ Desmontar (casilla 6; #34).</summary>
+        Mount = 6
     }
 }
