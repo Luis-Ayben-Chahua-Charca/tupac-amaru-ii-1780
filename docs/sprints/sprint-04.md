@@ -68,7 +68,7 @@
 
 | Historia | Estado | Nota |
 |---|---|---|
-| | | |
+| #65 · Caballo y rig (ART-U12) y #66 · Montura (ART-U14), PR 1 | ✅ entregado el 29-11, 18 días después de finalizado el Sprint 4 | **Horas reales: 3 h (estimado: 9,5 h, 8 + 1,5).** Rig de afk.ai (37 huesos, excepción aprobada) en lugar del rig a mano; tres pelajes como prefabs; montura y cuerda; alforjas llena y vacía apagadas para #35. Tris del ensillado: 1 150 (tope ≤ 1 250 y jinete ≤ 3 500, excepción del 29-11). Animaciones idle, walk y run en el sitio. EditMode en verde. **Queda para el PR 2:** el icono de herradura (#66) y los clips (#78, #79, #80 y #86). La vista en el mapa la integra #34 |
 
 | ¿Qué funcionó? | ¿Qué no funcionó? | Acción (dueño) |
 |---|---|---|
