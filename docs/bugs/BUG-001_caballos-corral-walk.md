@@ -76,3 +76,23 @@ como caminar hacia atrás. La separación entre caballos (0,2 m) también los em
 - `TupacAmaru1780/Assets/_Project/Scripts/Presentation/Motion/StableHerd.cs` (`HasArrived`, `NextAnchor`)
 - `TupacAmaru1780/Assets/_Project/Data/Presentation/FlockSettings_Establo.asset`
 - `art-source/buildings/bld_establo.blend` y `bld_establo.fbx` (`anchor_flock_01 … 06`)
+
+## Arreglo previsto: en #35 (arriero) (decisión del humano, 30-11)
+El arriero necesita las acciones del caballo, así que **#35 incluye corregir este bug**. #179 se cierra sin él.
+
+- **Por qué no basta con exportar de nuevo:** Blender 5.x exporta solo la **acción activa** aunque se marque *All Actions* (la segunda
+  exportación del 30-11 salió solo con Walk). Lo más probable es que Walk y Run no estén ligadas a `horse_rig` igual que Idle.
+- **Arreglo (Design Master), como en el humano (`anim_humano_*.fbx`):**
+  1. Un FBX por clip: `Art/Animations/Caballo/anim_caballo_idle.fbx`, `anim_caballo_walk.fbx` y `anim_caballo_run.fbx`. Cada uno se exporta
+     con su acción activa, solo `horse_rig` (Armature), Bake Animation ON, All Actions OFF, NLA OFF, Simplify 0 y Manual Frame Range
+     (Idle 0–80, Walk 0–29, Run 0–13). Las acciones llevan Fake User.
+  2. `unit_caballo.fbx` vuelve a exportarse con Bake Animation OFF; en Unity, Import Animation OFF y Rig Generic (Create From This Model).
+  3. Cada `anim_caballo_*.fbx`: Rig Generic, *Copy From Other Avatar* (el de `unit_caballo`), clip renombrado a `idle`/`walk`/`run`, con
+     Loop Time, Loop Pose y los tres Bake Into Pose.
+  4. `AC_Caballo`: en cada estado se cambia solo el campo Motion por el clip nuevo. Las transiciones, `Speed`, el estado por defecto y
+     `walk` sin transiciones no cambian.
+  5. `art-source/units/unit_caballo.blend` se reemplaza por el `.blend` con rig y acciones (el del repo solo tiene las mallas).
+  6. 07 §5.3 registra que los clips del caballo van en FBX separados.
+- **Prueba:** walk en el corral, run entre casillas, idle quieto (TC-3D-23). Si con los clips completos `walk` aparece poco, se revisa la
+  hipótesis de los anclajes (sección anterior).
+- **No se commitea** la exportación del 30-11 de `unit_caballo.fbx` (solo Walk) ni su `.meta` (Unity borró las entradas de idle y run).
