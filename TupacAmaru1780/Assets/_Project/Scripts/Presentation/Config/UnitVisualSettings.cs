@@ -24,10 +24,18 @@ namespace TupacAmaru.Presentation.Config
         [Tooltip("Tope del Animator.speed. 07 §5.3: 2,0.")]
         [SerializeField] private float _maxAnimatorSpeed;
 
-        [Tooltip("Escala del hijo Visual de toda unidad: 0,5 provisional (07 §5.2). La aplica UnitView al instanciar; los prefabs PF_Unit_* van " +
+        [Tooltip("Escala del hijo Visual de toda unidad: 0,30 (07 §5.2; decisión del humano, 30-11; antes 0,5). La aplica UnitView al instanciar; los prefabs PF_Unit_* van " +
                  "a 1. También la usa Animator.speed (07 §5.3) y la heredan las armas en la mano.")]
         [FormerlySerializedAs("_fallbackVisualScale")]
         [SerializeField] private float _unitVisualScale;
+
+        [Tooltip("Escala del Visual de los líderes: 0,35, para que destaquen sobre los grupos (07 §5.2; decisión del humano, 30-11). " +
+                 "Si el líder va montado, el caballo escala con él.")]
+        [SerializeField] private float _leaderVisualScale;
+
+        [Tooltip("Definiciones de unidad que son líderes: usan leaderVisualScale y se ven con 1 figura, sin grupo. Provisional: #62 (líderes) " +
+                 "puede reemplazarla por su tipo de líder (Planificador, 30-11).")]
+        [SerializeField] private TupacAmaru.Data.Units.UnitDefinition[] _leaderUnits = new TupacAmaru.Data.Units.UnitDefinition[0];
 
         [Tooltip("Giro hacia el rumbo del tramo, en grados por segundo.")]
         [SerializeField] private float _turnSpeed;
@@ -45,6 +53,14 @@ namespace TupacAmaru.Presentation.Config
 
         [Tooltip("Parche temporal del placeholder A-00 (Unit_Realista).")]
         [SerializeField] private GameObject _realistPrefab;
+
+        [Header("Figuras de la unidad como grupo (#179, Q4)")]
+        [Tooltip("Variantes de figura del bando rebelde (PF_Unit_Comunero_01, _02). Cada figura elige una por hash del id de la unidad y del " +
+                 "índice de la figura. Vacío = el prefab del bando, como hoy (1 figura).")]
+        [SerializeField] private GameObject[] _rebelFigurePrefabs = new GameObject[0];
+
+        [Tooltip("Variantes de figura del bando realista. Vacío = el prefab del bando y 1 figura, hasta tener sus modelos (S4).")]
+        [SerializeField] private GameObject[] _realistFigurePrefabs = new GameObject[0];
 
         [Header("Anillo de selección")]
         [Tooltip("Radio del anillo en metros. 07 ART-U10: ~1,2 m de diámetro, es decir, 0,6.")]
@@ -100,6 +116,21 @@ namespace TupacAmaru.Presentation.Config
         public float MaxAnimatorSpeed => Positive(_maxAnimatorSpeed, nameof(_maxAnimatorSpeed));
         /// <summary>Escala del Visual de las unidades (decisión del humano, 28-11, #37): un solo dato; cambiarlo no exige tocar prefabs.</summary>
         public float UnitVisualScale => Positive(_unitVisualScale, nameof(_unitVisualScale));
+        /// <summary>Escala del Visual de los líderes (decisión del humano, 30-11).</summary>
+        public float LeaderVisualScale => Positive(_leaderVisualScale, nameof(_leaderVisualScale));
+
+        /// <summary>La definición <paramref name="definitionId"/> es de un líder (lista <c>leaderUnits</c>, provisional hasta #62).</summary>
+        public bool IsLeader(string definitionId)
+        {
+            if (string.IsNullOrEmpty(definitionId) || _leaderUnits == null) return false;
+            foreach (TupacAmaru.Data.Units.UnitDefinition leader in _leaderUnits)
+                if (leader != null && leader.Id == definitionId) return true;
+            return false;
+        }
+
+        /// <summary>Escala del Visual de una unidad: la de líder si su definición es de líder; si no, <see cref="UnitVisualScale"/>.</summary>
+        public float VisualScaleFor(string definitionId) => IsLeader(definitionId) ? LeaderVisualScale : UnitVisualScale;
+
         public float TurnSpeed => Mathf.Max(0f, _turnSpeed);
         public float FallbackPickRadius => Positive(_fallbackPickRadius, nameof(_fallbackPickRadius));
         public float FallbackPickHeight => Positive(_fallbackPickHeight, nameof(_fallbackPickHeight));
@@ -138,13 +169,33 @@ namespace TupacAmaru.Presentation.Config
         public GameObject PrefabFor(TupacAmaru.Domain.Common.Faction side) =>
             side == TupacAmaru.Domain.Common.Faction.Rebel ? _rebelPrefab : _realistPrefab;
 
+        /// <summary>Hay variantes de figura para el bando: sus unidades se ven como grupo (#179).</summary>
+        public bool HasFigurePrefabs(TupacAmaru.Domain.Common.Faction side) => FigurePrefabs(side).Length > 0;
+
+        /// <summary>
+        /// Prefab de la figura <paramref name="figureIndex"/> de la unidad <paramref name="unitId"/>: la variante por hash
+        /// (<c>TileVisualHash.StreamFigureVariant</c>); si la lista está vacía, el prefab del bando. Puede ser <c>null</c>.
+        /// </summary>
+        public GameObject FigurePrefabFor(TupacAmaru.Domain.Common.Faction side, int unitId, int figureIndex)
+        {
+            GameObject[] list = FigurePrefabs(side);
+            if (list.Length == 0) return PrefabFor(side);
+            GameObject pick = list[TupacAmaru.Presentation.Layout.TileVisualHash.Pick(
+                unitId, figureIndex, list.Length, TupacAmaru.Presentation.Layout.TileVisualHash.StreamFigureVariant)];
+            return pick != null ? pick : PrefabFor(side);
+        }
+
+        private GameObject[] FigurePrefabs(TupacAmaru.Domain.Common.Faction side) =>
+            (side == TupacAmaru.Domain.Common.Faction.Rebel ? _rebelFigurePrefabs : _realistFigurePrefabs) ?? new GameObject[0];
+
         // Valores sugeridos al crear el asset; vienen de 07 §5.2 y §5.3 y se editan en el Inspector.
         private void Reset()
         {
-            _unitMoveSpeed = 1.6f;
+            _unitMoveSpeed = 1.2f;
             _humanWalkSpeed = 1.6f;
-            _maxAnimatorSpeed = 2f;
-            _unitVisualScale = 0.5f;
+            _maxAnimatorSpeed = 2.5f;
+            _unitVisualScale = 0.3f;
+            _leaderVisualScale = 0.35f;
             _turnSpeed = 540f;
             _fallbackPickRadius = 0.3f;
             _fallbackPickHeight = 0.85f;

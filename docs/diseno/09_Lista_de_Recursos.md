@@ -80,7 +80,7 @@
 | ID | Recurso | Descripción | Prio | Nivel | Horas est. | Sprint | Estado | Resp. | Origen/Licencia |
 |---|---|---|---|---|---:|---|---|---|---|
 | ART-U00 | Malla base humana A/B + rig | Una malla, dos variantes (A comunero, B realista; proporciones de mujer para Micaela y Tomasa); rig ≤ 20 huesos con socket `hand_R` (o Mixamo). **Hecho (21-10):** 3 FBX (A, B y mujer), auto-rig de Mixamo de 22 huesos, `07` §5.1 | P0 | 🟢 | 10 | S2 | ✅ | — | Propio / Mixamo |
-| ART-U01 | Comunero | **Poncho** (combatientes, explorador y arriero) **o camisa**; **chullo o sombrero de ala ancha** (variantes fijas por `UnitId`); **cabeza tintada por profesión** (decisión 25-10, `07` §6.3); carcasas sobre la malla base; **~2 300 tris con ropa** y variantes por `UnitVisualSet` (decisión 25-10); sin arma fija (el arma es prop) | P0 | 🟢 | 2 | S2 | ✅ | — | Propio |
+| ART-U01 | Comunero | **Poncho** (combatientes, explorador y arriero) **o camisa**; **chullo o sombrero de ala ancha** (variantes fijas por `UnitId`); **cabeza tintada por profesión** (decisión 25-10, `07` §6.3); carcasas sobre la malla base; **~2 300 tris con ropa** y variantes por `UnitVisualSet` (decisión 25-10); optimizado en #179 a **~1 290–1 320 tris** con poncho nuevo compartido (`07` §5.2); sin arma fija (el arma es prop) | P0 | 🟢 | 2 | S2 | ✅ | — | Propio |
 | ~~ART-U02~~ | ~~Jinete~~ | **Obsoleto:** el jinete es comunero + caballo ensillado (ART-U12 + ART-U14 + ANI-H09) | — | — | — | — | — | — | — |
 | ~~ART-U03~~ | ~~Explorador~~ | **Obsoleto:** ya no hay tipos fijos de unidad; el explorador es comunero + equipo de explorador (ART-U27, P-03) | — | — | — | — | — | — | — |
 | ART-U04 | Milicia realista | Humano B, chaqueta; mosquete o lanza como prop | P0 | 🟢 | 2 | S4 | ⬜ | — | Propio |

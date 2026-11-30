@@ -9,6 +9,7 @@ using TupacAmaru.Domain.Units;
 using TupacAmaru.Domain.Vision;
 using TupacAmaru.Presentation.Config;
 using TupacAmaru.Presentation.Layout;
+using TupacAmaru.Presentation.Motion;
 using UnityEngine;
 
 namespace TupacAmaru.Presentation.Views
@@ -30,7 +31,15 @@ namespace TupacAmaru.Presentation.Views
         [Tooltip("Las ProfessionDefinition con el color de su prenda de cabeza (07 §6.3.2). Sin profesión, el neutro de UnitVisualSettings.")]
         [SerializeField] private ProfessionDefinition[] _professions = new ProfessionDefinition[0];
 
+        [Header("Unidades como grupo (#179)")]
+        [Tooltip("FlockSettings_Grupo. Vacío = una figura por unidad, como antes. Solo se agrupan los bandos con figurePrefabs en UnitVisualSettings.")]
+        [SerializeField] private FlockSettings _groupSettings;
+
         private readonly Dictionary<UnitId, UnitView> _views = new Dictionary<UnitId, UnitView>();
+        private readonly Dictionary<UnitId, UnitGroupView> _groups = new Dictionary<UnitId, UnitGroupView>();
+        private UnitHealthSource _health;
+        private Func<Unit, bool> _isMounted;
+        private Func<Unit, bool> _isWorking;
         private readonly Dictionary<string, GameObject> _handProps = new Dictionary<string, GameObject>();
         private readonly Dictionary<string, string> _handBones = new Dictionary<string, string>();
         private readonly Dictionary<string, Color> _garmentColors = new Dictionary<string, Color>();
@@ -59,6 +68,43 @@ namespace TupacAmaru.Presentation.Views
 
         public bool TryGetView(UnitId id, out UnitView view) => _views.TryGetValue(id, out view);
 
+        /// <summary>Vista de grupo de la unidad (#179); falso si la unidad se ve con una sola figura.</summary>
+        public bool TryGetGroup(UnitId id, out UnitGroupView group) => _groups.TryGetValue(id, out group);
+
+        /// <summary>
+        /// Datos para las unidades como grupo (#179). Hay que llamarlo <b>antes</b> de <see cref="Build"/>. <paramref name="health"/> da los
+        /// PV que cuentan las figuras (Q1); <paramref name="isMounted"/>, si la unidad va a caballo (1 figura, Q3); <paramref name="isWorking"/>,
+        /// si trabaja una casilla (bool <c>Work</c>, #46). Los tres pueden ser <c>null</c>.
+        /// </summary>
+        public void ConfigureGroups(UnitHealthSource health, Func<Unit, bool> isMounted, Func<Unit, bool> isWorking)
+        {
+            _health = health;
+            _isMounted = isMounted;
+            _isWorking = isWorking;
+        }
+
+        /// <summary>Vuelve a contar las figuras de la unidad con sus PV (p. ej. tras forzarlos en F9): las que sobran se retiran caminando.</summary>
+        public void RefreshFigures(UnitId id)
+        {
+            if (_groups.TryGetValue(id, out UnitGroupView group) && _roster.TryGet(id, out Unit unit))
+                group.SetCount(FiguresFor(unit), false);
+        }
+
+        // N de la categoría (a pie o montada) y figuras = ⌈PV / PV máx × N⌉ (TC-3D-22).
+        private int FiguresFor(Unit unit)
+        {
+            int n = _isMounted != null && _isMounted(unit) ? _groupSettings.MountedFiguresPerUnit : _groupSettings.FiguresPerUnit;
+            if (_health == null || !_health.TryGet(unit.Id, out int hp, out int maxHp)) return n;
+            return FigureCount.Visible(hp, maxHp, n);
+        }
+
+        private void Update()
+        {
+            if (_isWorking == null || _roster == null) return;
+            foreach (KeyValuePair<UnitId, UnitGroupView> pair in _groups)
+                if (_roster.TryGet(pair.Key, out Unit unit)) pair.Value.SetWorking(_isWorking(unit));
+        }
+
         /// <summary>Crea la vista de todas las unidades y se suscribe a los movimientos.</summary>
         public void Build(UnitRoster roster, MapView map, EventBus bus, UnitVisualSettings settings)
         {
@@ -82,6 +128,7 @@ namespace TupacAmaru.Presentation.Views
         {
             if (!_views.TryGetValue(retired.Unit, out UnitView view)) return;
             _views.Remove(retired.Unit);
+            _groups.Remove(retired.Unit);
             if (view != null) Destroy(view.gameObject);
         }
 
@@ -122,6 +169,8 @@ namespace TupacAmaru.Presentation.Views
             {
                 view.SetHandProp(HandPropOf(unit), HandBoneOf(unit));
                 view.SetGarmentColor(GarmentOf(unit)); // cambiar de profesión también cambia el color (TC-3D-20)
+                // Montar o desmontar cambia N (Q3): las figuras aparecen o se van al momento, no es una retirada.
+                if (_groups.TryGetValue(changed.Unit, out UnitGroupView group)) group.SetCount(FiguresFor(unit), true);
             }
         }
 
@@ -152,16 +201,33 @@ namespace TupacAmaru.Presentation.Views
 
         private void CreateView(Unit unit)
         {
-            GameObject prefab = _settings.PrefabFor(unit.Side);
-            GameObject instance = prefab != null ? Instantiate(prefab, transform) : CreateGreyboxCapsule();
-            instance.transform.SetParent(transform, false);
+            GameObject instance;
+            UnitGroupView group = null;
+            // Los líderes no van en grupo: 1 figura a leaderVisualScale (decisión del humano, 30-11).
+            bool leader = _settings.IsLeader(unit.DefinitionId);
+            if (_groupSettings != null && !leader && _settings.HasFigurePrefabs(unit.Side))
+            {
+                // Como grupo (#179): una raíz vacía en la casilla; las figuras las crea UnitGroupView.
+                instance = new GameObject("Unit_Group");
+                instance.transform.SetParent(transform, false);
+                instance.transform.position = _map.GetSurfacePoint(unit.Position);
+                group = instance.AddComponent<UnitGroupView>();
+                group.Initialize(unit.Id.Value, unit.Side, _settings, _groupSettings, FiguresFor(unit));
+            }
+            else
+            {
+                GameObject prefab = _settings.PrefabFor(unit.Side);
+                instance = prefab != null ? Instantiate(prefab, transform) : CreateGreyboxCapsule();
+                instance.transform.SetParent(transform, false);
+            }
 
             UnitView view = instance.GetComponent<UnitView>();
             if (view == null) view = instance.AddComponent<UnitView>();
-            view.Initialize(unit.Id, unit.Side, unit.Position, _map, _settings);
+            view.Initialize(unit.Id, unit.Side, unit.Position, _map, _settings, leader ? _settings.LeaderVisualScale : (float?)null);
             view.SetHandProp(HandPropOf(unit), HandBoneOf(unit));
             view.SetGarmentColor(GarmentOf(unit));
             _views.Add(unit.Id, view);
+            if (group != null) _groups.Add(unit.Id, group);
         }
 
         // Respaldo si no hay prefab asignado: una cápsula con el pivote en los pies y la altura de picking, para no perder la unidad.
@@ -210,6 +276,7 @@ namespace TupacAmaru.Presentation.Views
             foreach (UnitView view in _views.Values)
                 if (view != null) Destroy(view.gameObject);
             _views.Clear();
+            _groups.Clear();
         }
     }
 }

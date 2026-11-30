@@ -49,6 +49,21 @@ namespace TupacAmaru.Presentation.Layout
         /// <summary>Giro en pasos de 60° del prop del anclaje <c>anchor_crop_NN</c>: <c>StreamCropYawBase + NN</c>.</summary>
         public const int StreamCropYawBase = 128;
 
+        /// <summary>Variante del prefab de cada figura de una unidad como grupo (#179): clave (id de la unidad, índice de la figura).</summary>
+        public const int StreamFigureVariant = 160;
+
+        /// <summary>Desvío de la figura en su puesto de la casilla (#179): clave (id de la unidad, índice de la figura).</summary>
+        public const int StreamFigureSlot = 161;
+
+        /// <summary>Desfase del idle de cada figura (#179): clave (id de la unidad o del caballo, índice de la figura).</summary>
+        public const int StreamFigureIdle = 162;
+
+        /// <summary>Siguiente anclaje del corral de un caballo del Establo (#179, G10): clave (id del caballo, visita).</summary>
+        public const int StreamFlockAnchor = 163;
+
+        /// <summary>Espera del caballo del Establo en cada anclaje (#179, G10): clave (id del caballo, visita).</summary>
+        public const int StreamFlockWait = 164;
+
         // Constantes de q y r del TDD §6.20 y de SplitMix64 (Steele, Lea y Flood, 2014).
         private const long QPrime = 73856093L;
         private const long RPrime = 19349663L;
@@ -75,5 +90,16 @@ namespace TupacAmaru.Presentation.Layout
                 throw new ArgumentOutOfRangeException(nameof(count), "Se necesita al menos una opción para elegir.");
             return (int)(Mix(coord.Q, coord.R, stream) % (ulong)count);
         }
+
+        /// <summary>Entero en [0, <paramref name="count"/>) para una clave de dos enteros que no es una casilla (ids, #179).</summary>
+        public static int Pick(int a, int b, int count, int stream)
+        {
+            if (count <= 0)
+                throw new ArgumentOutOfRangeException(nameof(count), "Se necesita al menos una opción para elegir.");
+            return (int)(Mix(a, b, stream) % (ulong)count);
+        }
+
+        /// <summary>Real en [0, 1) para una clave de dos enteros (ids, #179): los 24 bits altos del hash.</summary>
+        public static float Unit01(int a, int b, int stream) => (Mix(a, b, stream) >> 40) / 16777216f;
     }
 }

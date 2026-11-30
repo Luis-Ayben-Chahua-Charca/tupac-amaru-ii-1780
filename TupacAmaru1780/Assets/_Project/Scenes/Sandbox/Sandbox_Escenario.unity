@@ -261,6 +261,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e6979c434f9de42449f1f0f703b0c81c, type: 2}
   - {fileID: 11400000, guid: cac6b403baee34c4a8c446316619f09f, type: 2}
   - {fileID: 11400000, guid: a35f50bcc98177641bb6f082cb751cc8, type: 2}
+  _groupSettings: {fileID: 11400000, guid: ce3559d5fbf0d7a4bae269c9c8d31c9b, type: 2}
 --- !u!4 &208467592
 Transform:
   m_ObjectHideFlags: 0
@@ -407,6 +408,52 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.93834, y: 0, z: 14.83982}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &409895315
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 409895317}
+  - component: {fileID: 409895316}
+  m_Layer: 0
+  m_Name: Flockview
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &409895316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 409895315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46e29357f3de54248ad7413c4dbaee49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Views.FlockView
+  _settings: {fileID: 11400000, guid: 3cc6ed3fdd7a6ef4da4b28f0df6fd5a9, type: 2}
+  _logStates: 1
+--- !u!4 &409895317
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 409895315}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 50.7038, y: -0, z: -31.32143}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1159,6 +1206,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5a656f40cfc23ca438f818d75b7a2869, type: 2}
   - {fileID: 11400000, guid: 98a74b2009541544786fd8e880e4ae2e, type: 2}
   _horseViews: {fileID: 635813498}
+  _flockView: {fileID: 409895316}
 --- !u!4 &1991994754
 Transform:
   m_ObjectHideFlags: 0
@@ -1340,3 +1388,4 @@ SceneRoots:
   - {fileID: 1745658111}
   - {fileID: 84138509}
   - {fileID: 635813499}
+  - {fileID: 409895317}

@@ -389,6 +389,9 @@ Formato: **ID · Caso (precondición → acción) · Resultado esperado · Prior
 | TC-3D-18 | Escena con el mapa final: casillas con edificio (Depósito, Herrería, chacra) y casillas de cultivo con y sin chacra | Cada edificio se ve en su casilla, mirando a +Z, sin props en anchor_decor; la chacra muestra la planta de su cultivo en anchor_crop; un cultivo sin chacra la muestra en anchor_decor · en no explorado, un edificio fuera de zona de asentamiento no se ve; uno dentro de zona sí · los edificios se ven igual que antes con buildingVisualScale aplicado por la vista | P0 | S3 |
 | TC-3D-19 | Equipar y desequipar lanza, huaraca y mosquete; objeto sin _handProp | El prop aparece en la mano al equipar y desaparece al desequipar; sin _handProp no se muestra nada y no hay error · el arma guarda la misma proporción con la unidad con unitVisualScale 0,5 y con otro valor; cambiar unitVisualScale no exige retocar prefabs · el lazo aparece al hombro; las alforjas y las demás herramientas, en la mano (decisión del humano, 28-11) | P0 | S3 |
 | TC-3D-20 | Unidad con cada profesión, sin profesión y al cambiar de profesión; tinte de bando presente | La ranura 2 toma el color de la profesión (adobe sin profesión) y cambia al cambiar de profesión; la ranura 1 conserva el tinte de bando; Z4 muestra el icono | P0 | S3 |
+| TC-3D-21 | Unidades como grupo y corral del Establo con la misma semilla, a distintos FPS (#179) | Misma semilla → mismos puestos y recorridos, con independencia de los FPS (paso fijo de 1/30 s) | P1 | S3 |
+| TC-3D-22 | Comunero como grupo con PV forzados en F9 (#179; el daño real llega con #58) | 100 % → 5 figuras, ≤ 40 % → 2, 1 PV → 1; las que sobran se retiran caminando y se encogen, sin caer ni morir | P1 | S3 |
+| TC-3D-23 | Establo con N caballos guardados; montar uno y criar uno (#179) | N guardados → N figuras en el corral; al montar o criar se actualiza (N − 1, N + 1); un caballo del corral mide lo mismo en el mundo que uno suelto (decisión del humano, 30-11) | P1 | S3 |
 
 ### 4.22 Reglas duras e invariantes (TC-INV)
 | ID | Caso | Esperado | Prio | Sprint |
@@ -416,7 +419,7 @@ Los Issues de GitHub citan estos IDs. "S3/S4" = el caso se implementa en ese spr
 | Sprint | Casos |
 |---|---|
 | **S2 — Mapa y movimiento** (2 – 14 oct) | TC-MAP-01 … TC-MAP-16 · TC-MOV-01 … TC-MOV-13, TC-MOV-15 · TC-VIS-01 … TC-VIS-06 · TC-FOG-01 … TC-FOG-06 · TC-TURN-01 … TC-TURN-08 · TC-BUS-01 … TC-BUS-03 · TC-UNIT-01, TC-UNIT-02, TC-UNIT-04 · TC-3D-01, TC-3D-04, TC-3D-05, TC-3D-08, TC-3D-09, TC-3D-10, TC-3D-11, TC-3D-12, TC-3D-13, TC-3D-14 · TC-INV-01 · TC-CMD-01 … TC-CMD-09 · TC-HUD-01 … TC-HUD-05 · TC-CAM-01 … TC-CAM-07 |
-| **S3 — Economía y logística** (15 – 28 oct) | TC-MAP-17 … TC-MAP-21, TC-MAP-23, TC-MAP-24 · TC-MOV-16, TC-MOV-17 · TC-3D-17, TC-3D-18, TC-3D-19, TC-3D-20 · TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-14 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08, TC-PROD-09 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03, TC-UNIT-05 · TC-BLD-01 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
+| **S3 — Economía y logística** (15 – 28 oct) | TC-MAP-17 … TC-MAP-21, TC-MAP-23, TC-MAP-24 · TC-MOV-16, TC-MOV-17 · TC-3D-17 … TC-3D-23 · TC-RES-01, TC-RES-04 … TC-RES-08 · TC-ACT-02 … TC-ACT-05, TC-ACT-07 · TC-WORK-01 … TC-WORK-14 · TC-PROD-01 … TC-PROD-05, TC-PROD-07, TC-PROD-08, TC-PROD-09 · TC-RAT-01 … TC-RAT-11 · TC-UNIT-03, TC-UNIT-05 · TC-BLD-01 · TC-HORSE-01 … TC-HORSE-09 · TC-ARR-01 … TC-ARR-07 · TC-INV-05 |
 | **S4 — Combate, IA y reclutamiento** (29 oct – 11 nov) | TC-MOV-14 · TC-COMB-01 … TC-COMB-18 · TC-AI-01 … TC-AI-09, TC-AI-11 · TC-REC-01 … TC-REC-04, TC-ACT-06 · TC-CTRL-01, TC-CTRL-02, TC-CTRL-04 … TC-CTRL-07 · TC-HIDE-01 … TC-HIDE-15 · TC-LEAD-01 … TC-LEAD-12 · TC-REC-05 · TC-AI-10 · TC-AI-12 … TC-AI-24 · TC-3D-02, TC-3D-03 · TC-MAP-22 |
 | **S5 — Campaña, finales y entrega** (12 – 30 nov) | TC-3D-15, TC-3D-16 · TC-TURN-09 … TC-TURN-14 · TC-END-01 … TC-END-11 · TC-CTRL-03 · TC-OBJ-01 … TC-OBJ-04 · TC-PROD-06 🟡 · TC-3D-06, TC-3D-07 · TC-INV-04 · SIM-01 … SIM-13 |
 
@@ -554,7 +557,7 @@ Fecha:
 
 | ID | Título | Sev. | Estado | Asignado | Fecha |
 |---|---|---|---|---|---|
-| — | (se llena durante las pruebas) | — | — | — | — |
+| BUG-001 | Caballos del corral sin `walk` y caminando hacia atrás (#179; ficha en `docs/bugs/BUG-001_caballos-corral-walk.md`) | Baja | Causa encontrada (el FBX no trae Walk ni Run); se corrige en #35 (decisión del humano, 30-11) | Design Master (FBX) + agente de código | 30-11 |
 
 ## 9. Playtests
 
