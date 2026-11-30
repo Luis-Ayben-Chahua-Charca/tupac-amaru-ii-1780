@@ -10,7 +10,7 @@ namespace TupacAmaru.Domain.Horses
     /// Montar, desmontar y ensillar (01 §10.4; 03 §4.3 y §7.6; 11 §6.9; decisiones del humano, 29-11; TC-HORSE-01…04, 10):
     /// <list type="bullet">
     /// <item>Montar: un caballo propio ensillado suelto en su casilla o al lado, o guardado en un Establo propio a ≤ <c>equipRange</c>.
-    /// Exige movimiento &gt; 0 y gasta el que le queda; el turno siguiente mueve como jinete (el objeto de montura da +2 movimiento y
+    /// Exige movimiento &gt; 0, gasta el que le queda y deja <c>mountMoveBonus</c> (2) para el resto del turno; el turno siguiente mueve como jinete (el objeto de montura da +2 movimiento y
     /// +1 visión). En el turno en que montó no puede desmontar (Q16).</item>
     /// <item>Desmontar: no cuesta movimiento. En la zona de un pueblo con Establo propio el caballo se guarda; en otra casilla queda suelto.
     /// El movimiento que le queda se limita al de la unidad a pie.</item>
@@ -93,11 +93,15 @@ namespace TupacAmaru.Domain.Horses
             return ValidationResult.Ok;
         }
 
+        // Montar consume el movimiento restante y deja el bonus de la montura (mountMoveBonus, 2) para el resto del turno, para alcanzar un
+        // caballo y huir (decisión del humano, 29-11). El bonus sale de los datos: movimiento de jinete − movimiento a pie.
         private void Mount(Unit unit, Horse horse)
         {
+            Fixed4 onFoot = unit.Stats.Movement;
             _horses.MoveTo(horse, HorseLocation.Mounted, null, unit.Id);
             unit.SetMount(_settings.MountItemId);
-            unit.MovementLeft = Fixed4.Zero; // montar consume el movimiento restante (03 §4.3)
+            Fixed4 bonus = unit.Stats.Movement - onFoot;
+            unit.MovementLeft = bonus.IsNegative ? Fixed4.Zero : bonus;
             unit.MountedThisTurn = true;     // y no se desmonta en ese turno (Q16)
         }
 

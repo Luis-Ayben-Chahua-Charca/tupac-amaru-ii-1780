@@ -221,7 +221,7 @@ namespace TupacAmaru.Tests.EditMode
             Assert.AreEqual(HorseLocation.Mounted, horse.Location);
             Assert.AreEqual(unit.Id, horse.Rider);
             Assert.AreEqual(UnitTestCatalog.Horse, unit.Loadout.MountId);
-            Assert.AreEqual(Fixed4.Zero, unit.MovementLeft);    // 03 §4.3: montar consume el movimiento restante
+            Assert.AreEqual(U(2), unit.MovementLeft);           // 03 §4.3: consume lo que queda y deja mountMoveBonus (29-11)
             Assert.AreEqual(0, _horses.CountInStable(TintaStable));
         }
 
@@ -381,6 +381,7 @@ namespace TupacAmaru.Tests.EditMode
             Assert.IsTrue(_riding.TryMount(unit).IsValid);
             unit.ResetTurnState();
             Walk(unit, Hex(0, 1));                               // gasta los 5 a caballo
+            Assert.AreEqual(Fixed4.Zero, unit.MovementLeft);
 
             Assert.IsTrue(_riding.TryDismount(unit, out _).IsValid);
 
@@ -398,7 +399,23 @@ namespace TupacAmaru.Tests.EditMode
             Assert.IsTrue(_riding.TryDismount(unit, out _).IsValid);   // le quedan 3 (a pie)
 
             Assert.IsTrue(_riding.TryMount(unit).IsValid);
+            Assert.AreEqual(U(2), unit.MovementLeft);           // mountMoveBonus
+        }
+
+        [Test] // TC-HORSE-13 (29-11): 3 a pie, avanza 2, monta → quedan 2; mueve 2 y no puede desmontar
+        public void TryMount_AfterWalkingTwo_LeavesMountBonus_ThenMovesTwo()
+        {
+            LooseSaddled(NextToOpen);
+            Unit unit = Add(Hex(3, 1));
+            Walk(unit, Open);                                    // 2 casillas: le queda 1
+            Assert.AreEqual(U(1), unit.MovementLeft);
+
+            Assert.IsTrue(_riding.TryMount(unit).IsValid);
+
+            Assert.AreEqual(U(2), unit.MovementLeft);
+            Walk(unit, Hex(3, 1));                               // huye 2 casillas
             Assert.AreEqual(Fixed4.Zero, unit.MovementLeft);
+            Assert.AreEqual(HorseRiding.JustMounted, _riding.TryDismount(unit, out _).ReasonKey);
         }
 
         [Test]
@@ -407,6 +424,7 @@ namespace TupacAmaru.Tests.EditMode
             LooseSaddled(NextToOpen);
             Unit unit = Add(Hex(2, 1));
             Walk(unit, Open);                                    // gasta los 3 a pie
+            Assert.AreEqual(Fixed4.Zero, unit.MovementLeft);
 
             Assert.AreEqual(HorseRiding.NoMovement, _riding.CanMountAt(unit, NextToOpen).ReasonKey);
             Assert.AreNotEqual(UnitActionId.Mount, Resolver().Resolve(unit, NextToOpen, Context()).Action);
@@ -555,7 +573,6 @@ namespace TupacAmaru.Tests.EditMode
             var executor = new CommandExecutor(_roster, new CommandValidator(_roster, Context().Planner));
             CommandResult result = executor.Execute(new MoveCommand(unit.Id, to), 1);
             Assert.IsTrue(result.IsValid, result.ReasonKey);
-            Assert.AreEqual(Fixed4.Zero, unit.MovementLeft);
         }
 
         private DefaultActionResolver Resolver() =>
