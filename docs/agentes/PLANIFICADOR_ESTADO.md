@@ -130,6 +130,21 @@
   - PR 2: a1c59bf, b2677a6 y 69f9e90;
   - backlog: 16b0ce2 y 3d984c3.
 
+### #74 — Establo (Design Master, 29-11; PR #180)
+- Las figuras dentro de un edificio (`anchor_crop`, `anchor_flock_NN`) heredan `buildingVisualScale` [D]. El corral abierto mide ≥ 3,5 × 3 m a escala de prefab. El establo mira a +Z, sin hijo `anchor_center`.
+
+### #179 — Flocking: caballos del Establo y unidades como grupo (agente de código + humano, 29-11)
+- El humano junta G10 (fase 1: caballos del Establo) y G9 (unidades como grupo) en un solo Issue y se encarga de optimizar los modelos.
+- [D] Planificador, Q1–Q7 A:
+  - Las figuras salen de los PV con una función pura y una fuente de PV que conecta #58.
+  - Bool `Work` (el clip llega con #46).
+  - Montadas y realistas, 1 figura hasta tener modelo.
+  - `figurePrefabs[]` por bando.
+  - Retirada provisional: caminar y encoger.
+  - `FlockSettings` con valores de vista para afinar en Unity.
+- Pruebas: TC-3D-21 (determinismo), TC-3D-22 (figuras = PV) y TC-3D-23 (caballos del Establo). La figura de grupo usa los 22 huesos del comunero.
+- Fuera: máquina de estados por figura, escolta de los líderes, comuneras (G5) y fauna (#106, #107).
+
 ### IA
 - Diseño en `docs/diseno/14_Diseno_de_IA.md` (D-05, #36).
 - **#59 (US-20)** es el núcleo, con **TC-AI-12** (mínimo de 4 en el Cusco).
