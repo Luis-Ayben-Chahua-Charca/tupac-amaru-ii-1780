@@ -76,6 +76,9 @@ namespace TupacAmaru.Domain.Units
         /// <summary>Ya hizo marcha forzada este turno.</summary>
         public bool ForcedMarchThisTurn { get; internal set; }
 
+        /// <summary>Montó este turno: no puede desmontar hasta el turno siguiente (decisión del humano, 29-11, Q16; #34).</summary>
+        public bool MountedThisTurn { get; internal set; }
+
         /// <summary>
         /// En el paso 1e la reserva no alcanzó para alimentarla aunque estaba en la base (TC-RAT-11): este turno cuenta como Sin víveres.
         /// </summary>
@@ -114,6 +117,7 @@ namespace TupacAmaru.Domain.Units
             IsForaging = false;
             ResuppliedThisTurn = false;
             ForcedMarchThisTurn = false;
+            MountedThisTurn = false;
         }
 
         public UnitStats Stats => UnitStatsCalculator.Compute(_catalog.GetUnit(DefinitionId), Loadout, _catalog);
@@ -138,6 +142,12 @@ namespace TupacAmaru.Domain.Units
             Loadout = loadout;
             EquipChangesThisTurn++;
         }
+
+        /// <summary>
+        /// Monta o desmonta (#34): cambia solo la montura, sin contar un cambio de equipo. Las reglas (caballo cerca, Establo, Ocupada) las
+        /// comprueba <c>HorseRiding</c>; aquí no se valida.
+        /// </summary>
+        internal void SetMount(string mountId) => Loadout = Loadout.WithMount(mountId);
 
         /// <summary>Asigna la profesión si no tiene otra y es de su bando; si no, no cambia nada y devuelve la razón.</summary>
         public ValidationResult TryAssignProfession(string professionId)

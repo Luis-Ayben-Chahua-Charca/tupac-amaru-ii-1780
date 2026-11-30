@@ -103,3 +103,11 @@ MonoBehaviour:
   _forcedMarchCost: 2
   _forcedMarchBonusPercent: 50
   _armedForagePercent: 50
+  _horseBreedTurns: 4
+  _horseBreedFoodCost: 3
+  _stableHorseCap: 6
+  _horseGuardRange: 1
+  _initialStableHorses: 2
+  _initialSaddledHorses: 1
+  _mountItemId: caballo_ensillado
+  _saddleItemId: montura

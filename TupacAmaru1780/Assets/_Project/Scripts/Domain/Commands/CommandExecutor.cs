@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Grid;
+using TupacAmaru.Domain.Horses;
 using TupacAmaru.Domain.Pathfinding;
 using TupacAmaru.Domain.State;
 using TupacAmaru.Domain.Units;
@@ -17,6 +18,8 @@ namespace TupacAmaru.Domain.Commands
     /// la ruta se recorre casilla a casilla y, si la siguiente tiene un enemigo, la unidad se detiene en la última casilla libre
     /// anterior (una casilla con aliado no sirve para terminar). La emboscada termina el movimiento del turno: la unidad
     /// queda con <c>MovementLeft</c> = 0 y puede hacer las acciones que no cuestan movimiento (decisión 29-10).
+    /// Montar (<see cref="MountCommand"/>, clic derecho; #34): con <see cref="HorseRiding"/> monta el caballo suelto ensillado de la casilla
+    /// y se informa con <see cref="UnitLoadoutChanged"/> y <see cref="HorsesChanged"/>.
     /// </summary>
     public sealed class CommandExecutor
     {
@@ -25,9 +28,13 @@ namespace TupacAmaru.Domain.Commands
 
         private readonly UnitRoster _roster;
         private readonly CommandValidator _validator;
+        private readonly HorseRiding _riding;
+        private const string MountCause = "El jugador ordenó montar el caballo";
 
-        public CommandExecutor(UnitRoster roster, CommandValidator validator)
+        /// <param name="riding">Reglas de los caballos; sin ellas, <see cref="MountCommand"/> no se puede ejecutar.</param>
+        public CommandExecutor(UnitRoster roster, CommandValidator validator, HorseRiding riding = null)
         {
+            _riding = riding;
             _roster = roster ?? throw new ArgumentNullException(nameof(roster));
             _validator = validator ?? throw new ArgumentNullException(nameof(validator));
         }
@@ -35,7 +42,19 @@ namespace TupacAmaru.Domain.Commands
         public CommandResult Execute(ICommand command, int turn)
         {
             if (command is MoveCommand move) return ExecuteMove(move, turn);
+            if (command is MountCommand mount && _riding != null) return ExecuteMount(mount, turn);
             throw new NotSupportedException($"No hay ejecución para la orden '{command?.GetType().Name}'.");
+        }
+
+        private CommandResult ExecuteMount(MountCommand command, int turn)
+        {
+            if (!_roster.TryGet(command.Unit, out Unit unit)) return CommandResult.Rejected(CommandValidator.UnknownUnit);
+            ValidationResult mounted = _riding.TryMountAt(unit, command.Target);
+            if (!mounted.IsValid) return CommandResult.Rejected(mounted.ReasonKey);
+            unit.HasOrders = true;
+            return CommandResult.Applied(
+                new UnitLoadoutChanged(turn, MountCause, unit.Id),
+                new HorsesChanged(turn, Turns.TurnStep.PlayerPhase, MountCause, unit.Side));
         }
 
         private CommandResult ExecuteMove(MoveCommand command, int turn)

@@ -412,6 +412,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &635813497
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 635813499}
+  - component: {fileID: 635813498}
+  m_Layer: 0
+  m_Name: LooseHorseViews
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &635813498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 635813497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb4ee96097664fa4ab652e8178e996bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TupacAmaru.Presentation::TupacAmaru.Presentation.Views.LooseHorseViews
+--- !u!4 &635813499
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 635813497}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.10356, y: 0, z: 1.27968}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &719244216
 GameObject:
   m_ObjectHideFlags: 0
@@ -1114,6 +1158,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6739ba6c065056e47a34f0bb03e2facb, type: 2}
   - {fileID: 11400000, guid: 5a656f40cfc23ca438f818d75b7a2869, type: 2}
   - {fileID: 11400000, guid: 98a74b2009541544786fd8e880e4ae2e, type: 2}
+  _horseViews: {fileID: 635813498}
 --- !u!4 &1991994754
 Transform:
   m_ObjectHideFlags: 0
@@ -1294,3 +1339,4 @@ SceneRoots:
   - {fileID: 1968633963}
   - {fileID: 1745658111}
   - {fileID: 84138509}
+  - {fileID: 635813499}

@@ -385,3 +385,37 @@ MonoBehaviour:
     _text: "Abandono"
   - _key: status.busy
     _text: "Ocupada"
+  - _key: action.mount
+    _text: "Montar"
+  - _key: action.dismount
+    _text: "Desmontar"
+  - _key: horse.noneNear
+    _text: "No hay un caballo ensillado cerca"
+  - _key: horse.alreadyMounted
+    _text: "Ya va montada"
+  - _key: horse.notSaddled
+    _text: "El caballo no est\xE1 ensillado"
+  - _key: horse.noSaddle
+    _text: "No hay monturas en el Dep\xF3sito"
+  - _key: horse.stableFull
+    _text: "El Establo est\xE1 al tope"
+  - _key: horse.packAnimal
+    _text: "Lleva un animal de carga"
+  - _key: status.mounted
+    _text: "A caballo"
+  - _key: horse.captured
+    _text: "Los realistas se llevaron un caballo suelto"
+  - _key: horse.bred
+    _text: "El Establo cri\xF3 un caballo nuevo"
+  - _key: horse.breedNoFood
+    _text: "Falta comida para la cr\xEDa del Establo"
+  - _key: horse.notMounted
+    _text: "No va montada"
+  - _key: horse.justMounted
+    _text: "Acaba de montar: podr\xE1 desmontar el pr\xF3ximo turno"
+  - _key: horse.noMovement
+    _text: "Sin movimiento para montar"
+  - _key: horse.allSaddled
+    _text: "Todos los caballos del Establo ya est\xE1n ensillados"
+  - _key: equip.useStable
+    _text: "Los caballos se montan, no se equipan"

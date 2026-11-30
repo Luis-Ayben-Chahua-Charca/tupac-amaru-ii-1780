@@ -78,9 +78,9 @@ namespace TupacAmaru.Tests.EditMode
         }
 
         [Test]
-        public void All_HoyMoverForrajearMarchaEquiparYTrabajarTienenCasilla_LasDemasQuedanVacias() // decisión 31-10; 7 (#32); 11 (#9); 5 y 8 (#30)
+        public void All_HoyMoverForrajearMontarMarchaEquiparYTrabajarTienenCasilla_LasDemasQuedanVacias() // 31-10; 7 (#32); 11 (#9); 5 y 8 (#30); 6 (#34)
         {
-            CollectionAssert.AreEqual(new[] { 1, 5, 7, 8, 11 }, CommandSlots.All.Where(s => s.Responds).Select(s => s.Number).ToArray());
+            CollectionAssert.AreEqual(new[] { 1, 5, 6, 7, 8, 11 }, CommandSlots.All.Where(s => s.Responds).Select(s => s.Number).ToArray());
         }
 
         [Test]

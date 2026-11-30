@@ -203,11 +203,20 @@ namespace TupacAmaru.Presentation.Controllers
                         else Applied?.Invoke(unit, action.Id);
                     }
                     break;
+                case UnitActionId.Mount:
+                    // Montar ⇄ Desmontar (#34): sin objetivo; el caballo sale de su casilla o del Establo, o vuelve a ellos.
+                    if (action.Action is MountAction mount)
+                    {
+                        ValidationResult result = mount.Toggle(unit);
+                        if (!result.IsValid) ShowFeedback(Texts.Resolve(result.ReasonKey));
+                        else Applied?.Invoke(unit, action.Id);
+                    }
+                    break;
             }
         }
 
         /// <summary>
-        /// Se aplicó una orden sin objetivo que cambia la carga, el abandono o la reserva (Forrajear, Abastecerse, Marcha forzada; #30).
+        /// Se aplicó una orden sin objetivo que cambia la carga, el abandono o la reserva (Forrajear, Abastecerse, Marcha forzada; #30) o los caballos (Montar, Desmontar; #34).
         /// Quien arma la escena publica los eventos en el bus para que el HUD vuelva a leer (el Dominio no publica).
         /// </summary>
         public event Action<Unit, UnitActionId> Applied;

@@ -87,6 +87,49 @@
 - Hueso por equipamiento (dato opcional; vacío = la mano). El lazo va al hombro (`mixamorig:LeftShoulder`); las alforjas, en la mano porque se leen mejor (probado en Unity).
 - **Para ART-U12/U14/U16 (caballo, S4):** el humano modeló un caballo con montura y alforjas llenas o vacías (`unit_caballo.blend`). Antes de integrarlo, decidir: (1) las alforjas «llenas» rojizas se parecen a la terracota rebelde (07 §2); (2) que el color diga «llena o vacía» es un estado que no está en 07 ni en 03.
 
+### #39 — Distintivos de profesión (Design Master + agente de código, 28-11)
+- Aplicación de 07 §6.3 con el criterio de #37 y #49: el código entra en #39 (`ProfessionDefinition` con color de prenda e icono; `UnitView` pinta la ranura 2, adobe sin profesión, con un solo escritor de MaterialPropertyBlock junto al tinte de bando). Icono solo en Z4; sobre la unidad, con #41. Formato de iconos [D]: PNG 128×128 en `Art/UI/Icons/icon_prof_<id>.png`. TC-3D-20.
+
+### #34 — Caballos como entidad (agente de código; decisiones del humano, 29-11)
+- **Captura:** en el MVP el caballo sale del mapa (03 §7.6); se corrige 11 §6.9. Llevárselo a un Establo realista pasa al backlog (A9, propuesta abierta).
+- **Desmontar:** gratis. Dentro de la zona de un pueblo con Establo propio, el caballo se guarda solo; en cualquier otra casilla queda suelto. **Un ataque por unidad y turno:** montar o desmontar no lo reinicia, así que no se puede atacar a caballo, bajarse y atacar otra vez.
+- **Tope de cría:** son los caballos guardados en ese Establo, que pueden ser hasta 6. Los que están fuera no cuentan, así que más avanzada la partida se pueden tener más de 6. El crecimiento lo frena el ritmo: 1 caballo cada 4 turnos por 3 de Comida. El caballo nuevo nace sin ensillar.
+- **Reata:** pasa a #35, con el arriero. Hacerla en #34 obligaba a un arriero provisional. #34 deja preparado el estado `Led`. Es un cambio de Issue dentro del S3, no un recorte.
+- **Aplicadas por documentos:**
+  - Q2: `initialStableHorses = 2` e `initialSaddledHorses = 1`, como `initialPackAnimals`.
+  - Q3: el alcance es `equipRange`.
+  - Q4: `caballo_ensillado` sale del Depósito (I17).
+  - Q8: la captura se comprueba cada vez que una unidad realista termina de moverse.
+  - Q9: Presentación A.
+  - Q10: claves y textos.
+- **Retomado el 29-11 (después de #65):**
+  - Al desmontar, el movimiento que queda se limita al de a pie con min(restante, a pie) (decisión del humano, 29-11).
+  - `equip.useStable`: «Los caballos se montan, no se equipan» (humano).
+  - `horse.notMounted`: «No va montada».
+  - `horse.allSaddled`: «Todos los caballos del Establo ya están ensillados».
+  - `horse.stableFull` avisa una vez si la cría no puede empezar [D].
+  - Para cambiar la cápsula por `PF_Unit_Caballo_Ensillado_01`, hay que traer develop (PR 176/177): lo decide el humano.
+
+### #65/#66 — Caballo, rig y montura (Design Master; decisiones del humano, 29-11)
+- **Rig de afk.ai:** se acepta como excepción, con 37 huesos.
+- **Triángulos:** caballo ensillado ≤ 1 250 y jinete ≤ 3 500, sujetos a TC-3D-05. La cabezada se aligera solo si bajan los FPS.
+- **Pelajes:** tres prefabs, solo cosméticos, elegidos por `HorseId` (el código va en #34). Con un shader va al backlog (G12).
+- **Alforjas:**
+  - Son una pieza aparte, con versión llena (amarilla, nunca Ámbar) y vacía (gris), las dos apagadas.
+  - El caballo ensillado normal no las lleva.
+  - Visión del humano: el comunero le pasa sus alforjas al caballo, que hace así de arriero a caballo. La regla es de #35.
+- **Clips:**
+  - run sirve para moverse entre casillas e idle es el de defecto;
+  - walk se reserva para G10 (flocking visual, todavía sin Issue);
+  - la retirada (#80) es un giro con fundido;
+  - el golpe (#86), un destello Carmín apagado de 2 × 0,15 s; los dos los implementa #58.
+- **#86:** se cierra como movido al backlog.
+- **Versión comercial PG-13 después del curso:** se levanta la regla de no mostrar muertes. Las demás líneas rojas siguen (backlog H).
+- **Commits:**
+  - PR 1: 46d5565, 18895c9 y 774d46f;
+  - PR 2: a1c59bf, b2677a6 y 69f9e90;
+  - backlog: 16b0ce2 y 3d984c3.
+
 ### IA
 - Diseño en `docs/diseno/14_Diseno_de_IA.md` (D-05, #36).
 - **#59 (US-20)** es el núcleo, con **TC-AI-12** (mínimo de 4 en el Cusco).
@@ -128,3 +171,4 @@
 | Fecha | Decisiones | Pendientes que deja |
 |---|---|---|
 | 26-11 | Traspaso del rol de Planificador al repositorio (rama `docs/planificador-traspaso`): este archivo, el backlog post-curso registrado y `PLANIFICADOR.md` actualizado. Lo pintado en el mapa manda sobre los documentos; las cifras de #154 se alinearon con el `.asset`. #31: P1–P5 decididas (§2), con Obraje a 1 ranura. #32: P1–P7 decididas (§2), con 1 cambio de equipo por turno. El revert de #164 fue un error: los tres archivos se restauran en `feat/32-equipar-fabricar` | §5 · registro de #31 y #32 por el agente de código |
+| 29-11 | #39 resuelto por documentos (07 §6.3). #34: el caballo capturado sale del mapa (A9 al backlog); desmontar es gratis y se guarda solo en la zona de un pueblo con Establo propio; un ataque por unidad y turno; el tope de cría cuenta solo los caballos del Establo; la reata pasa a #35 | REGISTRA de #34 en 01, 03, 04, 11 y 12 (agente de código) |

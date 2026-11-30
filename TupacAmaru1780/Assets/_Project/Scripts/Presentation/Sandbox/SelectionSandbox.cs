@@ -21,6 +21,7 @@ using TupacAmaru.Domain.Common;
 using TupacAmaru.Domain.Config;
 using TupacAmaru.Domain.Economy;
 using TupacAmaru.Domain.Grid;
+using TupacAmaru.Domain.Horses;
 using TupacAmaru.Domain.Logistics;
 using TupacAmaru.Domain.Pathfinding;
 using TupacAmaru.Domain.State;
@@ -121,6 +122,10 @@ namespace TupacAmaru.Presentation.Sandbox
         [Tooltip("Los ResourceNodeDefinition del mapa (los 9). Sin ellos no hay casilla 11 (Trabajar).")]
         [SerializeField] private ResourceNodeDefinition[] _resourceNodes = new ResourceNodeDefinition[0];
 
+        [Header("Caballos (#34)")]
+        [Tooltip("Vista de los caballos sueltos. Sin ella los caballos funcionan, pero el suelto no se ve.")]
+        [SerializeField] private LooseHorseViews _horseViews;
+
         /// <summary>Tecla que muestra u oculta el panel de pruebas (F1–F3 son de las habilidades de líder).</summary>
         private const string TestPanelBinding = "<Keyboard>/f9";
 
@@ -150,6 +155,13 @@ namespace TupacAmaru.Presentation.Sandbox
         private bool _showTestPanel;
         private MessageLog _messageLog;
         private IDisposable _retiredSubscription;
+        private HorseRegistry _horses;
+        private StableLocator _stables;
+        private HorseRiding _riding;
+        private StableSystem _breeding;
+        private HorseCaptureRule _capture;
+        private IDisposable _horseMovedSubscription;
+        private IDisposable _horseNoticeSubscription;
 
         private void Start()
         {
@@ -209,7 +221,8 @@ namespace TupacAmaru.Presentation.Sandbox
             }
 
             var planner = new MovePlanner(_mapView.Map.Grid, cost, _roster, vision);
-            var runner = new CommandRunner(new CommandExecutor(_roster, new CommandValidator(_roster, planner)), bus);
+            BuildHorseRules(); // antes del ejecutor: el clic derecho sobre un caballo suelto monta (#34)
+            var runner = new CommandRunner(new CommandExecutor(_roster, new CommandValidator(_roster, planner), _riding), bus);
 
             _unitViews.Build(_roster, _mapView, bus, _visualSettings);
             if (vision != null)
@@ -247,6 +260,7 @@ namespace TupacAmaru.Presentation.Sandbox
             _work = BuildWork();
             if (_work != null) actions.Add(new WorkAction(_work)); // casilla 11: Trabajar ⇄ Dejar el trabajo (#9)
             BuildLogistics(actions);                                // casillas 5 (Forrajear ⇄ Abastecerse) y 8 (Marcha forzada), #30
+            BuildHorses(actions, vision);                           // casilla 6 (Montar ⇄ Desmontar), #34
             var catalog = new ActionCatalog(actions);
             var context = new ActionContext(_roster, _mapView.Map.Grid, planner, vision, _mapView.Map);
             _commandPanel.Configure(_roster, _selection, _playerSide, catalog, context, _moveController, _textCatalog);
@@ -356,17 +370,90 @@ namespace TupacAmaru.Presentation.Sandbox
             }
         }
 
-        // Forrajear, Abastecerse o marcha forzada cambiaron la carga, el abandono o la reserva: el Dominio no publica, lo hace la escena.
+        // Caballos (#34): registro, Establos de los datos, montar, cría (paso 1g) y captura. Los caballos iniciales van al Establo de la
+        // base de abastecimiento del jugador. Sin edificios, reserva o valores del balance no se arma.
+        private void BuildHorseRules()
+        {
+            _stockpiles ??= BuildStockpiles();
+            if (_buildings.Length == 0 || _stockpiles == null)
+            {
+                Debug.LogWarning("SelectionSandbox: faltan los BuildingDefinition o la reserva; no hay caballos ni casilla 6.", this);
+                return;
+            }
+            try
+            {
+                HorseSettings settings = _balance.ToHorseSettings();
+                var buildings = new List<BuildingRules>();
+                foreach (BuildingDefinition building in _buildings) buildings.Add(building.ToRules());
+
+                _horses = new HorseRegistry();
+                _stables = new StableLocator(_mapView.Map, buildings);
+                _riding = new HorseRiding(_horses, _stables, settings);
+                _breeding = new StableSystem(_horses, _stables, _stockpiles, settings);
+                _capture = new HorseCaptureRule(_horses, _roster, settings);
+                if (!HorseSetup.PlaceInitial(_horses, _stables, _playerSide, settings))
+                    Debug.LogWarning("SelectionSandbox: el bando del jugador no tiene un Establo en su base de abastecimiento; empieza sin caballos.", this);
+            }
+            catch (InvalidOperationException exception)
+            {
+                Debug.LogWarning("SelectionSandbox: no hay caballos: " + exception.Message, this);
+                _riding = null;
+                _breeding = null;
+                _capture = null;
+            }
+        }
+
+        // Casilla 6, captura tras cada movimiento (Q8), avisos y la vista de los caballos sueltos (#34).
+        private void BuildHorses(List<IUnitAction> actions, IVisibilityQuery vision)
+        {
+            if (_riding == null) return;
+            actions.Add(new MountAction(_riding));
+
+            _horseMovedSubscription = _bus.Subscribe<UnitMoved>(OnUnitMovedForHorses);
+            _horseNoticeSubscription = _bus.Subscribe<HorsesChanged>(OnHorseNotice);
+            if (_horseViews != null) _horseViews.Configure(_horses, _capture, _mapView, _bus, _visualSettings, vision, _playerSide);
+            else Debug.LogWarning("SelectionSandbox: falta LooseHorseViews; los caballos sueltos no se ven.", this);
+        }
+
+        // La captura se comprueba cada vez que una unidad termina de moverse (Q8): el caballo capturado sale del mapa.
+        private void OnUnitMovedForHorses(UnitMoved moved)
+        {
+            if (_capture == null || !_roster.TryGet(moved.Unit, out Unit unit)) return;
+            var output = new List<DomainEvent>();
+            _capture.Apply(unit, moved.Turn, TurnStep.PlayerPhase, output);
+            foreach (DomainEvent domainEvent in output) _bus.Publish(domainEvent);
+        }
+
+        // Avisos de los caballos del jugador (cría, sin comida, Establo lleno, captura) al registro de mensajes (Z5a).
+        private void OnHorseNotice(HorsesChanged changed)
+        {
+            if (_messageLog == null || changed.NoticeKey == null || changed.Faction != _playerSide) return;
+            _messageLog.Add(new NarrativeMessage(changed.Turn, changed.NoticeKey, MessageKind.Info));
+        }
+
+        // Forrajear, Abastecerse o marcha forzada cambiaron la carga, el abandono o la reserva; montar o desmontar, la composición y los
+        // caballos: el Dominio no publica, lo hace la escena.
         private void OnOrderApplied(Unit unit, UnitActionId action)
         {
             if (_bus == null) return;
             int turn = _turnRunner != null ? _turnRunner.Turn : 0;
             _bus.Publish(new UnitSupplyChanged(turn, TurnStep.PlayerPhase, "Orden de la unidad", unit.Id));
             if (action == UnitActionId.Forage) _bus.Publish(new ResourcesChanged(turn, "Abastecerse", unit.Side));
+            if (action == UnitActionId.Mount)
+            {
+                _bus.Publish(new UnitLoadoutChanged(turn, "Montar o desmontar", unit.Id));
+                _bus.Publish(new HorsesChanged(turn, TurnStep.PlayerPhase, "Montar o desmontar", unit.Side));
+            }
         }
 
-        // Una unidad se retiró (#30): si estaba seleccionada, la selección se limpia.
-        private void OnUnitRetired(UnitRetired retired) => _selection?.OnUnitRemoved(retired.Unit);
+        // Una unidad se retiró (#30): si estaba seleccionada, la selección se limpia. Si iba montada, su caballo queda suelto (03 §9).
+        private void OnUnitRetired(UnitRetired retired)
+        {
+            _selection?.OnUnitRemoved(retired.Unit);
+            if (_riding == null || !_horses.TryGetMountedBy(retired.Unit, out _)) return;
+            _riding.OnRiderRetired(retired.Unit, retired.At);
+            _bus?.Publish(new HorsesChanged(retired.Turn, retired.Step, "Retiro del jinete", retired.Faction));
+        }
 
         private void OnEnable()
         {
@@ -389,6 +476,8 @@ namespace TupacAmaru.Presentation.Sandbox
             _hudState?.Dispose();
             _messageLog?.Dispose();
             _retiredSubscription?.Dispose();
+            _horseMovedSubscription?.Dispose();
+            _horseNoticeSubscription?.Dispose();
             if (_commandPanel != null) _commandPanel.Applied -= OnOrderApplied;
         }
 
@@ -417,6 +506,7 @@ namespace TupacAmaru.Presentation.Sandbox
                 pipeline.AddHandler(_forage);                          // paso 3: forrajeo y banderas para el 1f siguiente
                 _retiredSubscription = bus.Subscribe<UnitRetired>(OnUnitRetired);
             }
+            if (_breeding != null) pipeline.AddHandler(_breeding);     // paso 1g: cría del Establo (#34)
 
             _turnRunner = new TurnRunner(pipeline, _roster, bus);
             WireHud(calendar, bus);
@@ -435,7 +525,7 @@ namespace TupacAmaru.Presentation.Sandbox
             }
 
             _stockpiles ??= BuildStockpiles();
-            _hudState = new HudState(calendar, _roster, _selection, bus, _playerSide, _fogQuery, _stockpiles, _supply);
+            _hudState = new HudState(calendar, _roster, _selection, bus, _playerSide, _fogQuery, _stockpiles, _supply, _riding);
             _messageLog = new MessageLog(bus);
             _hudController.Configure(_hudState, _messageLog, _textCatalog, _resourceDefinitions);
             _hudView.Configure(_hudController);
@@ -485,7 +575,7 @@ namespace TupacAmaru.Presentation.Sandbox
 
             if (!_showTestPanel) return;
 
-            var area = new Rect(10f, Screen.height - 470f, 320f, 460f);
+            var area = new Rect(10f, Screen.height - 610f, 340f, 600f);
             GuiBlock.Register(area);
             GUILayout.BeginArea(area, GUI.skin.box);
             GUILayout.Label(Describe());
@@ -499,8 +589,52 @@ namespace TupacAmaru.Presentation.Sandbox
             DrawCraftPanel(selected);
             DrawWorkPanel(selected);
             DrawLogisticsPanel(selected);
+            DrawHorsePanel(selected);
             GUILayout.EndArea();
         }
+
+        // Caballos (#34): ensillar en el Establo a su alcance (TC-HORSE-01) y, para probar a mano, soltar un caballo ensillado en la casilla
+        // de la unidad seleccionada y aplicar la captura con ella (TC-HORSE-06: selecciona una unidad realista).
+        private void DrawHorsePanel(Unit unit)
+        {
+            if (_riding == null) return;
+
+            HorseSettings settings = _riding.Settings;
+            string mounted = unit != null && _riding.IsMounted(unit) ? " · a caballo" : string.Empty;
+            GUILayout.Label($"Caballos: {_horses.Count}{mounted}");
+            if (unit == null) return;
+
+            if (unit.Side == _playerSide && _stables.TryFindOwned(unit.Side, unit.Position, settings.StableRange, out HexCoord stable))
+            {
+                Depot depot = _stockpiles.Get(_playerSide).Depot;
+                GUILayout.Label($"Establo: {_horses.CountInStable(stable)}/{settings.StableCap} · ciclo "
+                                + (_breeding.ProgressOf(stable) is int turns ? $"{turns}/{settings.BreedTurns}" : "—")
+                                + $" · monturas {depot.Count(settings.SaddleItemId)}");
+                if (GUILayout.Button("Ensillar un caballo del Establo"))
+                {
+                    ValidationResult result = _riding.TrySaddle(unit.Side, stable, depot, out _);
+                    if (!result.IsValid) Debug.Log("SelectionSandbox: no se ensilló: " + ResolveReason(result.ReasonKey), this);
+                    else PublishHorses(unit.Side, "Ensillar");
+                }
+            }
+
+            if (GUILayout.Button("Soltar caballo rebelde ensillado aquí (depuración)"))
+            {
+                Horse horse = _horses.AddInStable(Faction.Rebel, unit.Position, true);
+                _horses.MoveTo(horse, HorseLocation.Loose, unit.Position, null);
+                PublishHorses(Faction.Rebel, "Depuración");
+            }
+            if (GUILayout.Button("Aplicar captura con esta unidad (depuración)"))
+            {
+                var output = new List<DomainEvent>();
+                int taken = _capture.Apply(unit, _turnRunner != null ? _turnRunner.Turn : 0, TurnStep.PlayerPhase, output);
+                foreach (DomainEvent domainEvent in output) _bus?.Publish(domainEvent);
+                Debug.Log($"SelectionSandbox: captura con {unit.Id}: {taken} caballo(s).", this);
+            }
+        }
+
+        private void PublishHorses(Faction faction, string cause) =>
+            _bus?.Publish(new HorsesChanged(_turnRunner != null ? _turnRunner.Turn : 0, TurnStep.PlayerPhase, cause, faction));
 
         // Estado mínimo del trabajo en bucle (#9): aura de Micaela simulada, carga de la unidad y progreso del ciclo. El panel es de #33.
         private void DrawWorkPanel(Unit unit)

@@ -381,11 +381,14 @@ Horse { Id, Location: InStable | Mounted | Loose | Led, Tile?, RiderId?, LeaderA
 ```
 - `Led` (en reata) es el caso "suelto pero atado a un arriero"; un caballo está en **exactamente un** lugar (I17).
 - **Ensillar:** en el Establo, consume una montura del Depósito; queda ensillado para siempre.
-- **Montar:** en el Establo, o en la casilla/adyacente de un caballo suelto **ensillado**; consume el movimiento restante. **Desmontar:** en cualquier casilla → `Loose` allí.
-- **Reata:** arriero a ≤ 1 casilla de caballos sueltos lleva hasta 2 (movimiento −1); los suelta o los guarda en el Establo.
-- **Captura** (`HorseCaptureRule`, paso 4): caballo `Loose` sin unidad rebelde a ≤ 1 casilla en cuya casilla entra una unidad realista → pasa a la facción realista. En el Establo nunca se captura.
-- **Cría** (paso 1g): +1 caballo cada 4 turnos pagando 3 Comida **al iniciar el ciclo**; tope 6; sin comida el ciclo no empieza. Los caballos no consumen raciones.
+- **Montar:** en el Establo, o en la casilla/adyacente de un caballo suelto **ensillado**; exige `MovementLeft > 0` (`horse.noMovement`) y consume el movimiento restante, dejando `MovementLeft` = `mountMoveBonus` (2; el bonus de la montura en los datos) para el resto del turno (decisión del humano, 29-11); marca `Unit.MountedThisTurn`, que se limpia al empezar el turno del bando, y con ella desmontar se rechaza (`horse.justMounted`) (decisión del humano, 29-11, Q16). **Desmontar:** en cualquier casilla, sin costo de movimiento → `Loose` allí; el movimiento que queda se limita al de a pie, `min(restante, a pie)` (decisión del humano, 29-11); dentro de la zona de un pueblo con Establo propio → `InStable` (se guarda solo; decisión del humano, 29-11). Montar o desmontar no reinicia el límite de un ataque por unidad y turno (I24).
+- **Reata (#35, decisión del humano, 29-11):** arriero a ≤ 1 casilla de caballos sueltos lleva hasta 2 (movimiento −1); los suelta o los guarda en el Establo. #34 deja el estado `Led` y `LeaderArrieroId` en el registro, sin reglas.
+- **Captura** (`HorseCaptureRule`, paso 4): caballo `Loose` sin unidad rebelde a ≤ 1 casilla en cuya casilla termina de moverse una unidad realista → **sale del mapa** (decisión del humano, 29-11; 03 §7.6). En el Establo nunca se captura.
+- **Cría** (paso 1g): +1 caballo cada 4 turnos pagando 3 Comida **al iniciar el ciclo**; tope 6 caballos `InStable` en ese Establo (decisión del humano, 29-11); sin comida o con el Establo lleno el ciclo no empieza ni se paga [D]; con el Establo lleno avisa una vez (`horse.stableFull`) [D]; nace sin ensillar. Los caballos no consumen raciones.
 - Realistas: solo caballos; su IA no desmonta.
+- **Carga (decisión del humano, 29-11; se implementa en #58):** el +2 de ataque con ≥ `chargeMinTiles` casillas cuenta solo las casillas que la unidad hizo montada en ese turno; con los 2 que deja montar puede cargar en el turno en que monta si los usa. Si hace falta, `Unit` lleva un contador de casillas montadas que se limpia al empezar el turno (#58).
+- **Órdenes (#34):** casilla 6 = `MountAction` (Montar ⇄ Desmontar, sin objetivo). Clic derecho sobre un caballo propio suelto y ensillado en la casilla de la unidad o al lado → `MountCommand`, que ejecuta `CommandExecutor` con `HorseRiding.TryMountAt` (TC-CMD-06). Riesgo de captura: `HorseCaptureRule.IsAtRisk` (suelto y sin unidad propia a ≤ `horseGuardRange`).
+- **Vista (#34):** `LooseHorseViews` muestra cada caballo `Loose` con un prefab de `UnitVisualSettings.looseHorsePrefabs` (los ensillados `PF_Unit_Caballo_Ensillado_01/_02/_03`, uno por pelaje). El pelaje se elige de forma estable por `HorseId` (`HorseCoat`: id módulo la cantidad), es solo variedad y no lleva ids en el código (decisión del Planificador, 29-11). Aplica `unitVisualScale` al hijo `Visual`; sin prefab, cápsula greybox. Encima lleva la herradura (`horseMarkerSprite`, ART-U14), teñida del color del dueño o de ámbar con riesgo de captura (07 §6.3.3). La lista desplegable de caballos sueltos (13 §256) es de #33.
 
 ### 6.10 Arriero y encargos (DA-22, DA-31)
 - **Arriero** = comunero + alforjas + animal de carga (burro o mula, estético por RNG). Movimiento 5, carga 20 (`03_Balance` §7.6).
@@ -618,6 +621,7 @@ Tests.PlayMode ── referencia todas
 | I21 | La IA nunca lee, elige como objetivo ni reacciona a una unidad que no esté en `VisibleUnits(Realist)` | AI, Concealment | TC-HIDE-11, TC-HIDE-13, TC-AI-04 |
 | I22 | Una unidad oculta sin víveres queda revelada (y no puede volver a ocultarse mientras siga sin víveres) | Concealment | TC-HIDE-06 |
 | I23 | Una casilla tiene como máximo **una** unidad (los caballos sueltos y animales no cuentan) | Grid, Movement, Recruitment | TC-MOV-13, TC-MOV-14 |
+| I24 | Una unidad ataca como máximo una vez por turno; montar o desmontar no reinicia ese límite (decisión del humano, 29-11) | Combat, Horses | TC-HORSE-12 |
 
 `InvariantChecker.Check(state)` corre al final de cada paso en builds de desarrollo y en todas las simulaciones (`12_QA` §5).
 

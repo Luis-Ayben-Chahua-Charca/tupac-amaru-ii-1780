@@ -30,6 +30,12 @@ namespace TupacAmaru.Domain.Units
         /// <summary>No hay nada que desequipar en esa ranura.</summary>
         public const string SlotEmpty = "equip.slotEmpty";
 
+        /// <summary>
+        /// El caballo no se equipa ni se desequipa en el Depósito: se monta y se desmonta con la orden 6 (#34, Q4). Así cada caballo está en
+        /// un solo lugar (I17).
+        /// </summary>
+        public const string UseStable = "equip.useStable";
+
         private readonly UnitCatalog _catalog;
         private readonly BuildingLocator _locator;
 
@@ -70,7 +76,9 @@ namespace TupacAmaru.Domain.Units
             if (depot == null) throw new ArgumentNullException(nameof(depot));
             ValidationResult change = CanChange(unit, map);
             if (!change.IsValid) return change;
-            if (!_catalog.TryGetEquipment(itemId, out _)) return ValidationResult.Fail(LoadoutValidator.UnknownItem);
+            if (!_catalog.TryGetEquipment(itemId, out EquipmentRules item)) return ValidationResult.Fail(LoadoutValidator.UnknownItem);
+            if (item.Slot == EquipmentSlot.Mount || (item.Slot != EquipmentSlot.Equipment && RidesHorse(unit.Loadout)))
+                return ValidationResult.Fail(UseStable);
             if (SlotItem(unit.Loadout, SlotOf(itemId)) == itemId) return ValidationResult.Fail(AlreadyEquipped);
             if (depot.Count(itemId) < 1) return ValidationResult.Fail(NotInDepot);
             return ValidationResult.Ok;
@@ -95,7 +103,8 @@ namespace TupacAmaru.Domain.Units
         {
             ValidationResult change = CanChange(unit, map);
             if (!change.IsValid) return change;
-            return SlotItem(unit.Loadout, slot) == null ? ValidationResult.Fail(SlotEmpty) : ValidationResult.Ok;
+            if (SlotItem(unit.Loadout, slot) == null) return ValidationResult.Fail(SlotEmpty);
+            return slot != EquipmentSlot.Equipment && RidesHorse(unit.Loadout) ? ValidationResult.Fail(UseStable) : ValidationResult.Ok;
         }
 
         /// <summary>Devuelve al Depósito el objeto de la ranura y la deja vacía.</summary>
@@ -111,6 +120,10 @@ namespace TupacAmaru.Domain.Units
         }
 
         private EquipmentSlot SlotOf(string itemId) => _catalog.GetEquipment(itemId).Slot;
+
+        // Lleva un caballo (montura de slot Mount), no un animal de carga.
+        private bool RidesHorse(UnitLoadout loadout) =>
+            loadout.MountId != null && _catalog.TryGetEquipment(loadout.MountId, out EquipmentRules mount) && mount.Slot == EquipmentSlot.Mount;
 
         // La montura y el animal de carga comparten la ranura de montura (TC-UNIT-02).
         private static string SlotItem(UnitLoadout loadout, EquipmentSlot slot) =>

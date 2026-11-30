@@ -186,10 +186,11 @@ namespace TupacAmaru.Presentation.Controllers
             s.DesertionLimit = supply.DesertionLimit;
             s.AbandonmentWarning = supply.AbandonmentWarning;
 
-            // Fila de estados (13 §4): Ocupada, Forrajeando y Sin víveres. Recargando, Fortificado y Oculto llegan con su historia.
+            // Fila de estados (13 §4): Ocupada, Forrajeando, Sin víveres y A caballo (#34). Recargando, Fortificado y Oculto llegan con su historia.
             if (supply.IsBusy) s.Statuses.Add(Resolve("status.busy"));
             if (supply.IsForaging) s.Statuses.Add(Resolve("status.foraging"));
             if (supply.State == SupplyState.Starving) s.Statuses.Add(Resolve("status.starving"));
+            if (supply.IsMounted) s.Statuses.Add(Resolve("status.mounted"));
         }
 
         private static string StateKey(SupplyState state)
