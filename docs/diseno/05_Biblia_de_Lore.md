@@ -220,6 +220,7 @@ Orden aproximado de sur a norte. El nombre y la existencia actual de los pueblos
 | Molle en valles interandinos y uso de su fruto (chicha, condimento); sin robles nativos; capulí introducido en la Colonia y su época de fruto (§3.3) | [B] | Flora del Cusco / historia ambiental (decisión del 14-10: queñual + aliso en bosque; capulí y molle como recurso *frutales* por licencia creativa [D]) |
 | Chullo como prenda del comunero (decisión 24-10, `ART-U01`) | [A] | Prenda andina de uso común; confirmar la fuente (`DA-10`). Hasta entonces, forma neutra: ningún texto del juego afirma nada sobre ella |
 | Sombrero de ala ancha del comunero en 1780 (decisión 24-10, `ART-U01`) | [B] | Verificar que se usara en 1780 (`DA-10`). Hasta entonces, forma neutra: ningún texto del juego afirma nada sobre él |
+| Disco solar dorado en el pecho de Túpac Amaru II (decisión 30-11, `ART-U17`) | [B] | Verificar en fuentes (`DA-10`). Hasta entonces ningún texto del juego afirma nada sobre él. Si una fuente lo contradice, se quita del modelo |
 
 ## 12. Correcciones a los documentos previos del equipo (registro)
 1. Sangarará pertenecía a Quispicanchis en 1780.
