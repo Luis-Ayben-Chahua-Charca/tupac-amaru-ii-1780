@@ -96,9 +96,9 @@
 | ART-U14 | Montura + marcador de caballo suelto | Prop de montura (caballo ensillado); icono de herradura del color del dueño, ámbar si hay riesgo de captura; icono de reata ×1/×2. **#66 (29-11):** montura con la cuerda de la boca, alforjas llena y vacía (apagadas, #35) y `PF_Unit_Caballo_Ensillado_01…03`; herradura `UI_marcador_caballo.png` (blanca, tintable) en el PR 2 | P0 | 🟢 | 1.5 | S4 | ✅ | DM | Propio |
 | ART-U15 | Distintivos de profesión | Una **prenda distintiva** por profesión (chaleco, faja, chullo, espuelas…; se elige al modelar cada unidad, decisión 18-10), color por celda de paleta + icono (mazorca, llama, yunque, pico) (`07` §6.3.2). **Incluye el código del tinte (ranura 2) y 5 iconos PNG (con el militar, ámbar)** (#39, 29-11) | P0 | 🟢 | 1.5 | S3 | ✅ | — | Propio |
 | ART-U16 | Burro/mula con alforjas | Una malla, dos texturas de paleta; rig del caballo | P0 | 🟢 | 4 | S4 | ⬜ | — | Propio |
-| ART-U17 | Líder: Túpac Amaru II | Variante de Humano A + prenda distintiva (`DA-10`) + estandarte de líder | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
-| ART-U18 | Líder: Micaela Bastidas | Variante de Humano A (mujer) + prenda distintiva; icono de modo | P0 | 🟢 | 2 | S3 | ⬜ | — | Propio |
-| ART-U19 | Líder: Tomasa Tito Condemayta | Variante de Humano A (mujer) + prenda de cacica | P0 | 🟢 | 1.5 | S3 | ⬜ | — | Propio |
+| ART-U17 | Líder: Túpac Amaru II | Variante de Humano A + prenda distintiva (`DA-10`) + estandarte de líder; **1 ranura** (excepción de los líderes, `07` §6.3, 30-11) | P0 | 🟢 | 2 | S3 | ✅ | — | Propio |
+| ART-U18 | Líder: Micaela Bastidas | Variante de Humano A (mujer) + prenda distintiva; icono de modo; **1 ranura** (excepción de los líderes, `07` §6.3, 30-11) | P0 | 🟢 | 2 | S3 | ✅ | — | Propio |
+| ART-U19 | Líder: Tomasa Tito Condemayta | Variante de Humano A (mujer) + prenda de cacica; **1 ranura** (excepción de los líderes, `07` §6.3, 30-11) | P0 | 🟢 | 1.5 | S3 | ✅ | — | Propio |
 | ART-U20 | Líder: Mateo Pumacahua | Humano A + distintivo de curacazgo (Chinchero). Placeholder: ART-U05 con estandarte de líder | P0 | 🟢 | 1.5 | S4 | ⬜ | — | Propio |
 | ART-U21 | Líder: Gabriel de Avilés | Humano B + uniforme de oficial. Placeholder: ART-U04 con estandarte de líder | P0 | 🟢 | 1.5 | S4 | ⬜ | — | Propio |
 | ART-U22 | Marcador de aura de líder | Anillo tenue de alcance (1–2 casillas) al seleccionar al líder | P0 | 🟢 | 1 | S3 | ⬜ | — | Propio |
